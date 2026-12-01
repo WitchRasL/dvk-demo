@@ -1,6 +1,5 @@
 // Сгенерированные фото для главной «Шоурума» (Higgsfield, Nano Banana 2.1): кандидаты кадра hero, плитки
-// направлений, отрасли, товары каталога-витрины и проекты. Это визуализации, а не съёмка объектов и товаров
-// ДВК — так они и подписаны на странице. Реальные фото остаются на страницах товаров и проектов.
+// направлений, отрасли и товары каталога. Исходные фото доступны в карточках товаров и проектов.
 // Файлы лежат парами <base>-800.webp и <base>-1600.webp; у кадров hero есть ещё <base>-2400.webp.
 const DIR = 'images/gen/showroom';
 
@@ -15,7 +14,7 @@ const hero = (id, name, alt) => ({
   id,
   code: id.toUpperCase(),
   name,
-  alt: `${alt} — визуализация интерьера`,
+  alt,
   base: `${DIR}/hero-${id}`,
   src: `${DIR}/hero-${id}-2400.webp`,
   w: 1600,
@@ -42,7 +41,7 @@ export function heroPhoto(id) {
 }
 
 /** Кадр 4:3 (1200×896) из набора: file — имя без размера, alt — что в кадре. */
-const pic = (file, alt, size = { w: 1200, h: 896 }) => ({ base: `${DIR}/${file}`, ...size, alt: `${alt} — визуализация` });
+const pic = (file, alt, size = { w: 1200, h: 896 }) => ({ base: `${DIR}/${file}`, ...size, alt });
 const industry = (id, alt) => pic(`industry-${id}`, alt);
 const WIDE = { w: 1376, h: 768 };
 const LANDSCAPE = { w: 1264, h: 848 };
@@ -59,8 +58,9 @@ export const INDUSTRY_PHOTOS = Object.freeze({
   warehouses: pic('tile-racks', 'Склад: высокие металлические стеллажи вдоль прохода'),
 });
 
-/** Плитки «Выбор направления» по разделам каталога. Большую плитку ритейла выбирает твик — её здесь нет. */
+/** Плитки «Выбор направления» по разделам каталога. */
 export const TILE_PHOTOS = Object.freeze({
+  'museum-equipment': INDUSTRY_PHOTOS.museums,
   'pharmacy-equipment': INDUSTRY_PHOTOS.pharmacy,
   'trade-islands': INDUSTRY_PHOTOS['mall-islands'],
   playgrounds: pic('tile-playgrounds', 'Детская площадка во дворе жилого комплекса: игровой комплекс из дерева и стали'),
@@ -77,7 +77,7 @@ export const PRODUCT_PHOTOS = Object.freeze({
   'igrovoy-kompleks-mgm-78-korablik': pic('product-korablik', 'Игровой комплекс в виде корабля во дворе'),
   'shkaf-instrumentalnyy-hard-2000-062000': pic('product-tool-cabinet', 'Инструментальный шкаф с открытыми дверцами в мастерской'),
   'torgovyy-modul-tmd-3210': pic('product-trade-island', 'Торговый островок со стеклянными прилавками в торговом центре'),
-  'detskaya-gorka-mgs-3-vverkh-nogami': pic('product-slide', 'Детская горка на площадке во дворе'),
+  'detskaya-gorka-g-713-srednevekove': pic('product-g713', 'Горка Г-713 «Средневековье» с деревянной башней, лестницей и скатом во дворе', { w: 1600, h: 1200 }),
   'verstak-vl-200-05-s-ekranom-vl-200-e4': pic('product-workbench', 'Слесарный верстак с перфорированным экраном в мастерской'),
 });
 
@@ -90,21 +90,12 @@ export const PROJECT_PHOTOS = Object.freeze({
   'workshop-furniture': pic('project-workshop', 'Мастерская с металлическими шкафами, стеллажами и верстаком', WIDE),
 });
 
-/** Подпись сгенерированного кадра на странице: видно, что это не объект компании. */
-export const GENERATED_CAPTION = 'Визуализация · не объект ДВК';
-/** Пометки под экранами, где стоят сгенерированные фото. */
-export const GENERATED_NOTES = Object.freeze({
-  tiles: 'Фото плиток — визуализации, не объекты ДВК.',
-  catalog: 'Горка МГМ-15 «Ракета» показана на фото из каталога ДВК Стиль. Остальные изображения — визуализации.',
-  projects: 'Фото объектов на этом экране — визуализации.',
-});
-
 /** Значения твиков по умолчанию и допустимые значения каждого. */
-export const TWEAK_DEFAULTS = Object.freeze({ hero: HERO_VIDEO, tile: 'h4', industries: GENERATED, catalog: GENERATED, projects: GENERATED });
+export const TWEAK_DEFAULTS = Object.freeze({ hero: HERO_VIDEO, tile: GENERATED, industries: GENERATED, catalog: GENERATED, projects: GENERATED });
 
 const ALLOWED = {
   hero: new Set([...HERO_BY_ID.keys(), HERO_VIDEO]),
-  tile: new Set([...HERO_BY_ID.keys(), FROM_SITE]),
+  tile: new Set([GENERATED, FROM_SITE]),
   industries: new Set([GENERATED, FROM_SITE]),
   catalog: new Set([GENERATED, FROM_SITE]),
   projects: new Set([GENERATED, FROM_SITE]),

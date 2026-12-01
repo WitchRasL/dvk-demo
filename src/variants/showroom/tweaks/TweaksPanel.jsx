@@ -12,6 +12,7 @@ import { useTweaks } from './store.jsx';
 const SCREEN_OF = { hero: '.sr-hero', tile: '.sr-bento', industries: '.sr-industries', catalog: '.sr-showcase', projects: '.sr-projects' };
 /** Экраны с переключателем «новые фото / фото с сайта». */
 const SWITCHES = [
+  { key: 'tile', title: 'Плитки направлений', short: 'плитки' },
   { key: 'industries', title: 'Фото отраслей', short: 'отрасли' },
   { key: 'catalog', title: 'Каталог-витрина', short: 'каталог' },
   { key: 'projects', title: 'Проекты', short: 'проекты' },
@@ -51,9 +52,8 @@ function Group({ title, hint, children }) {
 /** Что выбрано — одной строкой: её удобно прислать как ответ «беру вот эти». */
 function summary(values) {
   const heroCode = heroPhoto(values.hero)?.code ?? 'ролик';
-  const tileCode = heroPhoto(values.tile)?.code ?? 'с сайта';
   const rest = SWITCHES.map(({ key, short }) => `${short}: ${values[key] === GENERATED ? 'новые' : 'с сайта'}`);
-  return [`hero ${heroCode}`, `плитки ${tileCode}`, ...rest].join(' · ');
+  return [`hero ${heroCode}`, ...rest].join(' · ');
 }
 
 export function TweaksPanel() {
@@ -90,7 +90,7 @@ export function TweaksPanel() {
             </button>
           </header>
 
-          <Group title="Кадр hero" hint="Из выбранного кадра следующим шагом делается ролик по скроллу.">
+          <Group title="Кадр hero">
             <div className="sr-tweaks__grid">
               {HERO_PHOTOS.map((photo) => (
                 <Choice
@@ -113,23 +113,6 @@ export function TweaksPanel() {
                 code="Ролик"
                 label="Как сейчас на сайте"
               />
-            </div>
-          </Group>
-
-          <Group title="Плитки направлений" hint="Кадр — для большой плитки «Торговое оборудование»; у остальных плиток свои фото. «С сайта» возвращает прежние во всех плитках.">
-            <div className="sr-tweaks__row">
-              {HERO_PHOTOS.map((photo) => (
-                <Choice
-                  key={photo.id}
-                  name={`${name}-tile`}
-                  value={photo.id}
-                  checked={values.tile === photo.id}
-                  onPick={pick('tile')}
-                  thumb={imageSrc(photo.base)}
-                  code={photo.code}
-                />
-              ))}
-              <Choice name={`${name}-tile`} value={FROM_SITE} checked={values.tile === FROM_SITE} onPick={pick('tile')} code="С сайта" />
             </div>
           </Group>
 

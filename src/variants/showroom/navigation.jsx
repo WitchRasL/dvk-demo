@@ -4,7 +4,7 @@ import { isHomeOnlyDemo } from '../../core/demo/demo.js';
 import { useNav } from '../../core/layout/nav.js';
 
 const featured = {
-  retail: { id: 'museum-equipment', name: 'Музейные витрины', summary: 'Музейные витрины, торговое оборудование, мебель и островки' },
+  retail: { id: 'museum-equipment', name: 'Музейные витрины', summary: 'Музейные витрины, оборудование для аптек и торговые островки' },
   metal: { id: 'workbenches', name: 'Металлические верстаки' },
 };
 
@@ -17,23 +17,32 @@ export function useShowroomNav() {
     const sections = direction.sections.map(section => ({ ...section, sourceUrl: getSection(direction.id, section.id)?.sourceUrl }));
     if (!parent) return { ...direction, sections };
     const shortcut = { id: category.id, name: feature.name, count: category.count, sourceUrl: category.sourceUrl, to: parent.to + '/' + category.slug };
-    return { ...direction, summary: feature.summary ?? direction.summary, sections: [shortcut, ...sections] };
+    return {
+      ...direction,
+      summary: feature.summary ?? direction.summary,
+      sections: direction.id === 'metal' ? [...sections, shortcut] : [shortcut, ...sections],
+    };
   }) };
 }
 
-export const homeSections = { projects: 'sr-projects-title', about: 'sr-cycle-title', contacts: 'demo-request', solutions: 'sr-industries-title', catalog: 'sr-bento-title' };
+export const homeSections = { projects: 'sr-projects-title', about: 'sr-cycle-title', contacts: 'sr-offices', solutions: 'sr-industries-title', catalog: 'sr-bento-title' };
 
 export function SectionLink({ to, targetId, onClick, children, ...props }) {
   if (!isHomeOnlyDemo()) return <Link to={to} onClick={onClick} {...props}>{children}</Link>;
   return <a href={'#' + targetId} {...props} onClick={event => {
     event.preventDefault();
+    const inDialog = event.currentTarget.closest('dialog[open]');
     onClick?.(event);
-    const target = document.getElementById(targetId);
-    if (target) {
+    function revealSection() {
+      const target = document.getElementById(targetId);
+      if (!target) return;
       target.scrollIntoView({ block: 'start' });
       if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });
     }
+    // Сначала диалог закрывается и возвращает фокус кнопке меню, затем фокус переходит к разделу.
+    if (inDialog) requestAnimationFrame(revealSection);
+    else revealSection();
   }}>{children}</a>;
 }
 

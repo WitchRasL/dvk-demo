@@ -105,7 +105,7 @@ export const HERO_LAMPS = [
   { id: 'showcase-left', x: 0.46, y: 0.56, at: 0.3, size: 0.3 },
 ];
 
-const posterAlt = 'Торговый островок из ореха и латуни со стеклянными витринами в атриуме торгового центра — кадр ролика, визуализация';
+const posterAlt = 'Торговый островок из ореха и латуни со стеклянными витринами в атриуме торгового центра';
 
 /** Кадры ролика: первый — постер и заглушка (островок тёмный), последний — статичный кадр при reduced-motion (островок освещён). */
 export const HERO_POSTERS = {
@@ -113,8 +113,7 @@ export const HERO_POSTERS = {
   lit: { src: 'media/showroom/hero-lit.jpg', alt: posterAlt },
 };
 
-/** Подпись кадра: ролик — визуализация, а не съёмка объекта компании. */
-export const HERO_CREDIT = { text: 'Ролик: визуализация интерьера, не объект ДВК' };
+
 
 export const heroConfig = {
   sources: { desktop: 'media/showroom/hero.mp4', mobile: 'media/showroom/hero-mobile.mp4' },

@@ -7,7 +7,7 @@ import { isHomeOnlyDemo } from '../../../core/demo/demo.js';
 import { useQuickView } from '../../../core/pages/parts/QuickView.jsx';
 import { useVariant } from '../../../core/variants/VariantContext.jsx';
 import { useLitOnView } from '../light.js';
-import { GENERATED, GENERATED_NOTES, PRODUCT_PHOTOS } from '../tweaks/photos.js';
+import { GENERATED, PRODUCT_PHOTOS } from '../tweaks/photos.js';
 import { useTweaks } from '../tweaks/store.jsx';
 import { ProductCard, SectionHeading } from '../ui.jsx';
 
@@ -21,7 +21,7 @@ const SHOWCASE = [
   'igrovoy-kompleks-mgm-78-korablik',
   'shkaf-instrumentalnyy-hard-2000-062000',
   'torgovyy-modul-tmd-3210',
-  'detskaya-gorka-mgm-15-raketa',
+  'detskaya-gorka-g-713-srednevekove',
   'verstak-vl-200-05-s-ekranom-vl-200-e4',
 ];
 
@@ -62,7 +62,6 @@ export function Showcase() {
             ))}
           </ul>
         </div>
-        {generated ? <p className="sr-note">{GENERATED_NOTES.catalog}</p> : null}
       </div>
       {quickView}
     </section>

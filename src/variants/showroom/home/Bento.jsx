@@ -13,14 +13,14 @@ import { cn } from '../../../lib/utils.js';
 import { useVariant } from '../../../core/variants/VariantContext.jsx';
 import { useLitOnView, usePointerLight } from '../light.js';
 import { photoKind } from '../media-kind.js';
-import { FROM_SITE, GENERATED_NOTES, INDUSTRY_PHOTOS, TILE_PHOTOS, heroPhoto } from '../tweaks/photos.js';
+import { GENERATED, TILE_PHOTOS } from '../tweaks/photos.js';
 import { useTweaks } from '../tweaks/store.jsx';
 import { Button, SectionHeading } from '../ui.jsx';
 
 /** Какой кадр у раздела: фото реального объекта ДВК или товар раздела (на белом — в нише, в интерьере — кадром). */
 const SECTION_MEDIA = {
-  'trade-equipment': { project: 'museum-bryansk', image: 1 },
   'museum-equipment': { project: 'museum-bryansk', image: 1 },
+  'pharmacy-equipment': { project: 'pharmacy-vladivostok', image: 0 },
   'trade-islands': { product: 'torgovyy-modul-tmd-3210' },
   playgrounds: { project: 'playground-voronezh', image: 2 },
   benches: { product: 'skameyka-na-betonnom-osnovanii-s-222' },
@@ -30,23 +30,10 @@ const SECTION_MEDIA = {
   'metal-racks': { product: 'stellazh-metallicheskiy-ms-pro-2500-1010x800-4' },
 };
 
-/**
- * Твик «Плитки направлений»: вместо фото с сайта — сгенерированные.
- * Большая плитка ритейла берёт кадр из набора hero (его и выбирают в панели), остальные — визуализацию своего раздела.
- */
-const TWEAKED_SECTION = 'trade-equipment';
-
-function generatedFor(sectionId, tweaks) {
-  if (!tweaks || tweaks.tile === FROM_SITE) return null;
-  if (sectionId === 'museum-equipment') return INDUSTRY_PHOTOS.museums;
-  if (sectionId === TWEAKED_SECTION) return heroPhoto(tweaks.tile);
-  return TILE_PHOTOS[sectionId] ?? null;
-}
-
 function mediaFor(sectionId, tweaks) {
   const spec = SECTION_MEDIA[sectionId];
   if (!spec) return null;
-  const generated = generatedFor(sectionId, tweaks);
+  const generated = tweaks.tile === GENERATED ? TILE_PHOTOS[sectionId] : null;
   if (generated) return { kind: 'photo', image: generated, alt: generated.alt };
   if (spec.project) {
     const project = getProject(spec.project);
@@ -98,7 +85,7 @@ function Bay({ direction }) {
   const [ref, lit] = useLitOnView({ threshold: 0.25 });
   const total = getDirectionTotal(direction.id);
   const withMedia = direction.sections.filter((section) => SECTION_MEDIA[section.id]);
-  const rest = direction.sections.filter((section) => !SECTION_MEDIA[section.id]);
+  const rest = direction.sections.filter((section) => !SECTION_MEDIA[section.id] && section.id !== 'trade-equipment');
   const [lead, ...small] = withMedia;
   return (
     <article id={'bay-' + direction.id} ref={ref} className="sr-bay" data-direction={direction.id} data-lit={lit || undefined}>
@@ -143,7 +130,6 @@ export function Bento() {
   const fine = useFinePointer();
   const reduce = usePrefersReducedMotion();
   usePointerLight(gridRef, { enabled: fine && !reduce });
-  const { tile } = useTweaks().values;
   return (
     <section className="sr-screen sr-bento" aria-labelledby="sr-bento-title">
       <div className="sr-wrap">
@@ -161,7 +147,6 @@ export function Bento() {
             <Bay key={direction.id} direction={direction} />
           ))}
         </div>
-        {tile === FROM_SITE ? null : <p className="sr-note">{GENERATED_NOTES.tiles}</p>}
         <div className="sr-bento__cta">
           <p>Не нашли свой раздел? Подберём оборудование под объект — бесплатно.</p>
           <div className="sr-bento__actions">

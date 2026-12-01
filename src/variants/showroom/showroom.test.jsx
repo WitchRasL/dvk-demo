@@ -11,8 +11,6 @@ import { installBrowserStubs, renderApp, resetStores } from '../../core/pages/te
 import { HERO_FRAME, HERO_LAMPS, frameToStage } from './hero-config.js';
 import showroom from './index.jsx';
 import {
-  GENERATED_CAPTION,
-  GENERATED_NOTES,
   HERO_PHOTOS,
   INDUSTRY_PHOTOS,
   PRODUCT_PHOTOS,
@@ -212,6 +210,7 @@ describe('твики: выбор фото главной', () => {
 
   it('сохранённый выбор приводится к допустимому: чужие значения заменяются значениями по умолчанию', () => {
     expect(sanitizeTweaks(null)).toEqual(TWEAK_DEFAULTS);
+    expect(sanitizeTweaks({ tile: 'h4' }).tile).toBe(TWEAK_DEFAULTS.tile);
     expect(sanitizeTweaks({ hero: 'h3', tile: 'нет такого', industries: 'site', лишнее: 1 })).toEqual({ ...TWEAK_DEFAULTS, hero: 'h3', industries: 'site' });
   });
 
@@ -223,7 +222,7 @@ describe('твики: выбор фото главной', () => {
     expect(within(group).getAllByRole('radio')).toHaveLength(HERO_PHOTOS.length + 1);
 
     fireEvent.click(within(group).getByRole('radio', { name: /H3/ }));
-    expect(within(hero).getByText('Кадр H3: визуализация интерьера, не объект ДВК')).toBeTruthy();
+    expect(hero.querySelector('.v2-poster').alt).toBe(HERO_PHOTOS.find(photo => photo.id === 'h3').alt);
     expect(hero.querySelector('.v2-poster').getAttribute('src')).toContain('hero-h3-2400.webp');
     expect(stored().hero).toBe('h3');
     expect(within(panel).getByText(/hero H3/)).toBeTruthy();
@@ -232,25 +231,25 @@ describe('твики: выбор фото главной', () => {
 
     fireEvent.click(within(panel).getByRole('button', { name: 'Сбросить' }));
     expect(stored()).toEqual(TWEAK_DEFAULTS);
-    expect(within(hero).getByText('Визуализация торгового островка')).toBeTruthy();
+    expect(hero.querySelector('video').loop).toBe(true);
     expect(hero.querySelector('.v2-poster').getAttribute('src')).toContain('island-loop-poster.webp');
   });
 
-  it('сохранённый кадр-кандидат заменяет ролик кадром с его подписью', async () => {
+  it('сохранённый кадр-кандидат заменяет ролик фотографией с описанием', async () => {
     localStorage.setItem(TWEAKS_STORAGE_KEY, JSON.stringify({ hero: 'h5' }));
     await renderApp('/showroom');
     const hero = (await screen.findByRole('heading', { level: 1 })).closest('section');
-    expect(within(hero).getByText('Кадр H5: визуализация интерьера, не объект ДВК')).toBeTruthy();
+    expect(hero.querySelector('.v2-poster').alt).toBe(HERO_PHOTOS.find(photo => photo.id === 'h5').alt);
     expect(hero.querySelector('video')).toBeNull();
     expect(hero.querySelector('.v2-poster').getAttribute('src')).toContain('hero-h5-2400.webp');
   });
 
-  it('фото отраслей: новые подписаны как визуализация, «С сайта» возвращает объект ДВК', async () => {
+  it('отрасли показывают подпись проекта только при выборе фотографии этого проекта', async () => {
     await renderApp('/showroom');
     await screen.findByRole('heading', { level: 1 });
     const industries = screen.getByRole('heading', { level: 2, name: /Решения для вашего/ }).closest('section');
-    const caption = () => industries.querySelector('figcaption').textContent;
-    expect(caption()).toBe(GENERATED_CAPTION);
+    const caption = () => industries.querySelector('figcaption')?.textContent;
+    expect(caption()).toBeUndefined();
     expect(industries.querySelector('figure img').getAttribute('src')).toContain('images/gen/showroom/industry-pharmacy');
 
     const panel = openPanel();
@@ -259,26 +258,28 @@ describe('твики: выбор фото главной', () => {
     expect(stored().industries).toBe('site');
   });
 
-  it('по умолчанию на главной нет фото с сайта заказчика, кроме логотипов клиентов и выбранной горки', async () => {
+  it('по умолчанию главная показывает оформленные фотографии без служебных подписей', async () => {
     const { container } = await renderApp('/showroom');
     await screen.findByRole('heading', { level: 1 });
     const fromSite = [...container.querySelectorAll('main img')]
       .map((image) => image.getAttribute('src'))
-      // кадр ролика hero (media/showroom) — тоже визуализация; логотипы клиентов — не фото
       .filter((src) => !['images/gen/showroom/', 'media/showroom/', 'images/company/'].some((own) => src.includes(own)));
-    expect(fromSite).toHaveLength(1);
-    expect(fromSite[0]).toContain('/detskaya-gorka-mgm-15-raketa/');
-    for (const note of Object.values(GENERATED_NOTES)) expect(screen.getByText(note)).toBeTruthy();
+    expect(fromSite).toEqual([]);
+    const main = container.querySelector('main');
+    const copy = [main.textContent, ...[...main.querySelectorAll('img')].map(img => img.alt)].join(' ');
+    expect(copy).not.toMatch(/визуализац|не объект/iu);
   });
 
-  it('каталог-витрина и проекты: «С сайта» возвращает фото товаров и объектов и снимает пометки', async () => {
+  it('витрина и проекты переключаются на исходные фото тех же товаров и объектов', async () => {
     await renderApp('/showroom');
     await screen.findByRole('heading', { level: 1 });
     const showcase = screen.getByRole('heading', { level: 2, name: /Каталог под подсветкой/ }).closest('section');
     const projectsScreen = screen.getByRole('heading', { level: 2, name: /Объекты, где свет/ }).closest('section');
     const sources = (section) => [...section.querySelectorAll('img')].map((image) => image.getAttribute('src'));
-    expect(sources(showcase).filter(src => src.includes('images/gen/showroom/product-'))).toHaveLength(5);
-    expect(sources(showcase).some(src => src.includes('detskaya-gorka-mgm-15-raketa'))).toBe(true);
+    expect(sources(showcase).filter(src => src.includes('images/gen/showroom/product-'))).toHaveLength(6);
+    const slide = within(showcase).getByRole('heading', { name: 'Детская горка Г-713 «Средневековье»' }).closest('article');
+    expect(sources(slide)[0]).toContain('product-g713');
+    expect(within(slide).getByText('по запросу')).toBeTruthy();
     expect(sources(projectsScreen).every((src) => src.includes('images/gen/showroom/project-'))).toBe(true);
     // карточка остаётся карточкой товара: название и цена — из данных
     expect(within(showcase).getByRole('heading', { name: 'Игровой комплекс МГМ-78 «Кораблик»' })).toBeTruthy();
@@ -288,27 +289,22 @@ describe('твики: выбор фото главной', () => {
     fireEvent.click(within(within(panel).getByRole('group', { name: 'Проекты' })).getByRole('radio', { name: 'С сайта' }));
     expect(sources(showcase).some((src) => src.includes('images/gen/'))).toBe(false);
     expect(sources(projectsScreen).some((src) => src.includes('images/gen/'))).toBe(false);
-    expect(screen.queryByText(GENERATED_NOTES.catalog)).toBeNull();
-    expect(screen.queryByText(GENERATED_NOTES.projects)).toBeNull();
+    expect(sources(slide)[0]).toContain('detskaya-gorka-g-713-srednevekove');
     expect(stored()).toMatchObject({ catalog: 'site', projects: 'site' });
   });
 
-  it('плитки направлений: первой показана музейная витрина, торговое оборудование берёт кадр из набора, «С сайта» возвращает фото с сайта и снимает пометку', async () => {
-    await renderApp('/showroom');
+  it('плитки ритейла показывают музейные витрины, оборудование для аптек и торговые островки', async () => {
+    const { container } = await renderApp('/showroom');
     await screen.findByRole('heading', { level: 1 });
-    const tile = screen.getByRole('link', { name: /Торговое оборудование/ }).closest('.sr-tile');
-    const src = () => tile.querySelector('img').getAttribute('src');
-    expect(src()).toContain(`images/gen/showroom/hero-${TWEAK_DEFAULTS.tile}`);
-    const museumTile = tile.closest('section').querySelector('.sr-tile--lg[data-section="museum-equipment"]');
-    expect(museumTile.querySelector('img').getAttribute('src')).toContain('images/gen/showroom/industry-museums');
-    const note = GENERATED_NOTES.tiles;
-    expect(screen.getByText(note)).toBeTruthy();
+    const tiles = [...container.querySelectorAll('#bay-retail .sr-tile')];
+    expect(tiles.map(tile => tile.dataset.section)).toEqual(['museum-equipment', 'pharmacy-equipment', 'trade-islands']);
+    expect(tiles[0].classList.contains('sr-tile--lg')).toBe(true);
+    const images = () => tiles.map(tile => tile.querySelector('img').getAttribute('src'));
+    expect(images()).toEqual(tiles.map(tile => expect.stringContaining(TILE_PHOTOS[tile.dataset.section].base)));
 
     const panel = openPanel();
     fireEvent.click(within(within(panel).getByRole('group', { name: /Плитки/ })).getByRole('radio', { name: 'С сайта' }));
-    expect(src()).not.toContain('images/gen/');
-    expect(museumTile.querySelector('img').getAttribute('src')).not.toContain('images/gen/');
-    expect(screen.queryByText(note)).toBeNull();
+    expect(images().every(src => !src.includes('images/gen/'))).toBe(true);
   });
 });
 
@@ -338,6 +334,7 @@ describe('шапка «Шоурума»', () => {
     await renderApp('/showroom/about');
     await screen.findByRole('heading', { level: 1 });
     const banner = siteHeader();
+    expect(within(banner).getAllByRole('button', { name: 'Санкт-Петербург' })[0]).toBeTruthy();
     expect(banner.querySelector('a[href="tel:+78124619751"]')).toBeTruthy();
     fireEvent.click(within(banner).getAllByRole('button', { name: 'Москва' })[0]);
     expect(banner.querySelector('a[href="tel:+74952681521"]')).toBeTruthy();

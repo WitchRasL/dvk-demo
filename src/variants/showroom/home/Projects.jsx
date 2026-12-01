@@ -7,7 +7,7 @@ import { imageSrc, srcSet } from '../../../lib/images.js';
 import { cn } from '../../../lib/utils.js';
 import { useVariant } from '../../../core/variants/VariantContext.jsx';
 import { useLitOnView } from '../light.js';
-import { GENERATED, GENERATED_NOTES, PROJECT_PHOTOS } from '../tweaks/photos.js';
+import { GENERATED, PROJECT_PHOTOS } from '../tweaks/photos.js';
 import { useTweaks } from '../tweaks/store.jsx';
 import { SectionHeading } from '../ui.jsx';
 
@@ -82,7 +82,6 @@ export function Projects() {
             <ProjectShowcase key={entry.slug} entry={entry} generated={generated} />
           ))}
         </ul>
-        {generated ? <p className="sr-note">{GENERATED_NOTES.projects}</p> : null}
       </div>
     </section>
   );

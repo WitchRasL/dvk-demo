@@ -48,5 +48,55 @@
     ],
     "kind": "playground",
     "sourceUrl": "https://dvk-style.ru/catalog/detskie-gorki-dlya-dachi/detskaya-gorka-mgm-15-raketa/"
+  },
+  {
+    "id": "detskaya-gorka-g-713-srednevekove",
+    "slug": "detskaya-gorka-g-713-srednevekove",
+    "name": "Детская горка Г-713 «Средневековье»",
+    "direction": "landscape",
+    "sectionId": "playgrounds",
+    "categoryId": "slides",
+    "industries": [
+      "yards-schools"
+    ],
+    "materials": [
+      "metal",
+      "wood"
+    ],
+    "lighting": null,
+    "dimensions": {
+      "w": 1540,
+      "h": 4560,
+      "d": 4010,
+      "unit": "mm"
+    },
+    "load": null,
+    "specs": [
+      {
+        "label": "Размеры ДхШхВ, мм",
+        "value": "4010х1540х4560"
+      },
+      {
+        "label": "Возрастная группа",
+        "value": "от 7 до 14 лет"
+      },
+      {
+        "label": "Материалы",
+        "value": "Нержавеющая сталь, крепёж и фурнитура, брус хвойных пород"
+      }
+    ],
+    "price": null,
+    "priceNote": "по запросу",
+    "description": null,
+    "images": [
+      {
+        "base": "images/products/detskaya-gorka-g-713-srednevekove/1",
+        "alt": "Детская горка Г-713 «Средневековье»",
+        "w": 1000,
+        "h": 600
+      }
+    ],
+    "kind": "playground",
+    "sourceUrl": "https://dvk-style.ru/catalog/gorki-dlya-detskikh-sadov/detskaya-gorka-g-713-srednevekove/"
   }
 ]

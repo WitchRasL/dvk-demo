@@ -282,23 +282,6 @@
     cursor: default;
   }
 
-  /* Пометка под экраном, где стоят визуализации. */
-  .sr-note {
-    margin: 1.25rem 0 0;
-    font-size: 0.75rem;
-    line-height: 1.4;
-    color: var(--fg-muted);
-  }
-
-  /* Подпись сгенерированного кадра в hero — текст, а не ссылка на проект. */
-  .sr-hero__credit--plain {
-    margin: 0;
-    text-decoration: none;
-  }
-
-  .sr-hero__credit--plain:hover {
-    color: #cdbfa7;
-  }
 }
 
 /*

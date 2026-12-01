@@ -32,7 +32,7 @@ export function RequestScreen() {
           <Quiz labelledBy="sr-request-title" privacyUrl={PRIVACY_URL} phoneLink={CallbackPhone} />
           <QuickRequestForm inline />
         </div>
-        <ul className="sr-request__places">
+        <ul id="sr-offices" className="sr-request__places" aria-label="Контакты офисов">
           {cities.map((cityId) => {
             const place = company.cities[cityId];
             return (
@@ -56,6 +56,7 @@ export function RequestScreen() {
                     <a href={`mailto:${place.emails[0]}`}>{place.emails[0]}</a>
                   </p>
                 ) : null}
+                {cityId === city && <Messengers />}
                 <p className="sr-request__row sr-request__row--muted">
                   <Clock className="size-4" aria-hidden="true" />
                   <span>Режим работы {place.hours ?? '08:30–17:00'}</span>
@@ -64,7 +65,6 @@ export function RequestScreen() {
             );
           })}
         </ul>
-        <div className="v2-request-messengers"><Messengers /></div>
       </div>
     </section>
   );

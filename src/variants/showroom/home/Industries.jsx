@@ -8,7 +8,7 @@ import { countText } from '../../../core/ui/format.js';
 import { imageSrc, srcSet } from '../../../lib/images.js';
 import { useVariant } from '../../../core/variants/VariantContext.jsx';
 import { displayName, photoKind } from '../media-kind.js';
-import { GENERATED, GENERATED_CAPTION, INDUSTRY_PHOTOS } from '../tweaks/photos.js';
+import { GENERATED, INDUSTRY_PHOTOS } from '../tweaks/photos.js';
 import { useTweaks } from '../tweaks/store.jsx';
 import { SectionHeading } from '../ui.jsx';
 
@@ -25,9 +25,8 @@ const INDUSTRIES = [
 ];
 
 function frameOf(entry, tweaks) {
-  // Твик «Фото отраслей»: сгенерированный интерьер вместо фото с сайта — подписан как визуализация.
   const generated = tweaks?.industries === GENERATED ? INDUSTRY_PHOTOS[entry.id] : null;
-  if (generated) return { kind: 'photo', image: generated, caption: GENERATED_CAPTION };
+  if (generated) return { kind: 'photo', image: generated };
   if (entry.project) {
     const project = getProject(entry.project);
     const image = project?.images?.[entry.image] ?? project?.images?.[0];
@@ -92,7 +91,7 @@ export function Industries() {
                 />
               ) : null}
               <span className="sr-industries__light" aria-hidden="true" />
-              {frame ? <figcaption>{frame.caption}</figcaption> : null}
+              {frame?.caption && <figcaption>{frame.caption}</figcaption>}
             </figure>
             <div key={`${current.id}-text`} className="sr-industries__text">
               <h3 className="sr-industries__name">{industry.name}</h3>

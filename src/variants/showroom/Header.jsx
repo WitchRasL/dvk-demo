@@ -16,7 +16,6 @@ import { wordFor } from '../../core/ui/format.js';
 import { useVariant } from '../../core/variants/VariantContext.jsx';
 import { Button } from './ui.jsx';
 
-const CITY_SHORT = { spb: 'Петербург', msk: 'Москва' };
 const HOVER_OPEN_MS = 90;
 const HOVER_CLOSE_MS = 220;
 
@@ -34,7 +33,7 @@ export function Logo({ to, className }) {
 
 /** Город в шапке: две кнопки, выбранная подсвечена. Меняет телефон, почту и адрес по всему сайту. */
 export function CitySwitch({ className }) {
-  return <CoreCitySwitch className={cn('sr-city', className)} buttonClassName="sr-city__btn" labels={CITY_SHORT} label="Выбор города" />;
+  return <CoreCitySwitch className={cn('sr-city', className)} buttonClassName="sr-city__btn" label="Выбор города" />;
 }
 
 function KpLink({ to, className }) {

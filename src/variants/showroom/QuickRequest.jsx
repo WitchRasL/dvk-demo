@@ -61,7 +61,7 @@ export function Messengers() {
   const phone = messengerNumber();
   if (!phone) return null;
   const number = toTel(phone).replace(/^\+/, '');
-  return <div className="v2-messengers" aria-label="Мессенджеры">
+  return <div className="v2-messengers" role="group" aria-label="Мессенджеры">
     <a href={'https://t.me/+' + number} target="_blank" rel="noreferrer"><Send size={17} /> Telegram</a>
     <a href={'https://wa.me/' + number} target="_blank" rel="noreferrer"><Phone size={16} /> WhatsApp</a>
     <button type="button" onClick={() => open('max')}><MessageCircle size={17} /> MAX</button>
@@ -121,9 +121,9 @@ export function QuickRequestForm({ inline = false, cityId }) {
       <p>{state === 'demo' ? 'Это тестовая версия. Контакты остались в браузере.' : 'Менеджер свяжется с вами по указанному контакту.'}</p>
       <button type="button" onClick={() => { setState('idle'); setComment(false); }}>Заполнить ещё раз</button></div>
       : <form onSubmit={submit} aria-labelledby={id + '-title'}>
-        <label>Ваше имя<input name="name" autoComplete="given-name" maxLength="100" required /></label>
-        <label>Телефон или почта<input name="contact" autoComplete="off" maxLength="254" required /></label>
-        {comment ? <label className="v2-full">Комментарий <span>(по желанию)</span><textarea name="comment" rows="2" maxLength="3000" /></label>
+        <label>Ваше имя<input className="v2-quick-input" placeholder="Как к вам обращаться" name="name" autoComplete="given-name" maxLength="100" required /></label>
+        <label>Телефон или почта<input className="v2-quick-input" placeholder="Номер или адрес почты" name="contact" autoComplete="off" maxLength="254" required /></label>
+        {comment ? <label className="v2-full">Комментарий <span>(по желанию)</span><textarea className="v2-quick-input" name="comment" rows="2" maxLength="3000" /></label>
           : <button className="v2-add-note" type="button" onClick={() => setComment(true)}>+ Добавить комментарий</button>}
         <label className="v2-consent"><input name="consent" type="checkbox" required /><span>Я соглашаюсь на <a href={PRIVACY_URL} target="_blank" rel="noreferrer">обработку персональных данных</a></span></label>
         {error && <p role="alert" className="v2-form-error">{error}</p>}

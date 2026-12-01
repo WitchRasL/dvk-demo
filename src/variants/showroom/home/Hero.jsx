@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowDownRight, ArrowUpRight, MessageCircle, Pause, Play } from 'lucide-react';
 import { useCity } from '../../../core/city/index.js';
 import { useFinePointer, usePrefersReducedMotion } from '../../../core/hooks/media.js';
@@ -29,7 +30,14 @@ const stageNames = {
 const loopPoster = 'media/showroom/island-loop-poster.webp';
 
 function ShowroomMedia({ photo, reducedMotion }) {
+  const frameRef = useRef(null);
   const filmRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: frameRef, offset: ['start start', 'end start'] });
+  const opacity = useTransform(() => {
+    const progress = scrollYProgress.get();
+    return 1 - progress * progress * (3 - 2 * progress);
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ['0%', '16%']);
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -49,41 +57,42 @@ function ShowroomMedia({ photo, reducedMotion }) {
 
   return (
     <>
-      <div className="v2-frame">
-        <img
-          className="v2-poster"
-          src={asset(photo?.src ?? loopPoster)}
-          alt={photo?.alt ?? HERO_POSTERS.lit.alt}
-          fetchPriority="high"
-        />
-        {hasFilm && (
-          <video
-            ref={filmRef}
-            className="v2-film"
-            data-started={started || undefined}
-            autoPlay={!reducedMotion}
-            muted
-            playsInline
-            loop
-            preload={reducedMotion ? 'none' : 'auto'}
-            aria-hidden="true"
-            onPlaying={() => { setStarted(true); setPlaying(true); }}
-            onPause={() => setPlaying(false)}
-            onError={() => setFailed(true)}
-          >
-            <source media="(max-width: 767px)" src={asset('media/showroom/island-loop-mobile.mp4')} type="video/mp4" />
-            <source src={asset('media/showroom/island-loop.mp4')} type="video/mp4" onError={() => setFailed(true)} />
-          </video>
-        )}
+      <div className="v2-frame" ref={frameRef}>
+        <motion.div className="v2-scene-picture" style={reducedMotion ? { opacity: 1, y: 0 } : { opacity, y }}>
+          <img
+            className="v2-poster"
+            src={asset(photo?.src ?? loopPoster)}
+            alt={photo?.alt ?? HERO_POSTERS.lit.alt}
+            fetchPriority="high"
+          />
+          {hasFilm && (
+            <video
+              ref={filmRef}
+              className="v2-film"
+              data-started={started || undefined}
+              autoPlay={!reducedMotion}
+              muted
+              playsInline
+              loop
+              preload={reducedMotion ? 'none' : 'auto'}
+              aria-hidden="true"
+              onPlaying={() => { setStarted(true); setPlaying(true); }}
+              onPause={() => setPlaying(false)}
+              onError={() => setFailed(true)}
+            >
+              <source media="(max-width: 767px)" src={asset('media/showroom/island-loop-mobile.mp4')} type="video/mp4" />
+              <source src={asset('media/showroom/island-loop.mp4')} type="video/mp4" onError={() => setFailed(true)} />
+            </video>
+          )}
+        </motion.div>
       </div>
-      <div className="v2-media-controls">
-        <small>{photo ? `Кадр ${photo.code}: визуализация интерьера, не объект ДВК` : 'Визуализация торгового островка'}</small>
-        {hasFilm && (
+      {hasFilm && (
+        <div className="v2-media-controls">
           <button type="button" onClick={toggleFilm} aria-label={playing ? 'Приостановить видео' : 'Воспроизвести видео'}>
             {playing ? <Pause size={15} /> : <Play size={15} />}
           </button>
-        )}
-      </div>
+        </div>
+      )}
     </>
   );
 }
@@ -135,8 +144,8 @@ export function Hero() {
               <button type="button" className="v2-quick-link" onClick={() => openForm()}>
                 <MessageCircle size={16} /> Быстрая заявка
               </button>
+              {contacts?.phones?.[0] && <CallbackPhone phone={contacts.phones[0]} className="v2-hero-phone" />}
             </div>
-            {contacts?.phones?.[0] && <CallbackPhone phone={contacts.phones[0]} className="v2-hero-phone" />}
           </div>
         </div>
       </div>
