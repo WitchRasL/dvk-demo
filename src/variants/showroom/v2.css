@@ -225,7 +225,7 @@
   font: inherit;
   box-shadow: none;
 }
-.v2-quick-input::placeholder { color: #716351; opacity: 1; }
+.v2-quick-card .v2-quick-input::placeholder { color: #716351; opacity: 1; }
 [data-variant='showroom'] .v2-quick-card form .v2-quick-input:focus {
   border-color: #594019;
   outline: 2px solid #674816;
