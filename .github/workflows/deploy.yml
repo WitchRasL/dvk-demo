@@ -27,6 +27,22 @@ jobs:
       - run: npm run build
         env:
           VITE_DEMO: home
+      # Корень сохраняет текущую главную. Вторая версия публикуется независимо из зафиксированной ревизии ветки v2.
+      - name: Checkout V2
+        uses: actions/checkout@v4
+        with:
+          ref: 5d35d9bc1ea2534ea913419f86ca52a3f61c1a3d
+          path: version-two
+          persist-credentials: false
+      - run: npm ci
+        working-directory: version-two
+      - name: Build V2 for its own URL
+        working-directory: version-two
+        run: npm run build -- --base /dvk-demo/v2/
+        env:
+          VITE_DEMO: home
+      - name: Include V2 in Pages
+        run: mv version-two/dist dist/v2
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
