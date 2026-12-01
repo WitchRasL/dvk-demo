@@ -1493,12 +1493,15 @@
 
   .sr-industries__panel {
     display: grid;
+    align-content: start;
+    align-items: start;
     gap: 1.5rem;
     min-width: 0;
   }
 
   .sr-industries__frame {
     position: relative;
+    width: 100%;
     aspect-ratio: 4 / 3;
     margin: 0;
     overflow: hidden;
@@ -1570,8 +1573,22 @@
   @keyframes sr-text-on {
     from {
       opacity: 0;
-      transform: translateY(8px);
     }
+  }
+
+  /* Все названия делят одну ячейку, чтобы перенос длинного заголовка не сдвигал описание. */
+  .sr-industries__name-slot {
+    display: grid;
+  }
+  .sr-industries__name-slot > * {
+    grid-area: 1 / 1;
+    align-self: start;
+  }
+  .sr-industries__name-slot [data-size-label] {
+    visibility: hidden;
+  }
+  .sr-industries__name-slot [data-size-label]::before {
+    content: attr(data-size-label);
   }
 
   .sr-industries__name {
@@ -1623,7 +1640,6 @@
   @media (min-width: 768px) {
     .sr-industries__panel {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      align-items: end;
       gap: 2rem;
     }
   }

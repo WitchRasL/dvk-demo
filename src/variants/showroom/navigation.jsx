@@ -31,7 +31,7 @@ export function SectionLink({ to, targetId, onClick, children, ...props }) {
   if (!isHomeOnlyDemo()) return <Link to={to} onClick={onClick} {...props}>{children}</Link>;
   return <a href={'#' + targetId} {...props} onClick={event => {
     event.preventDefault();
-    const inDialog = event.currentTarget.closest('dialog[open]');
+    const inDialog = event.currentTarget.closest('dialog[open], [aria-modal="true"]');
     onClick?.(event);
     function revealSection() {
       const target = document.getElementById(targetId);

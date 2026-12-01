@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useId, useRef, useState } from 'react';
+import { createContext, useContext, useId, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy, MessageCircle, Phone, Send, X } from 'lucide-react';
 import { useCity } from '../../core/city/index.js';
 import { getCompany } from '../../core/catalog/index.js';
@@ -10,19 +10,43 @@ const CallbackContext = createContext(null);
 export const useCallbackForm = () => useContext(CallbackContext);
 export const PRIVACY_URL = 'https://dvk-style.ru/company/konfid.php';
 
-function Dialog({ onClose, title, children }) {
+function Dialog({ opener, onClose, title, children }) {
   const ref = useRef(null);
-  useEffect(() => {
-    const opener = document.activeElement;
+  useLayoutEffect(() => {
     const dialog = ref.current;
     if (typeof dialog.showModal === 'function') dialog.showModal();
-    else dialog.setAttribute('open', '');
+    else {
+      dialog.setAttribute('open', '');
+      dialog.querySelector('.v2-dismiss').focus({ preventScroll: true });
+    }
+
+    if (opener?.isConnected && opener !== document.body) {
+      const button = opener.getBoundingClientRect();
+      const panel = dialog.getBoundingClientRect();
+      if (button.width && button.height && panel.width && panel.height) {
+        dialog.style.setProperty('--from-x', (button.left - panel.left + (button.width - panel.width) / 2) + 'px');
+        dialog.style.setProperty('--from-y', (button.top - panel.top + (button.height - panel.height) / 2) + 'px');
+        dialog.style.setProperty('--from-width', button.width / panel.width);
+        dialog.style.setProperty('--from-height', button.height / panel.height);
+        dialog.dataset.reveal = 'trigger';
+      }
+    }
     return () => {
+      delete dialog.dataset.reveal;
       if (dialog.open && typeof dialog.close === 'function') dialog.close();
       if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
-  }, []);
+  }, [opener]);
+  function handleKey(event) {
+    // Вложенное окно обрабатывает клавиатуру само, когда оно вызвано из меню.
+    if (event.key === 'Tab' || event.key === 'Escape') event.stopPropagation();
+    if (event.key === 'Escape' && typeof event.currentTarget.showModal !== 'function') {
+      event.preventDefault();
+      onClose();
+    }
+  }
   return <dialog ref={ref} className="v2-dialog" aria-label={title} onCancel={event => { event.preventDefault(); onClose(); }}
+    onKeyDown={handleKey}
     onClick={event => { if (event.target === ref.current) onClose(); }}>
     <div className="v2-dialog-body">
       <button className="v2-dismiss" type="button" aria-label="Закрыть" onClick={onClose}><X size={21} /></button>
@@ -33,9 +57,9 @@ function Dialog({ onClose, title, children }) {
 
 export function CallbackProvider({ children }) {
   const [dialog, setDialog] = useState(null);
-  return <CallbackContext.Provider value={(mode = 'callback', city) => setDialog({ mode, city })}>
+  return <CallbackContext.Provider value={(mode = 'callback', city, opener = document.activeElement) => setDialog({ mode, city, opener })}>
     {children}
-    {dialog ? <Dialog onClose={() => setDialog(null)} title={dialog.mode === 'max' ? 'Связаться в MAX' : 'Быстрая заявка'}>
+    {dialog ? <Dialog opener={dialog.opener} onClose={() => setDialog(null)} title={dialog.mode === 'max' ? 'Связаться в MAX' : 'Быстрая заявка'}>
       {dialog.mode === 'max' ? <MaxContact /> : <QuickRequestForm cityId={dialog.city} />}
     </Dialog> : null}
   </CallbackContext.Provider>;
@@ -45,7 +69,7 @@ export function CallbackPhone({ phone, cityId, children, className, ...props }) 
   const open = useCallbackForm();
   const mobile = useMediaQuery('(max-width: 767px)');
   return <a className={className} href={'tel:' + toTel(phone)} {...props}
-    onClick={event => { if (!mobile && open) { event.preventDefault(); open('callback', cityId); } }}>
+    onClick={event => { if (!mobile && open) { event.preventDefault(); open('callback', cityId, event.currentTarget); } }}>
     {children ?? phone}
   </a>;
 }
@@ -64,7 +88,7 @@ export function Messengers() {
   return <div className="v2-messengers" role="group" aria-label="Мессенджеры">
     <a href={'https://t.me/+' + number} target="_blank" rel="noreferrer"><Send size={17} /> Telegram</a>
     <a href={'https://wa.me/' + number} target="_blank" rel="noreferrer"><Phone size={16} /> WhatsApp</a>
-    <button type="button" onClick={() => open('max')}><MessageCircle size={17} /> MAX</button>
+    <button type="button" onClick={event => open('max', undefined, event.currentTarget)}><MessageCircle size={17} /> MAX</button>
   </div>;
 }
 
@@ -115,8 +139,14 @@ export function QuickRequestForm({ inline = false, cityId }) {
   }
   const done = state === 'sent' || state === 'demo';
   return <div className="v2-quick-card">
-    <div className="v2-quick-intro"><MessageCircle size={26} strokeWidth={1.4} /><h2 id={id + '-title'}>{inline ? 'Проще обсудить с менеджером?' : 'Быстрая заявка'}</h2>
-      <p>Оставьте имя и удобный контакт. Детали обсудим лично.</p></div>
+    <div className="v2-quick-intro">
+      <div className="v2-quick-label">
+        <MessageCircle size={24} strokeWidth={1.6} aria-hidden="true" />
+        {inline ? <span>Быстрая заявка</span> : <h2 id={id + '-title'}>Быстрая заявка</h2>}
+      </div>
+      {inline && <h2 id={id + '-title'}>Проще обсудить с менеджером?</h2>}
+      <p>Оставьте имя и удобный контакт. Детали обсудим лично.</p>
+    </div>
     {done ? <div className="v2-thanks" role="status"><Check size={24} /><strong>{state === 'demo' ? 'Демонстрационная заявка заполнена' : 'Заявка отправлена'}</strong>
       <p>{state === 'demo' ? 'Это тестовая версия. Контакты остались в браузере.' : 'Менеджер свяжется с вами по указанному контакту.'}</p>
       <button type="button" onClick={() => { setState('idle'); setComment(false); }}>Заполнить ещё раз</button></div>

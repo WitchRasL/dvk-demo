@@ -94,7 +94,12 @@ export function Industries() {
               {frame?.caption && <figcaption>{frame.caption}</figcaption>}
             </figure>
             <div key={`${current.id}-text`} className="sr-industries__text">
-              <h3 className="sr-industries__name">{industry.name}</h3>
+              <div className="sr-industries__name-slot">
+                <h3 className="sr-industries__name">{industry.name}</h3>
+                {list.map(entry => (
+                  <span key={entry.id} className="sr-industries__name" aria-hidden="true" data-size-label={entry.industry.name} />
+                ))}
+              </div>
               <p className="sr-industries__summary">{industry.summary}</p>
               <dl className="sr-industries__facts">
                 {series ? (

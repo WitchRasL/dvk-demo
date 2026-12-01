@@ -160,8 +160,12 @@ describe('главная «Шоурума»', () => {
     expect(document.activeElement).toBe(tabs[0]);
     expect(tabs[0].getAttribute('aria-selected')).toBe('true');
     fireEvent.click(quickRequest);
-    expect(screen.getByRole('dialog', { name: 'Быстрая заявка' })).toBeTruthy();
+    const dialog = screen.getByRole('dialog', { name: 'Быстрая заявка' });
+    expect(within(dialog).getByRole('heading', { name: 'Быстрая заявка' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Закрыть', exact: true }));
+    expect(document.activeElement).toBe(quickRequest);
+    const inlineForm = screen.getByRole('heading', { name: 'Проще обсудить с менеджером?' }).parentElement;
+    expect(within(inlineForm).getByText('Быстрая заявка')).toBeTruthy();
 
     // R09: главная — 6–8 экранов
     const screens = main.querySelectorAll(':scope > section');
@@ -336,6 +340,23 @@ describe('тексты и порядок экранов главной', () => {
 });
 
 describe('шапка «Шоурума»', () => {
+  it('в мобильном меню логотип и кнопка закрытия остаются теми же элементами шапки', async () => {
+    await renderApp('/showroom');
+    await screen.findByRole('heading', { level: 1 });
+    const header = siteHeader();
+    const logo = within(header).getByRole('link', { name: 'ДВК Стиль — на главную' });
+    const toggle = within(header).getByRole('button', { name: 'Меню' });
+    fireEvent.click(toggle);
+    const menu = screen.getByRole('dialog', { name: 'Меню' });
+    expect(within(menu).getByRole('link', { name: 'ДВК Стиль — на главную' })).toBe(logo);
+    expect(within(menu).getByRole('button', { name: 'Закрыть меню' })).toBe(toggle);
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.keyDown(toggle, { key: 'Escape' });
+    expect(screen.queryByRole('dialog', { name: 'Меню' })).toBeNull();
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(toggle);
+  });
+
   it('переключатель города меняет телефон в шапке', async () => {
     await renderApp('/showroom/about');
     await screen.findByRole('heading', { level: 1 });

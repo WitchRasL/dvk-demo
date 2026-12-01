@@ -122,7 +122,7 @@ export function Hero() {
       <div className="v2-scene" ref={stage} data-reduced-motion={reducedMotion || undefined}>
         <ShowroomMedia key={photo?.id ?? 'film'} photo={photo} reducedMotion={reducedMotion} />
         <div className="v2-light" aria-hidden="true"><span data-spot="" /></div>
-        <div className="sr-wrap v2-scene-inner">
+        <div className="v2-scene-inner">
           <div className="v2-intro">
             <h1 id="sr-hero-title">
               <span>Проектируем,</span>{' '}
@@ -134,7 +134,7 @@ export function Hero() {
             <p className="v2-intro-copy">Оборудование для магазинов, музеев и городских пространств по всей России.</p>
             <div className="v2-scene-actions">
               <Button variant="secondary" to={'/' + id + '/request'}>Подобрать оборудование</Button>
-              <Button aria-haspopup="dialog" onClick={() => openForm()}>
+              <Button aria-haspopup="dialog" onClick={event => openForm('callback', undefined, event.currentTarget)}>
                 <MessageCircle size={17} aria-hidden="true" /> Быстрая заявка
               </Button>
               {contacts?.phones?.[0] && (

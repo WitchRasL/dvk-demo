@@ -1,11 +1,14 @@
 // Шапка «Шоурума»: знак и меню, мега-меню каталога по трём равным направлениям, решения по отраслям,
 // город, телефон, счётчик запроса КП и золотая заявка. На главной лежит поверх hero и проявляется, когда hero ушёл.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { ArrowUpRight, ChevronDown, ClipboardList, Menu, Phone, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ClipboardList, Phone } from 'lucide-react';
 import { cn } from '../../lib/utils.js';
 import { useCity } from '../../core/city/index.js';
 import { getCompany } from '../../core/catalog/index.js';
+import { DEMO_REQUEST_ID } from '../../core/demo/demo.js';
+import { useMediaQuery } from '../../core/hooks/media.js';
+import { useFocusTrap } from '../../core/hooks/useFocusTrap.js';
 import { useHeaderMenu } from '../../core/hooks/useHeaderMenu.js';
 import { useKp } from '../../core/kp/index.js';
 import { CatalogEntryLink, homeSections, SectionLink, useShowroomNav } from './navigation.jsx';
@@ -21,9 +24,9 @@ const HOVER_CLOSE_MS = 220;
 
 const brandMark = asset('images/brand/dvk-style-mark.png');
 
-export function Logo({ to, className }) {
+export function Logo({ to, className, onClick }) {
   return (
-    <Link to={to} className={cn('sr-logo', className)} aria-label="ДВК Стиль — на главную">
+    <Link to={to} onClick={onClick} className={cn('sr-logo', className)} aria-label="ДВК Стиль — на главную">
       <span className="v2-logo" style={{ '--v2-brand-image': `url("${brandMark}")` }} aria-hidden="true">
         <img src={brandMark} width="1800" height="800" alt="" aria-hidden="true" />
       </span>
@@ -36,17 +39,17 @@ export function CitySwitch({ className }) {
   return <CoreCitySwitch className={cn('sr-city', className)} buttonClassName="sr-city__btn" label="Выбор города" />;
 }
 
-function KpLink({ to, className }) {
+function KpLink({ to, className, onClick }) {
   const { count } = useKp();
   return (
-    <Link to={to} className={cn('sr-kp', className)} data-filled={count > 0 || undefined}>
+    <SectionLink to={to} targetId={DEMO_REQUEST_ID} onClick={onClick} className={cn('sr-kp', className)} data-filled={count > 0 || undefined}>
       <ClipboardList className="size-[1.15rem]" aria-hidden="true" />
       <span className="sr-kp__label">Запрос КП</span>
       <span className="sr-kp__count tabular">
         {count}
         <span className="sr-only"> {wordFor(count, 'position')}</span>
       </span>
-    </Link>
+    </SectionLink>
   );
 }
 
@@ -104,31 +107,11 @@ function CatalogPanel({ id, variantId, directions, onNavigate, onPointerEnter })
 }
 
 function MobileMenu({ id, variantId, items, directions, onClose }) {
-  const dialogRef = useRef(null);
   const company = getCompany();
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    const opener = document.activeElement;
-    if (dialog && !dialog.open) {
-      if (typeof dialog.showModal === 'function') dialog.showModal();
-      else dialog.setAttribute('open', '');
-      // Фокус — на «Закрыть меню», а не на логотип: первый Tab ведёт в навигацию.
-      dialog.querySelector('[data-close]')?.focus();
-    }
-    return () => {
-      if (opener && opener.isConnected && typeof opener.focus === 'function') opener.focus();
-    };
-  }, []);
   const solutions = items.find((item) => item.id === 'solutions');
   const plain = items.filter((item) => !item.children);
   return (
-    <dialog id={id} ref={dialogRef} aria-label="Меню" className="sr-drawer" onClose={onClose} onCancel={onClose}>
-      <div className="sr-drawer__top">
-        <Logo to={`/${variantId}`} />
-        <button type="button" className="sr-icon-btn" onClick={onClose} aria-label="Закрыть меню" data-close>
-          <X className="size-5" aria-hidden="true" />
-        </button>
-      </div>
+    <div id={id} className="sr-drawer">
       <nav aria-label="Меню сайта" className="sr-drawer__nav">
         <p className="sr-drawer__group">Каталог</p>
         <ul className="sr-drawer__dirs">
@@ -184,19 +167,19 @@ function MobileMenu({ id, variantId, items, directions, onClose }) {
             </li>
           ))}
           <li>
-            <KpLink to={`/${variantId}/request`} className="sr-kp--drawer" />
+            <KpLink to={`/${variantId}/request`} onClick={onClose} className="sr-kp--drawer" />
           </li>
         </ul>
       </nav>
       <div className="sr-drawer__foot">
         <CitySwitch />
         <PhoneLink className="sr-phone--large" />
-        <Button to={`/${variantId}/request`} onClick={onClose} className="sr-drawer__cta">
+        <SectionLink to={`/${variantId}/request`} targetId={DEMO_REQUEST_ID} onClick={onClose} className="sr-btn sr-btn--primary sr-btn--md sr-drawer__cta">
           Заявка на подбор
-        </Button>
+        </SectionLink>
         <p className="sr-drawer__promise">{company.promise}</p>
       </div>
-    </dialog>
+    </div>
   );
 }
 
@@ -236,7 +219,20 @@ export function Header() {
   const headerRef = useRef(null);
   const timer = useRef(null);
   // Общее состояние меню шапки (ядро): 'catalog' | 'solutions' | 'mobile' | null; Esc, клик мимо и смена страницы закрывают.
-  const { open, show, toggle: toggleMenu, close: closeMenu, panelId, triggerProps } = useHeaderMenu({ containerRef: headerRef });
+  const { open, show, toggle: toggleMenu, close: closeMenu, panelId, triggerProps } = useHeaderMenu({ containerRef: headerRef, keepOnOutsidePress: ['mobile'] });
+  const mobileOpen = open === 'mobile';
+  const desktopNav = useMediaQuery('(min-width: 1200px)');
+  useFocusTrap(headerRef, { active: mobileOpen, initialFocus: false });
+  useLayoutEffect(() => {
+    if (!mobileOpen) return;
+    if (desktopNav) {
+      closeMenu();
+      return;
+    }
+    const background = headerRef.current.parentElement.querySelectorAll('main:not([inert]), footer:not([inert])');
+    background.forEach(element => element.setAttribute('inert', ''));
+    return () => background.forEach(element => element.removeAttribute('inert'));
+  }, [mobileOpen, desktopNav, closeMenu]);
   const menu = open === 'mobile' ? null : open; // выпадающее мега-меню
   const isHome = pathname === `/${variantId}` || pathname === `/${variantId}/`;
   const overHero = useOverHero(isHome);
@@ -269,21 +265,25 @@ export function Header() {
     openedBy.current = 'click';
     toggleMenu(next);
   };
-  const openDrawer = () => {
+  const toggleDrawer = event => {
     clearTimeout(timer.current); // отложенное закрытие мега-меню не должно закрыть меню телефона
-    show('mobile');
+    event.currentTarget.focus({ preventScroll: true });
+    toggleMenu('mobile');
   };
   return (
-    <header
+    <div
       ref={headerRef}
       className="sr-header"
       data-over-hero={overHero || undefined}
-      data-menu={menu || undefined}
+      data-menu={open || undefined}
+      role={mobileOpen ? 'dialog' : 'banner'}
+      aria-modal={mobileOpen || undefined}
+      aria-label={mobileOpen ? 'Меню' : undefined}
       onPointerLeave={menu ? hoverClose : undefined}
       onPointerEnter={hoverKeep}
     >
       <div className="sr-header__bar">
-        <Logo to={`/${variantId}`} className="sr-header__logo" />
+        <Logo to={`/${variantId}`} className="sr-header__logo" onClick={mobileOpen ? closeMenu : undefined} />
 
         <nav aria-label="Основная навигация" className="sr-header__nav">
           <ul>
@@ -331,16 +331,16 @@ export function Header() {
             type="button"
             className="sr-icon-btn sr-header__burger"
             {...triggerProps('mobile')}
-            onClick={openDrawer}
+            aria-label={mobileOpen ? 'Закрыть меню' : 'Меню'}
+            onClick={toggleDrawer}
           >
-            <Menu className="size-5" aria-hidden="true" />
-            <span className="sr-only">Меню</span>
+            <span className="sr-menu-icon" aria-hidden="true"><i /><i /><i /></span>
           </button>
         </div>
       </div>
 
       {menu === 'catalog' ? <CatalogPanel id={panelId('catalog')} variantId={variantId} directions={directions} onNavigate={closeMenu} onPointerEnter={hoverKeep} /> : null}
-      {open === 'mobile' ? <MobileMenu id={panelId('mobile')} variantId={variantId} items={items} directions={directions} onClose={closeMenu} /> : null}
-    </header>
+      {mobileOpen ? <MobileMenu id={panelId('mobile')} variantId={variantId} items={items} directions={directions} onClose={closeMenu} /> : null}
+    </div>
   );
 }
