@@ -21,7 +21,7 @@ const SHOWCASE = [
   'igrovoy-kompleks-mgm-78-korablik',
   'shkaf-instrumentalnyy-hard-2000-062000',
   'torgovyy-modul-tmd-3210',
-  'detskaya-gorka-mgs-3-vverkh-nogami',
+  'detskaya-gorka-mgm-15-raketa',
   'verstak-vl-200-05-s-ekranom-vl-200-e4',
 ];
 

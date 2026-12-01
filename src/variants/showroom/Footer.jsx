@@ -5,7 +5,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { getCompany } from '../../core/catalog/index.js';
 import { CITIES, useCity } from '../../core/city/index.js';
 import { useNav } from '../../core/layout/nav.js';
-import { toTel } from '../../core/ui/format.js';
+import { CallbackPhone, Messengers, PRIVACY_URL } from './QuickRequest.jsx';
 import { useVariant } from '../../core/variants/VariantContext.jsx';
 import { Logo } from './Header.jsx';
 import { Button } from './ui.jsx';
@@ -36,11 +36,12 @@ export function Footer() {
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </Button>
           {phone ? (
-            <a href={`tel:${toTel(phone)}`} className="sr-footer__phone tabular">
+            <CallbackPhone phone={phone} className="sr-footer__phone tabular">
               {phone}
               <span className="sr-only">, {contacts.label}</span>
-            </a>
+            </CallbackPhone>
           ) : null}
+          <Messengers />
           <p className="sr-footer__promise">{company.promise}</p>
         </div>
       </div>
@@ -92,10 +93,10 @@ export function Footer() {
                   <h3 className="sr-footer__city">{place.label}</h3>
                   <p className="sr-footer__address">{place.address}</p>
                   {place.phones?.[0] ? (
-                    <a href={`tel:${toTel(place.phones[0])}`} className="tabular">
+                    <CallbackPhone phone={place.phones[0]} cityId={cityId} className="tabular">
                       <span className="sr-only">{place.label}: </span>
                       {place.phones[0]}
-                    </a>
+                    </CallbackPhone>
                   ) : null}
                   {place.emails?.[0] ? (
                     <a href={`mailto:${place.emails[0]}`}>
@@ -111,9 +112,10 @@ export function Footer() {
       </div>
 
       <div className="sr-wrap sr-footer__base">
-        <p className="sr-footer__concept">Концепт редизайна dvk-style.ru</p>
+        <p className="sr-footer__concept">Концепт редизайна dvk-style.ru · Версия 2</p>
         <p>Фото, товары и сведения о компании — с dvk-style.ru</p>
-        <Link to={`/${id}/privacy`}>Политика обработки персональных данных</Link>
+        <a href={PRIVACY_URL} target="_blank" rel="noreferrer">Политика обработки персональных данных</a>
+        {import.meta.env.BASE_URL.endsWith('/v2/') && <a href="../">Сравнить с V1 ↗</a>}
       </div>
     </footer>
   );

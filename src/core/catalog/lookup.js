@@ -1,6 +1,6 @@
 // Справочники каталога: деревья направлений, отрасли, товары, проекты, компания.
 // Индексы строятся один раз при загрузке модуля; сами данные приходят из data.js.
-import { categories, company, products, projects } from './data.js';
+import { categories, company, products, featuredProducts, projects } from './data.js';
 import { UNKNOWN } from './labels.js';
 
 /** Дерево с обратными ссылками: у раздела есть directionId, у категории — sectionId и directionId. */
@@ -68,8 +68,10 @@ export function getIndustry(slug) {
 }
 
 const productList = Array.isArray(products) ? products : [];
-const productBySlug = new Map(productList.map((product) => [product.slug, product]));
-const productById = new Map(productList.map((product) => [String(product.id), product]));
+// Карточки главной доступны по прямой ссылке и в запросе КП. Выборка демонстрационного каталога задаётся отдельно.
+const detailProducts = [...productList, ...featuredProducts];
+const productBySlug = new Map(detailProducts.map((product) => [product.slug, product]));
+const productById = new Map(detailProducts.map((product) => [String(product.id), product]));
 
 export function getProducts() {
   return productList;

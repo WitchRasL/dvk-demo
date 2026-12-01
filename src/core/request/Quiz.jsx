@@ -82,23 +82,23 @@ function StepProgress({ steps, step }) {
   );
 }
 
-function PhoneLine({ contacts, className }) {
+function PhoneLine({ contacts, className, phoneLink: PhoneLink }) {
   const phone = contacts?.phones?.[0];
   if (!phone) return null;
   return (
     <p className={cn('flex flex-wrap items-center gap-x-2 text-sm text-fg-muted', className)}>
       <Phone className="size-4" aria-hidden="true" />
-      Или позвоните:
-      <a href={`tel:${toTel(phone)}`} className="tabular text-fg underline underline-offset-4 hover:no-underline">
+      Связаться с нами
+      {PhoneLink ? <PhoneLink phone={phone} className="tabular text-fg underline underline-offset-4" /> : <a href={`tel:${toTel(phone)}`} className="tabular text-fg underline underline-offset-4 hover:no-underline">
         {phone}
-      </a>
+      </a>}
       <span>({contacts.label})</span>
     </p>
   );
 }
 
-/** @param {{ className?: string }} props */
-export function Quiz({ className }) {
+/** A containing section may supply its heading and contact links when embedding the quiz. */
+export function Quiz({ className, labelledBy, privacyUrl, phoneLink: PhoneLink }) {
   const { id: variantId, ui } = useVariant();
   const quiz = useQuiz();
   const kp = useKp();
@@ -167,17 +167,17 @@ export function Quiz({ className }) {
               Новая заявка
             </ui.Button>
           </div>
-          <PhoneLine contacts={contacts} className="mt-6" />
+          <PhoneLine phoneLink={PhoneLink} contacts={contacts} className="mt-6" />
         </div>
       </section>
     );
   }
 
   return (
-    <section id="quiz" tabIndex={-1} className={cn('quiz outline-none', className)} aria-labelledby="quiz-title">
-      <h2 id="quiz-title" className="font-display text-2xl leading-tight text-balance md:text-3xl">
+    <section id="quiz" tabIndex={-1} className={cn('quiz outline-none', className)} aria-labelledby={labelledBy ?? "quiz-title"}>
+      {!labelledBy && <h2 id="quiz-title" className="font-display text-2xl leading-tight text-balance md:text-3xl">
         Бесплатный подбор
-      </h2>
+      </h2>}
       <p className="mt-2 max-w-[56ch] text-base text-pretty text-fg-muted">{company.promise}.</p>
 
       <form ref={formRef} onSubmit={onSubmit} noValidate className="mt-7 flex flex-col gap-7">
@@ -314,7 +314,7 @@ export function Quiz({ className }) {
               </Field>
 
               <div data-invalid={errors.consent ? 'true' : undefined}>
-                <ConsentField checked={values.consent} error={errors.consent} onChange={(checked) => quiz.set('consent', checked)} variantId={variantId} />
+                <ConsentField privacyUrl={privacyUrl} checked={values.consent} error={errors.consent} onChange={(checked) => quiz.set('consent', checked)} variantId={variantId} />
               </div>
 
               <p className="text-sm text-fg-muted">
@@ -333,7 +333,7 @@ export function Quiz({ className }) {
               Заявка не отправилась
             </p>
             <p className="text-pretty">{quiz.error} Введённые данные сохранены.</p>
-            <PhoneLine contacts={contacts} className="text-fg" />
+            <PhoneLine phoneLink={PhoneLink} contacts={contacts} className="text-fg" />
           </div>
         ) : null}
 
@@ -349,13 +349,13 @@ export function Quiz({ className }) {
             {!submitting && !quiz.isLast ? <ArrowRight className="size-4" aria-hidden="true" /> : null}
           </ui.Button>
         </div>
-        {quiz.isLast && status !== 'error' ? <PhoneLine contacts={contacts} /> : null}
+        {quiz.isLast && status !== 'error' ? <PhoneLine phoneLink={PhoneLink} contacts={contacts} /> : null}
       </form>
     </section>
   );
 }
 
-function ConsentField({ checked, error, onChange, variantId }) {
+function ConsentField({ checked, error, onChange, variantId, privacyUrl }) {
   const id = useId();
   const errorId = `${id}-error`;
   return (
@@ -372,7 +372,7 @@ function ConsentField({ checked, error, onChange, variantId }) {
         />
         <span>
           Согласен на обработку персональных данных (152-ФЗ).{' '}
-          <Link to={`/${variantId}/privacy`} target="_blank" rel="noopener" className="underline underline-offset-4 hover:no-underline">
+          <Link to={privacyUrl ?? `/${variantId}/privacy`} target="_blank" rel="noopener" className="underline underline-offset-4 hover:no-underline">
             Политика обработки данных
           </Link>
         </span>

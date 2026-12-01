@@ -1,6 +1,6 @@
 // Шапка «Шоурума»: знак и меню, мега-меню каталога по трём равным направлениям, решения по отраслям,
 // город, телефон, счётчик запроса КП и золотая заявка. На главной лежит поверх hero и проявляется, когда hero ушёл.
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { ArrowUpRight, ChevronDown, ClipboardList, Menu, Phone, X } from 'lucide-react';
 import { cn } from '../../lib/utils.js';
@@ -8,9 +8,11 @@ import { useCity } from '../../core/city/index.js';
 import { getCompany } from '../../core/catalog/index.js';
 import { useHeaderMenu } from '../../core/hooks/useHeaderMenu.js';
 import { useKp } from '../../core/kp/index.js';
-import { useNav } from '../../core/layout/nav.js';
+import { CatalogEntryLink, homeSections, SectionLink, useShowroomNav } from './navigation.jsx';
+import { CallbackPhone } from './QuickRequest.jsx';
+import { asset } from '../../lib/base-url.js';
 import { CitySwitch as CoreCitySwitch } from '../../core/ui/CitySwitch.jsx';
-import { toTel, wordFor } from '../../core/ui/format.js';
+import { wordFor } from '../../core/ui/format.js';
 import { useVariant } from '../../core/variants/VariantContext.jsx';
 import { Button } from './ui.jsx';
 
@@ -18,25 +20,10 @@ const CITY_SHORT = { spb: 'Петербург', msk: 'Москва' };
 const HOVER_OPEN_MS = 90;
 const HOVER_CLOSE_MS = 220;
 
-/** Знак ДВК: две латунные наклонные планки (развитие знака из референса) и словесный знак. */
 export function Logo({ to, className }) {
-  const gradient = useId();
-  return (
-    <Link to={to} className={cn('sr-logo', className)} aria-label="ДВК Стиль — на главную">
-      <svg className="sr-logo__mark" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#f6dfa4" />
-            <stop offset="0.55" stopColor="#d4a659" />
-            <stop offset="1" stopColor="#8d6730" />
-          </linearGradient>
-        </defs>
-        <path d="M11.5 28 22 2h4.5L16 28z" fill={`url(#${gradient})`} />
-        <path d="M3.5 28 9 14.5h3.4L6.9 28z" fill={`url(#${gradient})`} opacity="0.72" />
-      </svg>
-      <span className="sr-logo__word">ДВК Стиль</span>
-    </Link>
-  );
+  return <Link to={to} className={cn('sr-logo', className)} aria-label="ДВК Стиль — на главную">
+    <img className="v2-logo" src={asset('images/brand/dvk-style.png')} width="272" height="78" alt="ДВК Стиль" />
+  </Link>;
 }
 
 /** Город в шапке: две кнопки, выбранная подсвечена. Меняет телефон, почту и адрес по всему сайту. */
@@ -63,11 +50,11 @@ function PhoneLink({ className }) {
   const phone = contacts?.phones?.[0];
   if (!phone) return null;
   return (
-    <a href={`tel:${toTel(phone)}`} className={cn('sr-phone tabular', className)}>
+    <CallbackPhone phone={phone} className={cn('sr-phone tabular', className)}>
       <Phone className="size-4" aria-hidden="true" />
       <span className="sr-phone__number">{phone}</span>
       <span className="sr-only">, {contacts.label}</span>
-    </a>
+    </CallbackPhone>
   );
 }
 
@@ -80,19 +67,19 @@ function CatalogPanel({ id, variantId, directions, onNavigate, onPointerEnter })
           {directions.map((direction) => (
             <li key={direction.id} className="sr-mega__col" data-direction={direction.id}>
               <span className="sr-mega__lamp" aria-hidden="true" />
-              <Link to={direction.to} className="sr-mega__dir" onClick={onNavigate}>
+              <SectionLink to={direction.to} targetId={'bay-' + direction.id} className="sr-mega__dir" onClick={onNavigate}>
                 {direction.name}
-              </Link>
+              </SectionLink>
               {direction.summary ? <p className="sr-mega__summary">{direction.summary}</p> : null}
               <ul className="sr-mega__sections">
                 {direction.sections.map((section) => (
                   <li key={section.id}>
-                    <Link to={section.to} onClick={onNavigate} className="sr-mega__section">
+                    <CatalogEntryLink entry={section} onClick={onNavigate} className="sr-mega__section">
                       <span>{section.name}</span>
                       <span className="tabular sr-mega__count" title="Позиций на dvk-style.ru">
                         {section.count}
                       </span>
-                    </Link>
+                    </CatalogEntryLink>
                   </li>
                 ))}
               </ul>
@@ -100,36 +87,17 @@ function CatalogPanel({ id, variantId, directions, onNavigate, onPointerEnter })
           ))}
         </ul>
         <div className="sr-mega__foot">
-          <Link to={`/${variantId}/catalog`} onClick={onNavigate} className="sr-mega__all">
+          <SectionLink to={`/${variantId}/catalog`} targetId={homeSections.catalog} onClick={onNavigate} className="sr-mega__all">
             Весь каталог
             <ArrowUpRight className="size-4" aria-hidden="true" />
-          </Link>
-          <p className="sr-mega__note">Число у раздела — позиций на dvk-style.ru.</p>
+          </SectionLink>
+          <SectionLink to={`/${variantId}/solutions/museums`} targetId={homeSections.solutions} onClick={onNavigate} className="sr-mega__all">Решения по отраслям <ArrowUpRight size={16} /></SectionLink>
         </div>
       </div>
     </section>
   );
 }
 
-function SolutionsPanel({ id, industries, onNavigate, onPointerEnter }) {
-  return (
-    <section id={id} aria-label="Решения по отраслям" className="sr-mega sr-mega--solutions" onPointerEnter={onPointerEnter}>
-      <div className="sr-mega__inner">
-        <ul className="sr-mega__industries">
-          {industries.map((industry) => (
-            <li key={industry.id}>
-              <Link to={industry.to} onClick={onNavigate} className="sr-mega__industry">
-                {industry.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-/** Меню телефона: модальный <dialog> внутри корня варианта — токены на месте, фокус заперт, Esc закрывает. */
 function MobileMenu({ id, variantId, items, directions, onClose }) {
   const dialogRef = useRef(null);
   const company = getCompany();
@@ -168,16 +136,16 @@ function MobileMenu({ id, variantId, items, directions, onClose }) {
                 </summary>
                 <ul>
                   <li>
-                    <Link to={direction.to} onClick={onClose}>
+                    <SectionLink to={direction.to} targetId={'bay-' + direction.id} onClick={onClose}>
                       Всё направление
-                    </Link>
+                    </SectionLink>
                   </li>
                   {direction.sections.map((section) => (
                     <li key={section.id}>
-                      <Link to={section.to} onClick={onClose}>
+                      <CatalogEntryLink entry={section} onClick={onClose}>
                         {section.name}
                         <span className="tabular">{section.count}</span>
-                      </Link>
+                      </CatalogEntryLink>
                     </li>
                   ))}
                 </ul>
@@ -205,9 +173,9 @@ function MobileMenu({ id, variantId, items, directions, onClose }) {
         <ul className="sr-drawer__links">
           {plain.map((item) => (
             <li key={item.id}>
-              <Link to={item.to} onClick={onClose}>
+              <SectionLink to={item.to} targetId={homeSections[item.id]} onClick={onClose}>
                 {item.label}
-              </Link>
+              </SectionLink>
             </li>
           ))}
           <li>
@@ -239,7 +207,7 @@ function useOverHero(active) {
     const check = () => {
       frame = 0;
       const hero = document.querySelector('.sr-hero');
-      setOver(hero ? hero.getBoundingClientRect().bottom > 96 : false);
+      setOver(Boolean(hero) && window.scrollY < 8);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(check);
@@ -258,7 +226,7 @@ function useOverHero(active) {
 
 export function Header() {
   const { id: variantId } = useVariant();
-  const { items, directions } = useNav();
+  const { items, directions } = useShowroomNav();
   const { pathname } = useLocation();
   const headerRef = useRef(null);
   const timer = useRef(null);
@@ -300,8 +268,6 @@ export function Header() {
     clearTimeout(timer.current); // отложенное закрытие мега-меню не должно закрыть меню телефона
     show('mobile');
   };
-  const solutions = items.find((item) => item.id === 'solutions');
-
   return (
     <header
       ref={headerRef}
@@ -316,10 +282,10 @@ export function Header() {
 
         <nav aria-label="Основная навигация" className="sr-header__nav">
           <ul>
-            {items.map((item) => {
-              const root = item.id === 'solutions' ? 'solutions' : item.to.split('/')[2];
+            {items.filter((item) => item.id !== 'solutions').map((item) => {
+              const root = item.to.split('/')[2];
               const active = pageRoot === root || (item.id === 'catalog' && pageRoot === 'product');
-              if (item.id === 'catalog' || item.id === 'solutions') {
+              if (item.id === 'catalog') {
                 const key = item.id;
                 return (
                   <li key={item.id} onPointerEnter={hoverOpen(key)}>
@@ -338,9 +304,9 @@ export function Header() {
               }
               return (
                 <li key={item.id} onPointerEnter={menu ? hoverClose : undefined}>
-                  <Link to={item.to} className="sr-nav__item" data-active={active || undefined} aria-current={active ? 'page' : undefined}>
+                  <SectionLink to={item.to} targetId={homeSections[item.id]} className="sr-nav__item" data-active={active || undefined} aria-current={active ? 'page' : undefined}>
                     {item.label}
-                  </Link>
+                  </SectionLink>
                 </li>
               );
             })}
@@ -354,7 +320,7 @@ export function Header() {
           </div>
           <KpLink to={`/${variantId}/request`} className="sr-header__kp" />
           <Button to={`/${variantId}/request`} size="sm" className="sr-header__cta">
-            Заявка на подбор
+            Подобрать оборудование
           </Button>
           <button
             type="button"
@@ -369,7 +335,6 @@ export function Header() {
       </div>
 
       {menu === 'catalog' ? <CatalogPanel id={panelId('catalog')} variantId={variantId} directions={directions} onNavigate={closeMenu} onPointerEnter={hoverKeep} /> : null}
-      {menu === 'solutions' && solutions ? <SolutionsPanel id={panelId('solutions')} industries={solutions.children} onNavigate={closeMenu} onPointerEnter={hoverKeep} /> : null}
       {open === 'mobile' ? <MobileMenu id={panelId('mobile')} variantId={variantId} items={items} directions={directions} onClose={closeMenu} /> : null}
     </header>
   );

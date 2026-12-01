@@ -65,7 +65,7 @@ describe('режим показа включён', () => {
     await renderApp('/showroom');
     const hero = (await screen.findByRole('heading', { level: 1 })).closest('section');
     vi.useFakeTimers();
-    const toCatalog = within(hero).getAllByRole('link').find((link) => link.getAttribute('href') === '/showroom/catalog/retail');
+    const toCatalog = document.querySelector('.sr-showcase a[href="/showroom/catalog"]');
     fireEvent.click(toCatalog);
     expect(location()).toBe('/showroom');
     const notice = document.querySelector('.demo-notice');
@@ -80,12 +80,14 @@ describe('режим показа включён', () => {
     const target = document.getElementById(DEMO_REQUEST_ID);
     expect(target).toBeTruthy();
     target.scrollIntoView.mockClear();
-    fireEvent.click(within(hero).getAllByRole('link', { name: /Заявка на подбор/ })[0]);
+    fireEvent.click(within(hero).getAllByRole('link', { name: /Подобрать оборудование/ })[0]);
     expect(location()).toBe('/showroom');
     expect(target.scrollIntoView).toHaveBeenCalledTimes(1);
     expect(document.querySelector('.demo-notice').textContent).toBe('');
 
     const phone = hero.querySelector('a[href^="tel:"]');
-    expect(fireEvent.click(phone)).toBe(true); // нажатие не отменено
+    expect(phone.getAttribute('href')).toMatch(/^tel:/);
+    fireEvent.click(phone);
+    expect(screen.getByRole('dialog', { name: 'Быстрая заявка' })).toBeTruthy();
   });
 });

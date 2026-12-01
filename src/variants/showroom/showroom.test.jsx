@@ -6,8 +6,9 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import company from '../../data/company.json';
 import projects from '../../data/projects.json';
 import products from '../../data/products.json';
+import { getProduct } from '../../core/catalog/index.js';
 import { installBrowserStubs, renderApp, resetStores } from '../../core/pages/test-utils.jsx';
-import { HERO_CREDIT, HERO_FRAME, HERO_LAMPS, frameToStage } from './hero-config.js';
+import { HERO_FRAME, HERO_LAMPS, frameToStage } from './hero-config.js';
 import showroom from './index.jsx';
 import {
   GENERATED_CAPTION,
@@ -128,49 +129,29 @@ describe('heroConfig «Шоурума»', () => {
 });
 
 describe('главная «Шоурума»', () => {
-  it('первый экран: позиционирование в h1, заявка, телефон города, обещание, фазы ролика и три равных входа', async () => {
+  it('освещённая витрина доступна сразу, точки раскрываются по нажатию, обе формы доступны', async () => {
     const { container } = await renderApp('/showroom');
     const h1 = await screen.findByRole('heading', { level: 1 });
-    expect(norm(h1.textContent)).toBe(company.positioning);
-
+    expect(norm(h1.textContent)).toBe('Проектируем, производим и монтируем');
     const main = container.querySelector('main');
     const hero = h1.closest('section');
-    expect(within(hero).getAllByRole('link', { name: /Заявка на подбор/ })[0].getAttribute('href')).toBe('/showroom/request');
+    expect(within(hero).getByRole('link', { name: /Подобрать оборудование/ }).getAttribute('href')).toBe('/showroom/request');
     expect(hero.querySelector('a[href="tel:+78124619751"]')).toBeTruthy();
-    expect(within(hero).getByText(company.promise)).toBeTruthy();
-
-    const directions = within(hero).getByRole('navigation', { name: 'Направления' });
-    expect(within(directions).getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
-      '/showroom/catalog/retail',
-      '/showroom/catalog/landscape',
-      '/showroom/catalog/metal',
-    ]);
-
-    const phases = within(hero).getByRole('group', { name: /Ход ролика/ });
-    expect(within(phases).getAllByRole('button').map((button) => norm(button.textContent).toUpperCase())).toEqual([
-      'ПРОЕКТИРОВАНИЕ',
-      'ПРОИЗВОДСТВО',
-      'МОНТАЖ',
-    ]);
-
-    // В hero идёт ролик с торговым островком: он подписан как визуализация, а не как объект ДВК, и никуда не ведёт
-    const credit = within(hero).getByText(HERO_CREDIT.text);
-    expect(credit.textContent).toMatch(/визуализация интерьера, не объект ДВК/);
-    expect(credit.closest('a')).toBeNull();
-    expect(hero.querySelector('video')).toBeTruthy();
-    expect(hero.querySelector('img.scroll-video__poster').getAttribute('src')).toContain('media/showroom/hero-poster.jpg');
-    expect(within(hero).queryByText('Здесь будет видео-интерьер')).toBeNull();
-
-    // Телефон: пояснения идут строкой над полосой фаз — по одной на каждое пояснение, текст из данных
-    const ticker = hero.querySelector('.sr-hero__ticker');
-    expect(ticker.getAttribute('aria-hidden')).toBe('true');
-    const lines = [...ticker.querySelectorAll('.sr-hero__ticker-item')];
-    expect(lines).toHaveLength(showroom.heroConfig.callouts.length);
-    showroom.heroConfig.callouts.forEach((callout, index) => {
-      expect(lines.at(index).textContent).toContain(callout.title);
-      expect(fromData(callout.brief ?? callout.text)).toBe(true);
+    expect(hero.querySelector('.v2-poster').getAttribute('src')).toContain('media/showroom/hero-lit.jpg');
+    expect(within(within(hero).getByRole('navigation', { name: 'Направления' })).getAllByRole('link')).toHaveLength(3);
+    const group = within(hero).getByRole('group', { name: /Подробнее/ });
+    const details = within(group).getAllByRole('button');
+    expect(details).toHaveLength(showroom.heroConfig.callouts.length);
+    details.forEach(button => {
+      fireEvent.click(button);
+      expect(button.getAttribute('aria-expanded')).toBe('true');
+      expect(group.querySelectorAll('[aria-expanded="true"]')).toHaveLength(1);
     });
-    expect(lines.filter((line) => line.hasAttribute('data-active')).length).toBeLessThanOrEqual(1);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(group.querySelectorAll('[aria-expanded="true"]')).toHaveLength(0);
+    fireEvent.click(within(hero).getByRole('button', { name: 'Быстрая заявка' }));
+    expect(screen.getByRole('dialog', { name: 'Быстрая заявка' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Закрыть', exact: true }));
 
     // R09: главная — 6–8 экранов
     const screens = main.querySelectorAll(':scope > section');
@@ -186,8 +167,8 @@ describe('главная «Шоурума»', () => {
     // названия выводятся с ёлочками вместо прямых кавычек
     expect(names.some((name) => name.includes('"'))).toBe(false);
     expect(names).toContain('Игровой комплекс МГМ-78 «Кораблик»');
-    const plain = (name) => name.replace(/["«»]/g, '');
-    const directionsShown = new Set(names.map((name) => products.find((product) => plain(product.name) === plain(name))?.direction));
+    const links = [...showcase.querySelectorAll('article h3 a')];
+    const directionsShown = new Set(links.map(link => getProduct(link.getAttribute('href').split('/').pop())?.direction));
     expect(names.length).toBeGreaterThanOrEqual(6);
     expect([...directionsShown].sort()).toEqual(['landscape', 'metal', 'retail']);
 
@@ -235,7 +216,7 @@ describe('твики: выбор фото главной', () => {
 
     fireEvent.click(within(group).getByRole('radio', { name: /H3/ }));
     expect(within(hero).getByText('Кадр H3: визуализация интерьера, не объект ДВК')).toBeTruthy();
-    expect(hero.querySelector('img.scroll-video__poster').getAttribute('src')).toContain('hero-h3-2400.webp');
+    expect(hero.querySelector('.v2-poster').getAttribute('src')).toContain('hero-h3-2400.webp');
     expect(stored().hero).toBe('h3');
     expect(within(panel).getByText(/hero H3/)).toBeTruthy();
 
@@ -243,8 +224,8 @@ describe('твики: выбор фото главной', () => {
 
     fireEvent.click(within(panel).getByRole('button', { name: 'Сбросить' }));
     expect(stored()).toEqual(TWEAK_DEFAULTS);
-    expect(within(hero).getByText(HERO_CREDIT.text)).toBeTruthy();
-    expect(hero.querySelector('video')).toBeTruthy();
+    expect(within(hero).getByText('Визуализация торгового островка')).toBeTruthy();
+    expect(hero.querySelector('.v2-poster').getAttribute('src')).toContain('hero-lit.jpg');
   });
 
   it('сохранённый кадр-кандидат заменяет ролик кадром с его подписью', async () => {
@@ -253,7 +234,7 @@ describe('твики: выбор фото главной', () => {
     const hero = (await screen.findByRole('heading', { level: 1 })).closest('section');
     expect(within(hero).getByText('Кадр H5: визуализация интерьера, не объект ДВК')).toBeTruthy();
     expect(hero.querySelector('video')).toBeNull();
-    expect(hero.querySelector('img.scroll-video__poster').getAttribute('src')).toContain('hero-h5-2400.webp');
+    expect(hero.querySelector('.v2-poster').getAttribute('src')).toContain('hero-h5-2400.webp');
   });
 
   it('фото отраслей: новые подписаны как визуализация, «С сайта» возвращает объект ДВК', async () => {
@@ -270,14 +251,15 @@ describe('твики: выбор фото главной', () => {
     expect(stored().industries).toBe('site');
   });
 
-  it('по умолчанию на главной нет фото с сайта заказчика, кроме логотипов клиентов', async () => {
+  it('по умолчанию на главной нет фото с сайта заказчика, кроме логотипов клиентов и выбранной горки', async () => {
     const { container } = await renderApp('/showroom');
     await screen.findByRole('heading', { level: 1 });
     const fromSite = [...container.querySelectorAll('main img')]
       .map((image) => image.getAttribute('src'))
       // кадр ролика hero (media/showroom) — тоже визуализация; логотипы клиентов — не фото
       .filter((src) => !['images/gen/showroom/', 'media/showroom/', 'images/company/'].some((own) => src.includes(own)));
-    expect(fromSite).toEqual([]);
+    expect(fromSite).toHaveLength(1);
+    expect(fromSite[0]).toContain('/detskaya-gorka-mgm-15-raketa/');
     for (const note of Object.values(GENERATED_NOTES)) expect(screen.getByText(note)).toBeTruthy();
   });
 
@@ -287,7 +269,8 @@ describe('твики: выбор фото главной', () => {
     const showcase = screen.getByRole('heading', { level: 2, name: /Каталог под подсветкой/ }).closest('section');
     const projectsScreen = screen.getByRole('heading', { level: 2, name: /Объекты, где свет/ }).closest('section');
     const sources = (section) => [...section.querySelectorAll('img')].map((image) => image.getAttribute('src'));
-    expect(sources(showcase).every((src) => src.includes('images/gen/showroom/product-'))).toBe(true);
+    expect(sources(showcase).filter(src => src.includes('images/gen/showroom/product-'))).toHaveLength(5);
+    expect(sources(showcase).some(src => src.includes('detskaya-gorka-mgm-15-raketa'))).toBe(true);
     expect(sources(projectsScreen).every((src) => src.includes('images/gen/showroom/project-'))).toBe(true);
     // карточка остаётся карточкой товара: название и цена — из данных
     expect(within(showcase).getByRole('heading', { name: 'Игровой комплекс МГМ-78 «Кораблик»' })).toBeTruthy();
@@ -302,21 +285,21 @@ describe('твики: выбор фото главной', () => {
     expect(stored()).toMatchObject({ catalog: 'site', projects: 'site' });
   });
 
-  it('плитки направлений: большая плитка ритейла берёт кадр из набора, «С сайта» возвращает фото с сайта и снимает пометку', async () => {
+  it('плитки направлений: первой показана музейная витрина, торговое оборудование берёт кадр из набора, «С сайта» возвращает фото с сайта и снимает пометку', async () => {
     await renderApp('/showroom');
     await screen.findByRole('heading', { level: 1 });
     const tile = screen.getByRole('link', { name: /Торговое оборудование/ }).closest('.sr-tile');
     const src = () => tile.querySelector('img').getAttribute('src');
     expect(src()).toContain(`images/gen/showroom/hero-${TWEAK_DEFAULTS.tile}`);
-    const pharmacyTile = tile.closest('section').querySelector('.sr-tile a[href$="/catalog/retail/pharmacy-equipment"]').closest('.sr-tile');
-    expect(pharmacyTile.querySelector('img').getAttribute('src')).toContain('images/gen/showroom/industry-pharmacy');
+    const museumTile = tile.closest('section').querySelector('.sr-tile--lg[data-section="museum-equipment"]');
+    expect(museumTile.querySelector('img').getAttribute('src')).toContain('images/gen/showroom/industry-museums');
     const note = GENERATED_NOTES.tiles;
     expect(screen.getByText(note)).toBeTruthy();
 
     const panel = openPanel();
     fireEvent.click(within(within(panel).getByRole('group', { name: /Плитки/ })).getByRole('radio', { name: 'С сайта' }));
     expect(src()).not.toContain('images/gen/');
-    expect(pharmacyTile.querySelector('img').getAttribute('src')).not.toContain('images/gen/');
+    expect(museumTile.querySelector('img').getAttribute('src')).not.toContain('images/gen/');
     expect(screen.queryByText(note)).toBeNull();
   });
 });
@@ -333,7 +316,7 @@ describe('тексты и порядок экранов главной', () => {
     expect(gov.textContent.match(/Более 9 лет/g)).toHaveLength(1);
     expect(within(gov).getAllByText(/тендер/i).length).toBeGreaterThanOrEqual(1);
 
-    const request = screen.getByRole('heading', { level: 2, name: /Включим свет/ }).closest('section');
+    const request = screen.getByRole('heading', { level: 2, name: /Бесплатный подбор/ }).closest('section');
     const quiz = request.querySelector('.sr-request__form');
     const places = request.querySelector('.sr-request__places');
     expect(quiz && places).toBeTruthy();

@@ -6,3 +6,5 @@ import products from './products.json';
 import projects from './projects.json';
 
 export { categories, company, products, projects };
+
+export const featuredProducts = [];

@@ -6,21 +6,21 @@ import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { getDirectionTotal, getProduct, getProject } from '../../../core/catalog/index.js';
 import { useFinePointer, usePrefersReducedMotion } from '../../../core/hooks/media.js';
-import { useNav } from '../../../core/layout/nav.js';
+import { CatalogEntryLink, useShowroomNav } from '../navigation.jsx';
 import { countText, wordFor } from '../../../core/ui/format.js';
 import { imageSrc, srcSet } from '../../../lib/images.js';
 import { cn } from '../../../lib/utils.js';
 import { useVariant } from '../../../core/variants/VariantContext.jsx';
 import { useLitOnView, usePointerLight } from '../light.js';
 import { photoKind } from '../media-kind.js';
-import { FROM_SITE, GENERATED_NOTES, TILE_PHOTOS, heroPhoto } from '../tweaks/photos.js';
+import { FROM_SITE, GENERATED_NOTES, INDUSTRY_PHOTOS, TILE_PHOTOS, heroPhoto } from '../tweaks/photos.js';
 import { useTweaks } from '../tweaks/store.jsx';
 import { Button, SectionHeading } from '../ui.jsx';
 
 /** Какой кадр у раздела: фото реального объекта ДВК или товар раздела (на белом — в нише, в интерьере — кадром). */
 const SECTION_MEDIA = {
   'trade-equipment': { project: 'museum-bryansk', image: 1 },
-  'pharmacy-equipment': { product: 'vitriny-peredney-linii' },
+  'museum-equipment': { project: 'museum-bryansk', image: 1 },
   'trade-islands': { product: 'torgovyy-modul-tmd-3210' },
   playgrounds: { project: 'playground-voronezh', image: 2 },
   benches: { product: 'skameyka-na-betonnom-osnovanii-s-222' },
@@ -38,6 +38,7 @@ const TWEAKED_SECTION = 'trade-equipment';
 
 function generatedFor(sectionId, tweaks) {
   if (!tweaks || tweaks.tile === FROM_SITE) return null;
+  if (sectionId === 'museum-equipment') return INDUSTRY_PHOTOS.museums;
   if (sectionId === TWEAKED_SECTION) return heroPhoto(tweaks.tile);
   return TILE_PHOTOS[sectionId] ?? null;
 }
@@ -60,8 +61,8 @@ function mediaFor(sectionId, tweaks) {
 function Tile({ section, size, index }) {
   const media = mediaFor(section.id, useTweaks().values);
   return (
-    <li className={cn('sr-tile', `sr-tile--${size}`)} style={{ '--i': index }}>
-      <Link to={section.to} className="sr-tile__link">
+    <li data-section={section.id} className={cn('sr-tile', `sr-tile--${size}`)} style={{ '--i': index }}>
+      <CatalogEntryLink entry={section} className="sr-tile__link">
         <span className="sr-tile__media" data-kind={media?.kind ?? 'none'}>
           {media ? (
             <img
@@ -88,19 +89,19 @@ function Tile({ section, size, index }) {
         <span className="sr-tile__ring" aria-hidden="true">
           <span className="sr-tile__spot" data-spot="" />
         </span>
-      </Link>
+      </CatalogEntryLink>
     </li>
   );
 }
 
 function Bay({ direction }) {
   const [ref, lit] = useLitOnView({ threshold: 0.25 });
-  const total = getDirectionTotal(direction);
+  const total = getDirectionTotal(direction.id);
   const withMedia = direction.sections.filter((section) => SECTION_MEDIA[section.id]);
   const rest = direction.sections.filter((section) => !SECTION_MEDIA[section.id]);
   const [lead, ...small] = withMedia;
   return (
-    <article ref={ref} className="sr-bay" data-direction={direction.id} data-lit={lit || undefined}>
+    <article id={'bay-' + direction.id} ref={ref} className="sr-bay" data-direction={direction.id} data-lit={lit || undefined}>
       <header className="sr-bay__head">
         <h3 className="sr-bay__name">
           <Link to={direction.to}>{direction.name}</Link>
@@ -118,10 +119,10 @@ function Bay({ direction }) {
           <ul className="sr-bay__more">
             {rest.map((section) => (
               <li key={section.id}>
-                <Link to={section.to}>
+                <CatalogEntryLink entry={section}>
                   <span>{section.name}</span>
                   <span className="tabular">{section.count}</span>
-                </Link>
+                </CatalogEntryLink>
               </li>
             ))}
           </ul>
@@ -137,7 +138,7 @@ function Bay({ direction }) {
 
 export function Bento() {
   const { id } = useVariant();
-  const { directions } = useNav();
+  const { directions } = useShowroomNav();
   const gridRef = useRef(null);
   const fine = useFinePointer();
   const reduce = usePrefersReducedMotion();

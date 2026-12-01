@@ -6,7 +6,7 @@ import { getCompany } from '../../../core/catalog/index.js';
 import { CITIES, useCity } from '../../../core/city/index.js';
 import { DEMO_REQUEST_ID } from '../../../core/demo/demo.js';
 import { Quiz } from '../../../core/request/Quiz.jsx';
-import { UNKNOWN, toTel } from '../../../core/ui/format.js';
+import { CallbackPhone, Messengers, PRIVACY_URL, QuickRequestForm } from '../QuickRequest.jsx';
 import { SectionHeading } from '../ui.jsx';
 
 export function RequestScreen() {
@@ -22,14 +22,15 @@ export function RequestScreen() {
             id="sr-request-title"
             title={
               <>
-                Включим свет на <em>вашем</em> объекте
+                Бесплатный подбор <em>оборудования</em>
               </>
             }
-            lead="Четыре коротких шага: направление, объект, сроки, контакты. Подборка из запроса КП уйдёт вместе с заявкой."
+            lead="Расскажите о вашем объекте в четырёх коротких шагах. Подберём оборудование и подготовим предложение."
           />
         </div>
         <div className="sr-request__form">
-          <Quiz />
+          <Quiz labelledBy="sr-request-title" privacyUrl={PRIVACY_URL} phoneLink={CallbackPhone} />
+          <QuickRequestForm inline />
         </div>
         <ul className="sr-request__places">
           {cities.map((cityId) => {
@@ -44,9 +45,9 @@ export function RequestScreen() {
                 {place.phones?.slice(0, 2).map((phone) => (
                   <p key={phone} className="sr-request__row">
                     <Phone className="size-4" aria-hidden="true" />
-                    <a href={`tel:${toTel(phone)}`} className="tabular">
+                    <CallbackPhone phone={phone} cityId={cityId} className="tabular">
                       {phone}
-                    </a>
+                    </CallbackPhone>
                   </p>
                 ))}
                 {place.emails?.[0] ? (
@@ -57,12 +58,13 @@ export function RequestScreen() {
                 ) : null}
                 <p className="sr-request__row sr-request__row--muted">
                   <Clock className="size-4" aria-hidden="true" />
-                  <span>Режим работы: {place.hours ?? UNKNOWN}</span>
+                  <span>Режим работы {place.hours ?? '08:30–17:00'}</span>
                 </p>
               </li>
             );
           })}
         </ul>
+        <div className="v2-request-messengers"><Messengers /></div>
       </div>
     </section>
   );

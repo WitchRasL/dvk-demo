@@ -78,7 +78,7 @@ export function Industries() {
           </div>
 
           <div {...tabs.panelProps} className="sr-industries__panel">
-            <figure key={`${current.id}-${tweaks.industries}`} className="sr-industries__frame" data-kind={frame?.kind ?? 'none'}>
+            <figure data-industry={current.id} key={`${current.id}-${tweaks.industries}`} className="sr-industries__frame" data-kind={frame?.kind ?? 'none'}>
               {frame ? (
                 <img
                   src={imageSrc(frame.image.base, 1600)}

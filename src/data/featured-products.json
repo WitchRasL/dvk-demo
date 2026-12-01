@@ -1,0 +1,52 @@
+[
+  {
+    "id": "detskaya-gorka-mgm-15-raketa",
+    "slug": "detskaya-gorka-mgm-15-raketa",
+    "name": "Детская горка МГМ-15 «Ракета»",
+    "direction": "landscape",
+    "sectionId": "playgrounds",
+    "categoryId": "slides",
+    "industries": [
+      "yards-schools"
+    ],
+    "materials": [
+      "metal",
+      "wood"
+    ],
+    "lighting": null,
+    "dimensions": {
+      "w": 2400,
+      "h": 1800,
+      "d": 630,
+      "unit": "mm"
+    },
+    "load": null,
+    "specs": [
+      {
+        "label": "Размеры ДхШхВ, мм",
+        "value": "2400х630х1800"
+      },
+      {
+        "label": "Возрастная группа",
+        "value": "от 3 до 6 лет"
+      },
+      {
+        "label": "Материалы",
+        "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+      }
+    ],
+    "price": null,
+    "priceNote": "по запросу",
+    "description": null,
+    "images": [
+      {
+        "base": "images/products/detskaya-gorka-mgm-15-raketa/1",
+        "alt": "Детская горка МГМ-15 «Ракета»",
+        "w": 1000,
+        "h": 600
+      }
+    ],
+    "kind": "playground",
+    "sourceUrl": "https://dvk-style.ru/catalog/detskie-gorki-dlya-dachi/detskaya-gorka-mgm-15-raketa/"
+  }
+]

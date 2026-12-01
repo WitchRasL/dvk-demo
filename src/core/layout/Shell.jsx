@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef } from 'react';
+import { Fragment, Suspense, useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { DemoGuard } from '../demo/DemoGuard.jsx';
 import { isHomeOnlyDemo } from '../demo/demo.js';
@@ -17,7 +17,7 @@ function PageFallback() {
  */
 export function Shell() {
   const { id, module } = useVariant();
-  const { Header, Footer } = module;
+  const { Header, Footer, ShellProvider = Fragment } = module;
   const { pathname } = useLocation();
   const pagePath = pathname.replace(/^\/[^/]*/, ''); // путь без варианта
   const rootRef = useRef(null);
@@ -31,13 +31,15 @@ export function Shell() {
   return (
     <>
       <div ref={rootRef} data-variant={id} className="variant-root flex min-h-dvh flex-col bg-bg font-body text-fg">
-        {Header ? <Header /> : null}
-        <div className="flex-1">
-          <Suspense fallback={<PageFallback />}>
-            <Outlet />
-          </Suspense>
-        </div>
-        {Footer ? <Footer /> : null}
+        <ShellProvider>
+          {Header ? <Header /> : null}
+          <div className="flex-1">
+            <Suspense fallback={<PageFallback />}>
+              <Outlet />
+            </Suspense>
+          </div>
+          {Footer ? <Footer /> : null}
+        </ShellProvider>
         {demo ? <DemoGuard rootRef={rootRef} /> : null}
       </div>
       {demo ? null : <VariantSwitcher />}
