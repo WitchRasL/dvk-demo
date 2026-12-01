@@ -324,7 +324,7 @@ export function Header() {
             <PhoneLink className="sr-header__phone" />
           </div>
           <KpLink to={`/${variantId}/request`} className="sr-header__kp" />
-          <Button to={`/${variantId}/request`} size="sm" className="sr-header__cta">
+          <Button to={`/${variantId}/request`} variant={isHome ? 'secondary' : 'primary'} size="sm" className="sr-header__cta">
             Подобрать оборудование
           </Button>
           <button

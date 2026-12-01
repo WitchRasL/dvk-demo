@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, MessageCircle, Pause, Phone, Play } from 'lucide-react';
+import { ArrowDownRight, MessageCircle, Pause, Phone, Play } from 'lucide-react';
 import { useCity } from '../../../core/city/index.js';
 import { useFinePointer, usePrefersReducedMotion } from '../../../core/hooks/media.js';
 import { useTabs } from '../../../core/hooks/useTabs.js';
@@ -75,7 +75,6 @@ function ShowroomMedia({ photo, reducedMotion }) {
             <source src={asset('media/showroom/island-loop.mp4')} type="video/mp4" onError={() => setFailed(true)} />
           </video>
         )}
-        <div className="v2-wash" aria-hidden="true" />
       </div>
       {hasFilm && (
         <div className="v2-media-controls">
@@ -134,15 +133,15 @@ export function Hero() {
           <div className="v2-offer">
             <p className="v2-intro-copy">Оборудование для магазинов, музеев и городских пространств по всей России.</p>
             <div className="v2-scene-actions">
-              <Button to={'/' + id + '/request'}>Подобрать оборудование <ArrowUpRight size={17} /></Button>
+              <Button variant="secondary" to={'/' + id + '/request'}>Подобрать оборудование</Button>
+              <Button aria-haspopup="dialog" onClick={() => openForm()}>
+                <MessageCircle size={17} aria-hidden="true" /> Быстрая заявка
+              </Button>
               {contacts?.phones?.[0] && (
                 <CallbackPhone phone={contacts.phones[0]} className="v2-hero-phone tabular">
                   <Phone size={17} aria-hidden="true" /> {contacts.phones[0]}
                 </CallbackPhone>
               )}
-              <button type="button" className="v2-quick-link" onClick={() => openForm()}>
-                <MessageCircle size={16} /> Быстрая заявка
-              </button>
             </div>
           </div>
         </div>

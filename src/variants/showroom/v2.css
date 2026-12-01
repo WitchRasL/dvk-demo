@@ -53,7 +53,7 @@
   min-height: var(--v2-shot-height);
   background: var(--bg);
 }
-.v2-frame, .v2-wash, .v2-light {
+.v2-frame, .v2-light {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -74,15 +74,10 @@
   height: 100%;
   object-fit: cover;
   object-position: 64% 52%;
-  filter: brightness(1.09) saturate(1.06);
+  filter: brightness(1.09);
 }
 .v2-film { position: absolute; inset: 0; opacity: 0; }
 .v2-film[data-started] { opacity: 1; }
-.v2-wash {
-  background:
-    linear-gradient(90deg, #211913e8 0%, #281e16d1 18%, #2c2018a6 31%, #30231a42 45%, transparent 61%),
-    linear-gradient(0deg, #211913a1 0%, #261b1433 20%, transparent 42%);
-}
 .v2-light { overflow: hidden; mix-blend-mode: screen; }
 .v2-light span {
   position: absolute;
@@ -130,6 +125,9 @@
   letter-spacing: -.031em;
 }
 .v2-intro h1 span { display: block; }
+.v2-intro h1, .v2-intro-copy, .v2-hero-phone {
+  text-shadow: 0 1px 2px #24180feb, 0 0 4px #24180fb3;
+}
 .v2-intro em, .v2-directions strong { font-family: 'PT Serif', Georgia, serif; }
 .v2-intro em { font-weight: 400; font-style: italic; color: #f0cd92; }
 .v2-intro-copy {
@@ -144,23 +142,21 @@
   display: grid;
   grid-template-columns: max-content max-content;
   align-items: center;
-  gap: .12rem clamp(.8rem, 1.45vw, 1.5rem);
+  gap: .3rem .65rem;
   margin-top: clamp(.8rem, 1.6svh, 1.4rem);
 }
 .v2-scene-actions .sr-btn { min-height: 3rem; padding: .7rem 1.1rem; }
-.v2-quick-link, .v2-hero-phone { display: inline-flex; align-items: center; gap: .48rem; min-height: 2.75rem; }
-.v2-quick-link {
+.v2-scene-actions .sr-btn--primary { font-size: 1rem; font-weight: 600; }
+.v2-scene-actions .sr-btn--primary svg { flex: none; }
+.v2-scene-actions .sr-btn--secondary { background: rgb(35 27 20 / .78); }
+.v2-scene-actions .sr-btn--secondary:hover { background: #382d22; }
+.v2-hero-phone {
   grid-column: 1 / -1;
   justify-self: start;
-  color: #f7e4bf;
-  font-size: 1rem;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: .26em;
-  text-decoration-color: #b59c76;
+  display: inline-flex; align-items: center; gap: .48rem; min-height: 2.75rem;
+  color: #fff5e5; font-size: 1rem; font-weight: 500; white-space: nowrap;
 }
-.v2-quick-link:hover, .v2-hero-phone:hover { color: #ffdc9b; }
-.v2-hero-phone { color: #fff5e5; font-size: 1rem; font-weight: 500; white-space: nowrap; }
+.v2-hero-phone:hover { color: #ffdc9b; }
 .v2-hero-phone svg { color: #f0cd92; }
 .v2-process { border-block: 1px solid #61503c; background: #29211b; }
 .v2-process-inner {
@@ -295,17 +291,13 @@
   .v2-logo { width: 6.8rem; }
   .v2-scene { --v2-shot-height: max(32rem, 90svh); }
   .v2-frame img, .v2-frame video { object-position: 70% 48%; }
-  .v2-wash {
-    background:
-      linear-gradient(0deg, #211811ed 0%, #241a12dd 29%, #261c149c 44%, #261d1430 64%, transparent 78%),
-      linear-gradient(90deg, #241a1240, transparent 75%);
-  }
   .v2-scene-inner { gap: .65rem; padding-block: calc(var(--sr-header-h) + 3.2rem) 1.4rem; }
   .v2-intro h1 { font-size: clamp(2.1rem, 9.3vw, 3.6rem); }
   .v2-intro-copy { max-width: 31ch; font-size: 1.06rem; }
-  .v2-scene-actions { display: flex; flex-wrap: wrap; gap: .15rem .8rem; margin-top: .8rem; }
-  .v2-scene-actions .sr-btn { min-width: 0; gap: .4rem; padding-inline: .75rem; }
-  .v2-scene-actions .sr-btn, .v2-hero-phone, .v2-quick-link { font-size: .96rem; }
+  .v2-offer { width: min(100%, 25rem); }
+  .v2-scene-actions { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: .25rem .5rem; margin-top: .8rem; }
+  .v2-scene-actions .sr-btn { min-width: 0; gap: .35rem; padding-inline: .5rem; font-size: .96rem; }
+  .v2-hero-phone { font-size: .96rem; }
   .v2-process-inner { display: block; padding-block: .85rem; }
   .v2-process-title { font-size: 1.1rem; }
   .v2-stage-tabs { justify-content: space-between; gap: .45rem; }
@@ -316,6 +308,9 @@
   .v2-directions strong { font-size: 1.31rem; }
   .v2-directions span { font-size: .85rem; }
   .v2-quick-card form { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 359px) {
+  .v2-scene-actions .sr-btn--primary svg { display: none; }
 }
 @media (min-width: 540px) and (max-height: 520px) {
   .v2-scene { --v2-shot-height: max(21.75rem, 100svh); }

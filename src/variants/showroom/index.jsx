@@ -1,6 +1,6 @@
 // Вариант 1 «Шоурум»: ночной шоурум ДВК, где свет витрин и есть интерфейс.
 // Шрифты и CSS импортируются здесь — грузятся только вместе с этим вариантом (ленивый чанк).
-// Только нужные начертания: Tenor Sans 400, PT Serif Italic 400 (слово-акцент), Golos Text 400/500 — кириллица + латиница.
+// Только нужные начертания: Tenor Sans 400, PT Serif Italic 400 (слово-акцент), Golos Text 400/500/600 — кириллица + латиница.
 import '@fontsource/tenor-sans/cyrillic-400.css';
 import '@fontsource/tenor-sans/latin-400.css';
 import '@fontsource/pt-serif/cyrillic-400-italic.css';
@@ -9,6 +9,7 @@ import '@fontsource/golos-text/cyrillic-400.css';
 import '@fontsource/golos-text/latin-400.css';
 import '@fontsource/golos-text/cyrillic-500.css';
 import '@fontsource/golos-text/latin-500.css';
+import '@fontsource/golos-text/cyrillic-600.css';
 import '@fontsource/golos-text/latin-600.css';
 import '../../core/ui/reduced-motion.css';
 import './showroom.css';

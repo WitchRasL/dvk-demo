@@ -133,7 +133,11 @@ describe('главная «Шоурума»', () => {
     expect(norm(h1.textContent)).toBe('Проектируем, производим и монтируем');
     const main = container.querySelector('main');
     const hero = h1.closest('section');
-    expect(within(hero).getByRole('link', { name: /Подобрать оборудование/ }).getAttribute('href')).toBe('/showroom/request');
+    const equipment = within(hero).getByRole('link', { name: 'Подобрать оборудование' });
+    const quickRequest = within(hero).getByRole('button', { name: 'Быстрая заявка' });
+    expect(equipment.getAttribute('href')).toBe('/showroom/request');
+    expect(equipment.classList.contains('sr-btn--secondary')).toBe(true);
+    expect(quickRequest.classList.contains('sr-btn--primary')).toBe(true);
     expect(hero.querySelector('a[href="tel:+78124619751"]')).toBeTruthy();
     expect(hero.querySelector('.v2-poster').getAttribute('src')).toContain('media/showroom/island-loop-poster.webp');
     expect(within(within(hero).getByRole('navigation', { name: 'Направления' })).getAllByRole('link')).toHaveLength(3);
@@ -155,7 +159,7 @@ describe('главная «Шоурума»', () => {
     fireEvent.keyDown(tabs.at(-1), { key: 'Home' });
     expect(document.activeElement).toBe(tabs[0]);
     expect(tabs[0].getAttribute('aria-selected')).toBe('true');
-    fireEvent.click(within(hero).getByRole('button', { name: 'Быстрая заявка' }));
+    fireEvent.click(quickRequest);
     expect(screen.getByRole('dialog', { name: 'Быстрая заявка' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Закрыть', exact: true }));
 
