@@ -20,10 +20,16 @@ const CITY_SHORT = { spb: 'Петербург', msk: 'Москва' };
 const HOVER_OPEN_MS = 90;
 const HOVER_CLOSE_MS = 220;
 
+const brandMark = asset('images/brand/dvk-style-mark.png');
+
 export function Logo({ to, className }) {
-  return <Link to={to} className={cn('sr-logo', className)} aria-label="ДВК Стиль — на главную">
-    <img className="v2-logo" src={asset('images/brand/dvk-style.png')} width="272" height="78" alt="ДВК Стиль" />
-  </Link>;
+  return (
+    <Link to={to} className={cn('sr-logo', className)} aria-label="ДВК Стиль — на главную">
+      <span className="v2-logo" style={{ '--v2-brand-image': `url("${brandMark}")` }} aria-hidden="true">
+        <img src={brandMark} width="1800" height="800" alt="" aria-hidden="true" />
+      </span>
+    </Link>
+  );
 }
 
 /** Город в шапке: две кнопки, выбранная подсвечена. Меняет телефон, почту и адрес по всему сайту. */

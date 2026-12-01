@@ -129,7 +129,7 @@ describe('heroConfig «Шоурума»', () => {
 });
 
 describe('главная «Шоурума»', () => {
-  it('освещённая витрина доступна сразу, точки раскрываются по нажатию, обе формы доступны', async () => {
+  it('ролик зациклен, этапы работают мышью и клавиатурой, обе формы доступны', async () => {
     const { container } = await renderApp('/showroom');
     const h1 = await screen.findByRole('heading', { level: 1 });
     expect(norm(h1.textContent)).toBe('Проектируем, производим и монтируем');
@@ -137,18 +137,26 @@ describe('главная «Шоурума»', () => {
     const hero = h1.closest('section');
     expect(within(hero).getByRole('link', { name: /Подобрать оборудование/ }).getAttribute('href')).toBe('/showroom/request');
     expect(hero.querySelector('a[href="tel:+78124619751"]')).toBeTruthy();
-    expect(hero.querySelector('.v2-poster').getAttribute('src')).toContain('media/showroom/hero-lit.jpg');
+    expect(hero.querySelector('.v2-poster').getAttribute('src')).toContain('media/showroom/island-loop-poster.webp');
     expect(within(within(hero).getByRole('navigation', { name: 'Направления' })).getAllByRole('link')).toHaveLength(3);
-    const group = within(hero).getByRole('group', { name: /Подробнее/ });
-    const details = within(group).getAllByRole('button');
-    expect(details).toHaveLength(showroom.heroConfig.callouts.length);
-    details.forEach(button => {
-      fireEvent.click(button);
-      expect(button.getAttribute('aria-expanded')).toBe('true');
-      expect(group.querySelectorAll('[aria-expanded="true"]')).toHaveLength(1);
+    const movie = hero.querySelector('video');
+    expect(movie.autoplay && movie.loop && movie.muted && movie.playsInline).toBe(true);
+    const sources = [...movie.querySelectorAll('source')];
+    expect(sources.map(source => source.getAttribute('src').split('/').pop())).toEqual(['island-loop-mobile.mp4', 'island-loop.mp4']);
+    expect(sources[0].media).toBe('(max-width: 767px)');
+    const tabs = within(within(hero).getByRole('tablist', { name: 'Как мы работаем' })).getAllByRole('tab');
+    expect(tabs.map(tab => tab.textContent)).toEqual(['Замер', 'Дизайн-проект', 'Производство', 'Монтаж']);
+    const panel = within(hero).getByRole('tabpanel');
+    expect(panel.getAttribute('aria-labelledby')).toBe(tabs[0].id);
+    tabs.forEach((tab, index) => {
+      fireEvent.click(tab);
+      expect(tab.getAttribute('aria-selected')).toBe('true');
+      expect(panel.getAttribute('aria-labelledby')).toBe(tab.id);
+      expect(panel.textContent).toBe(showroom.heroConfig.callouts[index].text);
     });
-    fireEvent.keyDown(document, { key: 'Escape' });
-    expect(group.querySelectorAll('[aria-expanded="true"]')).toHaveLength(0);
+    fireEvent.keyDown(tabs.at(-1), { key: 'Home' });
+    expect(document.activeElement).toBe(tabs[0]);
+    expect(tabs[0].getAttribute('aria-selected')).toBe('true');
     fireEvent.click(within(hero).getByRole('button', { name: 'Быстрая заявка' }));
     expect(screen.getByRole('dialog', { name: 'Быстрая заявка' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Закрыть', exact: true }));
@@ -225,7 +233,7 @@ describe('твики: выбор фото главной', () => {
     fireEvent.click(within(panel).getByRole('button', { name: 'Сбросить' }));
     expect(stored()).toEqual(TWEAK_DEFAULTS);
     expect(within(hero).getByText('Визуализация торгового островка')).toBeTruthy();
-    expect(hero.querySelector('.v2-poster').getAttribute('src')).toContain('hero-lit.jpg');
+    expect(hero.querySelector('.v2-poster').getAttribute('src')).toContain('island-loop-poster.webp');
   });
 
   it('сохранённый кадр-кандидат заменяет ролик кадром с его подписью', async () => {

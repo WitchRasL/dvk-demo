@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, MessageCircle, Pause, Play, Plus, X } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, MessageCircle, Pause, Play } from 'lucide-react';
 import { useCity } from '../../../core/city/index.js';
-import { useFinePointer, usePrefersReducedMotion, useMediaQuery } from '../../../core/hooks/media.js';
+import { useFinePointer, usePrefersReducedMotion } from '../../../core/hooks/media.js';
+import { useTabs } from '../../../core/hooks/useTabs.js';
 import { useVariant } from '../../../core/variants/VariantContext.jsx';
 import { asset } from '../../../lib/base-url.js';
 import { HERO_CALLOUTS, HERO_POSTERS } from '../hero-config.js';
@@ -12,7 +13,99 @@ import { heroPhoto } from '../tweaks/photos.js';
 import { useTweaks } from '../tweaks/store.jsx';
 import { Button } from '../ui.jsx';
 
-const teasers = { retail: 'Музейные витрины, прилавки, островки', landscape: 'Скамейки, площадки, уличная мебель', metal: 'Верстаки, стеллажи, шкафы' };
+const teasers = {
+  retail: 'Музейные витрины, прилавки, островки',
+  landscape: 'Скамейки, площадки, уличная мебель',
+  metal: 'Верстаки, стеллажи, шкафы',
+};
+
+const stageNames = {
+  measure: 'Замер',
+  design: 'Дизайн-проект',
+  production: 'Производство',
+  install: 'Монтаж',
+};
+
+const loopPoster = 'media/showroom/island-loop-poster.webp';
+
+function ShowroomMedia({ photo, reducedMotion }) {
+  const filmRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const hasFilm = !photo && !failed;
+
+  useEffect(() => {
+    const film = filmRef.current;
+    if (reducedMotion && film && !film.paused) film.pause();
+  }, [reducedMotion]);
+
+  function toggleFilm() {
+    const film = filmRef.current;
+    if (!film) return;
+    if (film.paused) film.play().catch(() => setPlaying(false));
+    else film.pause();
+  }
+
+  return (
+    <>
+      <div className="v2-frame">
+        <img
+          className="v2-poster"
+          src={asset(photo?.src ?? loopPoster)}
+          alt={photo?.alt ?? HERO_POSTERS.lit.alt}
+          fetchPriority="high"
+        />
+        {hasFilm && (
+          <video
+            ref={filmRef}
+            className="v2-film"
+            data-started={started || undefined}
+            autoPlay={!reducedMotion}
+            muted
+            playsInline
+            loop
+            preload={reducedMotion ? 'none' : 'auto'}
+            aria-hidden="true"
+            onPlaying={() => { setStarted(true); setPlaying(true); }}
+            onPause={() => setPlaying(false)}
+            onError={() => setFailed(true)}
+          >
+            <source media="(max-width: 767px)" src={asset('media/showroom/island-loop-mobile.mp4')} type="video/mp4" />
+            <source src={asset('media/showroom/island-loop.mp4')} type="video/mp4" onError={() => setFailed(true)} />
+          </video>
+        )}
+      </div>
+      <div className="v2-media-controls">
+        <small>{photo ? `Кадр ${photo.code}: визуализация интерьера, не объект ДВК` : 'Визуализация торгового островка'}</small>
+        {hasFilm && (
+          <button type="button" onClick={toggleFilm} aria-label={playing ? 'Приостановить видео' : 'Воспроизвести видео'}>
+            {playing ? <Pause size={15} /> : <Play size={15} />}
+          </button>
+        )}
+      </div>
+    </>
+  );
+}
+
+function ProjectStages() {
+  const tabs = useTabs({ count: HERO_CALLOUTS.length, orientation: 'horizontal' });
+  return (
+    <div className="v2-process">
+      <div className="v2-process-inner">
+        <h2 className="v2-process-title" id="v2-process-title">Как мы работаем</h2>
+        <div className="v2-stage-tabs" {...tabs.listProps} aria-labelledby="v2-process-title">
+          {HERO_CALLOUTS.map((item, index) => (
+            <button key={item.id} {...tabs.tabProps(index)}>{stageNames[item.id]}</button>
+          ))}
+        </div>
+        <div className="v2-stage-detail" {...tabs.panelProps}>
+          <p>{HERO_CALLOUTS[tabs.selected].text}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function Hero() {
   const { id } = useVariant();
@@ -20,80 +113,40 @@ export function Hero() {
   const { directions } = useShowroomNav();
   const openForm = useCallbackForm();
   const photo = heroPhoto(useTweaks().values.hero);
-  const reduce = usePrefersReducedMotion();
-  const wide = useMediaQuery('(min-width: 768px)');
+  const reducedMotion = usePrefersReducedMotion();
   const fine = useFinePointer();
   const stage = useRef(null);
-  const video = useRef(null);
-  const markers = useRef(null);
-  const [detail, setDetail] = useState(null);
-  const [playing, setPlaying] = useState(false);
-  const [started, setStarted] = useState(false);
-  const canPlay = !photo && wide && !reduce;
-  usePointerLight(stage, { enabled: fine && !reduce });
-
-  useEffect(() => {
-    if (!detail) return;
-    const outside = event => {
-      if (!markers.current?.contains(event.target)) setDetail(null);
-    };
-    const escape = event => { if (event.key === 'Escape') setDetail(null); };
-    document.addEventListener('pointerdown', outside);
-    document.addEventListener('keydown', escape);
-    return () => {
-      document.removeEventListener('pointerdown', outside);
-      document.removeEventListener('keydown', escape);
-    };
-  }, [detail]);
-
-  function toggleFilm() {
-    const film = video.current;
-    if (!film) return;
-    if (!film.paused) { film.pause(); return; }
-    if (film.ended) film.currentTime = 0;
-    film.play().catch(() => setPlaying(false));
-  }
+  usePointerLight(stage, { enabled: fine && !reducedMotion });
 
   return (
     <section className="sr-hero v2-hero" aria-labelledby="sr-hero-title">
       <div className="v2-scene" ref={stage}>
-        <div className="v2-frame">
-          <img className="v2-poster" src={asset(photo?.src ?? HERO_POSTERS.lit.src)} alt={photo?.alt ?? HERO_POSTERS.lit.alt} fetchPriority="high" />
-          {canPlay ? <video ref={video} className="v2-film" data-started={started || undefined} src={asset('media/showroom/hero-lit-motion.mp4')} preload="none" muted playsInline aria-hidden="true"
-            onPlaying={() => { setStarted(true); setPlaying(true); }} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => { setStarted(false); setPlaying(false); }} /> : null}
-        </div>
+        <ShowroomMedia key={photo?.id ?? 'film'} photo={photo} reducedMotion={reducedMotion} />
         <div className="v2-wash" aria-hidden="true" />
         <div className="v2-light" aria-hidden="true"><span data-spot="" /></div>
         <div className="v2-scene-inner">
           <div className="v2-intro">
-            <h1 id="sr-hero-title"><span>Проектируем,</span> <span>производим</span> <span>и <em>монтируем</em></span></h1>
+            <h1 id="sr-hero-title"><span>Проектируем, производим</span> <span>и <em>монтируем</em></span></h1>
+          </div>
+          <div className="v2-offer">
             <p className="v2-intro-copy">Оборудование для магазинов, музеев и городских пространств по всей России.</p>
             <div className="v2-scene-actions">
               <Button to={'/' + id + '/request'}>Подобрать оборудование <ArrowUpRight size={17} /></Button>
-              <button type="button" className="v2-quick-link" onClick={() => openForm()}><MessageCircle size={17} /> Быстрая заявка</button>
+              <button type="button" className="v2-quick-link" onClick={() => openForm()}>
+                <MessageCircle size={16} /> Быстрая заявка
+              </button>
             </div>
             {contacts?.phones?.[0] && <CallbackPhone phone={contacts.phones[0]} className="v2-hero-phone" />}
           </div>
-          <div ref={markers} className="v2-points" role="group" aria-label="Подробнее о работе ДВК Стиль">
-            {HERO_CALLOUTS.map(item => (
-              <div key={item.id} className="v2-point" data-id={item.id} data-open={detail === item.id || undefined}>
-                <button type="button" aria-expanded={detail === item.id} aria-controls={'v2-info-' + item.id} aria-label={item.title}
-                  title={item.title} onClick={() => setDetail(detail === item.id ? null : item.id)}>
-                  {detail === item.id ? <X size={14} /> : <Plus size={14} />}<span>{item.title}</span>
-                </button>
-                <div id={'v2-info-' + item.id} className="v2-point-card" hidden={detail !== item.id}><strong>{item.title}</strong><p>{item.text}</p></div>
-              </div>
-            ))}
-          </div>
-          <div className="v2-scene-foot">
-            <span>Проектирование <i>/</i> Производство <i>/</i> Монтаж</span>
-            <div>{canPlay && <button type="button" onClick={toggleFilm} aria-label={playing ? 'Приостановить видео' : 'Посмотреть видео витрины'}>{playing ? <Pause size={13} /> : <Play size={13} />}</button>}
-              <small>{photo ? 'Кадр ' + photo.code + ': визуализация интерьера, не объект ДВК' : 'Визуализация торгового островка'}</small></div>
-          </div>
         </div>
       </div>
+      <ProjectStages />
       <nav className="v2-directions" aria-label="Направления">
-        {directions.map(d => <SectionLink key={d.id} to={d.to} targetId={'bay-' + d.id}><strong>{d.name}</strong><span>{teasers[d.id]}</span><ArrowDownRight size={17} /></SectionLink>)}
+        {directions.map(d => (
+          <SectionLink key={d.id} to={d.to} targetId={'bay-' + d.id}>
+            <strong>{d.name}</strong><span>{teasers[d.id]}</span><ArrowDownRight size={17} />
+          </SectionLink>
+        ))}
       </nav>
     </section>
   );
