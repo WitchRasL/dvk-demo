@@ -49,7 +49,7 @@ describe('модуль варианта по контракту', () => {
     expect(typeof module.heroConfig).toBe('object');
   });
 
-  it.each(VARIANT_IDS)('футер «%s» помечает концепт', async (id) => {
+  it.each(VARIANT_IDS)('футер «%s» показывает ссылки опубликованной версии или пометку концепта', async (id) => {
     const module = (await getVariant(id).load()).default;
     const { Footer } = module;
     // use() приостанавливает рендер до загрузки модуля — act нужно дождаться.
@@ -64,6 +64,12 @@ describe('модуль варианта по контракту', () => {
         </MemoryRouter>,
       );
     });
-    expect(await screen.findByText(/Концепт редизайна dvk-style\.ru/)).toBeTruthy();
+    const footer = await screen.findByRole('contentinfo');
+    if (id === 'showroom') {
+      expect(footer.textContent).not.toContain('dvk-style.ru');
+      expect(screen.getByRole('link', { name: 'Политика обработки персональных данных' }).getAttribute('href')).toBe('https://dvk-style.ru/company/konfid.php');
+    } else {
+      expect(footer.textContent).toContain('Концепт редизайна dvk-style.ru');
+    }
   });
 });

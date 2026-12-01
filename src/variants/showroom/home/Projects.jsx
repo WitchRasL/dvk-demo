@@ -70,7 +70,6 @@ export function Projects() {
                 Объекты, где свет уже <em>включён</em>
               </>
             }
-            lead="Музеи, магазины, аптеки, дворы и мастерские — реализованные объекты из раздела проектов dvk-style.ru."
           />
           <Link to={`/${id}/projects`} className="sr-link-arrow">
             Все проекты

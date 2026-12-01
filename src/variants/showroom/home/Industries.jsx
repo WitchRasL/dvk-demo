@@ -107,7 +107,7 @@ export function Industries() {
                 ) : null}
                 {positions ? (
                   <div>
-                    <dt>В разделах отрасли на dvk-style.ru</dt>
+                    <dt>Позиций в каталоге</dt>
                     <dd className="tabular">
                       {countText(positions, 'position')}
                     </dd>

@@ -31,7 +31,6 @@ export function Trust() {
               Нам доверяют музеи, банки и <em>заводы</em>
             </>
           }
-          lead="Клиенты и благодарственные письма — с сайта dvk-style.ru."
         />
 
         {withLogo.length ? (
@@ -69,7 +68,6 @@ export function Trust() {
               ))}
             </ul>
             <p className="sr-trust__note">
-              Сканы писем: [уточнить].{' '}
               <Link to={`/${id}/about`} className="sr-link-arrow">
                 Все письма и сертификаты
                 <ArrowUpRight className="size-4" aria-hidden="true" />

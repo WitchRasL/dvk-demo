@@ -42,14 +42,15 @@
 }
 .sr-home [id] {scroll-margin-top:calc(var(--sr-header-h) + 1rem)}
 
-.v2-hero { background: #211b16; color: #fcf4e4; }
+.v2-hero { background: var(--bg); color: #fcf4e4; }
 .v2-scene {
+  --v2-shot-height: max(32rem, 89svh);
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   display: grid;
   align-items: end;
-  min-height: clamp(31rem, 81svh, 58rem);
+  min-height: var(--v2-shot-height);
   background: var(--bg);
 }
 .v2-frame, .v2-wash, .v2-light {
@@ -58,7 +59,15 @@
   pointer-events: none;
 }
 .v2-frame { overflow: hidden; }
-.v2-scene-picture { position: absolute; inset: 0; }
+/* Край первого экрана уезжает с документом, кадр внутри остаётся на месте. */
+@supports (clip-path: inset(0)) {
+  .v2-scene { clip-path: inset(0); }
+  .v2-scene:not([data-reduced-motion]) .v2-frame {
+    position: fixed;
+    inset: 0 0 auto;
+    height: var(--v2-shot-height);
+  }
+}
 .v2-frame img, .v2-frame video {
   display: block;
   width: 100%;
@@ -70,7 +79,9 @@
 .v2-film { position: absolute; inset: 0; opacity: 0; }
 .v2-film[data-started] { opacity: 1; }
 .v2-wash {
-  background: linear-gradient(to top, #211b16 0%, #211913ed 10%, #271b159c 24%, #281c1435 38%, transparent 56%);
+  background:
+    linear-gradient(90deg, #211913e8 0%, #281e16d1 18%, #2c2018a6 31%, #30231a42 45%, transparent 61%),
+    linear-gradient(0deg, #211913a1 0%, #261b1433 20%, transparent 42%);
 }
 .v2-light { overflow: hidden; mix-blend-mode: screen; }
 .v2-light span {
@@ -106,43 +117,51 @@
 .v2-media-controls button:hover { background: #51412f; }
 .v2-scene-inner {
   position: relative;
-  width: var(--v2-page);
-  margin-inline: auto;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: .6rem;
-  padding-block: 0 clamp(1.05rem, 2.4vw, 2.15rem);
+  gap: clamp(.65rem, 1.25svh, 1rem);
+  padding-block: calc(var(--sr-header-h) + 2.75rem) clamp(1.65rem, 5svh, 4.4rem);
 }
 .v2-intro h1 {
   margin: 0;
-  color: #fff4e2;
-  font: 400 clamp(2.15rem, 3.65vw, 4.4rem)/1.04 var(--font-display);
-  letter-spacing: -.05em;
-  text-wrap: balance;
+  color: #fff5e5;
+  font: 400 clamp(2.6rem, min(5.2vw, 7.3svh), 5rem)/1.02 var(--font-display);
+  letter-spacing: -.031em;
 }
+.v2-intro h1 span { display: block; }
 .v2-intro em, .v2-directions strong { font-family: 'PT Serif', Georgia, serif; }
 .v2-intro em { font-weight: 400; font-style: italic; color: #f0cd92; }
 .v2-intro-copy {
   margin: 0;
-  max-width: 70ch;
-  font-size: clamp(.98rem, 1.14vw, 1.25rem);
-  line-height: 1.36;
+  max-width: 33ch;
+  font-size: clamp(1.05rem, 1.42vw, 1.5rem);
+  line-height: 1.35;
   color: #f7ead6;
+  text-wrap: pretty;
 }
-.v2-scene-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.1rem; margin-top: .8rem; }
-.v2-scene-actions .sr-btn { min-height: 2.85rem; padding: .65rem 1rem; }
-.v2-quick-link, .v2-hero-phone { display: inline-flex; align-items: center; gap: .48rem; color: #fff1d2; }
+.v2-scene-actions {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  align-items: center;
+  gap: .12rem clamp(.8rem, 1.45vw, 1.5rem);
+  margin-top: clamp(.8rem, 1.6svh, 1.4rem);
+}
+.v2-scene-actions .sr-btn { min-height: 3rem; padding: .7rem 1.1rem; }
+.v2-quick-link, .v2-hero-phone { display: inline-flex; align-items: center; gap: .48rem; min-height: 2.75rem; }
 .v2-quick-link {
-  min-height: 2.75rem;
-  font-size: .92rem;
+  grid-column: 1 / -1;
+  justify-self: start;
+  color: #f7e4bf;
+  font-size: 1rem;
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: .26em;
   text-decoration-color: #b59c76;
 }
 .v2-quick-link:hover, .v2-hero-phone:hover { color: #ffdc9b; }
-.v2-hero-phone { min-height: 2.75rem; color: #f0dfc2; font-size: .92rem; white-space: nowrap; }
+.v2-hero-phone { color: #fff5e5; font-size: 1rem; font-weight: 500; white-space: nowrap; }
+.v2-hero-phone svg { color: #f0cd92; }
 .v2-process { border-block: 1px solid #61503c; background: #29211b; }
 .v2-process-inner {
   width: var(--v2-page);
@@ -244,11 +263,13 @@
 .v2-messengers { display: flex; flex-wrap: wrap; gap: .5rem; }
 .sr-request__places .v2-messengers { margin: .7rem 0 .4rem; }
 .v2-messengers :is(a,button) {
-  display: inline-flex; align-items: center; gap: .44rem;
-  min-height: 2.75rem; padding: .45rem .75rem; cursor: pointer;
-  background: #362d23; border: 1px solid #897452; border-radius: 4px;
-  color: #f8e7c3; font-size: .9rem; font-weight: 600; text-decoration: none;
+  display: inline-flex; align-items: center; gap: .5rem;
+  min-height: 2.875rem; padding: .5rem .75rem; cursor: pointer;
+  background: #30271f; border: 1px solid #96805c; border-radius: 4px;
+  color: #fff9ee; font: 600 1rem/1.35 var(--font-body);
+  font-synthesis: none; letter-spacing: normal; text-decoration: none; text-shadow: none;
 }
+.v2-messengers svg { width: 18px; height: 18px; flex: none; color: #f2ce88; }
 .v2-messengers :is(a,button):hover {background:#463728}
 .v2-dialog {position:fixed;inset:0;width:min(34rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);margin:auto;padding:0;border:1px solid #d7be8d;border-radius:4px;box-shadow:0 20px 70px #1710077a;background:#eed7ad}
 .v2-dialog::backdrop {background:#1b150ed4}
@@ -267,31 +288,24 @@
   .sr-cycle__text {font-size:.98rem}
 }
 @media (min-width: 768px) and (max-width: 1040px) {
-  .v2-scene-actions { gap: .3rem .7rem; }
-  .v2-scene-actions .sr-btn, .v2-quick-link { font-size: .85rem; }
   .v2-process-inner { grid-template-columns: max-content 1fr; gap: 0 2.25rem; padding-block: .55rem .85rem; }
   .v2-stage-detail { grid-column: 2; border: 0; padding: .15rem 0 0; min-height: 3.1em; }
 }
 @media (max-width: 767px) {
   .v2-logo { width: 6.8rem; }
-  .v2-scene {
-    --v2-mobile-frame: clamp(17rem, 47svh, 26.5rem);
-    min-height: 0;
-    padding-top: var(--v2-mobile-frame);
-    background: var(--bg);
+  .v2-scene { --v2-shot-height: max(32rem, 90svh); }
+  .v2-frame img, .v2-frame video { object-position: 70% 48%; }
+  .v2-wash {
+    background:
+      linear-gradient(0deg, #211811ed 0%, #241a12dd 29%, #261c149c 44%, #261d1430 64%, transparent 78%),
+      linear-gradient(90deg, #241a1240, transparent 75%);
   }
-  .v2-frame, .v2-wash, .v2-light { bottom: auto; height: var(--v2-mobile-frame); }
-  .v2-frame img, .v2-frame video { object-position: 72% 48%; }
-  .v2-wash { background: linear-gradient(0deg, var(--bg), #211b1638 15%, transparent 30%); }
-  .v2-media-controls { top: calc(var(--v2-mobile-frame) - 3.55rem); }
-  .v2-scene-inner { gap: .55rem; padding-block: .2rem 1.1rem; }
-  .v2-intro h1 span { display: block; }
-  .v2-intro h1 { font-size: clamp(1.72rem, 7.15vw, 3.15rem); line-height: 1.04; letter-spacing: -.045em; }
-  .v2-intro-copy { max-width: 41ch; font-size: .98rem; }
-  .v2-scene-actions { gap: .2rem .48rem; margin-top: .55rem; }
-  .v2-scene-actions .sr-btn { min-width: 0; gap: .35rem; padding-inline: .6rem; }
-  .v2-scene-actions .sr-btn, .v2-quick-link { font-size: .85rem; }
-  .v2-hero-phone { flex-basis: 100%; }
+  .v2-scene-inner { gap: .65rem; padding-block: calc(var(--sr-header-h) + 3.2rem) 1.4rem; }
+  .v2-intro h1 { font-size: clamp(2.1rem, 9.3vw, 3.6rem); }
+  .v2-intro-copy { max-width: 31ch; font-size: 1.06rem; }
+  .v2-scene-actions { display: flex; flex-wrap: wrap; gap: .15rem .8rem; margin-top: .8rem; }
+  .v2-scene-actions .sr-btn { min-width: 0; gap: .4rem; padding-inline: .75rem; }
+  .v2-scene-actions .sr-btn, .v2-hero-phone, .v2-quick-link { font-size: .96rem; }
   .v2-process-inner { display: block; padding-block: .85rem; }
   .v2-process-title { font-size: 1.1rem; }
   .v2-stage-tabs { justify-content: space-between; gap: .45rem; }
@@ -302,4 +316,11 @@
   .v2-directions strong { font-size: 1.31rem; }
   .v2-directions span { font-size: .85rem; }
   .v2-quick-card form { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 540px) and (max-height: 520px) {
+  .v2-scene { --v2-shot-height: max(21.75rem, 100svh); }
+  .v2-scene-inner { gap: .35rem; padding-block: calc(var(--sr-header-h) + .4rem) .6rem; }
+  .v2-intro h1 { font-size: clamp(1.95rem, 6.8svh, 2.4rem); }
+  .v2-intro-copy { max-width: 42ch; font-size: 1rem; }
+  .v2-scene-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .85rem; margin-top: .5rem; }
 }

@@ -81,7 +81,7 @@ function CatalogPanel({ id, variantId, directions, onNavigate, onPointerEnter })
                   <li key={section.id}>
                     <CatalogEntryLink entry={section} onClick={onNavigate} className="sr-mega__section">
                       <span>{section.name}</span>
-                      <span className="tabular sr-mega__count" title="Позиций на dvk-style.ru">
+                      <span className="tabular sr-mega__count" title="Позиций в каталоге">
                         {section.count}
                       </span>
                     </CatalogEntryLink>

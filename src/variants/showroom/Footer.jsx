@@ -112,8 +112,6 @@ export function Footer() {
       </div>
 
       <div className="sr-wrap sr-footer__base">
-        <p className="sr-footer__concept">Концепт редизайна dvk-style.ru · Версия 2</p>
-        <p>Товары и сведения о компании — с dvk-style.ru</p>
         <a href={PRIVACY_URL} target="_blank" rel="noreferrer">Политика обработки персональных данных</a>
         {import.meta.env.BASE_URL.endsWith('/v2/') && <a href="../">Сравнить с V1 ↗</a>}
       </div>

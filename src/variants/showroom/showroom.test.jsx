@@ -313,6 +313,8 @@ describe('тексты и порядок экранов главной', () => {
     const { container } = await renderApp('/showroom');
     await screen.findByRole('heading', { level: 1 });
     const mainText = container.querySelector('main').textContent;
+    expect(mainText).not.toMatch(/с сайта dvk-style\.ru|на dvk-style\.ru|из раздела проектов dvk-style\.ru/i);
+    expect([...container.querySelectorAll('#sr-hero-title > span')].map(line => line.textContent)).toEqual(['Проектируем,', 'производим', 'и монтируем']);
     expect(/в прототипе/i.test(mainText), 'в текстах главной нет слов о прототипе').toBe(false);
     expect(/равного веса/i.test(mainText), 'в текстах главной нет языка брифа').toBe(false);
 
