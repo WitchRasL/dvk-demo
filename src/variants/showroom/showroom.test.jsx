@@ -155,8 +155,13 @@ describe('главная «Шоурума»', () => {
     tabs.forEach((tab, index) => {
       fireEvent.click(tab);
       expect(tab.getAttribute('aria-selected')).toBe('true');
+      expect(tab.getAttribute('aria-controls')).toBe(panel.id);
       expect(panel.getAttribute('aria-labelledby')).toBe(tab.id);
-      expect(panel.textContent).toBe(showroom.heroConfig.callouts[index].text);
+      const { id } = showroom.heroConfig.callouts[index];
+      const overview = company.cycle.find(step => step.id === id).overview;
+      expect(within(panel).getByRole('heading', { level: 3 }).textContent).toBe(overview.title);
+      expect(within(panel).getByRole('paragraph').textContent).toBe(overview.text);
+      expect(hero.querySelector('.v2-stage-count').textContent).toBe(`0${index + 1} / 04`);
     });
     fireEvent.keyDown(tabs.at(-1), { key: 'Home' });
     expect(document.activeElement).toBe(tabs[0]);

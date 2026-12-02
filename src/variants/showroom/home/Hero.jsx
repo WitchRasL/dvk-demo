@@ -2,10 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, MessageCircle, Pause, Phone, Play } from 'lucide-react';
 import { useCity } from '../../../core/city/index.js';
 import { useFinePointer, usePrefersReducedMotion } from '../../../core/hooks/media.js';
-import { useTabs } from '../../../core/hooks/useTabs.js';
 import { useVariant } from '../../../core/variants/VariantContext.jsx';
 import { asset } from '../../../lib/base-url.js';
-import { HERO_CALLOUTS, HERO_POSTERS } from '../hero-config.js';
+import { HERO_POSTERS } from '../hero-config.js';
 import { filmPoster, mobileFilmMedia, mobileFilmPoster } from '../film-sources.js';
 import { usePointerLight } from '../light.js';
 import { SectionLink, useShowroomNav } from '../navigation.jsx';
@@ -13,18 +12,12 @@ import { useCallbackForm, CallbackPhone } from '../QuickRequest.jsx';
 import { heroPhoto } from '../tweaks/photos.js';
 import { useTweaks } from '../tweaks/store.jsx';
 import { Button } from '../ui.jsx';
+import { ProjectStages } from './ProjectStages.jsx';
 
 const teasers = {
   retail: 'Музейные витрины, прилавки, островки',
   landscape: 'Скамейки, площадки, уличная мебель',
   metal: 'Верстаки, стеллажи, шкафы',
-};
-
-const stageNames = {
-  measure: 'Замер',
-  design: 'Дизайн-проект',
-  production: 'Производство',
-  install: 'Монтаж',
 };
 
 function ShowroomMedia({ photo, reducedMotion }) {
@@ -90,25 +83,6 @@ function ShowroomMedia({ photo, reducedMotion }) {
         </div>
       )}
     </>
-  );
-}
-
-function ProjectStages() {
-  const tabs = useTabs({ count: HERO_CALLOUTS.length, orientation: 'horizontal' });
-  return (
-    <div className="v2-process">
-      <div className="v2-process-inner">
-        <h2 className="v2-process-title" id="v2-process-title">Как мы работаем</h2>
-        <div className="v2-stage-tabs" {...tabs.listProps} aria-labelledby="v2-process-title">
-          {HERO_CALLOUTS.map((item, index) => (
-            <button key={item.id} {...tabs.tabProps(index)}>{stageNames[item.id]}</button>
-          ))}
-        </div>
-        <div className="v2-stage-detail" {...tabs.panelProps}>
-          <p>{HERO_CALLOUTS[tabs.selected].text}</p>
-        </div>
-      </div>
-    </div>
   );
 }
 
