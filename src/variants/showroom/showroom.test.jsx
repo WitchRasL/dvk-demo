@@ -170,6 +170,22 @@ describe('главная «Шоурума»', () => {
     expect(screens.length).toBeLessThanOrEqual(8);
   });
 
+  it('на вертикальном телефоне берёт горизонтальные видео и постер, под ними текст мобильной V1', async () => {
+    const original = window.matchMedia;
+    window.matchMedia = query => ({
+      matches: ['(max-width: 767px)', '(max-width: 1100px) and (orientation: portrait)'].includes(query),
+      addEventListener() {}, removeEventListener() {},
+    });
+    try {
+      await renderApp('/showroom');
+      const hero = (await screen.findByRole('heading', { level: 1 })).closest('section');
+      const film = hero.querySelector('video');
+      expect(film.src).toMatch(/island-loop-mobile\.mp4$/);
+      expect(film.poster).toMatch(/island-loop-poster-mobile\.webp$/);
+      expect(hero.querySelector('.v2-intro-copy').textContent).toBe('— от витрины до детской площадки, по всей России');
+    } finally { window.matchMedia = original; }
+  });
+
   it('подменяет недоступный MP4 и даёт повторить загрузку после ошибки обоих форматов', async () => {
     await renderApp('/showroom');
     const hero = (await screen.findByRole('heading', { level: 1 })).closest('section');

@@ -12,8 +12,9 @@ function preloadShowroomPoster() {
       order: 'pre',
       handler() {
         if (!enabled) return;
+        // The mobile viewport must be known before the preload scanner selects a poster.
         return Object.values(filmSources).map(({ poster, media }) => ({
-          tag: 'link', injectTo: 'head-prepend',
+          tag: 'link', injectTo: 'head',
           attrs: { rel: 'preload', as: 'image', fetchpriority: 'high', media, href: '/' + poster },
         }));
       },

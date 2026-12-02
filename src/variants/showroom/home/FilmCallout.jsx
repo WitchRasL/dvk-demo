@@ -58,7 +58,7 @@ export function FilmCallout({ note, video, clock, portrait }) {
       const stem = reveal(elapsed - .07, .28);
       const caption = reveal(elapsed - .19, .34);
       const shot = cameraPoint(bounds.track, fraction);
-      // The portrait file contains the entire wide shot at its top, above a colour extension.
+      // On portrait layouts the overlay is exactly the uncropped 16:9 picture.
       const point = portrait ? shot : frameToStage(shot, bounds);
       const { width, height, cardWidth, cardHeight, minLeft, minTop, controlLeft, controlBottom } = bounds;
       const x = point.x * width;

@@ -7,7 +7,7 @@ import { phaseAt } from '../../../core/scroll-video/index.js';
 import { useVariant } from '../../../core/variants/VariantContext.jsx';
 import { asset } from '../../../lib/base-url.js';
 import { HERO_CALLOUTS, HERO_PHASES, HERO_POSTERS } from '../hero-config.js';
-import { filmSources, mobileFilmMedia, portraitFilmMedia } from '../film-sources.js';
+import { filmSources, mobileFilmMedia, portraitLayoutMedia } from '../film-sources.js';
 import { SectionLink, useShowroomNav } from '../navigation.jsx';
 import { CallbackPhone, useCallbackForm } from '../QuickRequest.jsx';
 import { heroPhoto } from '../tweaks/photos.js';
@@ -15,6 +15,9 @@ import { useTweaks } from '../tweaks/store.jsx';
 import { Button } from '../ui.jsx';
 import { FilmCallout } from './FilmCallout.jsx';
 import { useHeroPlayback } from './useHeroPlayback.js';
+
+const company = getCompany();
+const [, positioningTail] = company.positioning.split(' — ');
 
 const teasers = {
   retail: 'Музейные витрины, прилавки, островки',
@@ -56,6 +59,8 @@ function HeroScene({ photo, still, source, portrait }) {
   const [progress, setProgress] = useState(0);
   const showPlayLabel = ['idle', 'blocked', 'retry'].includes(status);
   const phone = contacts?.phones?.[0];
+  const phonePortrait = portrait && source === filmSources.mobile;
+  const subtitle = phonePortrait && positioningTail ? '— ' + positioningTail : 'От витрины до детской площадки, по всей России.';
   const note = HERO_CALLOUTS.find(item => progress >= item.from && progress < item.to);
 
   // Four callouts share two laps of the film, giving each about six seconds on screen.
@@ -98,7 +103,7 @@ function HeroScene({ photo, still, source, portrait }) {
             </h1>
           </div>
           <div className="v2-offer">
-            <p className="v2-intro-copy">От витрины до детской площадки, по всей России.</p>
+            <p className="v2-intro-copy">{subtitle}</p>
             <div className="v2-scene-actions">
               <Button variant="secondary" to={'/' + id + '/request'}>Подобрать оборудование</Button>
               <Button aria-haspopup="dialog" onClick={event => openForm('callback', event.currentTarget)}>
@@ -108,7 +113,7 @@ function HeroScene({ photo, still, source, portrait }) {
                 <Phone size={17} aria-hidden="true" /> {phone}
               </CallbackPhone>}
             </div>
-            <p className="sr-hero__promise">{getCompany().promise}</p>
+            <p className="sr-hero__promise">{company.promise}</p>
           </div>
         </div>
         <div className="v3-console">
@@ -129,9 +134,9 @@ function HeroScene({ photo, still, source, portrait }) {
 export function Hero() {
   const photo = heroPhoto(useTweaks().values.hero);
   const reduced = usePrefersReducedMotion();
-  const portrait = useMediaQuery(portraitFilmMedia);
+  const portrait = useMediaQuery(portraitLayoutMedia);
   const mobile = useMediaQuery(mobileFilmMedia);
-  const source = portrait ? filmSources.portrait : mobile ? filmSources.mobile : filmSources.desktop;
+  const source = mobile ? filmSources.mobile : portrait ? filmSources.portrait : filmSources.desktop;
   const still = Boolean(reduced || globalThis.navigator?.connection?.saveData);
   return <section className="sr-hero v2-hero" aria-labelledby="sr-hero-title">
     <HeroScene key={photo?.id ?? source.src + still} photo={photo} still={still} source={source} portrait={portrait} />

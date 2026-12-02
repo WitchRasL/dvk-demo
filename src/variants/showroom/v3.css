@@ -73,7 +73,7 @@
 }
 .v3-cue__card strong { display: block; color: #ffe2a9; font: italic 400 clamp(1.13rem, 1.52vw, 1.48rem)/1.16 'PT Serif', Georgia, serif; }
 .v3-cue__card p { margin: .22rem 0 0; font: 500 .9rem/1.35 var(--font-body); }
-@media (max-width: 1100px) and (orientation: portrait) {
+@media (min-width: 768px) and (max-width: 1100px) and (orientation: portrait) {
   .v3-stage { min-height: 0; padding-top: calc(var(--sr-header-h) + 56.25vw - .4rem); }
   .v3-media { top: var(--sr-header-h); }
   .v3-media:not([data-photo]) :is(img, video) { width: 100%; height: 100%; object-fit: fill; }
@@ -86,6 +86,20 @@
   .v3-content { width: calc(100% - 2 * var(--v2-gutter)); padding: .62rem 0 .7rem; }
   .v3-copy { margin-inline-start: -.18rem; }
   .v3-cue { bottom: auto; height: 25.5682%; }
+}
+@media (max-width: 767px) and (orientation: portrait) {
+  .v3-stage { min-height: 0; padding-top: var(--sr-header-h); background: var(--bg); }
+  .v3-media { position: relative; z-index: 0; inset: auto; flex: none; width: 100%; aspect-ratio: 16 / 9; background: var(--bg); }
+  .v3-media::before, .v3-console::before { content: none; }
+  .v3-content { width: 100%; margin: 0; padding: 1.2rem var(--sr-gutter) 1rem; background: var(--bg); }
+  .v3-copy { width: 100%; margin: 0; gap: .7rem; }
+  .v3-copy .v2-intro h1 { font-size: var(--sr-hero-head); letter-spacing: -.022em; color: var(--fg); }
+  .v3-copy .v2-intro-copy { max-width: 34ch; font: 400 clamp(1.05rem, .85rem + .9vw, 1.6rem)/1.3 var(--font-display); color: #ddd0b9; text-wrap: balance; }
+  .v3-copy .v2-scene-actions { margin-top: 1.15rem; }
+  .v3-copy .sr-hero__promise { margin-top: .5rem; color: #cdbfa7; }
+  .v3-copy :is(.v2-intro h1, .v2-intro-copy, .v2-hero-phone, .sr-hero__promise), .v3-console .sr-phases__step { text-shadow: none; }
+}
+@media (max-width: 1100px) and (orientation: portrait) {
   .v3-cue__card { width: clamp(9.2rem, 44vw, 13rem); padding: .44rem .6rem .5rem; }
   .v3-cue__card strong { font-size: clamp(1rem, 3.7vw, 1.2rem); }
   .v3-cue__card p { margin-top: .13rem; font-size: .79rem; }
