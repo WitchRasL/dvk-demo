@@ -1,7 +1,7 @@
 // «Проекты» — реальные объекты ДВК. Каждая витрина закрыта тёмными створками; когда она входит в окно,
 // створки разъезжаются (transform), и за ними включается свет. Наведение — свет ярче.
 import { SiteLink } from '../navigation.jsx';
-import { ArrowUpRight, Camera } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { getDirection, getProject } from '../../../core/catalog/index.js';
 import { imageSrc, srcSet } from '../../../lib/images.js';
 import { cn } from '../../../lib/utils.js';
@@ -12,8 +12,8 @@ import { useTweaks } from '../tweaks/store.jsx';
 import { SectionHeading } from '../ui.jsx';
 
 const PROJECTS = [
-  { slug: 'museum-bryansk', image: 1, area: 'a', photoUrl: 'https://dvk-style.ru/upload/medialibrary/19e/19e8dbabc3782e957265526963a55fcd.jpg' },
-  { slug: 'duty-free-spb', image: 1, area: 'b', photoUrl: 'https://dvk-style.ru/upload/medialibrary/686/686d6de0e0a997f7813283ec0fbad973.jpg' },
+  { slug: 'museum-bryansk', image: 1, area: 'a' },
+  { slug: 'duty-free-spb', image: 1, area: 'b' },
   { slug: 'pharmacy-vladivostok', image: 0, area: 'c' },
   { slug: 'playground-moscow', image: 0, area: 'd' },
   { slug: 'workshop-furniture', image: 0, area: 'e' },
@@ -52,10 +52,6 @@ function ProjectShowcase({ entry, generated }) {
           <span className="sr-proj__meta">{[project.city, direction?.name].filter(Boolean).join(' · ')}</span>
         </span>
       </SiteLink>
-      {entry.photoUrl && <a className="v2-project-photo" href={entry.photoUrl} target="_blank" rel="noreferrer"
-        aria-label={`Фото объекта: ${project.title}, ${project.city}`}>
-        <Camera size={16} aria-hidden="true" /> Фото объекта
-      </a>}
     </li>
   );
 }

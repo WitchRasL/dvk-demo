@@ -375,10 +375,3 @@
   .v2-intro-copy { max-width: 42ch; font-size: 1rem; }
   .v2-scene-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .85rem; margin-top: .5rem; }
 }
-.sr-proj {position:relative}
-.v2-project-photo {
-  position:absolute;inset:.75rem .75rem auto auto;display:inline-flex;align-items:center;gap:.45rem;
-  min-height:44px;padding:0 .8rem;border:1px solid #8e785b;border-radius:4px;
-  color:#fff1d4;background:#30261e;font-size:.84rem;font-weight:600;text-decoration:none;
-}
-.v2-project-photo:is(:hover,:focus-visible) {color:#261b10;background:#efd39a}
