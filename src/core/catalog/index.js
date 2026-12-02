@@ -3,6 +3,7 @@
 export { LIGHT_LABELS, MATERIAL_LABELS, UNKNOWN, lightLabel, materialLabel } from './labels.js';
 export {
   getCategory,
+  getClientGeography,
   getCompany,
   getCycleStep,
   getDirection,

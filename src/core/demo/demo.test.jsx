@@ -130,6 +130,22 @@ describe('режим показа включён', () => {
     expect(map.querySelector('.sr-geo-gallery').href).toBe('https://dvk-style.ru/projects/dizayn-oborudovaniya-dlya-aptek/');
   });
 
+  it('показывает подпись выбранного пункта и отличает район без подтверждённого проекта', async () => {
+    await renderApp('/showroom');
+    const map = await screen.findByRole('region', { name: 'География наших заказчиков' });
+    const city = within(map).getByRole('combobox', { name: 'Город или район' });
+    const select = name => fireEvent.change(city, { target: { value: within(city).getByRole('option', { name }).value } });
+    select('Яр-Сале');
+    expect(map.querySelector('.sr-geo-pin').textContent).toBe('Яр-Сале');
+    expect(map.querySelector('.sr-geo-case')).toBeNull();
+    select('Район Тигиля');
+    expect(map.querySelector('.sr-geo-result').textContent).toContain('Точный населённый пункт требует уточнения');
+    expect(map.querySelector('.sr-geo-pin').textContent).toBe('Район Тигиля');
+    fireEvent.click(within(map).getByRole('button', { name: 'Вся карта' }));
+    expect(map.querySelector('.sr-atlas-canvas').dataset.zoom).toBe('1');
+    expect(map.querySelectorAll('.sr-atlas-label').length).toBeGreaterThan(5);
+  });
+
   it('случайное закрытие быстрой заявки сохраняет заполненные поля до отправки', async () => {
     await renderApp('/showroom');
     const hero = (await screen.findByRole('heading', { level: 1 })).closest('section');

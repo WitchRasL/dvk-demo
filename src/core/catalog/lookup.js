@@ -1,6 +1,6 @@
 // Справочники каталога: деревья направлений, отрасли, товары, проекты, компания.
 // Индексы строятся один раз при загрузке модуля; сами данные приходят из data.js.
-import { categories, company, products, featuredProducts, projects } from './data.js';
+import { categories, clientGeography, company, products, featuredProducts, projects } from './data.js';
 import { UNKNOWN } from './labels.js';
 
 /** Дерево с обратными ссылками: у раздела есть directionId, у категории — sectionId и directionId. */
@@ -129,4 +129,8 @@ export function getFactText(id) {
 /** Шаг полного цикла (`company.cycle`) по id или undefined. */
 export function getCycleStep(id) {
   return company?.cycle?.find((item) => item.id === id);
+}
+
+export function getClientGeography() {
+  return clientGeography;
 }
