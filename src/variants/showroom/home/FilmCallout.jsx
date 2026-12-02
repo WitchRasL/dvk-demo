@@ -7,7 +7,14 @@ const tracks = {
   measure: [[.580, .405], [.528, .405], [.480, .405], [.437, .405]],
   design: [[.760, .550], [.736, .549], [.691, .548], [.657, .545]],
   production: [[.895, .708], [.892, .716], [.875, .725], [.870, .738]],
-  install: [[.821, .282], [.802, .278], [.797, .280], [.798, .274]],
+  install: [[.821, .385], [.802, .382], [.797, .381], [.798, .378]],
+};
+// When cover crops the outer case, use the matching joint on the front-facing case for the whole shot.
+const innerTracks = {
+  measure: tracks.measure,
+  design: [[.581, .567], [.528, .570], [.480, .575], [.437, .578]],
+  production: [[.649, .809], [.600, .810], [.563, .799], [.524, .788]],
+  install: [[.580, .331], [.528, .335], [.480, .340], [.437, .344]],
 };
 const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
 
@@ -16,8 +23,7 @@ function reveal(seconds, duration) {
   return t * t * (3 - 2 * t);
 }
 
-function cameraPoint(id, fraction) {
-  const track = tracks[id];
+function cameraPoint(track, fraction) {
   const position = clamp(1 - Math.abs(2 * fraction - 1), 0, 1) * (track.length - 1);
   const index = Math.min(Math.floor(position), track.length - 2);
   const blend = position - index;
@@ -51,7 +57,7 @@ export function FilmCallout({ note, video, clock, portrait }) {
       const remaining = (note.to - progress) * 2 * film.duration;
       const stem = reveal(elapsed - .07, .28);
       const caption = reveal(elapsed - .19, .34);
-      const shot = cameraPoint(note.id, fraction);
+      const shot = cameraPoint(bounds.track, fraction);
       // The portrait file contains the entire wide shot at its top, above a colour extension.
       const point = portrait ? shot : frameToStage(shot, bounds);
       const { width, height, cardWidth, cardHeight, minLeft, minTop, controlLeft, controlBottom } = bounds;
@@ -89,6 +95,14 @@ export function FilmCallout({ note, video, clock, portrait }) {
         minTop: portrait ? margin : button.top - area.top,
         controlLeft: button.left - area.left, controlBottom: button.bottom - area.top + 6,
       };
+      const trackFits = tracks[note.id].every(([x, y]) => {
+        const point = portrait ? { x, y } : frameToStage({ x, y }, bounds);
+        const px = point.x * area.width;
+        const py = point.y * area.height;
+        return px >= margin && px <= area.width - margin && py >= bounds.minTop && py <= area.height - margin
+          && (px < bounds.controlLeft - 7 || py > bounds.controlBottom);
+      });
+      bounds.track = trackFits ? tracks[note.id] : innerTracks[note.id];
       draw(film.currentTime);
     }
     function tick(_, metadata) {
