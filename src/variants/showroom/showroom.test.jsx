@@ -170,6 +170,32 @@ describe('главная «Шоурума»', () => {
     expect(screens.length).toBeLessThanOrEqual(8);
   });
 
+  it('подменяет недоступный MP4 и даёт повторить загрузку после ошибки обоих форматов', async () => {
+    await renderApp('/showroom');
+    const hero = (await screen.findByRole('heading', { level: 1 })).closest('section');
+    const video = hero.querySelector('video');
+    Object.defineProperty(video, 'error', { value: { code: 4 }, configurable: true });
+    fireEvent.error(video);
+    expect(video.src).toMatch(/island-loop\.webm$/);
+    fireEvent.error(video);
+    expect(video.hidden).toBe(true);
+    fireEvent.click(within(hero).getByText('Повторить'));
+    expect(video.hidden).toBe(false);
+    expect(video.src).toMatch(/island-loop\.mp4$/);
+  });
+
+  it('при запрете автозапуска предлагает начать воспроизведение одним нажатием', async () => {
+    const play = vi.mocked(HTMLMediaElement.prototype.play);
+    play.mockRejectedValueOnce(new DOMException('Gesture required', 'NotAllowedError'));
+    await renderApp('/showroom');
+    const button = (await screen.findByText('Включить видео')).closest('button');
+    const calls = play.mock.calls.length;
+    fireEvent.click(button);
+    expect(play.mock.calls.length).toBeGreaterThan(calls);
+    fireEvent.playing(document.querySelector('.v3-media video'));
+    expect(button.getAttribute('aria-label')).toBe('Приостановить видео и подсказки');
+  });
+
   it('показ подсказок следует за видео, этапы доступны вручную, прокрутка не перематывает кадр', async () => {
     await renderApp('/showroom');
     const hero = (await screen.findByRole('heading', { level: 1 })).closest('section');

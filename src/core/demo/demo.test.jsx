@@ -144,7 +144,7 @@ describe('режим показа включён', () => {
     } finally { agent.mockRestore(); }
   });
 
-  it('кнопки ведут в чаты компании, справа от карты меняется ссылка на реальный проект', async () => {
+  it('кнопки ведут в чаты компании', async () => {
     await renderApp('/showroom');
     await screen.findByRole('heading', { level: 1 });
     for (const group of screen.getAllByRole('group', { name: 'Мессенджеры' })) {
@@ -154,30 +154,28 @@ describe('режим показа включён', () => {
       expect(links.getByRole('link', { name: 'WhatsApp' }).href).toBe('https://wa.me/message/PBY7SE2G5JQZO1');
       expect(links.getByRole('link', { name: 'MAX' }).href).toBe('https://max.ru/u/f9LHodD0cOKK9TGGOjGa_IT9XC4YVYHSTMTtdOIxgR3mbUpDLhD8208KDe8');
     }
-    const map = screen.getByRole('region', { name: 'География наших заказчиков' });
-    const first = map.querySelector('.sr-geo-result a').href;
-    fireEvent.click(within(map).getByRole('button', { name: 'Владивосток' }));
-    expect(map.querySelector('.sr-geo-pin').textContent).toBe('Владивосток');
-    const project = map.querySelector('.sr-geo-result a');
-    expect(project.href).not.toBe(first);
-    expect(project.href).toContain('/images/projects/pharmacy-vladivostok/1-1600.webp');
-    expect(map.querySelector('.sr-geo-gallery').href).toBe('https://dvk-style.ru/projects/dizayn-oborudovaniya-dlya-aptek/');
   });
 
-  it('показывает подпись выбранного пункта и сохраняет происхождение названия по булавке', async () => {
+  it('показывает карту во всю секцию, а выбор города оставляет в увеличенной карте', async () => {
     await renderApp('/showroom');
-    const map = await screen.findByRole('region', { name: 'География наших заказчиков' });
-    const city = within(map).getByRole('combobox', { name: 'Населённый пункт' });
-    const select = name => fireEvent.change(city, { target: { value: within(city).getByRole('option', { name }).value } });
-    select('Яр-Сале');
-    expect(map.querySelector('.sr-geo-pin').textContent).toBe('Яр-Сале');
-    expect(map.querySelector('.sr-geo-case')).toBeNull();
-    select('Тигиль');
-    expect(map.querySelector('.sr-geo-result').textContent).toContain('Название определено по положению булавки');
-    expect(map.querySelector('.sr-geo-pin').textContent).toBe('Тигиль');
-    fireEvent.click(within(map).getByRole('button', { name: 'Вся карта' }));
-    expect(map.querySelector('.sr-atlas-canvas').dataset.zoom).toBe('1');
-    expect(map.querySelectorAll('.sr-atlas-label').length).toBeGreaterThan(5);
+    const section = await screen.findByRole('region', { name: 'География наших заказчиков' });
+    expect(within(section).queryByRole('link')).toBeNull();
+    expect(within(section).queryByRole('combobox')).toBeNull();
+    expect(section.querySelector('details')).toBeNull();
+    const modal = section.querySelector('dialog');
+    modal.showModal = () => { modal.open = true; }; // jsdom has no native modal top layer.
+    fireEvent.click(within(section).getByRole('button', { name: 'Открыть карту крупнее' }));
+    const dialog = within(screen.getByRole('dialog', { name: 'Большая карта заказчиков' }));
+    const city = dialog.getByRole('combobox', { name: 'Населённый пункт' });
+    expect(within(city).getAllByRole('option').length).toBe(75);
+    for (const name of ['Владивосток', 'Яр-Сале', 'Тигиль']) {
+      fireEvent.change(city, { target: { value: within(city).getByRole('option', { name }).value } });
+      expect(section.querySelector('.sr-geo-pin').textContent).toBe(name);
+    }
+    expect(modal.querySelector('[data-place="' + city.value + '"] title').textContent).toContain('название определено');
+    fireEvent.click(dialog.getByRole('button', { name: 'Вся карта' }));
+    expect(section.querySelector('.sr-atlas-canvas').dataset.zoom).toBe('1');
+    expect(section.querySelectorAll('.sr-atlas-label').length).toBeGreaterThan(5);
   });
 
   it('случайное закрытие быстрой заявки сохраняет заполненные поля до отправки', async () => {

@@ -11,6 +11,7 @@ import { useQuiz } from '../request/index.js';
 /** В jsdom нет части браузерных API, на которые опираются страницы. */
 export function installBrowserStubs() {
   window.scrollTo = vi.fn();
+  HTMLMediaElement.prototype.play = vi.fn(() => Promise.resolve());
   Element.prototype.scrollIntoView = vi.fn();
   globalThis.IntersectionObserver ??= class {
     observe() {}

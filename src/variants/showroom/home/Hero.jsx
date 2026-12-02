@@ -13,6 +13,8 @@ import { CallbackPhone, useCallbackForm } from '../QuickRequest.jsx';
 import { heroPhoto } from '../tweaks/photos.js';
 import { useTweaks } from '../tweaks/store.jsx';
 import { Button } from '../ui.jsx';
+import { FilmCallout } from './FilmCallout.jsx';
+import { useHeroPlayback } from './useHeroPlayback.js';
 
 const teasers = {
   retail: 'Музейные витрины, прилавки, островки',
@@ -43,18 +45,16 @@ function PhaseStrip({ progress, seekTo }) {
   );
 }
 
-function HeroScene({ photo, still, source }) {
+function HeroScene({ photo, still, source, portrait }) {
   const { id } = useVariant();
   const { contacts } = useCity();
   const { directions } = useShowroomNav();
   const openForm = useCallbackForm();
   const video = useRef(null);
   const clock = useRef({ lap: 0, last: 0 });
-  const [enabled, setEnabled] = useState(!photo && !still);
-  const [ready, setReady] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const [progress, setProgress] = useState(still || photo ? .04 : 0);
+  const { status, toggle } = useHeroPlayback(video, source, still || Boolean(photo));
+  const [progress, setProgress] = useState(0);
+  const showPlayLabel = ['idle', 'blocked', 'retry'].includes(status);
   const phone = contacts?.phones?.[0];
   const note = HERO_CALLOUTS.find(item => progress >= item.from && progress < item.to);
 
@@ -75,31 +75,21 @@ function HeroScene({ photo, still, source }) {
     setProgress(value);
   }
 
-  function toggleFilm() {
-    if (!enabled) { setEnabled(true); return; }
-    if (!video.current) return;
-    if (playing) video.current.pause();
-    else video.current.play()?.catch(() => setPlaying(false));
-  }
-
   return (
     <div className="v3-stage">
       <div className="v3-media" data-photo={photo ? true : undefined}>
         <img className="v2-poster" src={asset(photo?.src ?? source.poster)} alt={photo?.alt ?? HERO_POSTERS.first.alt} fetchPriority="high" />
-        {enabled && !failed && <video ref={video} className="v2-film" src={asset(source.src)} poster={asset(source.poster)}
-          muted autoPlay loop playsInline preload="auto" aria-hidden="true" data-ready={ready || undefined}
-          onLoadedData={() => setReady(true)} onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
-          onTimeUpdate={syncProgress} onError={() => { setFailed(true); setPlaying(false); setProgress(.04); }} />}
+        {!photo && <>
+          <video ref={video} className="v3-film" hidden={status === 'retry'} poster={asset(source.poster)} muted autoPlay={!still} loop playsInline
+            preload={still ? 'none' : 'auto'} aria-hidden="true" onTimeUpdate={syncProgress} />
+          <FilmCallout note={status === 'retry' ? null : note} video={video} clock={clock} portrait={portrait} />
+        </>}
       </div>
-      {!photo && !failed && <button type="button" className="v3-film-toggle" onClick={toggleFilm}
-        aria-label={playing ? 'Приостановить видео и подсказки' : 'Воспроизвести видео и подсказки'}>
-        {playing ? <Pause size={17} /> : <Play size={17} />}
+      {!photo && <button type="button" className="v3-film-toggle" onClick={toggle}
+        aria-label={status === 'playing' ? 'Приостановить видео и подсказки' : 'Воспроизвести видео и подсказки'}>
+        {status === 'playing' ? <Pause size={17} /> : <Play size={17} />}
+        {showPlayLabel && <span>{status === 'retry' ? 'Повторить' : 'Включить видео'}</span>}
       </button>}
-      <div className="v3-cue" aria-label="Подсказки на видео">
-        {note && <div className="v3-cue__card" key={note.id} data-note={note.id}>
-          <strong>{note.title}</strong><p>{note.overview?.text ?? note.text}</p>
-        </div>}
-      </div>
       <div className="v3-content">
         <div className="v3-copy">
           <div className="v2-intro">
@@ -144,6 +134,6 @@ export function Hero() {
   const source = portrait ? filmSources.portrait : mobile ? filmSources.mobile : filmSources.desktop;
   const still = Boolean(reduced || globalThis.navigator?.connection?.saveData);
   return <section className="sr-hero v2-hero" aria-labelledby="sr-hero-title">
-    <HeroScene key={photo?.id ?? source.src + still} photo={photo} still={still} source={source} />
+    <HeroScene key={photo?.id ?? source.src + still} photo={photo} still={still} source={source} portrait={portrait} />
   </section>;
 }

@@ -89,6 +89,11 @@ export function ClientMap({ map, selected, camera, setCamera, onSelect, expanded
       role="img" aria-label="Карта заказчиков с подписями населённых пунктов"
       tabIndex={0} data-zoom={camera.zoom} onKeyDown={keyDown} onPointerDown={pointerDown}
       onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={() => { gesture.current = null; }}>
+      <metadata>
+        Границы регионов — Natural Earth (https://www.naturalearthdata.com/).
+        Координаты — GeoNames (https://www.geonames.org/), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+        Отобраны и спроецированы по рабочей карте и портфолио ДВК Стиль.
+      </metadata>
       <image href={background} x={view.left} y={view.top}
         width={map.width * view.scale} height={map.height * view.scale} preserveAspectRatio="none" />
       {ordered.map(p => {
@@ -96,7 +101,7 @@ export function ClientMap({ map, selected, camera, setCamera, onSelect, expanded
         const showPin = labeled.has(p.id) || camera.zoom >= 4;
         const scale = active ? 1.1 : camera.zoom === 1 ? .75 : .94;
         return <g key={p.id} data-place={p.id} transform={'translate(' + p.px + ' ' + p.py + ')'}>
-          <title>{p.name}</title>
+          <title>{p.inferred ? p.name + ' · название определено по положению булавки на фотографии' : p.name}</title>
           <circle r={camera.zoom === 1 ? 5 : 10} fill="transparent" />
           {showPin ? <g transform={'scale(' + scale + ')'}>
             <path d={pin} fill={active ? '#ffdb87' : '#f1b458'} stroke="#493520" strokeWidth="1.25" />

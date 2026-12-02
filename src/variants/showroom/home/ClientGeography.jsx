@@ -1,10 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { useLocation } from 'react-router';
-import { getClientGeography, getProject } from '../../../core/catalog/index.js';
-import { useVariant } from '../../../core/variants/VariantContext.jsx';
-import { imageSrc } from '../../../lib/images.js';
-import { SiteLink } from '../navigation.jsx';
+import { getClientGeography } from '../../../core/catalog/index.js';
 import { SectionHeading } from '../ui.jsx';
 import { ClientMap } from './ClientMap.jsx';
 import { overview } from './map-layout.js';
@@ -25,7 +21,6 @@ function PlaceSelect({ selected, onSelect }) {
 }
 
 export function ClientGeography() {
-  const { id } = useVariant();
   const { hash } = useLocation();
   const section = useRef(null);
   const dialog = useRef(null);
@@ -33,7 +28,6 @@ export function ClientGeography() {
   const [selected, setSelected] = useState(map.places[0]);
   const [camera, setCamera] = useState(() => overview(map));
   const [expanded, setExpanded] = useState(false);
-  const project = selected.project ? getProject(selected.project) : null;
 
   useEffect(() => {
     if (hash !== '#geography') return;
@@ -76,36 +70,7 @@ export function ClientGeography() {
   return (
     <section ref={section} id="geography" className="sr-geography sr-wrap" aria-labelledby="sr-geography-title">
       <SectionHeading id="sr-geography-title" title={<>География наших <em>заказчиков</em></>} />
-      <div className="sr-geo-layout">
-        <figure className="sr-geo-figure">
-          <ClientMap {...viewer} onExpand={openMap} />
-          <figcaption className="sr-geo-caption">
-            <span className="sr-atlas-key"><i aria-hidden="true" />Населённый пункт</span>
-            <details><summary>Источники карты</summary><span>Отметки с рабочей карты ДВК Стиль и из портфолио. Часть названий определена по положению булавок на фотографиях. Границы регионов — <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a>. Координаты населённых пунктов — <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>).</span></details>
-          </figcaption>
-        </figure>
-        <div className="sr-geo-projects">
-          <h3>Найти на карте</h3>
-          <PlaceSelect selected={selected} onSelect={selectPlace} />
-          <div className="sr-geo-shortcuts">
-            <p>Города с проектами</p>
-            <div className="sr-geo-options" role="group" aria-label="Города с проектами">
-              {projects.map(point => <button key={point.id} type="button" aria-pressed={point.id === selected.id}
-                onClick={() => selectPlace(point)}>{point.name}</button>)}
-            </div>
-          </div>
-          <div className="sr-geo-result" aria-live="polite" aria-atomic="true">
-            <span>{selected.name}</span>
-            {project ? <>
-              <SiteLink className="sr-geo-case" to={'/' + id + '/projects/' + project.slug} sourceUrl={imageSrc(project.images[0].base, 1600)}>
-                <img src={imageSrc(project.images[0].base)} width="82" height="62" loading="lazy" decoding="async" alt="" />
-                <span>{project.title} <ArrowUpRight size={16} aria-hidden="true" /></span>
-              </SiteLink>
-              <SiteLink className="sr-geo-gallery" to={'/' + id + '/projects'} sourceUrl={project.sourceUrl}>Раздел в портфолио</SiteLink>
-            </> : <p>{selected.inferred ? 'Название определено по положению булавки на фотографии.' : 'Отметка на рабочей карте заказчиков ДВК Стиль.'}</p>}
-          </div>
-        </div>
-      </div>
+      <ClientMap {...viewer} onExpand={openMap} />
       <dialog ref={dialog} className="sr-atlas-dialog" aria-label="Большая карта заказчиков" onClose={closeMap}>
         {expanded && <>
           <div className="sr-atlas-dialog-head"><h3>География заказчиков</h3><PlaceSelect selected={selected} onSelect={selectPlace} /></div>
