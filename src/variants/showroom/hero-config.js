@@ -4,6 +4,7 @@
 // Тексты пояснений берутся из данных (company.json); чего нет — видимая заглушка «[уточнить]».
 // Точки сняты с ролика покадрово — docs/hero-video/showroom.md.
 import { UNKNOWN, getCycleStep, getFactText } from '../../core/catalog/index.js';
+import { filmPoster, stillPoster } from './film-sources.js';
 
 /** Размер кадра ролика: в его долях заданы все точки ниже. */
 export const HERO_FRAME = Object.freeze({ width: 1920, height: 1080 });
@@ -93,7 +94,7 @@ export const HERO_CALLOUTS = [
     title: getCycleStep('install')?.title ?? 'Монтаж',
     text: getFactText('night-install'),
   },
-];
+].map(note => ({ ...note, overview: getCycleStep(note.id)?.overview }));
 
 /**
  * Светильники заглушки — только на случай, когда ролик не загрузился и в кадре стоит его первый кадр.
@@ -109,8 +110,8 @@ const posterAlt = 'Торговый островок из ореха и лату
 
 /** Кадры ролика: первый — постер и заглушка (островок тёмный), последний — статичный кадр при reduced-motion (островок освещён). */
 export const HERO_POSTERS = {
-  first: { src: 'media/showroom/hero-poster.jpg', alt: posterAlt },
-  lit: { src: 'media/showroom/hero-lit.jpg', alt: posterAlt },
+  first: { src: filmPoster, alt: posterAlt },
+  lit: { src: stillPoster, alt: posterAlt },
 };
 
 

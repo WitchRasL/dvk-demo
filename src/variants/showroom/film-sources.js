@@ -1,5 +1,4 @@
-// Одинаковый выбор обложки в HTML до запуска приложения и в самом первом экране.
+// Первый кадр исходного ролика и освещённый статичный кадр для режима уменьшенного движения.
 export const mobileFilmMedia = '(max-width: 900px) and (orientation: portrait), (max-width: 767px)';
-export const desktopFilmMedia = '(min-width: 901px), (min-width: 768px) and (orientation: landscape)';
-export const filmPoster = 'media/showroom/island-loop-poster.webp';
-export const mobileFilmPoster = 'media/showroom/island-loop-poster-mobile.webp';
+export const filmPoster = 'media/showroom/hero-poster.jpg';
+export const stillPoster = 'media/showroom/hero-lit.jpg';

@@ -27,7 +27,7 @@ function seekVideo(video, progress, exact = false) {
   if (Math.abs(video.currentTime - time) <= (exact ? SEEK_EPSILON_EXACT : SEEK_EPSILON)) return true;
   // Новая перемотка поверх незаконченной сбрасывает её: на тяжёлых роликах кадр так и не успел бы показаться.
   if (video.seeking) return false;
-  if (typeof video.fastSeek === 'function') video.fastSeek(time);
+  if (!exact && typeof video.fastSeek === 'function') video.fastSeek(time);
   else video.currentTime = time;
   return true;
 }
@@ -43,13 +43,14 @@ function stageHeightOf(stageRef) {
  *   stageRef?: { current: HTMLElement|null },   // сама закреплённая сцена (по ней считается длина пути); без неё — высота окна
  *   videoRef?: { current: HTMLVideoElement|null },
  *   videoState?: 'none'|'loading'|'ready'|'error',  // что известно о файле ролика; без videoRef и состояния режим — placeholder
+ *   smoothingMs?: number,                     // 0 — ставить кадр непосредственно по позиции страницы
  *   forceMode?: 'video'|'placeholder'|'static',     // только демо и тесты
  *   onFrame?: (progress: number) => void,           // каждый кадр сглаженного прогресса, без перерисовки React
  * }} [options]
  * @returns {{ progress: number, mode: 'video'|'placeholder'|'static', seekTo: (p: number) => void }}
  *   progress — сглаженный прогресс 0..1 (для пояснений и фаз); seekTo прокручивает страницу к доле пути сцены.
  */
-export function useScrollVideo(ref, { stageRef, videoRef, videoState = 'none', forceMode, onFrame } = {}) {
+export function useScrollVideo(ref, { stageRef, videoRef, videoState = 'none', smoothingMs = SMOOTHING_MS, forceMode, onFrame } = {}) {
   const reducedMotion = usePrefersReducedMotion();
   const mode = forceMode ?? resolveMode({ reducedMotion, videoState });
   const [progress, setProgress] = useState(0);
@@ -98,7 +99,7 @@ export function useScrollVideo(ref, { stageRef, videoRef, videoState = 'none', f
       const target = readTarget();
       const dt = last ? Math.min(now - last, MAX_FRAME_MS) : 16;
       last = now;
-      current = damp(current, target, dt, SMOOTHING_MS);
+      current = smoothingMs > 0 ? damp(current, target, dt, smoothingMs) : target;
       if (Math.abs(target - current) < SETTLE_EPSILON) current = target;
       const inSync = apply(current, current === target);
       if (current !== target || !inSync) schedule();
@@ -119,7 +120,7 @@ export function useScrollVideo(ref, { stageRef, videoRef, videoState = 'none', f
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
-  }, [mode, ref, stageRef, videoRef]);
+  }, [mode, ref, stageRef, videoRef, smoothingMs]);
 
   const seekTo = useCallback(
     (p) => {
