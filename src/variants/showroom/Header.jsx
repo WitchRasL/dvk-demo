@@ -5,13 +5,13 @@ import { Link, useLocation } from 'react-router';
 import { ArrowUpRight, ChevronDown, ClipboardList, Phone } from 'lucide-react';
 import { cn } from '../../lib/utils.js';
 import { useCity } from '../../core/city/index.js';
-import { getCompany } from '../../core/catalog/index.js';
+import { getCompany, getIndustry } from '../../core/catalog/index.js';
 import { DEMO_REQUEST_ID } from '../../core/demo/demo.js';
 import { useMediaQuery } from '../../core/hooks/media.js';
 import { useFocusTrap } from '../../core/hooks/useFocusTrap.js';
 import { useHeaderMenu } from '../../core/hooks/useHeaderMenu.js';
 import { useKp } from '../../core/kp/index.js';
-import { CatalogEntryLink, homeSections, SectionLink, useShowroomNav } from './navigation.jsx';
+import { catalogUrl, CatalogEntryLink, homeSections, SectionLink, SiteLink, useShowroomNav } from './navigation.jsx';
 import { CallbackPhone } from './QuickRequest.jsx';
 import { asset } from '../../lib/base-url.js';
 import { CitySwitch as CoreCitySwitch } from '../../core/ui/CitySwitch.jsx';
@@ -42,7 +42,7 @@ export function CitySwitch({ className }) {
 function KpLink({ to, className, onClick }) {
   const { count } = useKp();
   return (
-    <SectionLink to={to} targetId={DEMO_REQUEST_ID} onClick={onClick} className={cn('sr-kp', className)} data-filled={count > 0 || undefined}>
+    <SectionLink to={to} targetId={count ? 'sr-kp-review' : DEMO_REQUEST_ID} onClick={onClick} className={cn('sr-kp', className)} data-filled={count > 0 || undefined}>
       <ClipboardList className="size-[1.15rem]" aria-hidden="true" />
       <span className="sr-kp__label">Запрос КП</span>
       <span className="sr-kp__count tabular">
@@ -95,10 +95,10 @@ function CatalogPanel({ id, variantId, directions, onNavigate, onPointerEnter })
           ))}
         </ul>
         <div className="sr-mega__foot">
-          <SectionLink to={`/${variantId}/catalog`} targetId={homeSections.catalog} onClick={onNavigate} className="sr-mega__all">
+          <SiteLink to={`/${variantId}/catalog`} sourceUrl={catalogUrl} onClick={onNavigate} className="sr-mega__all">
             Весь каталог
             <ArrowUpRight className="size-4" aria-hidden="true" />
-          </SectionLink>
+          </SiteLink>
           <SectionLink to={`/${variantId}/solutions/museums`} targetId={homeSections.solutions} onClick={onNavigate} className="sr-mega__all">Решения по отраслям <ArrowUpRight size={16} /></SectionLink>
         </div>
       </div>
@@ -150,9 +150,9 @@ function MobileMenu({ id, variantId, items, directions, onClose }) {
             <ul>
               {solutions.children.map((industry) => (
                 <li key={industry.id}>
-                  <Link to={industry.to} onClick={onClose}>
+                  <SiteLink to={industry.to} sourceUrl={getIndustry(industry.id)?.sourceUrl} onClick={onClose}>
                     {industry.label}
-                  </Link>
+                  </SiteLink>
                 </li>
               ))}
             </ul>
@@ -267,6 +267,10 @@ export function Header() {
   };
   const toggleDrawer = event => {
     clearTimeout(timer.current); // отложенное закрытие мега-меню не должно закрыть меню телефона
+    if (!mobileOpen) {
+      const gap = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+      headerRef.current.style.setProperty('--v2-menu-gutter', gap + 'px');
+    }
     event.currentTarget.focus({ preventScroll: true });
     toggleMenu('mobile');
   };

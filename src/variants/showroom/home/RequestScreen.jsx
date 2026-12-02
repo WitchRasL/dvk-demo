@@ -4,14 +4,19 @@
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { getCompany } from '../../../core/catalog/index.js';
 import { CITIES, useCity } from '../../../core/city/index.js';
-import { DEMO_REQUEST_ID } from '../../../core/demo/demo.js';
+import { DEMO_REQUEST_ID, isHomeOnlyDemo } from '../../../core/demo/demo.js';
+import { useKp } from '../../../core/kp/index.js';
+import { KpList } from '../../../core/request/KpList.jsx';
 import { Quiz } from '../../../core/request/Quiz.jsx';
-import { CallbackPhone, Messengers, PRIVACY_URL, QuickRequestForm } from '../QuickRequest.jsx';
+import { CallbackPhone, Messengers, PRIVACY_URL, QuickRequestForm, useCallbackForm } from '../QuickRequest.jsx';
 import { SectionHeading } from '../ui.jsx';
+import { catalogUrl } from '../navigation.jsx';
 
 export function RequestScreen() {
   const company = getCompany();
   const { city } = useCity();
+  const { count } = useKp();
+  const openForm = useCallbackForm();
   const cities = [city, ...CITIES.filter((other) => other !== city)].filter((cityId) => company.cities?.[cityId]);
   return (
     <section id={DEMO_REQUEST_ID} className="sr-screen sr-request" aria-labelledby="sr-request-title">
@@ -29,7 +34,12 @@ export function RequestScreen() {
           />
         </div>
         <div className="sr-request__form">
-          <Quiz labelledBy="sr-request-title" privacyUrl={PRIVACY_URL} phoneLink={CallbackPhone} />
+          {count > 0 && <div id="sr-kp-review" className="v2-kp-review" tabIndex={-1}>
+            <KpList linkToSource={isHomeOnlyDemo()} />
+            <button type="button" className="sr-btn sr-btn--primary sr-btn--md" aria-haspopup="dialog"
+              onClick={event => openForm('callback', event.currentTarget)}>Запросить КП по подборке</button>
+          </div>}
+          <Quiz labelledBy="sr-request-title" privacyUrl={PRIVACY_URL} phoneLink={CallbackPhone} catalogHref={isHomeOnlyDemo() ? catalogUrl : undefined} />
           <QuickRequestForm inline />
         </div>
         <ul id="sr-offices" className="sr-request__places" aria-label="Контакты офисов">
@@ -45,7 +55,7 @@ export function RequestScreen() {
                 {place.phones?.slice(0, 2).map((phone) => (
                   <p key={phone} className="sr-request__row">
                     <Phone className="size-4" aria-hidden="true" />
-                    <CallbackPhone phone={phone} cityId={cityId} className="tabular">
+                    <CallbackPhone phone={phone} className="tabular">
                       {phone}
                     </CallbackPhone>
                   </p>

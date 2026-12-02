@@ -4,6 +4,9 @@ import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { buildCatalogUrl, getCategory, getIndustry, getProduct, getProject } from '../../../core/catalog/index.js';
 import { useTabs } from '../../../core/hooks/useTabs.js';
+import { useMediaQuery } from '../../../core/hooks/media.js';
+import { isHomeOnlyDemo } from '../../../core/demo/demo.js';
+import { museumShowcases, SiteLink } from '../navigation.jsx';
 import { countText } from '../../../core/ui/format.js';
 import { imageSrc, srcSet } from '../../../lib/images.js';
 import { useVariant } from '../../../core/variants/VariantContext.jsx';
@@ -42,10 +45,26 @@ function positionsOf(industry) {
   return (industry.categoryIds ?? []).reduce((sum, id) => sum + (Number(getCategory(id)?.count) || 0), 0);
 }
 
+function IndustryLinks({ industry, variantId }) {
+  if (!isHomeOnlyDemo()) return <>
+    <Link to={`/${variantId}/solutions/${industry.slug}`} className="sr-link-arrow">Решение: {industry.name.toLowerCase()} <ArrowUpRight size={16} /></Link>
+    <Link to={buildCatalogUrl(variantId, { industry: industry.id })} className="sr-link-arrow sr-link-arrow--muted">Товары отрасли в каталоге <ArrowUpRight size={16} /></Link>
+  </>;
+  const links = {
+    museums: [museumShowcases, getCategory('museum-equipment')],
+    apparel: [getCategory('apparel-equipment'), getCategory('shoe-equipment')],
+    pharmacy: [{ name: 'Оборудование для аптек', sourceUrl: industry.sourceUrl }, getCategory('pharmacy-showcases')],
+  }[industry.id] ?? [{ name: 'Открыть оборудование в каталоге', sourceUrl: industry.sourceUrl }];
+  return links.map(({ name, sourceUrl }, i) => <SiteLink key={sourceUrl} sourceUrl={sourceUrl} className={i ? 'sr-link-arrow sr-link-arrow--muted' : 'sr-link-arrow'}>
+    {name} <ArrowUpRight size={16} aria-hidden="true" />
+  </SiteLink>);
+}
+
 export function Industries() {
   const { id: variantId } = useVariant();
   const list = INDUSTRIES.map((entry) => ({ ...entry, industry: getIndustry(entry.id) })).filter((entry) => entry.industry);
-  const tabs = useTabs({ count: list.length }); // состояние и клавиатура табов — общие, из ядра
+  const desktop = useMediaQuery('(min-width: 1024px)');
+  const tabs = useTabs({ count: list.length, orientation: desktop ? 'vertical' : 'horizontal' });
   const tweaks = useTweaks().values;
   const current = list[tabs.selected];
   if (!current) return null;
@@ -120,14 +139,7 @@ export function Industries() {
                 ) : null}
               </dl>
               <div className="sr-industries__links">
-                <Link to={`/${variantId}/solutions/${industry.slug}`} className="sr-link-arrow">
-                  Решение: {industry.name.toLowerCase()}
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </Link>
-                <Link to={buildCatalogUrl(variantId, { industry: industry.id })} className="sr-link-arrow sr-link-arrow--muted">
-                  Товары отрасли в каталоге
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </Link>
+                <IndustryLinks industry={industry} variantId={variantId} />
               </div>
             </div>
           </div>

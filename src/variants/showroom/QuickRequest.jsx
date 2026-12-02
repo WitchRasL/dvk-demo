@@ -1,8 +1,8 @@
-import { createContext, useContext, useId, useLayoutEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy, MessageCircle, Phone, Send, X } from 'lucide-react';
 import { useCity } from '../../core/city/index.js';
 import { getCompany } from '../../core/catalog/index.js';
-import { useMediaQuery } from '../../core/hooks/media.js';
+import { kpItemsToPayload, useKp } from '../../core/kp/index.js';
 import { formatPhone, isPhoneComplete, submitRequest } from '../../core/request/index.js';
 import { toTel } from '../../core/ui/format.js';
 
@@ -13,6 +13,7 @@ export const PRIVACY_URL = 'https://dvk-style.ru/company/konfid.php';
 function Dialog({ opener, onClose, title, children }) {
   const ref = useRef(null);
   useLayoutEffect(() => {
+    if (!opener) return;
     const dialog = ref.current;
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else {
@@ -34,6 +35,7 @@ function Dialog({ opener, onClose, title, children }) {
     return () => {
       delete dialog.dataset.reveal;
       if (dialog.open && typeof dialog.close === 'function') dialog.close();
+      else dialog.removeAttribute('open');
       if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
   }, [opener]);
@@ -56,20 +58,25 @@ function Dialog({ opener, onClose, title, children }) {
 }
 
 export function CallbackProvider({ children }) {
-  const [dialog, setDialog] = useState(null);
-  return <CallbackContext.Provider value={(mode = 'callback', city, opener = document.activeElement) => setDialog({ mode, city, opener })}>
+  const [callback, setCallback] = useState(null);
+  const [maxOpener, setMaxOpener] = useState(null);
+  function open(mode, opener = document.activeElement) {
+    if (mode === 'max') setMaxOpener(opener);
+    else setCallback(draft => ({ ...draft, opener }));
+  }
+  // Закрытый диалог хранит ввод и незавершённую отправку только в памяти текущей страницы.
+  return <CallbackContext.Provider value={open}>
     {children}
-    {dialog ? <Dialog opener={dialog.opener} onClose={() => setDialog(null)} title={dialog.mode === 'max' ? 'Связаться в MAX' : 'Быстрая заявка'}>
-      {dialog.mode === 'max' ? <MaxContact /> : <QuickRequestForm cityId={dialog.city} />}
-    </Dialog> : null}
+    {callback && <Dialog opener={callback.opener} title="Быстрая заявка"
+      onClose={() => setCallback(draft => draft.sent ? null : { ...draft, opener: null })}>
+      <QuickRequestForm onCompletedChange={sent => setCallback(draft => draft?.opener ? { ...draft, sent } : null)} />
+    </Dialog>}
+    {maxOpener && <Dialog opener={maxOpener} title="Связаться в MAX" onClose={() => setMaxOpener(null)}><MaxContact /></Dialog>}
   </CallbackContext.Provider>;
 }
 
-export function CallbackPhone({ phone, cityId, children, className, ...props }) {
-  const open = useCallbackForm();
-  const mobile = useMediaQuery('(max-width: 767px)');
-  return <a className={className} href={'tel:' + toTel(phone)} {...props}
-    onClick={event => { if (!mobile && open) { event.preventDefault(); open('callback', cityId, event.currentTarget); } }}>
+export function CallbackPhone({ phone, children, className, ...props }) {
+  return <a className={className} href={'tel:' + toTel(phone)} {...props}>
     {children ?? phone}
   </a>;
 }
@@ -83,12 +90,35 @@ function messengerNumber() {
 export function Messengers() {
   const open = useCallbackForm();
   const phone = messengerNumber();
+  const cleanup = useRef(null);
+  useEffect(() => () => cleanup.current?.(), []);
+  const profile = import.meta.env.VITE_MAX_PROFILE_URL?.trim();
+  function offerWebFallback(event) {
+    if (profile || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    cleanup.current?.();
+    const opener = event.currentTarget;
+    function cancel() {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('pagehide', cancel);
+      cleanup.current = null;
+    }
+    function onVisibility() { if (document.hidden) cancel(); }
+    const timer = window.setTimeout(() => {
+      cancel();
+      if (!document.hidden && opener.isConnected) open('max', opener);
+    }, 1400);
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('pagehide', cancel);
+    cleanup.current = cancel;
+  }
   if (!phone) return null;
   const number = toTel(phone).replace(/^\+/, '');
   return <div className="v2-messengers" role="group" aria-label="Мессенджеры">
+    <span className="v2-messenger-number">Номер для мессенджеров <span>{phone}</span></span>
     <a href={'https://t.me/+' + number} target="_blank" rel="noreferrer"><Send size={17} /> Telegram</a>
     <a href={'https://wa.me/' + number} target="_blank" rel="noreferrer"><Phone size={16} /> WhatsApp</a>
-    <button type="button" onClick={event => open('max', undefined, event.currentTarget)}><MessageCircle size={17} /> MAX</button>
+    <a href={profile || 'max://max.ru/'} onClick={offerWebFallback}><MessageCircle size={17} /> MAX</a>
   </div>;
 }
 
@@ -101,15 +131,17 @@ function MaxContact() {
   }
   return <div className="v2-max"><h2>Связаться в MAX</h2><p>Откройте «Контакты» в MAX и найдите ДВК Стиль по номеру.</p>
     <strong>{phone}</strong><button type="button" onClick={copy}><Copy size={16} /> Скопировать номер</button>
-    <a href="https://web.max.ru/" target="_blank" rel="noreferrer">Открыть MAX <ArrowUpRight size={16} /></a><p role="status">{message}</p></div>;
+    <a href="https://web.max.ru/" target="_blank" rel="noreferrer">Открыть MAX в браузере <ArrowUpRight size={16} /></a><p role="status">{message}</p></div>;
 }
 
-export function QuickRequestForm({ inline = false, cityId }) {
+export function QuickRequestForm({ inline = false, onCompletedChange }) {
   const { city } = useCity();
+  const kp = useKp();
   const id = useId();
   const busy = useRef(false);
   const [state, setState] = useState('idle');
   const [error, setError] = useState('');
+  const [invalid, setInvalid] = useState('');
   const [comment, setComment] = useState(false);
   async function submit(event) {
     event.preventDefault();
@@ -122,17 +154,20 @@ export function QuickRequestForm({ inline = false, cityId }) {
     const phone = /^[+\d\s().-]+$/.test(contact) && isPhoneComplete(contact);
     if (!name || !(email || phone)) {
       const field = name ? 'contact' : 'name';
+      setInvalid(field);
       setError(name ? 'Введите телефон с кодом города или электронную почту.' : 'Укажите ваше имя.');
       form.elements[field].focus();
       return;
     }
     busy.current = true;
+    setInvalid('');
     setError('');
     setState('sending');
     try {
-      const result = await submitRequest({ variant: 'showroom', objectType: 'Быстрая заявка', city: getCompany().cities[cityId ?? city]?.label ?? city, name,
-        email: email ? contact : '', phone: phone ? formatPhone(contact) : '', comment: fields.get('comment')?.trim() ?? '', consent: fields.has('consent') });
-      if (result.ok) setState(result.demo ? 'demo' : 'sent');
+      const result = await submitRequest({ variant: 'showroom', objectType: 'Быстрая заявка', city: getCompany().cities[city]?.label ?? city, name,
+        email: email ? contact : '', phone: phone ? formatPhone(contact) : '', comment: fields.get('comment')?.trim() ?? '', consent: fields.has('consent'),
+        items: kpItemsToPayload(kp.items) });
+      if (result.ok) { setState(result.demo ? 'demo' : 'sent'); onCompletedChange?.(true); }
       else { setError(result.error); setState('idle'); }
     } catch { setError('Не удалось отправить заявку. Попробуйте ещё раз.'); setState('idle'); }
     finally { busy.current = false; }
@@ -149,14 +184,18 @@ export function QuickRequestForm({ inline = false, cityId }) {
     </div>
     {done ? <div className="v2-thanks" role="status"><Check size={24} /><strong>{state === 'demo' ? 'Демонстрационная заявка заполнена' : 'Заявка отправлена'}</strong>
       <p>{state === 'demo' ? 'Это тестовая версия. Контакты остались в браузере.' : 'Менеджер свяжется с вами по указанному контакту.'}</p>
-      <button type="button" onClick={() => { setState('idle'); setComment(false); }}>Заполнить ещё раз</button></div>
+      <button type="button" onClick={() => { setState('idle'); setComment(false); onCompletedChange?.(false); }}>Заполнить ещё раз</button></div>
       : <form onSubmit={submit} aria-labelledby={id + '-title'}>
-        <label>Ваше имя<input className="v2-quick-input" placeholder="Как к вам обращаться" name="name" autoComplete="given-name" maxLength="100" required /></label>
-        <label>Телефон или почта<input className="v2-quick-input" placeholder="Номер или адрес почты" name="contact" autoComplete="off" maxLength="254" required /></label>
+        {kp.count > 0 && <details className="v2-quick-items"><summary>В заявку войдут товары ({kp.count})</summary>
+          <ul>{kp.items.map(item => <li key={item.id}>{item.product?.name ?? item.id} × {item.qty}</li>)}</ul></details>}
+        <label>Ваше имя<input className="v2-quick-input" placeholder="Как к вам обращаться" name="name" autoComplete="given-name" maxLength="100" required
+          aria-invalid={invalid === 'name' || undefined} aria-describedby={invalid === 'name' ? id + '-error' : undefined} /></label>
+        <label>Телефон или почта<input className="v2-quick-input" placeholder="Номер или адрес почты" name="contact" autoComplete="off" maxLength="254" required
+          aria-invalid={invalid === 'contact' || undefined} aria-describedby={invalid === 'contact' ? id + '-error' : undefined} /></label>
         {comment ? <label className="v2-full">Комментарий <span>(по желанию)</span><textarea className="v2-quick-input" name="comment" rows="2" maxLength="3000" /></label>
           : <button className="v2-add-note" type="button" onClick={() => setComment(true)}>+ Добавить комментарий</button>}
         <label className="v2-consent"><input name="consent" type="checkbox" required /><span>Я соглашаюсь на <a href={PRIVACY_URL} target="_blank" rel="noreferrer">обработку персональных данных</a></span></label>
-        {error && <p role="alert" className="v2-form-error">{error}</p>}
+        {error && <p role="alert" id={id + '-error'} className="v2-form-error">{error}</p>}
         <button type="submit" className="v2-send" disabled={state === 'sending'}>{state === 'sending' ? 'Отправляем…' : 'Свяжитесь со мной'} <ArrowUpRight size={16} /></button>
       </form>}
   </div>;

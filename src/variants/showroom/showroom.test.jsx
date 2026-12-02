@@ -142,10 +142,12 @@ describe('главная «Шоурума»', () => {
     expect(hero.querySelector('.v2-poster').getAttribute('src')).toContain('media/showroom/island-loop-poster.webp');
     expect(within(within(hero).getByRole('navigation', { name: 'Направления' })).getAllByRole('link')).toHaveLength(3);
     const movie = hero.querySelector('video');
+    expect(movie.preload).toBe('none');
+    fireEvent.load(hero.querySelector('.v2-poster'));
     expect(movie.autoplay && movie.loop && movie.muted && movie.playsInline).toBe(true);
     const sources = [...movie.querySelectorAll('source')];
     expect(sources.map(source => source.getAttribute('src').split('/').pop())).toEqual(['island-loop-mobile.mp4', 'island-loop.mp4']);
-    expect(sources[0].media).toBe('(max-width: 767px)');
+    expect(sources[0].media).toBe(hero.querySelector('.v2-frame picture source').media);
     const tabs = within(within(hero).getByRole('tablist', { name: 'Как мы работаем' })).getAllByRole('tab');
     expect(tabs.map(tab => tab.textContent)).toEqual(['Замер', 'Дизайн-проект', 'Производство', 'Монтаж']);
     const panel = within(hero).getByRole('tabpanel');
@@ -326,7 +328,7 @@ describe('тексты и порядок экранов главной', () => {
     expect(/в прототипе/i.test(mainText), 'в текстах главной нет слов о прототипе').toBe(false);
     expect(/равного веса/i.test(mainText), 'в текстах главной нет языка брифа').toBe(false);
 
-    const gov = screen.getByRole('heading', { level: 3, name: 'Госзаказ и тендеры' }).closest('aside');
+    const gov = screen.getByRole('region', { name: 'Госзаказ и тендеры' });
     expect(gov.textContent.match(/Более 9 лет/g)).toHaveLength(1);
     expect(within(gov).getAllByText(/тендер/i).length).toBeGreaterThanOrEqual(1);
 

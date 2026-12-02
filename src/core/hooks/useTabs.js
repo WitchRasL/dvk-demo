@@ -38,6 +38,7 @@ export function useTabs({ count, initial = 0, orientation = 'vertical' }) {
   );
 
   const onKeyDown = (event) => {
+    if (orientation === 'horizontal' && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) return;
     const next = tabKeyTarget(event.key, selected, count);
     if (next == null) return;
     event.preventDefault();

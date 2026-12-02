@@ -22,7 +22,7 @@ export function goToQuiz() {
 }
 
 /** @param {{ className?: string }} props */
-export function KpList({ className }) {
+export function KpList({ className, linkToSource = false }) {
   const { id: variantId, ui } = useVariant();
   const kp = useKp();
   const [confirmClear, setConfirmClear] = useState(false);
@@ -75,7 +75,9 @@ export function KpList({ className }) {
               </div>
               <div className="min-w-0">
                 {product ? (
-                  <Link to={`/${variantId}/product/${product.slug}`} className="font-display text-lg leading-snug text-balance underline-offset-4 hover:underline">
+                  <Link to={linkToSource && product.sourceUrl ? product.sourceUrl : `/${variantId}/product/${product.slug}`}
+                    target={linkToSource && product.sourceUrl ? '_blank' : undefined} rel={linkToSource ? 'noreferrer' : undefined}
+                    className="font-display text-lg leading-snug text-balance underline-offset-4 hover:underline">
                     {name}
                   </Link>
                 ) : (

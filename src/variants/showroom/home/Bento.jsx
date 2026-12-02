@@ -4,9 +4,10 @@
 import { useRef } from 'react';
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
-import { getDirectionTotal, getProduct, getProject } from '../../../core/catalog/index.js';
+import { getDirection, getDirectionTotal, getProduct, getProject } from '../../../core/catalog/index.js';
+import { isHomeOnlyDemo } from '../../../core/demo/demo.js';
 import { useFinePointer, usePrefersReducedMotion } from '../../../core/hooks/media.js';
-import { CatalogEntryLink, useShowroomNav } from '../navigation.jsx';
+import { catalogUrl, CatalogEntryLink, useShowroomNav } from '../navigation.jsx';
 import { countText, wordFor } from '../../../core/ui/format.js';
 import { imageSrc, srcSet } from '../../../lib/images.js';
 import { cn } from '../../../lib/utils.js';
@@ -91,7 +92,7 @@ function Bay({ direction }) {
     <article id={'bay-' + direction.id} ref={ref} className="sr-bay" data-direction={direction.id} data-lit={lit || undefined}>
       <header className="sr-bay__head">
         <h3 className="sr-bay__name">
-          <Link to={direction.to}>{direction.name}</Link>
+          {isHomeOnlyDemo() ? direction.name : <Link to={direction.to}>{direction.name}</Link>}
         </h3>
         <p className="sr-bay__summary">{direction.summary}</p>
       </header>
@@ -114,10 +115,15 @@ function Bay({ direction }) {
             ))}
           </ul>
         ) : null}
-        <Link to={direction.to} className="sr-bay__all">
+        {isHomeOnlyDemo() ? <details className="v2-bay-sections">
+          <summary className="sr-bay__all">Все разделы направления</summary>
+          <ul>{getDirection(direction.id).sections.map(section => (
+            <li key={section.id}><CatalogEntryLink entry={section}>{section.name}</CatalogEntryLink></li>
+          ))}</ul>
+        </details> : <Link to={direction.to} className="sr-bay__all">
           Всё направление: <span className="tabular">{total.toLocaleString('ru-RU')}</span> {wordFor(total, 'position')}
           <ArrowUpRight className="size-4" aria-hidden="true" />
-        </Link>
+        </Link>}
       </div>
     </article>
   );
@@ -154,7 +160,7 @@ export function Bento() {
               Заявка на подбор
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Button>
-            <Button variant="secondary" to={`/${id}/catalog`}>
+            <Button variant="secondary" {...(isHomeOnlyDemo() ? { href: catalogUrl, target: '_blank', rel: 'noreferrer' } : { to: `/${id}/catalog` })}>
               Весь каталог
             </Button>
           </div>

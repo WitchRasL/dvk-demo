@@ -1,5 +1,6 @@
+import { useLayoutEffect, useRef, useState } from 'react';
 import { getCompany } from '../../../core/catalog/index.js';
-import { useLitOnView } from '../light.js';
+import { usePrefersReducedMotion } from '../../../core/hooks/media.js';
 import { SectionHeading } from '../ui.jsx';
 
 const TITLE = (
@@ -18,10 +19,9 @@ function StepNumber({ index, total }) {
   );
 }
 
-function ListStep({ step, index, total }) {
-  const [ref, lit] = useLitOnView({ threshold: 0.6, rootMargin: '0px 0px -20% 0px' });
+function ListStep({ step, index, total, lit }) {
   return (
-    <li ref={ref} className="sr-cycle__item" data-lit={lit || undefined}>
+    <li className="sr-cycle__item" data-lit={lit || undefined}>
       <span className="sr-cycle__dot" aria-hidden="true" />
       <StepNumber index={index} total={total} />
       <h3 className="sr-cycle__title">
@@ -35,12 +35,56 @@ function ListStep({ step, index, total }) {
 
 /** Все этапы доступны при обычной прокрутке. */
 function ListCycle({ steps }) {
+  const listRef = useRef(null);
+  const reducedMotion = usePrefersReducedMotion();
+  const [litCount, setLitCount] = useState(0);
+
+  useLayoutEffect(() => {
+    if (reducedMotion) return;
+    const list = listRef.current;
+    const dots = Array.from(list.querySelectorAll('.sr-cycle__dot'));
+    let frame = 0;
+    function measure() {
+      frame = 0;
+      const bounds = list.getBoundingClientRect();
+      const height = window.innerHeight;
+      if (bounds.top > height || bounds.bottom < 0) {
+        setLitCount(bounds.bottom < 0 ? dots.length : 0);
+        return;
+      }
+      const boxes = dots.map(dot => dot.getBoundingClientRect());
+      const left = boxes[0].left;
+      const span = Math.max(...boxes.map(box => box.left)) - left;
+      // В многорядной сетке последний огонь ряда загорается раньше первого огня следующего.
+      const rowGaps = boxes.slice(1).map((box, i) => box.top - boxes[i].top).filter(gap => gap > 1);
+      const stagger = Math.min(height * .36, ...rowGaps.map(gap => gap * .6));
+      const next = boxes.findIndex(box => {
+        const column = span > 1 ? (box.left - left) / span : 0;
+        return box.top + box.height / 2 > height * .78 - stagger * column;
+      });
+      setLitCount(next === -1 ? dots.length : next);
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(measure);
+    }
+    measure();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(schedule);
+    observer?.observe(list);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      observer?.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [steps, reducedMotion]);
   return (
     <div className="sr-wrap sr-cycle__layout sr-cycle__layout--list">
       <SectionHeading id="sr-cycle-title" title={TITLE} lead={LEAD} className="sr-cycle__heading" />
-      <ol className="sr-cycle__list">
+      <ol ref={listRef} className="sr-cycle__list">
         {steps.map((step, index) => (
-          <ListStep key={step.id} step={step} index={index} total={steps.length} />
+          <ListStep key={step.id} step={step} index={index} total={steps.length} lit={reducedMotion || index < litCount} />
         ))}
       </ol>
     </div>

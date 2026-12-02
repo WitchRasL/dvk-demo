@@ -1,6 +1,5 @@
 // «Каталог-витрина» — шесть характерных товаров трёх направлений в карточках-«витринах».
 // Появляются группой: вдоль ряда проходит полоса света, и светильники над нишами зажигаются по ходу её движения.
-import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { getProduct } from '../../../core/catalog/index.js';
 import { isHomeOnlyDemo } from '../../../core/demo/demo.js';
@@ -10,6 +9,7 @@ import { useLitOnView } from '../light.js';
 import { GENERATED, PRODUCT_PHOTOS } from '../tweaks/photos.js';
 import { useTweaks } from '../tweaks/store.jsx';
 import { ProductCard, SectionHeading } from '../ui.jsx';
+import { catalogUrl, SiteLink } from '../navigation.jsx';
 
 /**
  * Порядок — по направлениям поочерёдно, чтобы ни одно не выглядело главным.
@@ -47,10 +47,10 @@ export function Showcase() {
             }
             lead="Характерные позиции трёх направлений. Добавляйте в запрос КП — все позиции войдут в одно коммерческое предложение."
           />
-          <Link to={`/${id}/catalog`} className="sr-link-arrow">
+          <SiteLink to={`/${id}/catalog`} sourceUrl={catalogUrl} className="sr-link-arrow">
             Весь каталог
             <ArrowUpRight className="size-4" aria-hidden="true" />
-          </Link>
+          </SiteLink>
         </div>
         <div ref={ref} className="sr-showcase__stage" data-lit={lit || undefined}>
           <span className="sr-showcase__sweep" aria-hidden="true" />

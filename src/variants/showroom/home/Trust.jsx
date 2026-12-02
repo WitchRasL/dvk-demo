@@ -1,6 +1,6 @@
 // «Клиенты, письма и госзаказ» — спокойный экран без движения: логотипы на каменных табличках,
 // выдержки из благодарственных писем и работа с госзаказом. Только данные company.json.
-import { Link } from 'react-router';
+import { SiteLink } from '../navigation.jsx';
 import { ArrowUpRight } from 'lucide-react';
 import { getCompany } from '../../../core/catalog/index.js';
 import { imageSrc } from '../../../lib/images.js';
@@ -68,15 +68,17 @@ export function Trust() {
               ))}
             </ul>
             <p className="sr-trust__note">
-              <Link to={`/${id}/about`} className="sr-link-arrow">
-                Все письма и сертификаты
+              <SiteLink to={`/${id}/about`} sourceUrl={company.sources.reviews} className="sr-link-arrow">
+                Благодарственные письма
                 <ArrowUpRight className="size-4" aria-hidden="true" />
-              </Link>
+              </SiteLink>
+              {' · '}
+              <SiteLink to={`/${id}/about`} sourceUrl={company.sources.licenses} className="sr-link-arrow">Сертификаты <ArrowUpRight size={16} aria-hidden="true" /></SiteLink>
             </p>
           </div>
 
           {govFact || tenderSpecs ? (
-            <aside className="sr-trust__gov" aria-labelledby="sr-trust-gov">
+            <section className="sr-trust__gov" aria-labelledby="sr-trust-gov">
               <h3 id="sr-trust-gov" className="sr-trust__subtitle">
                 Госзаказ и тендеры
               </h3>
@@ -86,7 +88,7 @@ export function Trust() {
                   <span>{tenderSpecs.title}.</span> {tenderSpecs.text}
                 </p>
               ) : null}
-            </aside>
+            </section>
           ) : null}
         </div>
       </div>

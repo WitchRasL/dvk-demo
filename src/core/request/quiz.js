@@ -3,7 +3,7 @@ import { useCity } from '../city/index.js';
 import { kpItemsToPayload, useKp } from '../kp/index.js';
 import { createPersistedStore, useStore } from '../kp/persisted-store.js';
 import { SUBMIT_ERRORS, submitRequest } from './submit.js';
-import { validateStep } from './validation.js';
+import { OTHER_CITY, validateStep } from './validation.js';
 
 export const QUIZ_STEPS = ['direction', 'object', 'timing', 'contacts'];
 export const QUIZ_KEY = 'dvk-quiz-v1';
@@ -17,6 +17,7 @@ export const EMPTY_VALUES = Object.freeze({
   phone: '',
   email: '',
   city: '',
+  otherCity: '',
   comment: '',
   consent: false,
   file: null,
@@ -121,7 +122,7 @@ export function buildPayload(values, { variant, items = [], city = '' } = {}) {
     name: values.name.trim(),
     phone: values.phone,
     email: values.email.trim(),
-    city: values.city || city,
+    city: values.city === OTHER_CITY ? (values.otherCity ?? '').trim() : values.city || city,
     comment: values.comment,
     consent: values.consent === true,
     items: kpItemsToPayload(items),

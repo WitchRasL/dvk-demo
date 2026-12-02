@@ -12,11 +12,10 @@ import { Field, FieldError, fieldClass } from '../ui/form.jsx';
 import { useVariant } from '../variants/VariantContext.jsx';
 import { formatPhone } from './phone.js';
 import { useQuiz } from './quiz.js';
-import { validateFile } from './validation.js';
+import { OTHER_CITY, validateFile } from './validation.js';
 
 const UNSURE_DIRECTION = 'Пока не знаю — нужна консультация';
 const OTHER_OBJECT = 'Другое';
-const OTHER_CITY = 'Другой город';
 const TIMING_OPTIONS = ['Как можно скорее', 'В ближайшие 1–3 месяца', 'Через 3–6 месяцев и позже', 'Пока оцениваю варианты'];
 const FILE_ACCEPT = '.pdf,.jpg,.jpeg,.png,.dwg,application/pdf,image/jpeg,image/png';
 
@@ -98,7 +97,7 @@ function PhoneLine({ contacts, className, phoneLink: PhoneLink }) {
 }
 
 /** A containing section may supply its heading and contact links when embedding the quiz. */
-export function Quiz({ className, labelledBy, privacyUrl, phoneLink: PhoneLink }) {
+export function Quiz({ className, labelledBy, privacyUrl, catalogHref, phoneLink: PhoneLink }) {
   const { id: variantId, ui } = useVariant();
   const quiz = useQuiz();
   const kp = useKp();
@@ -109,6 +108,7 @@ export function Quiz({ className, labelledBy, privacyUrl, phoneLink: PhoneLink }
   const successRef = useRef(null);
   const shownStep = useRef(null);
   const [fileKey, setFileKey] = useState(0);
+  const [submitAttempt, setSubmitAttempt] = useState(0);
 
   const { values, errors, stepId, step, status } = quiz;
   const submitting = status === 'submitting';
@@ -122,12 +122,11 @@ export function Quiz({ className, labelledBy, privacyUrl, phoneLink: PhoneLink }
   }, [step]);
 
   // Нажали «Далее» без ответа — фокус на первое проблемное поле.
-  const errorKeys = Object.keys(errors).join(',');
   useEffect(() => {
-    if (!errorKeys) return;
+    if (!submitAttempt) return;
     const target = formRef.current?.querySelector('[data-invalid="true"] input, [aria-invalid="true"]');
     target?.focus({ preventScroll: false });
-  }, [errorKeys]);
+  }, [submitAttempt]);
 
   useEffect(() => {
     if (status === 'success') successRef.current?.focus();
@@ -136,6 +135,7 @@ export function Quiz({ className, labelledBy, privacyUrl, phoneLink: PhoneLink }
   function onSubmit(event) {
     event.preventDefault();
     if (submitting) return;
+    setSubmitAttempt(attempt => attempt + 1);
     if (!quiz.isLast) {
       quiz.next();
       return;
@@ -162,7 +162,7 @@ export function Quiz({ className, labelledBy, privacyUrl, phoneLink: PhoneLink }
               : `Мы получили вашу заявку. ${company.promise}.`}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <ui.Button to={buildCatalogUrl(variantId, {})}>В каталог</ui.Button>
+            <ui.Button {...(catalogHref ? { href: catalogHref, target: '_blank', rel: 'noreferrer' } : { to: buildCatalogUrl(variantId, {}) })}>В каталог</ui.Button>
             <ui.Button variant="secondary" onClick={() => quiz.reset()}>
               Новая заявка
             </ui.Button>
@@ -174,7 +174,7 @@ export function Quiz({ className, labelledBy, privacyUrl, phoneLink: PhoneLink }
   }
 
   return (
-    <section id="quiz" tabIndex={-1} className={cn('quiz outline-none', className)} aria-labelledby={labelledBy ?? "quiz-title"}>
+    <section id="quiz" tabIndex={-1} className={cn('quiz outline-none', className)} aria-label={labelledBy ? 'Анкета подбора оборудования' : undefined} aria-labelledby={labelledBy ? undefined : 'quiz-title'}>
       {!labelledBy && <h2 id="quiz-title" className="font-display text-2xl leading-tight text-balance md:text-3xl">
         Бесплатный подбор
       </h2>}
@@ -276,6 +276,10 @@ export function Quiz({ className, labelledBy, privacyUrl, phoneLink: PhoneLink }
                     </select>
                   )}
                 </Field>
+                {values.city === OTHER_CITY && <Field label="Ваш город" error={errors.otherCity}>
+                  {(props) => <input {...props} type="text" autoComplete="address-level2" maxLength={120} value={values.otherCity}
+                    onChange={event => quiz.set('otherCity', event.target.value)} className={fieldClass} />}
+                </Field>}
               </div>
               <Field label="Комментарий" optional>
                 {(props) => (

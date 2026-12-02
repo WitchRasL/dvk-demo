@@ -3,25 +3,27 @@ import { getCategory, getSection } from '../../core/catalog/index.js';
 import { isHomeOnlyDemo } from '../../core/demo/demo.js';
 import { useNav } from '../../core/layout/nav.js';
 
-const featured = {
-  retail: { id: 'museum-equipment', name: 'Музейные витрины', summary: 'Музейные витрины, оборудование для аптек и торговые островки' },
-  metal: { id: 'workbenches', name: 'Металлические верстаки' },
+export const catalogUrl = 'https://dvk-style.ru/catalog/';
+export const museumShowcases = {
+  id: 'museum-equipment', name: 'Музейные витрины',
+  sourceUrl: catalogUrl + 'vitriny-dlya-muzeya/', count: 85,
 };
 
 export function useShowroomNav() {
   const { items, directions } = useNav();
   return { items, directions: directions.map(direction => {
-    const feature = featured[direction.id];
-    const category = feature && getCategory(feature.id);
-    const parent = category && direction.sections.find(s => s.id === category.sectionId);
     const sections = direction.sections.map(section => ({ ...section, sourceUrl: getSection(direction.id, section.id)?.sourceUrl }));
-    if (!parent) return { ...direction, sections };
-    const shortcut = { id: category.id, name: feature.name, count: category.count, sourceUrl: category.sourceUrl, to: parent.to + '/' + category.slug };
-    return {
-      ...direction,
-      summary: feature.summary ?? direction.summary,
-      sections: direction.id === 'metal' ? [...sections, shortcut] : [shortcut, ...sections],
+    function categoryEntry(id, name) {
+      const category = getCategory(id);
+      const parent = sections.find(s => s.id === category.sectionId);
+      return { ...category, name: name ?? category.name, to: parent.to + '/' + category.slug };
+    }
+    if (direction.id === 'retail') return { ...direction,
+      summary: 'Музейные витрины, оборудование для аптек и торговые островки',
+      sections: [museumShowcases, ...sections, categoryEntry('showcases'), categoryEntry('jewelry-equipment')],
     };
+    if (direction.id === 'metal') sections.push(categoryEntry('workbenches', 'Металлические верстаки'));
+    return { ...direction, sections };
   }) };
 }
 
@@ -46,9 +48,13 @@ export function SectionLink({ to, targetId, onClick, children, ...props }) {
   }}>{children}</a>;
 }
 
-export function CatalogEntryLink({ entry, children, ...props }) {
-  if (isHomeOnlyDemo() && entry.sourceUrl) {
-    return <a href={entry.sourceUrl} target="_blank" rel="noreferrer" {...props}>{children}</a>;
+export function SiteLink({ to, sourceUrl, children, ...props }) {
+  if (sourceUrl && (isHomeOnlyDemo() || !to)) {
+    return <a href={sourceUrl} target="_blank" rel="noreferrer" {...props}>{children}</a>;
   }
-  return <Link to={entry.to} {...props}>{children}</Link>;
+  return <Link to={to} {...props}>{children}</Link>;
+}
+
+export function CatalogEntryLink({ entry, ...props }) {
+  return <SiteLink to={entry.to} sourceUrl={entry.sourceUrl} {...props} />;
 }

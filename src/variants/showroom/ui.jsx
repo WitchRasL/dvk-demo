@@ -11,6 +11,7 @@ import { formatPrice } from '../../core/ui/format.js';
 import { useVariant } from '../../core/variants/VariantContext.jsx';
 import { useFinePointer, usePrefersReducedMotion } from '../../core/hooks/media.js';
 import { useMagnetic } from './light.js';
+import { SiteLink } from './navigation.jsx';
 import { displayName, photoKind } from './media-kind.js';
 
 const BUTTON_VARIANTS = ['primary', 'secondary', 'ghost'];
@@ -146,7 +147,7 @@ export function ProductCard({ product, onQuickView, className, photo }) {
   return (
     <article className={cn('sr-card', className)}>
       {/* photo — съёмка в интерьере: кадр во всю рамку; product — предмет на белом: каменная ниша с подиумом */}
-      <Link to={to} tabIndex={-1} aria-hidden="true" className="sr-card__niche" data-kind={photo ? 'photo' : image ? photoKind(product) : 'product'}>
+      <SiteLink to={to} sourceUrl={product.sourceUrl} tabIndex={-1} aria-hidden="true" className="sr-card__niche" data-kind={photo ? 'photo' : image ? photoKind(product) : 'product'}>
         <span className="sr-card__lamp" />
         {image ? (
           <img
@@ -164,10 +165,10 @@ export function ProductCard({ product, onQuickView, className, photo }) {
           <span className="sr-card__nophoto">Фото [уточнить]</span>
         )}
         <span className="sr-card__plinth" />
-      </Link>
+      </SiteLink>
       <div className="sr-card__body">
         <h3 className="sr-card__name">
-          <Link to={to}>{name}</Link>
+            <SiteLink to={to} sourceUrl={product.sourceUrl}>{name}</SiteLink>
         </h3>
         <p className={cn('sr-card__price tabular', !priced && 'is-request')}>{formatPrice(product)}</p>
         <div className="sr-card__actions">

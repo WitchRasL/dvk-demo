@@ -6,6 +6,7 @@ import { useTabs } from '../../../core/hooks/useTabs.js';
 import { useVariant } from '../../../core/variants/VariantContext.jsx';
 import { asset } from '../../../lib/base-url.js';
 import { HERO_CALLOUTS, HERO_POSTERS } from '../hero-config.js';
+import { filmPoster, mobileFilmMedia, mobileFilmPoster } from '../film-sources.js';
 import { usePointerLight } from '../light.js';
 import { SectionLink, useShowroomNav } from '../navigation.jsx';
 import { useCallbackForm, CallbackPhone } from '../QuickRequest.jsx';
@@ -26,14 +27,14 @@ const stageNames = {
   install: 'Монтаж',
 };
 
-const loopPoster = 'media/showroom/island-loop-poster.webp';
-
 function ShowroomMedia({ photo, reducedMotion }) {
   const filmRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
   const [failed, setFailed] = useState(false);
   const hasFilm = !photo && !failed;
+  const [posterReady, setPosterReady] = useState(false);
+  const autoPlay = !reducedMotion && !navigator.connection?.saveData;
 
   useEffect(() => {
     const film = filmRef.current;
@@ -50,28 +51,33 @@ function ShowroomMedia({ photo, reducedMotion }) {
   return (
     <>
       <div className="v2-frame">
-        <img
-          className="v2-poster"
-          src={asset(photo?.src ?? loopPoster)}
-          alt={photo?.alt ?? HERO_POSTERS.lit.alt}
-          fetchPriority="high"
-        />
+        <picture>
+          {!photo && <source media={mobileFilmMedia} srcSet={asset(mobileFilmPoster)} />}
+          <img
+            className="v2-poster"
+            src={asset(photo?.src ?? filmPoster)}
+            alt={photo?.alt ?? HERO_POSTERS.lit.alt}
+            fetchPriority="high"
+            onLoad={() => setPosterReady(true)}
+            onError={() => setPosterReady(true)}
+          />
+        </picture>
         {hasFilm && (
           <video
             ref={filmRef}
             className="v2-film"
             data-started={started || undefined}
-            autoPlay={!reducedMotion}
+            autoPlay={autoPlay && posterReady}
             muted
             playsInline
             loop
-            preload={reducedMotion ? 'none' : 'auto'}
+            preload={autoPlay && posterReady ? 'auto' : 'none'}
             aria-hidden="true"
             onPlaying={() => { setStarted(true); setPlaying(true); }}
             onPause={() => setPlaying(false)}
             onError={() => setFailed(true)}
           >
-            <source media="(max-width: 767px)" src={asset('media/showroom/island-loop-mobile.mp4')} type="video/mp4" />
+            <source media={mobileFilmMedia} src={asset('media/showroom/island-loop-mobile.mp4')} type="video/mp4" />
             <source src={asset('media/showroom/island-loop.mp4')} type="video/mp4" onError={() => setFailed(true)} />
           </video>
         )}
@@ -134,7 +140,7 @@ export function Hero() {
             <p className="v2-intro-copy">Оборудование для магазинов, музеев и городских пространств по всей России.</p>
             <div className="v2-scene-actions">
               <Button variant="secondary" to={'/' + id + '/request'}>Подобрать оборудование</Button>
-              <Button aria-haspopup="dialog" onClick={event => openForm('callback', undefined, event.currentTarget)}>
+              <Button aria-haspopup="dialog" onClick={event => openForm('callback', event.currentTarget)}>
                 <MessageCircle size={17} aria-hidden="true" /> Быстрая заявка
               </Button>
               {contacts?.phones?.[0] && (

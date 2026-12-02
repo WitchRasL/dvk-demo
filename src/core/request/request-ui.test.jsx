@@ -105,6 +105,30 @@ describe('квиз: четыре шага', () => {
     expect(await legend('Какое направление вас интересует?')).toBeTruthy();
   });
 
+  it('после ошибки имя вводится целиком, другой город передаётся по названию', async () => {
+    vi.stubEnv('VITE_FORM_ENDPOINT', 'https://forms.example.test/send');
+    const send = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) });
+    vi.stubGlobal('fetch', send);
+    await openRequest();
+    await reachContacts();
+    const submit = screen.getByRole('button', { name: 'Отправить заявку' });
+    fireEvent.click(submit);
+    const name = screen.getByLabelText('Имя');
+    for (const value of ['И', 'Ив', 'Ива', 'Иван']) {
+      fireEvent.change(name, { target: { value } });
+      expect(document.activeElement).toBe(name);
+    }
+    fillContacts({ name: 'Иван' });
+    fireEvent.change(screen.getByLabelText('Город'), { target: { value: 'Другой город' } });
+    fireEvent.click(submit);
+    expect(await screen.findByText('Укажите ваш город')).toBeTruthy();
+    expect(send).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByLabelText('Ваш город'), { target: { value: 'Казань' } });
+    fireEvent.click(submit);
+    await screen.findByRole('heading', { name: 'Заявка отправлена' });
+    expect(send.mock.calls[0][1].body.get('city')).toBe('Казань');
+  });
+
   it('сервис упал: сообщение, введённое на месте, телефон города для звонка, повтор возможен', async () => {
     vi.stubEnv('VITE_FORM_ENDPOINT', 'https://forms.example.test/send');
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 500, json: async () => ({}) }));

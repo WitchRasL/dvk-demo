@@ -5,6 +5,7 @@ export const FILE_LIMIT = { maxBytes: 10 * 1024 * 1024, types: ['application/pdf
 
 const FILE_EXTENSIONS = ['pdf', 'jpg', 'jpeg', 'png', 'dwg'];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+export const OTHER_CITY = 'Другой город';
 
 /** @param {{ name?: string, type?: string, size?: number }|null|undefined} file → null (годится или файла нет) | текст ошибки */
 export function validateFile(file) {
@@ -31,6 +32,7 @@ export function validateContacts(values = {}) {
   else if (!isPhoneComplete(values.phone)) errors.phone = 'Введите номер полностью: +7 (XXX) XXX-XX-XX';
   const email = String(values.email ?? '').trim();
   if (email && !EMAIL.test(email)) errors.email = 'Проверьте адрес почты';
+  if (values.city === OTHER_CITY && !values.otherCity?.trim()) errors.otherCity = 'Укажите ваш город';
   if (values.consent !== true) errors.consent = 'Нужно согласие на обработку персональных данных';
   const fileError = validateFile(values.file);
   if (fileError) errors.file = fileError;

@@ -1,14 +1,16 @@
 // Футер «Шоурума»: витрина гаснет последней — позиционирование, заявка, разделы, обе площадки и пометка концепта.
 // Нижний отступ ≥ 72px: в левом нижнем углу плавает переключатель вариантов.
-import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
-import { getCompany } from '../../core/catalog/index.js';
+import { getCompany, getIndustry } from '../../core/catalog/index.js';
 import { CITIES, useCity } from '../../core/city/index.js';
+import { DEMO_REQUEST_ID } from '../../core/demo/demo.js';
+import { useKp } from '../../core/kp/index.js';
 import { useNav } from '../../core/layout/nav.js';
 import { CallbackPhone, Messengers, PRIVACY_URL } from './QuickRequest.jsx';
 import { useVariant } from '../../core/variants/VariantContext.jsx';
 import { Logo } from './Header.jsx';
 import { Button } from './ui.jsx';
+import { catalogUrl, homeSections, SectionLink, SiteLink } from './navigation.jsx';
 
 const FOOTER_INDUSTRIES = ['pharmacy', 'jewelry', 'museums', 'mall-islands', 'yards-schools', 'warehouses'];
 
@@ -16,6 +18,7 @@ export function Footer() {
   const { id } = useVariant();
   const { items, directions } = useNav();
   const { city, contacts } = useCity();
+  const { count } = useKp();
   const company = getCompany();
   const phone = contacts?.phones?.[0];
   const industries = (items.find((item) => item.id === 'solutions')?.children ?? []).filter((item) => FOOTER_INDUSTRIES.includes(item.id));
@@ -52,11 +55,11 @@ export function Footer() {
           <ul>
             {directions.map((direction) => (
               <li key={direction.id}>
-                <Link to={direction.to}>{direction.name}</Link>
+                <SectionLink to={direction.to} targetId={'bay-' + direction.id}>{direction.name}</SectionLink>
               </li>
             ))}
             <li>
-              <Link to={`/${id}/catalog`}>Весь каталог</Link>
+              <SiteLink to={`/${id}/catalog`} sourceUrl={catalogUrl}>Весь каталог</SiteLink>
             </li>
           </ul>
         </nav>
@@ -65,7 +68,7 @@ export function Footer() {
           <ul>
             {industries.map((industry) => (
               <li key={industry.id}>
-                <Link to={industry.to}>{industry.label}</Link>
+                <SiteLink to={industry.to} sourceUrl={getIndustry(industry.id)?.sourceUrl}>{industry.label}</SiteLink>
               </li>
             ))}
           </ul>
@@ -75,11 +78,11 @@ export function Footer() {
           <ul>
             {pages.map((item) => (
               <li key={item.id}>
-                <Link to={item.to}>{item.label}</Link>
+                <SectionLink to={item.to} targetId={homeSections[item.id]}>{item.label}</SectionLink>
               </li>
             ))}
             <li>
-              <Link to={`/${id}/request`}>Запрос КП и квиз</Link>
+              <SectionLink to={`/${id}/request`} targetId={count ? 'sr-kp-review' : DEMO_REQUEST_ID}>Запрос КП и квиз</SectionLink>
             </li>
           </ul>
         </nav>
@@ -93,7 +96,7 @@ export function Footer() {
                   <h3 className="sr-footer__city">{place.label}</h3>
                   <p className="sr-footer__address">{place.address}</p>
                   {place.phones?.[0] ? (
-                    <CallbackPhone phone={place.phones[0]} cityId={cityId} className="tabular">
+                    <CallbackPhone phone={place.phones[0]} className="tabular">
                       <span className="sr-only">{place.label}: </span>
                       {place.phones[0]}
                     </CallbackPhone>

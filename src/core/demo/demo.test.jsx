@@ -1,5 +1,5 @@
 // Режим показа «только главная» (VITE_DEMO=home): ссылка заказчику открывает одну страницу — главную «Шоурума».
-import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { installBrowserStubs, renderApp, resetStores } from '../pages/test-utils.jsx';
 import { DEMO_REQUEST_ID, internalPath, isDemoHome, isHomeOnlyDemo, isRequestPath } from './demo.js';
@@ -61,17 +61,14 @@ describe('режим показа включён', () => {
     expect(screen.queryByRole('button', { name: /Быстрый просмотр/ })).toBeNull();
   });
 
-  it('ссылка в каталог не уводит с главной и показывает пометку, которая сама уходит', async () => {
+  it('с главной открываются точные страницы каталога, музея и товаров', async () => {
     await renderApp('/showroom');
-    const hero = (await screen.findByRole('heading', { level: 1 })).closest('section');
-    vi.useFakeTimers();
-    const toCatalog = document.querySelector('.sr-showcase a[href="/showroom/catalog"]');
-    fireEvent.click(toCatalog);
-    expect(location()).toBe('/showroom');
-    const notice = document.querySelector('.demo-notice');
-    expect(notice.textContent).toMatch(/демонстрация главной страницы/);
-    act(() => vi.advanceTimersByTime(3000));
-    expect(notice.textContent).toBe('');
+    await screen.findByRole('heading', { level: 1 });
+    expect(document.querySelector('.sr-showcase__head a').href).toBe('https://dvk-style.ru/catalog/');
+    const museumTile = document.querySelector('[data-section="museum-equipment"] a');
+    expect(museumTile.href).toBe('https://dvk-style.ru/catalog/vitriny-dlya-muzeya/');
+    expect(museumTile.textContent).toContain('85');
+    expect(document.querySelector('.sr-card__name a').href).toContain('/vitrina-dlya-chasov-vchyu-23/');
   });
 
   it('«Заявка на подбор» прокручивает к блоку заявки на главной, телефон остаётся ссылкой', async () => {
@@ -87,7 +84,23 @@ describe('режим показа включён', () => {
 
     const phone = hero.querySelector('a[href^="tel:"]');
     expect(phone.getAttribute('href')).toMatch(/^tel:/);
-    fireEvent.click(phone);
+    expect(phone.getAttribute('href')).toBe('tel:+78124619751');
+    fireEvent.click(within(hero).getByRole('button', { name: 'Быстрая заявка' }));
     expect(screen.getByRole('dialog', { name: 'Быстрая заявка' })).toBeTruthy();
+  });
+
+  it('случайное закрытие быстрой заявки сохраняет заполненные поля до отправки', async () => {
+    await renderApp('/showroom');
+    const hero = (await screen.findByRole('heading', { level: 1 })).closest('section');
+    const open = within(hero).getByRole('button', { name: 'Быстрая заявка' });
+    const panel = () => within(screen.getByRole('dialog', { name: 'Быстрая заявка' }));
+    fireEvent.click(open);
+    fireEvent.change(panel().getByLabelText('Ваше имя'), { target: { value: 'Анна' } });
+    fireEvent.change(panel().getByLabelText('Телефон или почта'), { target: { value: 'buyer@example.test' } });
+    fireEvent.click(panel().getByRole('button', { name: 'Закрыть' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    fireEvent.click(open);
+    expect(panel().getByLabelText('Ваше имя').value).toBe('Анна');
+    expect(panel().getByLabelText('Телефон или почта').value).toBe('buyer@example.test');
   });
 });
