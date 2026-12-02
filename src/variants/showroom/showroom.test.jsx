@@ -138,7 +138,7 @@ describe('главная «Шоурума»', () => {
     expect(equipment.getAttribute('href')).toBe('#demo-request');
     expect(equipment.classList.contains('sr-btn--secondary')).toBe(true);
     expect(quickRequest.classList.contains('sr-btn--primary')).toBe(true);
-    expect(hero.querySelector('a[href="tel:+78124619751"]')).toBeTruthy();
+    expect(hero.querySelector('button[aria-label="Обратный звонок, +7 (812) 461-97-51"]')).toBeTruthy();
     expect(hero.querySelector('.v2-poster').getAttribute('src')).toContain('media/showroom/hero-poster.jpg');
     expect(within(within(hero).getByRole('navigation', { name: 'Направления' })).getAllByRole('link')).toHaveLength(3);
     const movie = hero.querySelector('video');
@@ -395,10 +395,12 @@ describe('шапка «Шоурума»', () => {
     await screen.findByRole('heading', { level: 1 });
     const banner = siteHeader();
     expect(within(banner).getAllByRole('button', { name: 'Санкт-Петербург' })[0]).toBeTruthy();
-    expect(banner.querySelector('a[href="tel:+78124619751"]')).toBeTruthy();
+    expect(banner.querySelector('form[role="search"]').action).toBe('https://dvk-style.ru/search/');
+    expect(banner.querySelector('button[aria-label="Обратный звонок, +7 (812) 461-97-51"]')).toBeTruthy();
     fireEvent.click(within(banner).getAllByRole('button', { name: 'Москва' })[0]);
-    expect(banner.querySelector('a[href="tel:+74952681521"]')).toBeTruthy();
-    expect(banner.querySelector('a[href="tel:+78124619751"]')).toBeNull();
+    expect(banner.querySelector('form[role="search"]').action).toBe('https://msk.dvk-style.ru/search/');
+    expect(banner.querySelector('button[aria-label="Обратный звонок, +7 (495) 268-15-21"]')).toBeTruthy();
+    expect(banner.querySelector('button[aria-label="Обратный звонок, +7 (812) 461-97-51"]')).toBeNull();
   });
 
   it('счётчик запроса КП ведёт на страницу запроса и показывает число позиций', async () => {

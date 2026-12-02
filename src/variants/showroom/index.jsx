@@ -17,7 +17,7 @@ import './home.css';
 import './pages.css';
 import './v2.css';
 import './v3.css';
-import { CallbackProvider } from './QuickRequest.jsx';
+import { CallbackPhone, CallbackProvider } from './QuickRequest.jsx';
 import './tweaks/tweaks.css';
 import { Footer } from './Footer.jsx';
 import { Header } from './Header.jsx';
@@ -31,6 +31,6 @@ export default {
   Header,
   Footer,
   Home,
-  ui: { Button, ProductCard, SectionHeading, PageHeader, Reveal },
+  ui: { Button, PhoneLink: CallbackPhone, ProductCard, SectionHeading, PageHeader, Reveal },
   heroConfig,
 };

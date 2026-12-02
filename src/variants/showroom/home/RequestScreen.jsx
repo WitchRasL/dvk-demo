@@ -44,7 +44,7 @@ export function RequestScreen() {
           </div>}
           <div className="sr-detailed">
             <h3 id="sr-detailed-title">Подробный подбор</h3>
-            <Quiz labelledBy="sr-detailed-title" privacyUrl={PRIVACY_URL} phoneLink={CallbackPhone} catalogHref={isHomeOnlyDemo() ? catalogUrl : undefined} />
+            <Quiz labelledBy="sr-detailed-title" privacyUrl={PRIVACY_URL} catalogHref={isHomeOnlyDemo() ? catalogUrl : undefined} />
           </div>
         </div>
         <ul id="sr-offices" className="sr-request__places" aria-label="Контакты офисов">

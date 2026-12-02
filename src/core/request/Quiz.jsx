@@ -7,9 +7,10 @@ import { cn } from '../../lib/utils.js';
 import { buildCatalogUrl, getCompany, getDirections, getIndustries } from '../catalog/index.js';
 import { CITIES, useCity } from '../city/index.js';
 import { useKp } from '../kp/index.js';
-import { toTel } from '../ui/format.js';
 import { Field, FieldError, fieldClass } from '../ui/form.jsx';
 import { useVariant } from '../variants/VariantContext.jsx';
+import { SpamTrap } from './SpamTrap.jsx';
+import { readSpamTrap } from './submit.js';
 import { formatPhone } from './phone.js';
 import { useQuiz } from './quiz.js';
 import { OTHER_CITY, validateFile } from './validation.js';
@@ -88,16 +89,14 @@ function PhoneLine({ contacts, className, phoneLink: PhoneLink }) {
     <p className={cn('flex flex-wrap items-center gap-x-2 text-sm text-fg-muted', className)}>
       <Phone className="size-4" aria-hidden="true" />
       Связаться с нами
-      {PhoneLink ? <PhoneLink phone={phone} className="tabular text-fg underline underline-offset-4" /> : <a href={`tel:${toTel(phone)}`} className="tabular text-fg underline underline-offset-4 hover:no-underline">
-        {phone}
-      </a>}
+      <PhoneLink phone={phone} className="tabular text-fg underline underline-offset-4 hover:no-underline" />
       <span>({contacts.label})</span>
     </p>
   );
 }
 
 /** A containing section may supply its heading and contact links when embedding the quiz. */
-export function Quiz({ className, labelledBy, privacyUrl, catalogHref, phoneLink: PhoneLink }) {
+export function Quiz({ className, labelledBy, privacyUrl, catalogHref }) {
   const { id: variantId, ui } = useVariant();
   const quiz = useQuiz();
   const kp = useKp();
@@ -141,7 +140,7 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref, phoneLink
       return;
     }
     if (!values.city) quiz.set('city', contacts?.label ?? '');
-    quiz.submit({ variant: variantId });
+    quiz.submit({ variant: variantId, spamTrap: readSpamTrap(event.currentTarget) });
   }
 
   const directions = getDirections();
@@ -167,7 +166,7 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref, phoneLink
               Новая заявка
             </ui.Button>
           </div>
-          <PhoneLine phoneLink={PhoneLink} contacts={contacts} className="mt-6" />
+          <PhoneLine phoneLink={ui.PhoneLink} contacts={contacts} className="mt-6" />
         </div>
       </section>
     );
@@ -181,6 +180,7 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref, phoneLink
       <p className="mt-2 max-w-[56ch] text-base text-pretty text-fg-muted">{company.promise}.</p>
 
       <form ref={formRef} onSubmit={onSubmit} noValidate className="mt-7 flex flex-col gap-7">
+        <SpamTrap />
         <StepProgress steps={quiz.steps} step={step} />
 
         <ui.Reveal key={stepId}>
@@ -337,7 +337,7 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref, phoneLink
               Заявка не отправилась
             </p>
             <p className="text-pretty">{quiz.error} Введённые данные сохранены.</p>
-            <PhoneLine phoneLink={PhoneLink} contacts={contacts} className="text-fg" />
+            <PhoneLine phoneLink={ui.PhoneLink} contacts={contacts} className="text-fg" />
           </div>
         ) : null}
 
@@ -353,7 +353,7 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref, phoneLink
             {!submitting && !quiz.isLast ? <ArrowRight className="size-4" aria-hidden="true" /> : null}
           </ui.Button>
         </div>
-        {quiz.isLast && status !== 'error' ? <PhoneLine phoneLink={PhoneLink} contacts={contacts} /> : null}
+        {quiz.isLast && status !== 'error' ? <PhoneLine phoneLink={ui.PhoneLink} contacts={contacts} /> : null}
       </form>
     </section>
   );

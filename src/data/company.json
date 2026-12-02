@@ -3,6 +3,13 @@
   "legalName": "ООО «ДВК Стиль»",
   "years": null,
   "foundedYear": null,
+  "tollFreePhone": null,
+  "messengers": {
+    "phone": "+7 950 013-79-14",
+    "telegram": "https://t.me/Dvkstyleru",
+    "whatsapp": "https://wa.me/message/PBY7SE2G5JQZO1",
+    "max": "https://max.ru/u/f9LHodD0cOKK9TGGOjGa_IT9XC4YVYHSTMTtdOIxgR3mbUpDLhD8208KDe8"
+  },
   "promise": "Бесплатный подбор оборудования, ответ на заявку в течение 2 часов",
   "positioning": "Проектируем, производим и монтируем — от витрины до детской площадки, по всей России",
   "cycle": [

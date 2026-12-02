@@ -141,7 +141,7 @@ describe('квиз: четыре шага', () => {
     const panel = alert.closest('[role="alert"]');
     expect(panel.textContent).toMatch(/Сервис приёма заявок сейчас недоступен/);
     expect(panel.textContent).toMatch(/Введённые данные сохранены/);
-    expect(within(panel).getByRole('link', { name: '+7 (812) 461-97-51' }).getAttribute('href')).toBe('tel:+78124619751');
+    expect(within(panel).getByRole('button', { name: 'Обратный звонок, +7 (812) 461-97-51' })).toBeTruthy();
     expect(screen.getByLabelText('Имя').value).toBe('Анна');
     expect(screen.getByLabelText('Телефон').value).toBe('+7 (912) 345-67-89');
     expect(screen.getByRole('button', { name: 'Отправить ещё раз' })).toBeTruthy();

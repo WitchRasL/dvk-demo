@@ -3,7 +3,6 @@ import './pages.css';
 import { Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import { getCompany } from '../catalog/index.js';
 import { CITIES, useCity } from '../city/index.js';
-import { toTel } from '../ui/format.js';
 import { Container } from '../ui/layout.jsx';
 import { useVariant } from '../variants/VariantContext.jsx';
 import { cn } from '../../lib/utils.js';
@@ -65,9 +64,7 @@ function CityBlock({ cityId, contacts, selected, onSelect }) {
             <ul className="flex flex-col">
               {contacts.phones.map((phone) => (
                 <li key={phone}>
-                  <a href={`tel:${toTel(phone)}`} className={cn(linkClass, 'tabular')}>
-                    {phone}
-                  </a>
+                  <ui.PhoneLink phone={phone} className={cn(linkClass, 'tabular')} />
                 </li>
               ))}
             </ul>

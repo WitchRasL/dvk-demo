@@ -2184,7 +2184,7 @@
     color: var(--sr-brass);
   }
 
-  .sr-request__row a {
+  .sr-request__row :is(a, button) {
     color: var(--fg);
   }
 

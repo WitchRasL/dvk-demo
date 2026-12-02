@@ -6,7 +6,7 @@ import { ExternalLink, Phone } from 'lucide-react';
 import { buildCatalogUrl, getCategory, getCompany, getDirection, getIndustry, getProduct, getSection, getSimilar } from '../catalog/index.js';
 import { useCity } from '../city/index.js';
 import { AddToKp } from '../ui/AddToKp.jsx';
-import { formatPrice, materialLabel, toTel } from '../ui/format.js';
+import { formatPrice, materialLabel } from '../ui/format.js';
 import { Container } from '../ui/layout.jsx';
 import { useVariant } from '../variants/VariantContext.jsx';
 import { cn } from '../../lib/utils.js';
@@ -102,7 +102,7 @@ function ProductView({ product }) {
                 Заявка на подбор
               </ui.Button>
               {phone ? (
-                <ui.Button variant="ghost" href={`tel:${toTel(phone)}`}>
+                <ui.Button variant="ghost" as={ui.PhoneLink} phone={phone}>
                   <Phone className="size-4" aria-hidden="true" />
                   <span className="tabular">{phone}</span>
                   <span className="sr-only">, {contacts.label}</span>

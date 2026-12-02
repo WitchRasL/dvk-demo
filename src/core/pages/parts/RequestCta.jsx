@@ -2,7 +2,6 @@
 import { Phone } from 'lucide-react';
 import { getCompany } from '../../catalog/index.js';
 import { useCity } from '../../city/index.js';
-import { toTel } from '../../ui/format.js';
 import { Container } from '../../ui/layout.jsx';
 import { useVariant } from '../../variants/VariantContext.jsx';
 import { cn } from '../../../lib/utils.js';
@@ -24,7 +23,7 @@ export function RequestCta({ title = 'Нужен подбор, замер или
         <div className="flex flex-wrap items-center gap-3">
           <ui.Button to={`/${id}/request`}>Заявка на подбор</ui.Button>
           {phone ? (
-            <ui.Button variant="secondary" href={`tel:${toTel(phone)}`}>
+            <ui.Button variant="secondary" as={ui.PhoneLink} phone={phone}>
               <Phone className="size-4" aria-hidden="true" />
               <span className="tabular">{phone}</span>
               <span className="sr-only">, {contacts.label}</span>

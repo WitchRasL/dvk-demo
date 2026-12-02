@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { submitRequest } from './index.js';
+import { trapFieldName } from './submit.js';
 
 const ENDPOINT = 'https://forms.example.test/f/abc123';
 
@@ -145,5 +146,25 @@ describe('submitRequest: сбои', () => {
     const result = await submitRequest(payload, { endpoint: ENDPOINT, fetchImpl, timeoutMs: 20 });
     expect(result.ok).toBe(false);
     expect(result.error).toMatch(/[а-я]/i);
+  });
+});
+
+describe('защита заявки от спама', () => {
+  it.each(['', ENDPOINT, 'https://api.web3forms.com/submit'])('заполненная ловушка останавливает отправку %s', async endpoint => {
+    const fetchImpl = vi.fn();
+    const result = await submitRequest({ ...payload, spamTrap: 'on' }, { endpoint, fetchImpl });
+    expect(result.ok).toBe(false);
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['https://formspree.io/f/example', '_gotcha'],
+    ['https://api.web3forms.com/submit', 'botcheck'],
+  ])('отправляет обычную заявку по правилам сервиса %s', async (endpoint, name) => {
+    const fetchImpl = vi.fn().mockResolvedValue(okResponse());
+    expect(trapFieldName(endpoint)).toBe(name);
+    expect(await submitRequest({ ...payload, spamTrap: '' }, { endpoint, fetchImpl })).toEqual({ ok: true, demo: false });
+    const data = fetchImpl.mock.calls[0][1].body;
+    expect(data.get(name)).toBe(name === '_gotcha' ? '' : null);
   });
 });

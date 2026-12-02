@@ -2,7 +2,7 @@
 // город, телефон, счётчик запроса КП и золотая заявка. На главной лежит поверх hero и проявляется, когда hero ушёл.
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { ArrowUpRight, ChevronDown, ShoppingCart, Phone } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ShoppingCart, Phone, Search } from 'lucide-react';
 import { cn } from '../../lib/utils.js';
 import { useCity } from '../../core/city/index.js';
 import { getCompany, getIndustry } from '../../core/catalog/index.js';
@@ -22,10 +22,10 @@ const HOVER_OPEN_MS = 90;
 const HOVER_CLOSE_MS = 220;
 
 /** Знак ДВК: две латунные наклонные планки (развитие знака из референса) и словесный знак. */
-export function Logo({ to, className, onClick }) {
+export function Logo({ to, className, onClick, id }) {
   const gradient = useId();
   return (
-    <Link to={to} onClick={onClick} className={cn('sr-logo', className)} aria-label="ДВК Стиль — на главную">
+    <Link id={id} to={to} onClick={onClick} className={cn('sr-logo', className)} aria-label="ДВК Стиль — на главную">
       <svg className="sr-logo__mark" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
@@ -45,6 +45,27 @@ export function Logo({ to, className, onClick }) {
 /** Город в шапке: две кнопки, выбранная подсвечена. Меняет телефон, почту и адрес по всему сайту. */
 export function CitySwitch({ className }) {
   return <CoreCitySwitch className={cn('sr-city', className)} buttonClassName="sr-city__btn" label="Выбор города" />;
+}
+
+function HeaderSearch() {
+  const { city } = useCity();
+  const tollFree = getCompany().tollFreePhone;
+  const action = city === 'msk' ? 'https://msk.dvk-style.ru/search/' : 'https://dvk-style.ru/search/';
+  function submit(event) {
+    const field = event.currentTarget.elements.q;
+    field.value = field.value.trim();
+    if (!field.value) {
+      event.preventDefault();
+      field.reportValidity();
+    }
+  }
+  return <div className="sr-header__search-area">
+    <form className="sr-site-search" role="search" aria-label="Поиск по сайту" action={action} method="get" onSubmit={submit}>
+      <input type="search" name="q" enterKeyHint="search" aria-label="Поиск по сайту" placeholder="Поиск по сайту" autoComplete="off" maxLength={200} required />
+      <button type="submit" aria-label="Найти"><Search size={19} aria-hidden="true" /></button>
+    </form>
+    {tollFree && <CallbackPhone phone={tollFree} className="sr-header__toll-free tabular" />}
+  </div>;
 }
 
 function KpLink({ to, className, onClick }) {
@@ -295,7 +316,7 @@ export function Header() {
       onPointerEnter={hoverKeep}
     >
       <div className="sr-header__bar">
-        <Logo to={`/${variantId}`} className="sr-header__logo" onClick={mobileOpen ? closeMenu : undefined} />
+        <Logo id="sr-page-start" to={`/${variantId}`} className="sr-header__logo" onClick={mobileOpen ? closeMenu : undefined} />
 
         <nav aria-label="Основная навигация" className="sr-header__nav">
           <ul>
@@ -330,6 +351,7 @@ export function Header() {
           </ul>
         </nav>
 
+        <HeaderSearch />
         <div className="sr-header__tools">
           <div className="sr-header__contact">
             <CitySwitch className="sr-header__city" />

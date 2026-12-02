@@ -1,13 +1,27 @@
 // Отправка заявки через адаптер. Адрес формы — только переменная VITE_FORM_ENDPOINT
 // (Formspree или Web3Forms). Пока её нет, заявка никуда не уходит: демо-режим.
 
-const TEXT_FIELDS = ['variant', 'direction', 'objectType', 'objectNote', 'timing', 'name', 'phone', 'email', 'city', 'comment'];
+const TEXT_FIELDS = ['variant', 'direction', 'objectType', 'objectNote', 'timing', 'name', 'phone', 'email', 'city', 'officePhone', 'comment'];
 const DEFAULT_TIMEOUT_MS = 20000;
 
 export const SUBMIT_ERRORS = {
+  spam: 'Отправка остановлена защитой от спама. Если вы заполняли форму вручную, обновите страницу и попробуйте ещё раз.',
   network: 'Нет соединения с сервисом заявок. Проверьте интернет и отправьте ещё раз.',
   service: 'Сервис приёма заявок сейчас недоступен. Повторите чуть позже или позвоните нам.',
 };
+
+// Названия полей поддерживаются серверными фильтрами обоих адаптеров.
+export function trapFieldName(endpoint = import.meta.env.VITE_FORM_ENDPOINT) {
+  try {
+    return new URL(endpoint).hostname === 'api.web3forms.com' ? 'botcheck' : '_gotcha';
+  } catch {
+    return '_gotcha';
+  }
+}
+
+export function readSpamTrap(form) {
+  return String(new FormData(form).get(trapFieldName()) ?? '').trim();
+}
 
 /** Строки КП → читаемый список для письма: «1. Название × 2 — ссылка». */
 function formatItems(items) {
@@ -22,6 +36,8 @@ function buildFormData(payload, endpoint) {
     const value = payload[field];
     if (value != null && String(value).trim() !== '') form.append(field, String(value));
   }
+  // Web3Forms ожидает botcheck только у отмеченного флажка.
+  if (trapFieldName(endpoint) === '_gotcha') form.append('_gotcha', payload.spamTrap ?? '');
   form.append('consent', payload.consent ? 'yes' : 'no');
   if (payload.items?.length) form.append('items', formatItems(payload.items));
   if (payload.file) form.append('attachment', payload.file, payload.file.name);
@@ -36,7 +52,7 @@ function buildFormData(payload, endpoint) {
 }
 
 /**
- * @param {{ variant, direction, objectType, objectNote, timing, name, phone, email, city, comment, consent,
+ * @param {{ variant, direction, objectType, objectNote, timing, name, phone, email, city, officePhone, comment, consent, spamTrap,
  *   items: { id, name, qty, sourceUrl }[], file: File|null }} payload
  * @param {{ endpoint?: string, fetchImpl?: typeof fetch, timeoutMs?: number }} [options]
  * @returns {Promise<{ ok: true, demo: boolean } | { ok: false, error: string }>}
@@ -45,6 +61,7 @@ export async function submitRequest(
   payload,
   { endpoint = import.meta.env.VITE_FORM_ENDPOINT, fetchImpl = globalThis.fetch?.bind(globalThis), timeoutMs = DEFAULT_TIMEOUT_MS } = {},
 ) {
+  if (String(payload.spamTrap ?? '').trim()) return { ok: false, error: SUBMIT_ERRORS.spam };
   const url = typeof endpoint === 'string' ? endpoint.trim() : '';
   if (!url) return { ok: true, demo: true };
 

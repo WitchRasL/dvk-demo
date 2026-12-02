@@ -1,13 +1,16 @@
 // Футер «Шоурума»: витрина гаснет последней — позиционирование, заявка, разделы, обе площадки и пометка концепта.
 // Нижний отступ ≥ 72px: в левом нижнем углу плавает переключатель вариантов.
-import { ArrowUpRight } from 'lucide-react';
+import { useLocation } from 'react-router';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { getCompany, getIndustry } from '../../core/catalog/index.js';
 import { CITIES, useCity } from '../../core/city/index.js';
-import { DEMO_REQUEST_ID } from '../../core/demo/demo.js';
+import { DEMO_REQUEST_ID, isDemoHome } from '../../core/demo/demo.js';
+import { prefersReducedMotion } from '../../core/hooks/media.js';
 import { useKp } from '../../core/kp/index.js';
 import { useNav } from '../../core/layout/nav.js';
 import { CallbackPhone, Messengers, PRIVACY_URL } from './QuickRequest.jsx';
 import { useVariant } from '../../core/variants/VariantContext.jsx';
+import { ClientGeography } from './home/ClientGeography.jsx';
 import { Logo } from './Header.jsx';
 import { Button } from './ui.jsx';
 import { catalogUrl, homeSections, SectionLink, SiteLink } from './navigation.jsx';
@@ -16,6 +19,7 @@ const FOOTER_INDUSTRIES = ['pharmacy', 'jewelry', 'museums', 'mall-islands', 'ya
 
 export function Footer() {
   const { id } = useVariant();
+  const { pathname } = useLocation();
   const { items, directions } = useNav();
   const { city, contacts } = useCity();
   const { count } = useKp();
@@ -25,9 +29,15 @@ export function Footer() {
   const pages = items.filter((item) => !item.children);
   const cities = [city, ...CITIES.filter((other) => other !== city)].filter((cityId) => company.cities?.[cityId]);
 
+  function backToTop() {
+    document.getElementById('sr-page-start')?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
+  }
+
   return (
     <footer className="sr-footer">
       <span className="sr-footer__lamp" aria-hidden="true" />
+      {isDemoHome(pathname.replace(/\/$/, '') || '/') && <ClientGeography />}
       <div className="sr-wrap sr-footer__top">
         <div className="sr-footer__brand">
           <Logo to={`/${id}`} />
@@ -116,6 +126,9 @@ export function Footer() {
 
       <div className="sr-wrap sr-footer__base">
         <a href={PRIVACY_URL} target="_blank" rel="noreferrer">Политика обработки персональных данных</a>
+        <button type="button" className="sr-back-to-top" onClick={backToTop}>
+          Наверх <ArrowUp size={19} aria-hidden="true" />
+        </button>
         {import.meta.env.BASE_URL.endsWith('/v2/') && <a href="../">Сравнить с V1 ↗</a>}
       </div>
     </footer>

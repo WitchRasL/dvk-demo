@@ -71,7 +71,7 @@ describe('режим показа включён', () => {
     expect(document.querySelector('.sr-card__name a').href).toContain('/vitrina-dlya-chasov-vchyu-23/');
   });
 
-  it('«Заявка на подбор» прокручивает к блоку заявки на главной, телефон остаётся ссылкой', async () => {
+  it('«Заявка на подбор» прокручивает к блоку заявки на главной, телефон на ПК открывает обратный звонок', async () => {
     await renderApp('/showroom');
     const hero = (await screen.findByRole('heading', { level: 1 })).closest('section');
     const target = document.getElementById(DEMO_REQUEST_ID);
@@ -82,11 +82,52 @@ describe('режим показа включён', () => {
     expect(target.scrollIntoView).toHaveBeenCalledTimes(1);
     expect(document.querySelector('.demo-notice').textContent).toBe('');
 
-    const phone = hero.querySelector('a[href^="tel:"]');
-    expect(phone.getAttribute('href')).toMatch(/^tel:/);
-    expect(phone.getAttribute('href')).toBe('tel:+78124619751');
+    fireEvent.click(within(hero).getByRole('button', { name: 'Обратный звонок, +7 (812) 461-97-51' }));
+    const callback = within(screen.getByRole('dialog', { name: 'Обратный звонок' }));
+    expect(callback.getByLabelText('Ваш телефон').required).toBe(true);
+    fireEvent.click(callback.getByRole('button', { name: 'Закрыть' }));
     fireEvent.click(within(hero).getByRole('button', { name: 'Быстрая заявка' }));
     expect(screen.getByRole('dialog', { name: 'Быстрая заявка' })).toBeTruthy();
+  });
+
+  it.each([
+    ['iPhone в альбомной ориентации', 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)', true],
+    ['телефон Android', 'Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/131 Mobile Safari/537.36', true],
+    ['планшет Android', 'Mozilla/5.0 (Linux; Android 14; SM-X700) Chrome/131 Safari/537.36', false],
+    ['iPad', 'Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X)', false],
+  ])('телефон в шапке открывает нужное действие: %s', async (_, userAgent, canDial) => {
+    const agent = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(userAgent);
+    try {
+      await renderApp('/showroom');
+      await screen.findByRole('heading', { level: 1 });
+      const header = document.querySelector('.sr-header');
+      if (canDial) {
+        expect(header.querySelector('a[href="tel:+78124619751"]')).toBeTruthy();
+      } else {
+        fireEvent.click(within(header).getAllByRole('button', { name: /Обратный звонок/ })[0]);
+        expect(within(screen.getByRole('dialog', { name: 'Обратный звонок' })).getByLabelText('Ваш телефон').type).toBe('tel');
+      }
+    } finally { agent.mockRestore(); }
+  });
+
+  it('кнопки ведут в чаты компании, справа от карты меняется ссылка на реальный проект', async () => {
+    await renderApp('/showroom');
+    await screen.findByRole('heading', { level: 1 });
+    for (const group of screen.getAllByRole('group', { name: 'Мессенджеры' })) {
+      expect(group.textContent).toContain('+7 950 013-79-14');
+      const links = within(group);
+      expect(links.getByRole('link', { name: 'Telegram' }).href).toBe('https://t.me/Dvkstyleru');
+      expect(links.getByRole('link', { name: 'WhatsApp' }).href).toBe('https://wa.me/message/PBY7SE2G5JQZO1');
+      expect(links.getByRole('link', { name: 'MAX' }).href).toBe('https://max.ru/u/f9LHodD0cOKK9TGGOjGa_IT9XC4YVYHSTMTtdOIxgR3mbUpDLhD8208KDe8');
+    }
+    const map = screen.getByRole('region', { name: 'География наших заказчиков' });
+    const first = map.querySelector('.sr-geo-result a').href;
+    fireEvent.click(within(map).getByRole('button', { name: 'Владивосток' }));
+    expect(map.querySelector('.sr-geo-pin').textContent).toBe('Владивосток');
+    const project = map.querySelector('.sr-geo-result a');
+    expect(project.href).not.toBe(first);
+    expect(project.href).toContain('/images/projects/pharmacy-vladivostok/1-1600.webp');
+    expect(map.querySelector('.sr-geo-gallery').href).toBe('https://dvk-style.ru/projects/dizayn-oborudovaniya-dlya-aptek/');
   });
 
   it('случайное закрытие быстрой заявки сохраняет заполненные поля до отправки', async () => {

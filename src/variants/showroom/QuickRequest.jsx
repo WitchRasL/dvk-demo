@@ -1,9 +1,12 @@
-import { createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Copy, MessageCircle, Phone, Send, X } from 'lucide-react';
+import { createContext, useContext, useId, useLayoutEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Check, MessageCircle, Phone, Send, X } from 'lucide-react';
 import { useCity } from '../../core/city/index.js';
+import { useMediaQuery } from '../../core/hooks/media.js';
 import { getCompany } from '../../core/catalog/index.js';
 import { kpItemsToPayload, useKp } from '../../core/kp/index.js';
 import { formatPhone, isPhoneComplete, submitRequest } from '../../core/request/index.js';
+import { SpamTrap } from '../../core/request/SpamTrap.jsx';
+import { trapFieldName } from '../../core/request/submit.js';
 import { toTel } from '../../core/ui/format.js';
 import { CursorLight } from './CursorLight.jsx';
 
@@ -59,84 +62,59 @@ function Dialog({ opener, onClose, title, children }) {
 }
 
 export function CallbackProvider({ children }) {
-  const [callback, setCallback] = useState(null);
-  const [maxOpener, setMaxOpener] = useState(null);
-  function open(mode, opener = document.activeElement) {
-    if (mode === 'max') setMaxOpener(opener);
-    else setCallback(draft => ({ ...draft, opener }));
+  const [drafts, setDrafts] = useState({});
+  function update(kind, change) {
+    setDrafts(previous => ({ ...previous, [kind]: change(previous[kind]) }));
   }
-  // Закрытый диалог хранит ввод и незавершённую отправку только в памяти текущей страницы.
+  function open(kind, opener = document.activeElement, officePhone) {
+    update(kind, draft => ({ ...draft, opener, officePhone }));
+  }
   return <CallbackContext.Provider value={open}>
     <CursorLight />
     {children}
-    {callback && <Dialog opener={callback.opener} title="Быстрая заявка"
-      onClose={() => setCallback(draft => draft.sent ? null : { ...draft, opener: null })}>
-      <QuickRequestForm onCompletedChange={sent => setCallback(draft => draft?.opener ? { ...draft, sent } : null)} />
-    </Dialog>}
-    {maxOpener && <Dialog opener={maxOpener} title="Связаться в MAX" onClose={() => setMaxOpener(null)}><MaxContact /></Dialog>}
+    {Object.entries(drafts).map(([kind, draft]) => draft && (
+      <Dialog key={kind} opener={draft.opener} title={kind === 'phone' ? 'Обратный звонок' : 'Быстрая заявка'}
+        onClose={() => update(kind, current => current.sent ? null : { ...current, opener: null })}>
+        <QuickRequestForm phoneOnly={kind === 'phone'} officePhone={draft.officePhone}
+          onCompletedChange={sent => update(kind, current => current?.opener ? { ...current, sent } : null)} />
+      </Dialog>
+    ))}
   </CallbackContext.Provider>;
 }
 
-export function CallbackPhone({ phone, children, className, ...props }) {
-  return <a className={className} href={'tel:' + toTel(phone)} {...props}>
-    {children ?? phone}
-  </a>;
+// Медиазапрос учитывает маленькие сенсорные экраны и поворот телефона.
+// Явный тип устройства отличает планшет в узком окне и телефон в альбомной ориентации.
+function usePhoneDialer() {
+  const compactTouch = useMediaQuery('(pointer: coarse) and (max-width: 700px), (pointer: coarse) and (orientation: landscape) and (max-height: 520px)');
+  const agent = globalThis.navigator;
+  const ua = agent?.userAgent ?? '';
+  if (/iPad/i.test(ua) || (/Macintosh/i.test(ua) && agent.maxTouchPoints > 1)) return false;
+  if (/iPhone|iPod|Android.+Mobile|Windows Phone/i.test(ua) || agent?.userAgentData?.mobile) return true;
+  if (/Android/i.test(ua)) return false;
+  return compactTouch;
 }
 
-// В обеих карточках площадок указан один и тот же мобильный номер компании.
-function messengerNumber() {
-  const cities = getCompany().cities;
-  return cities.spb.phones.find(phone => /^\+79/.test(toTel(phone)) && cities.msk.phones.includes(phone));
+export function CallbackPhone({ phone, children, className, ...props }) {
+  const dial = usePhoneDialer();
+  const openForm = useCallbackForm();
+  if (dial || !openForm) {
+    return <a className={className} href={'tel:' + toTel(phone)} aria-label={'Позвонить по номеру ' + phone} {...props}>{children ?? phone}</a>;
+  }
+  return <button type="button" className={className} aria-haspopup="dialog" aria-label={'Обратный звонок, ' + phone}
+    onClick={event => openForm('phone', event.currentTarget, phone)} {...props}>{children ?? phone}</button>;
 }
 
 export function Messengers() {
-  const open = useCallbackForm();
-  const phone = messengerNumber();
-  const cleanup = useRef(null);
-  useEffect(() => () => cleanup.current?.(), []);
-  const profile = import.meta.env.VITE_MAX_PROFILE_URL?.trim();
-  function offerWebFallback(event) {
-    if (profile || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    cleanup.current?.();
-    const opener = event.currentTarget;
-    function cancel() {
-      window.clearTimeout(timer);
-      document.removeEventListener('visibilitychange', onVisibility);
-      window.removeEventListener('pagehide', cancel);
-      cleanup.current = null;
-    }
-    function onVisibility() { if (document.hidden) cancel(); }
-    const timer = window.setTimeout(() => {
-      cancel();
-      if (!document.hidden && opener.isConnected) open('max', opener);
-    }, 1400);
-    document.addEventListener('visibilitychange', onVisibility);
-    window.addEventListener('pagehide', cancel);
-    cleanup.current = cancel;
-  }
-  if (!phone) return null;
-  const number = toTel(phone).replace(/^\+/, '');
+  const contacts = getCompany().messengers;
   return <div className="v2-messengers" role="group" aria-label="Мессенджеры">
-    <span className="v2-messenger-number">Номер для мессенджеров <span>{phone}</span></span>
-    <a href={'https://t.me/+' + number} target="_blank" rel="noreferrer"><Send size={17} /> Telegram</a>
-    <a href={'https://wa.me/' + number} target="_blank" rel="noreferrer"><Phone size={16} /> WhatsApp</a>
-    <a href={profile || 'max://max.ru/'} onClick={offerWebFallback}><MessageCircle size={17} /> MAX</a>
+    <span className="v2-messenger-number">Телефон для мессенджеров <CallbackPhone phone={contacts.phone} /></span>
+    <a href={contacts.telegram} target="_blank" rel="noreferrer"><Send size={17} aria-hidden="true" /> Telegram</a>
+    <a href={contacts.whatsapp} target="_blank" rel="noreferrer"><Phone size={16} aria-hidden="true" /> WhatsApp</a>
+    <a href={contacts.max} target="_blank" rel="noreferrer"><MessageCircle size={17} aria-hidden="true" /> MAX</a>
   </div>;
 }
 
-function MaxContact() {
-  const phone = messengerNumber();
-  const [message, setMessage] = useState('');
-  async function copy() {
-    try { await navigator.clipboard.writeText(toTel(phone)); setMessage('Номер скопирован'); }
-    catch { setMessage('Выделите номер и скопируйте его.'); }
-  }
-  return <div className="v2-max"><h2>Связаться в MAX</h2><p>Откройте «Контакты» в MAX и найдите ДВК Стиль по номеру.</p>
-    <strong>{phone}</strong><button type="button" onClick={copy}><Copy size={16} /> Скопировать номер</button>
-    <a href="https://web.max.ru/" target="_blank" rel="noreferrer">Открыть MAX в браузере <ArrowUpRight size={16} /></a><p role="status">{message}</p></div>;
-}
-
-export function QuickRequestForm({ inline = false, onCompletedChange }) {
+export function QuickRequestForm({ inline = false, phoneOnly = false, officePhone, onCompletedChange }) {
   const { city } = useCity();
   const kp = useKp();
   const id = useId();
@@ -145,6 +123,9 @@ export function QuickRequestForm({ inline = false, onCompletedChange }) {
   const [error, setError] = useState('');
   const [invalid, setInvalid] = useState('');
   const [comment, setComment] = useState(false);
+  const heading = phoneOnly ? 'Обратный звонок' : 'Быстрая заявка';
+  const offices = getCompany().cities;
+  const office = (officePhone && Object.values(offices).find(place => place.phones?.includes(officePhone))) || offices[city];
   async function submit(event) {
     event.preventDefault();
     if (busy.current) return;
@@ -152,12 +133,12 @@ export function QuickRequestForm({ inline = false, onCompletedChange }) {
     const fields = new FormData(form);
     const name = fields.get('name').trim();
     const contact = fields.get('contact').trim();
-    const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+    const email = !phoneOnly && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
     const phone = /^[+\d\s().-]+$/.test(contact) && isPhoneComplete(contact);
     if (!name || !(email || phone)) {
       const field = name ? 'contact' : 'name';
       setInvalid(field);
-      setError(name ? 'Введите телефон с кодом города или электронную почту.' : 'Укажите ваше имя.');
+      setError(!name ? 'Укажите ваше имя.' : phoneOnly ? 'Введите полный номер телефона.' : 'Введите телефон с кодом города или электронную почту.');
       form.elements[field].focus();
       return;
     }
@@ -166,7 +147,7 @@ export function QuickRequestForm({ inline = false, onCompletedChange }) {
     setError('');
     setState('sending');
     try {
-      const result = await submitRequest({ variant: 'showroom', objectType: 'Быстрая заявка', city: getCompany().cities[city]?.label ?? city, name,
+      const result = await submitRequest({ variant: 'showroom', objectType: heading, spamTrap: fields.get(trapFieldName()), city: office?.label ?? city, officePhone, name,
         email: email ? contact : '', phone: phone ? formatPhone(contact) : '', comment: fields.get('comment')?.trim() ?? '', consent: fields.has('consent'),
         items: kpItemsToPayload(kp.items) });
       if (result.ok) { setState(result.demo ? 'demo' : 'sent'); onCompletedChange?.(true); }
@@ -178,27 +159,30 @@ export function QuickRequestForm({ inline = false, onCompletedChange }) {
   return <div className="v2-quick-card">
     <div className="v2-quick-intro">
       <div className="v2-quick-label">
-        <MessageCircle size={24} strokeWidth={1.6} aria-hidden="true" />
-        {inline ? <span>Быстрая заявка</span> : <h2 id={id + '-title'}>Быстрая заявка</h2>}
+        {phoneOnly ? <Phone size={24} aria-hidden="true" /> : <MessageCircle size={24} strokeWidth={1.6} aria-hidden="true" />}
+        {inline ? <span>Быстрая заявка</span> : <h2 id={id + '-title'}>{heading}</h2>}
       </div>
       {inline && <h2 id={id + '-title'}>Проще обсудить с менеджером?</h2>}
-      <p>Оставьте имя и удобный контакт. Детали обсудим лично.</p>
+      <p>{phoneOnly ? 'Оставьте свой номер, и менеджер вам перезвонит.' : 'Оставьте имя и удобный контакт. Детали обсудим лично.'}</p>
     </div>
     {done ? <div className="v2-thanks" role="status"><Check size={24} /><strong>{state === 'demo' ? 'Демонстрационная заявка заполнена' : 'Заявка отправлена'}</strong>
       <p>{state === 'demo' ? 'Это тестовая версия. Контакты остались в браузере.' : 'Менеджер свяжется с вами по указанному контакту.'}</p>
       <button type="button" onClick={() => { setState('idle'); setComment(false); onCompletedChange?.(false); }}>Заполнить ещё раз</button></div>
       : <form onSubmit={submit} aria-labelledby={id + '-title'}>
+        <SpamTrap />
         {kp.count > 0 && <details className="v2-quick-items"><summary>В заявку войдут товары ({kp.count})</summary>
           <ul>{kp.items.map(item => <li key={item.id}>{item.product?.name ?? item.id} × {item.qty}</li>)}</ul></details>}
         <label>Ваше имя<input className="v2-quick-input" placeholder="Как к вам обращаться" name="name" autoComplete="given-name" maxLength="100" required
           aria-invalid={invalid === 'name' || undefined} aria-describedby={invalid === 'name' ? id + '-error' : undefined} /></label>
-        <label>Телефон или почта<input className="v2-quick-input" placeholder="Номер или адрес почты" name="contact" autoComplete="off" maxLength="254" required
+        <label>{phoneOnly ? 'Ваш телефон' : 'Телефон или почта'}<input className="v2-quick-input"
+          type={phoneOnly ? 'tel' : 'text'} placeholder={phoneOnly ? '+7 (___) ___-__-__' : 'Номер или адрес почты'}
+          name="contact" autoComplete={phoneOnly ? 'tel' : 'off'} maxLength={phoneOnly ? 32 : 254} required
           aria-invalid={invalid === 'contact' || undefined} aria-describedby={invalid === 'contact' ? id + '-error' : undefined} /></label>
         {comment ? <label className="v2-full">Комментарий <span>(по желанию)</span><textarea className="v2-quick-input" name="comment" rows="2" maxLength="3000" /></label>
           : <button className="v2-add-note" type="button" onClick={() => setComment(true)}>+ Добавить комментарий</button>}
         <label className="v2-consent"><input name="consent" type="checkbox" required /><span>Я соглашаюсь на <a href={PRIVACY_URL} target="_blank" rel="noreferrer">обработку персональных данных</a></span></label>
         {error && <p role="alert" id={id + '-error'} className="v2-form-error">{error}</p>}
-        <button type="submit" className="v2-send" disabled={state === 'sending'}>{state === 'sending' ? 'Отправляем…' : 'Свяжитесь со мной'} <ArrowUpRight size={16} /></button>
+        <button type="submit" className="v2-send" disabled={state === 'sending'}>{state === 'sending' ? 'Отправляем…' : phoneOnly ? 'Перезвоните мне' : 'Свяжитесь со мной'} <ArrowUpRight size={16} /></button>
       </form>}
   </div>;
 }

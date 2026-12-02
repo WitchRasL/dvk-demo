@@ -9,7 +9,11 @@ import { imageSrc, srcSet } from '../../lib/images.js';
 import { useVariant } from '../variants/VariantContext.jsx';
 import { AddToKp } from './AddToKp.jsx';
 import { Breadcrumbs } from './Breadcrumbs.jsx';
-import { formatPrice } from './format.js';
+import { formatPrice, toTel } from './format.js';
+
+export function PhoneLink({ phone, children, ...props }) {
+  return <a href={`tel:${toTel(phone)}`} {...props}>{children ?? phone}</a>;
+}
 
 const BUTTON_VARIANTS = {
   primary: 'bg-action text-action-fg hover:opacity-90',

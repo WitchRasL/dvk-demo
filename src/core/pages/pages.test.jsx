@@ -263,11 +263,11 @@ describe('о компании', () => {
 describe('контакты', () => {
   const order = () => screen.getAllByRole('heading', { level: 2 }).map((node) => node.textContent).filter((text) => ['Санкт-Петербург', 'Москва'].includes(text));
 
-  it('обе площадки: tel:, mailto:, Яндекс Карты, режим работы — [уточнить]; выбранный город первым', async () => {
+  it('обе площадки: обратный звонок, почта, Яндекс Карты, режим работы — [уточнить]; выбранный город первым', async () => {
     await renderApp('/showroom/contacts');
     await heading1('Контакты');
     expect(order()).toEqual(['Санкт-Петербург', 'Москва']);
-    expect(screen.getByRole('link', { name: '+7 (495) 268-15-21' }).getAttribute('href')).toBe('tel:+74952681521');
+    expect(within(document.querySelector('main')).getByRole('button', { name: 'Обратный звонок, +7 (495) 268-15-21' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'dvkstyle1@yandex.ru' }).getAttribute('href')).toBe('mailto:dvkstyle1@yandex.ru');
     const maps = screen.getAllByRole('link', { name: /Открыть в Яндекс Картах/ });
     expect(maps.length).toBe(2);
@@ -299,7 +299,7 @@ describe('на каждой странице есть заявка и телеф
     expect(main.className).toMatch(/\bpage-[a-z-]+\b/);
     const variant = path.split('/')[1];
     expect(within(main).getAllByRole('link', { name: /Заявка на подбор/ })[0].getAttribute('href')).toBe(`/${variant}/request`);
-    expect(main.querySelector('a[href="tel:+78124619751"]')).toBeTruthy(); // телефон Санкт-Петербурга — город по умолчанию
+    expect(main.querySelector(variant === 'showroom' ? 'button[aria-label="Обратный звонок, +7 (812) 461-97-51"]' : 'a[href="tel:+78124619751"]')).toBeTruthy(); // телефон Санкт-Петербурга — город по умолчанию
   });
 
   it('телефон следует за городом', async () => {
@@ -309,7 +309,7 @@ describe('на каждой странице есть заявка и телеф
     cleanup();
     const { container } = await renderApp('/showroom/about');
     await heading1('Производство и компания');
-    expect(container.querySelector('main a[href="tel:+74952681521"]')).toBeTruthy();
+    expect(container.querySelector('main button[aria-label="Обратный звонок, +7 (495) 268-15-21"]')).toBeTruthy();
   });
 });
 
