@@ -45,6 +45,19 @@ describe('адреса режима показа', () => {
 describe('режим показа включён', () => {
   beforeEach(() => vi.stubEnv('VITE_DEMO', 'home'));
 
+  it('показывает верхний экран при открытии и повторном переходе на главную по логотипу', async () => {
+    window.scrollTo.mockClear();
+    await renderApp('/showroom');
+    const toTop = { top: 0, left: 0, behavior: 'instant' };
+    expect(window.scrollTo).toHaveBeenCalledWith(toTop);
+    window.scrollTo.mockClear();
+    fireEvent.click(document.querySelector('.sr-header__logo'));
+    expect(window.scrollTo).toHaveBeenCalledWith(toTop);
+    window.scrollTo.mockClear();
+    fireEvent(window, new Event('pageshow'));
+    expect(window.scrollTo).toHaveBeenCalledWith(toTop);
+  });
+
   it('предлагает ссылки уже с первой буквы, переключает регион и закрывается по Escape', async () => {
     await renderApp('/showroom');
     const field = await screen.findByRole('searchbox', { name: 'Поиск по сайту' });

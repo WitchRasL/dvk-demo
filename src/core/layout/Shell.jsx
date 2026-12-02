@@ -1,7 +1,7 @@
-import { Fragment, Suspense, useEffect, useRef } from 'react';
+import { Fragment, Suspense, useLayoutEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { DemoGuard } from '../demo/DemoGuard.jsx';
-import { isHomeOnlyDemo } from '../demo/demo.js';
+import { isDemoHome, isHomeOnlyDemo } from '../demo/demo.js';
 import { useVariant } from '../variants/VariantContext.jsx';
 import { VariantSwitcher } from './VariantSwitcher.jsx';
 
@@ -18,15 +18,21 @@ function PageFallback() {
 export function Shell() {
   const { id, module } = useVariant();
   const { Header, Footer, ShellProvider = Fragment } = module;
-  const { pathname } = useLocation();
+  const { pathname, hash, key } = useLocation();
   const pagePath = pathname.replace(/^\/[^/]*/, ''); // путь без варианта
   const rootRef = useRef(null);
   const demo = isHomeOnlyDemo();
 
-  // Новая страница — к началу; смена варианта на той же странице позицию не сбрасывает.
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pagePath]);
+  // При повторном переходе по логотипу путь прежний, но ключ записи истории меняется.
+  const homeEntry = demo && isDemoHome(pathname) ? key : null;
+  useLayoutEffect(() => {
+    if (hash) return;
+    function openAtTop() { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+    openAtTop();
+    if (homeEntry == null) return;
+    window.addEventListener('pageshow', openAtTop);
+    return () => window.removeEventListener('pageshow', openAtTop);
+  }, [pagePath, hash, homeEntry]);
 
   return (
     <>
