@@ -4,7 +4,7 @@
 import { useRef } from 'react';
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
-import { getDirection, getDirectionTotal, getProduct, getProject } from '../../../core/catalog/index.js';
+import { getDirectionTotal, getProduct, getProject } from '../../../core/catalog/index.js';
 import { isHomeOnlyDemo } from '../../../core/demo/demo.js';
 import { useFinePointer, usePrefersReducedMotion } from '../../../core/hooks/media.js';
 import { catalogUrl, CatalogEntryLink, useShowroomNav } from '../navigation.jsx';
@@ -21,7 +21,7 @@ import { Button, SectionHeading } from '../ui.jsx';
 /** Какой кадр у раздела: фото реального объекта ДВК или товар раздела (на белом — в нише, в интерьере — кадром). */
 const SECTION_MEDIA = {
   'museum-equipment': { project: 'museum-bryansk', image: 1 },
-  'pharmacy-equipment': { project: 'pharmacy-vladivostok', image: 0 },
+  'trade-equipment': { project: 'duty-free-spb', image: 0 },
   'trade-islands': { product: 'torgovyy-modul-tmd-3210' },
   playgrounds: { project: 'playground-voronezh', image: 2 },
   benches: { product: 'skameyka-na-betonnom-osnovanii-s-222' },
@@ -86,7 +86,7 @@ function Bay({ direction }) {
   const [ref, lit] = useLitOnView({ threshold: 0.25 });
   const total = getDirectionTotal(direction.id);
   const withMedia = direction.sections.filter((section) => SECTION_MEDIA[section.id]);
-  const rest = direction.sections.filter((section) => !SECTION_MEDIA[section.id] && section.id !== 'trade-equipment');
+  const rest = direction.sections.filter((section) => !SECTION_MEDIA[section.id]);
   const [lead, ...small] = withMedia;
   return (
     <article id={'bay-' + direction.id} ref={ref} className="sr-bay" data-direction={direction.id} data-lit={lit || undefined}>
@@ -117,7 +117,7 @@ function Bay({ direction }) {
         ) : null}
         {isHomeOnlyDemo() ? <details className="v2-bay-sections">
           <summary className="sr-bay__all">Все разделы направления</summary>
-          <ul>{getDirection(direction.id).sections.map(section => (
+          <ul>{direction.sections.map(section => (
             <li key={section.id}><CatalogEntryLink entry={section}>{section.name}</CatalogEntryLink></li>
           ))}</ul>
         </details> : <Link to={direction.to} className="sr-bay__all">
@@ -146,7 +146,7 @@ export function Bento() {
               С чего начнём: <em>витрина</em>, двор или цех?
             </>
           }
-          lead="Выберите направление или оставьте заявку, если нужна помощь с подбором оборудования."
+          lead="Выберите своё направление — внутри разделы каталога с числом позиций ДВК Стиль. Не уверены, куда вам, — оставьте заявку, подберём сами."
         />
         <div ref={gridRef} className="sr-bento__grid">
           {directions.map((direction) => (

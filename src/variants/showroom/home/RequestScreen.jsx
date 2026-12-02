@@ -19,7 +19,7 @@ export function RequestScreen() {
   const openForm = useCallbackForm();
   const cities = [city, ...CITIES.filter((other) => other !== city)].filter((cityId) => company.cities?.[cityId]);
   return (
-    <section id={DEMO_REQUEST_ID} className="sr-screen sr-request" aria-labelledby="sr-request-title">
+    <section className="sr-screen sr-request" aria-labelledby="sr-request-title">
       <span className="sr-request__light" aria-hidden="true" />
       <div className="sr-wrap sr-request__layout">
         <div className="sr-request__intro">
@@ -30,17 +30,22 @@ export function RequestScreen() {
                 Бесплатный подбор <em>оборудования</em>
               </>
             }
-            lead="Расскажите о вашем объекте в четырёх коротких шагах. Подберём оборудование и подготовим предложение."
+            lead="Оставьте контакт — менеджер обсудит с вами задачу. Если уже знаете, что нужно, заполните подробный подбор."
           />
         </div>
         <div className="sr-request__form">
+          <div id={DEMO_REQUEST_ID} tabIndex={-1} aria-label="Быстрая заявка" role="region">
+            <QuickRequestForm inline />
+          </div>
           {count > 0 && <div id="sr-kp-review" className="v2-kp-review" tabIndex={-1}>
             <KpList linkToSource={isHomeOnlyDemo()} />
             <button type="button" className="sr-btn sr-btn--primary sr-btn--md" aria-haspopup="dialog"
               onClick={event => openForm('callback', event.currentTarget)}>Запросить КП по подборке</button>
           </div>}
-          <Quiz labelledBy="sr-request-title" privacyUrl={PRIVACY_URL} phoneLink={CallbackPhone} catalogHref={isHomeOnlyDemo() ? catalogUrl : undefined} />
-          <QuickRequestForm inline />
+          <div className="sr-detailed">
+            <h3 id="sr-detailed-title">Подробный подбор</h3>
+            <Quiz labelledBy="sr-detailed-title" privacyUrl={PRIVACY_URL} phoneLink={CallbackPhone} catalogHref={isHomeOnlyDemo() ? catalogUrl : undefined} />
+          </div>
         </div>
         <ul id="sr-offices" className="sr-request__places" aria-label="Контакты офисов">
           {cities.map((cityId) => {

@@ -1,6 +1,6 @@
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { getCategory, getSection } from '../../core/catalog/index.js';
-import { isHomeOnlyDemo } from '../../core/demo/demo.js';
+import { DEMO_REQUEST_ID, isHomeOnlyDemo } from '../../core/demo/demo.js';
 import { useNav } from '../../core/layout/nav.js';
 
 export const catalogUrl = 'https://dvk-style.ru/catalog/';
@@ -19,9 +19,10 @@ export function useShowroomNav() {
       return { ...category, name: name ?? category.name, to: parent.to + '/' + category.slug };
     }
     if (direction.id === 'retail') return { ...direction,
-      summary: 'Музейные витрины, оборудование для аптек и торговые островки',
-      sections: [museumShowcases, ...sections, categoryEntry('showcases'), categoryEntry('jewelry-equipment')],
+      summary: 'Музейные витрины, торговое оборудование и торговые островки',
+      sections: [museumShowcases, ...sections],
     };
+    if (direction.id === 'landscape') sections.push(categoryEntry('play-towns'));
     if (direction.id === 'metal') sections.push(categoryEntry('workbenches', 'Металлические верстаки'));
     return { ...direction, sections };
   }) };
@@ -30,7 +31,9 @@ export function useShowroomNav() {
 export const homeSections = { projects: 'sr-projects-title', about: 'sr-cycle-title', contacts: 'sr-offices', solutions: 'sr-industries-title', catalog: 'sr-bento-title' };
 
 export function SectionLink({ to, targetId, onClick, children, ...props }) {
-  if (!isHomeOnlyDemo()) return <Link to={to} onClick={onClick} {...props}>{children}</Link>;
+  const { pathname } = useLocation();
+  const quickOnHome = targetId === DEMO_REQUEST_ID && pathname.replace(/\/$/, '') === '/showroom';
+  if (!isHomeOnlyDemo() && !quickOnHome) return <Link to={to} onClick={onClick} {...props}>{children}</Link>;
   return <a href={'#' + targetId} {...props} onClick={event => {
     event.preventDefault();
     const inDialog = event.currentTarget.closest('dialog[open], [aria-modal="true"]');

@@ -82,7 +82,7 @@ export function Footer() {
               </li>
             ))}
             <li>
-              <SectionLink to={`/${id}/request`} targetId={count ? 'sr-kp-review' : DEMO_REQUEST_ID}>Запрос КП и квиз</SectionLink>
+              <SectionLink to={`/${id}/request`} targetId={count ? 'sr-kp-review' : DEMO_REQUEST_ID}>{count ? 'Корзина запроса' : 'Быстрая заявка'}</SectionLink>
             </li>
           </ul>
         </nav>

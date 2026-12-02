@@ -48,6 +48,7 @@ const LANDSCAPE = { w: 1264, h: 848 };
 
 /** Фото отраслей для экрана «Решения по отраслям»: по одному на розничные отрасли. */
 export const INDUSTRY_PHOTOS = Object.freeze({
+  'trade-equipment': pic('project-duty-free', 'Торговый зал с островным прилавком и пристенными стеллажами', WIDE),
   pharmacy: industry('pharmacy', 'Аптека: линия стеклянных витрин у прилавка и подсвеченные стеллажи из светлого дуба'),
   jewelry: industry('jewelry', 'Ювелирный салон: линия стеклянных прилавков с латунной рамой и пристенная витрина'),
   optics: industry('optics', 'Салон оптики: подсвеченные полки с оправами, тумба-накопитель и стеклянный прилавок'),
@@ -61,7 +62,7 @@ export const INDUSTRY_PHOTOS = Object.freeze({
 /** Плитки «Выбор направления» по разделам каталога. */
 export const TILE_PHOTOS = Object.freeze({
   'museum-equipment': INDUSTRY_PHOTOS.museums,
-  'pharmacy-equipment': INDUSTRY_PHOTOS.pharmacy,
+  'trade-equipment': INDUSTRY_PHOTOS['trade-equipment'],
   'trade-islands': INDUSTRY_PHOTOS['mall-islands'],
   playgrounds: pic('tile-playgrounds', 'Детская площадка во дворе жилого комплекса: игровой комплекс из дерева и стали'),
   benches: pic('tile-benches', 'Парковая скамья с деревянными рейками на бетонном основании'),

@@ -3,6 +3,8 @@ import { getCycleStep } from '../../../core/catalog/index.js';
 import { useTabs } from '../../../core/hooks/useTabs.js';
 import { HERO_CALLOUTS } from '../hero-config.js';
 
+import { SectionMark } from '../ui.jsx';
+
 const labels = { measure: 'Замер', design: 'Дизайн-проект', production: 'Производство', install: 'Монтаж' };
 const stages = HERO_CALLOUTS.map(({ id, title, text }) => ({
   id, label: labels[id], ...(getCycleStep(id)?.overview ?? { title, text }),
@@ -53,7 +55,7 @@ export function ProjectStages() {
     <div className="v2-process">
       <div className="v2-process-inner">
         <div className="v2-process-heading">
-          <h2 className="v2-process-title" id="v2-process-title">Как мы работаем</h2>
+          <div className="sr-section-identity"><h2 className="v2-process-title" id="v2-process-title">Как мы работаем</h2><SectionMark /></div>
           <span className="v2-stage-count tabular" aria-hidden="true">
             {stageNumber(selected + 1)} / {stageNumber(stages.length)}
           </span>

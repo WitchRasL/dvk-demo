@@ -16,6 +16,7 @@ import './showroom.css';
 import './home.css';
 import './pages.css';
 import './v2.css';
+import './v3.css';
 import { CallbackProvider } from './QuickRequest.jsx';
 import './tweaks/tweaks.css';
 import { Footer } from './Footer.jsx';

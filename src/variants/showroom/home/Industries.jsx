@@ -2,7 +2,7 @@
 // новый кадр раскрывается кругом света от точки (clip-path), текст из полутени становится ярким.
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
-import { buildCatalogUrl, getCategory, getIndustry, getProduct, getProject } from '../../../core/catalog/index.js';
+import { buildCatalogUrl, getCategory, getSection, getIndustry, getProduct, getProject } from '../../../core/catalog/index.js';
 import { useTabs } from '../../../core/hooks/useTabs.js';
 import { useMediaQuery } from '../../../core/hooks/media.js';
 import { isHomeOnlyDemo } from '../../../core/demo/demo.js';
@@ -16,16 +16,21 @@ import { useTweaks } from '../tweaks/store.jsx';
 import { SectionHeading } from '../ui.jsx';
 
 /** Отрасли экрана (спецификация, «Экраны главной») и кадр для каждой: фото объекта ДВК или товар отрасли. */
+const trade = getSection('retail', 'trade-equipment');
 const INDUSTRIES = [
+  { id: 'museums', project: 'museum-bryansk', image: 1 },
+  { id: trade.id, project: 'duty-free-spb', image: 0, industry: {
+    ...trade, summary: 'Витрины, прилавки и стойки для торгового зала. Выберите оборудование для выкладки, хранения и обслуживания покупателей.',
+  } },
+  { id: 'mall-islands', product: 'torgovyy-modul-tmd-3210' },
+  // После трёх выбранных заказчиком направлений — по поисковым визитам на основной домен, сентябрь–ноябрь 2026.
+  { id: 'apparel', project: 'shoes-perm', image: 0 },
   { id: 'pharmacy', project: 'pharmacy-vladivostok', image: 0 },
   { id: 'jewelry', product: 'vitrina-dlya-chasov-vchyu-23' },
-  { id: 'optics', product: 'vitrina-pristennaya-s-nakopitelem-vod-24' },
-  { id: 'museums', project: 'museum-bryansk', image: 1 },
-  { id: 'apparel', project: 'shoes-perm', image: 0 },
-  { id: 'mall-islands', product: 'torgovyy-modul-tmd-3210' },
   { id: 'yards-schools', product: 'igrovoy-kompleks-mgm-78-korablik' },
+  { id: 'optics', product: 'vitrina-pristennaya-s-nakopitelem-vod-24' },
   { id: 'warehouses', project: 'pallet-racks', image: 0 },
-];
+].map(entry => ({ ...entry, industry: entry.industry ?? getIndustry(entry.id) }));
 
 function frameOf(entry, tweaks) {
   const generated = tweaks?.industries === GENERATED ? INDUSTRY_PHOTOS[entry.id] : null;
@@ -46,6 +51,11 @@ function positionsOf(industry) {
 }
 
 function IndustryLinks({ industry, variantId }) {
+  if (industry.id === trade.id) return (
+    <SiteLink to={`/${variantId}/catalog/retail/${trade.slug}`} sourceUrl={trade.sourceUrl} className="sr-link-arrow">
+      Торговое оборудование в каталоге <ArrowUpRight size={16} aria-hidden="true" />
+    </SiteLink>
+  );
   if (!isHomeOnlyDemo()) return <>
     <Link to={`/${variantId}/solutions/${industry.slug}`} className="sr-link-arrow">Решение: {industry.name.toLowerCase()} <ArrowUpRight size={16} /></Link>
     <Link to={buildCatalogUrl(variantId, { industry: industry.id })} className="sr-link-arrow sr-link-arrow--muted">Товары отрасли в каталоге <ArrowUpRight size={16} /></Link>
@@ -62,7 +72,7 @@ function IndustryLinks({ industry, variantId }) {
 
 export function Industries() {
   const { id: variantId } = useVariant();
-  const list = INDUSTRIES.map((entry) => ({ ...entry, industry: getIndustry(entry.id) })).filter((entry) => entry.industry);
+  const list = INDUSTRIES;
   const desktop = useMediaQuery('(min-width: 1024px)');
   const tabs = useTabs({ count: list.length, orientation: desktop ? 'vertical' : 'horizontal' });
   const tweaks = useTweaks().values;
@@ -70,7 +80,7 @@ export function Industries() {
   if (!current) return null;
   const { industry } = current;
   const frame = frameOf(current, tweaks);
-  const positions = positionsOf(industry);
+  const positions = industry.count ?? positionsOf(industry);
   const series = industry.series?.length ?? 0;
 
   return (
@@ -83,7 +93,7 @@ export function Industries() {
               Решения для вашего <em>объекта</em>
             </>
           }
-          lead="Аптека, ювелирный салон, музей или склад — у каждой отрасли свой набор оборудования в каталоге ДВК."
+          lead="Для музея, магазина, торгового центра или двора — выберите свой объект и посмотрите подходящее оборудование в каталоге ДВК Стиль."
         />
         <div className="sr-industries__layout">
           <div {...tabs.listProps} aria-label="Отрасли" className="sr-industries__tabs">

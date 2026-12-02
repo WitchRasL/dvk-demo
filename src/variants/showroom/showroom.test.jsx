@@ -135,7 +135,7 @@ describe('главная «Шоурума»', () => {
     const hero = h1.closest('section');
     const equipment = within(hero).getByRole('link', { name: 'Подобрать оборудование' });
     const quickRequest = within(hero).getByRole('button', { name: 'Быстрая заявка' });
-    expect(equipment.getAttribute('href')).toBe('/showroom/request');
+    expect(equipment.getAttribute('href')).toBe('#demo-request');
     expect(equipment.classList.contains('sr-btn--secondary')).toBe(true);
     expect(quickRequest.classList.contains('sr-btn--primary')).toBe(true);
     expect(hero.querySelector('a[href="tel:+78124619751"]')).toBeTruthy();
@@ -263,9 +263,11 @@ describe('твики: выбор фото главной', () => {
     await renderApp('/showroom');
     await screen.findByRole('heading', { level: 1 });
     const industries = screen.getByRole('heading', { level: 2, name: /Решения для вашего/ }).closest('section');
+    expect(within(industries).getAllByRole('tab').slice(0, 3).map(tab => tab.textContent))
+      .toEqual(['Музеи и выставки', 'Торговое оборудование', 'Островки в ТЦ']);
     const caption = () => industries.querySelector('figcaption')?.textContent;
     expect(caption()).toBeUndefined();
-    expect(industries.querySelector('figure img').getAttribute('src')).toContain('images/gen/showroom/industry-pharmacy');
+    expect(industries.querySelector('figure img').getAttribute('src')).toContain('images/gen/showroom/industry-museums');
 
     const panel = openPanel();
     fireEvent.click(within(within(panel).getByRole('group', { name: 'Фото отраслей' })).getByRole('radio', { name: 'С сайта' }));
@@ -308,15 +310,17 @@ describe('твики: выбор фото главной', () => {
     expect(stored()).toMatchObject({ catalog: 'site', projects: 'site' });
   });
 
-  it('плитки ритейла показывают музейные витрины, оборудование для аптек и торговые островки', async () => {
+  it('плитки ритейла показывают музейные витрины, торговое оборудование и торговые островки', async () => {
     const { container } = await renderApp('/showroom');
     await screen.findByRole('heading', { level: 1 });
     const tiles = [...container.querySelectorAll('#bay-retail .sr-tile')];
-    expect(tiles.map(tile => tile.dataset.section)).toEqual(['museum-equipment', 'pharmacy-equipment', 'trade-islands']);
+    expect(tiles.map(tile => tile.dataset.section)).toEqual(['museum-equipment', 'trade-equipment', 'trade-islands']);
     expect(tiles[0].classList.contains('sr-tile--lg')).toBe(true);
     const images = () => tiles.map(tile => tile.querySelector('img').getAttribute('src'));
     expect(images()).toEqual(tiles.map(tile => expect.stringContaining(TILE_PHOTOS[tile.dataset.section].base)));
 
+    const rows = container.querySelector('#bay-landscape .sr-bay__more');
+    expect(within(rows).getByRole('link', { name: /Детские городки/ }).getAttribute('href')).toContain('/playgrounds/play-towns');
     const panel = openPanel();
     fireEvent.click(within(within(panel).getByRole('group', { name: /Плитки/ })).getByRole('radio', { name: 'С сайта' }));
     expect(images().every(src => !src.includes('images/gen/'))).toBe(true);
@@ -324,7 +328,7 @@ describe('твики: выбор фото главной', () => {
 });
 
 describe('тексты и порядок экранов главной', () => {
-  it('для посетителя нет слов о прототипе, госзаказ — один факт без повтора, заявка: заголовок → квиз → площадки', async () => {
+  it('для посетителя нет слов о прототипе, госзаказ — один факт без повтора, быстрая заявка идёт перед подробным подбором', async () => {
     const { container } = await renderApp('/showroom');
     await screen.findByRole('heading', { level: 1 });
     const mainText = container.querySelector('main').textContent;
@@ -338,7 +342,9 @@ describe('тексты и порядок экранов главной', () => {
     expect(within(gov).getAllByText(/тендер/i).length).toBeGreaterThanOrEqual(1);
 
     const request = screen.getByRole('heading', { level: 2, name: /Бесплатный подбор/ }).closest('section');
-    const quiz = request.querySelector('.sr-request__form');
+    const quick = within(request).getByRole('region', { name: 'Быстрая заявка' });
+    const quiz = request.querySelector('.sr-detailed .quiz');
+    expect(quick.compareDocumentPosition(quiz) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const places = request.querySelector('.sr-request__places');
     expect(quiz && places).toBeTruthy();
     // DOCUMENT_POSITION_FOLLOWING: площадки идут в документе после квиза
@@ -379,7 +385,7 @@ describe('шапка «Шоурума»', () => {
     await resetStores([[products[0].id, 2], [products[1].id, 1]]);
     await renderApp('/showroom/about');
     await screen.findByRole('heading', { level: 1 });
-    const link = within(siteHeader()).getAllByRole('link', { name: /Запрос КП/ })[0];
+    const link = within(siteHeader()).getAllByRole('link', { name: /Корзина запроса/ })[0];
     expect(link.getAttribute('href')).toBe('/showroom/request');
     expect(link.textContent).toMatch(/2/);
   });

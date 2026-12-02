@@ -15,7 +15,7 @@ import { TWEAKS_ENABLED, TweaksProvider } from './tweaks/store.jsx';
 import { TweaksPanel } from './tweaks/TweaksPanel.jsx';
 
 export function Home() {
-  usePageTitle('Проектируем, производим и монтируем · V2');
+  usePageTitle('Проектируем, производим и монтируем · V3');
   return (
     // Твики — инструмент отбора фото на этапе согласования; панель есть только при локальной работе.
     <TweaksProvider>

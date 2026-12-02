@@ -5,6 +5,7 @@ import { getCompany } from '../../core/catalog/index.js';
 import { kpItemsToPayload, useKp } from '../../core/kp/index.js';
 import { formatPhone, isPhoneComplete, submitRequest } from '../../core/request/index.js';
 import { toTel } from '../../core/ui/format.js';
+import { CursorLight } from './CursorLight.jsx';
 
 const CallbackContext = createContext(null);
 export const useCallbackForm = () => useContext(CallbackContext);
@@ -66,6 +67,7 @@ export function CallbackProvider({ children }) {
   }
   // Закрытый диалог хранит ввод и незавершённую отправку только в памяти текущей страницы.
   return <CallbackContext.Provider value={open}>
+    <CursorLight />
     {children}
     {callback && <Dialog opener={callback.opener} title="Быстрая заявка"
       onClose={() => setCallback(draft => draft.sent ? null : { ...draft, opener: null })}>

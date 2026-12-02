@@ -5,13 +5,15 @@ import { Link } from 'react-router';
 import { LoaderCircle } from 'lucide-react';
 import { motion } from 'motion/react';
 import { cn } from '../../lib/utils.js';
+import { asset } from '../../lib/base-url.js';
 import { imageSrc, srcSet } from '../../lib/images.js';
 import { AddToKp } from '../../core/ui/AddToKp.jsx';
 import { formatPrice } from '../../core/ui/format.js';
 import { useVariant } from '../../core/variants/VariantContext.jsx';
 import { useFinePointer, usePrefersReducedMotion } from '../../core/hooks/media.js';
 import { useMagnetic } from './light.js';
-import { SiteLink } from './navigation.jsx';
+import { DEMO_REQUEST_ID, isRequestPath } from '../../core/demo/demo.js';
+import { SectionLink, SiteLink } from './navigation.jsx';
 import { displayName, photoKind } from './media-kind.js';
 
 const BUTTON_VARIANTS = ['primary', 'secondary', 'ghost'];
@@ -38,7 +40,9 @@ export function Button({ variant = 'primary', size = 'md', as, href, to, loading
   );
 
   let element;
-  if (to) {
+  if (to && isRequestPath(to)) {
+    element = <SectionLink to={to} targetId={DEMO_REQUEST_ID} className={classes} aria-disabled={inactive || undefined} {...rest}>{content}</SectionLink>;
+  } else if (to) {
     element = (
       <Link to={to} className={classes} aria-disabled={inactive || undefined} {...rest}>
         {content}
@@ -78,12 +82,18 @@ function Magnet({ children }) {
   );
 }
 
+const heritageLogo = asset('images/brand/dvk-style-mark.png');
+
+export function SectionMark() {
+  return <span aria-hidden="true" className="sr-section-mark" style={{ '--heritage-mark': `url("${heritageLogo}")` }} />;
+}
+
 /** ({ as='h2', title, lead, id }) — заголовок секции. title может содержать одно слово-акцент в <em> (PT Serif Italic). */
 export function SectionHeading({ as: Tag = 'h2', title, lead, id, className }) {
   return (
     <div className={cn('sr-heading', className)}>
-      <Tag id={id} className="sr-heading__title">
-        {title}
+      <Tag id={id} className="sr-heading__title sr-section-identity">
+        <span>{title}</span><SectionMark />
       </Tag>
       {lead ? <p className="sr-heading__lead">{lead}</p> : null}
     </div>

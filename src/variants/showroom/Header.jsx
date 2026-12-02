@@ -1,8 +1,8 @@
 // Шапка «Шоурума»: знак и меню, мега-меню каталога по трём равным направлениям, решения по отраслям,
 // город, телефон, счётчик запроса КП и золотая заявка. На главной лежит поверх hero и проявляется, когда hero ушёл.
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { ArrowUpRight, ChevronDown, ClipboardList, Phone } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ShoppingCart, Phone } from 'lucide-react';
 import { cn } from '../../lib/utils.js';
 import { useCity } from '../../core/city/index.js';
 import { getCompany, getIndustry } from '../../core/catalog/index.js';
@@ -13,7 +13,6 @@ import { useHeaderMenu } from '../../core/hooks/useHeaderMenu.js';
 import { useKp } from '../../core/kp/index.js';
 import { catalogUrl, CatalogEntryLink, homeSections, SectionLink, SiteLink, useShowroomNav } from './navigation.jsx';
 import { CallbackPhone } from './QuickRequest.jsx';
-import { asset } from '../../lib/base-url.js';
 import { CitySwitch as CoreCitySwitch } from '../../core/ui/CitySwitch.jsx';
 import { wordFor } from '../../core/ui/format.js';
 import { useVariant } from '../../core/variants/VariantContext.jsx';
@@ -22,14 +21,23 @@ import { Button } from './ui.jsx';
 const HOVER_OPEN_MS = 90;
 const HOVER_CLOSE_MS = 220;
 
-const brandMark = asset('images/brand/dvk-style-mark.png');
-
+/** Знак ДВК: две латунные наклонные планки (развитие знака из референса) и словесный знак. */
 export function Logo({ to, className, onClick }) {
+  const gradient = useId();
   return (
     <Link to={to} onClick={onClick} className={cn('sr-logo', className)} aria-label="ДВК Стиль — на главную">
-      <span className="v2-logo" style={{ '--v2-brand-image': `url("${brandMark}")` }} aria-hidden="true">
-        <img src={brandMark} width="1800" height="800" alt="" aria-hidden="true" />
-      </span>
+      <svg className="sr-logo__mark" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#f6dfa4" />
+            <stop offset="0.55" stopColor="#d4a659" />
+            <stop offset="1" stopColor="#8d6730" />
+          </linearGradient>
+        </defs>
+        <path d="M11.5 28 22 2h4.5L16 28z" fill={`url(#${gradient})`} />
+        <path d="M3.5 28 9 14.5h3.4L6.9 28z" fill={`url(#${gradient})`} opacity="0.72" />
+      </svg>
+      <span className="sr-logo__word">ДВК Стиль</span>
     </Link>
   );
 }
@@ -43,8 +51,8 @@ function KpLink({ to, className, onClick }) {
   const { count } = useKp();
   return (
     <SectionLink to={to} targetId={count ? 'sr-kp-review' : DEMO_REQUEST_ID} onClick={onClick} className={cn('sr-kp', className)} data-filled={count > 0 || undefined}>
-      <ClipboardList className="size-[1.15rem]" aria-hidden="true" />
-      <span className="sr-kp__label">Запрос КП</span>
+      <ShoppingCart className="size-[1.15rem]" aria-hidden="true" />
+      <span className="sr-only">Корзина запроса,</span>
       <span className="sr-kp__count tabular">
         {count}
         <span className="sr-only"> {wordFor(count, 'position')}</span>
@@ -328,8 +336,8 @@ export function Header() {
             <PhoneLink className="sr-header__phone" />
           </div>
           <KpLink to={`/${variantId}/request`} className="sr-header__kp" />
-          <Button to={`/${variantId}/request`} variant={isHome ? 'secondary' : 'primary'} size="sm" className="sr-header__cta">
-            Подобрать оборудование
+          <Button to={`/${variantId}/request`} variant="primary" size="sm" className="sr-header__cta">
+            Заявка на подбор
           </Button>
           <button
             type="button"
