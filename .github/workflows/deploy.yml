@@ -31,7 +31,7 @@ jobs:
       - name: Checkout V2
         uses: actions/checkout@v4
         with:
-          ref: 2e2be051d06eabd940ba311707fa964d6c3ea045
+          ref: 0fe4028746136abba0c2a6b40778ba74c6120fcb
           path: version-two
           persist-credentials: false
       - run: npm ci
@@ -41,6 +41,7 @@ jobs:
         run: npm run build -- --base /dvk-demo/v2/
         env:
           VITE_DEMO: home
+          VITE_MAX_PROFILE_URL: ${{ vars.VITE_MAX_PROFILE_URL }}
       - name: Include V2 in Pages
         run: mv version-two/dist dist/v2
       - uses: actions/configure-pages@v5
