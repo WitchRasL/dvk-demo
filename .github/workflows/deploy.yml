@@ -44,6 +44,22 @@ jobs:
           VITE_MAX_PROFILE_URL: ${{ vars.VITE_MAX_PROFILE_URL }}
       - name: Include V2 in Pages
         run: mv version-two/dist dist/v2
+      - name: Checkout V3
+        uses: actions/checkout@v4
+        with:
+          ref: 254b4094ce7d7ab9fda0d9619ac3cc64a19cc52c
+          path: version-three
+          persist-credentials: false
+      - run: npm ci
+        working-directory: version-three
+      - name: Build V3 for its own URL
+        working-directory: version-three
+        run: npm run build -- --base /dvk-demo/v3/
+        env:
+          VITE_DEMO: home
+          VITE_MAX_PROFILE_URL: ${{ vars.VITE_MAX_PROFILE_URL }}
+      - name: Include V3 in Pages
+        run: mv version-three/dist dist/v3
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
