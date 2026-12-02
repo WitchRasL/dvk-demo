@@ -5,6 +5,7 @@ import { useMediaQuery } from '../../core/hooks/media.js';
 import { getCompany } from '../../core/catalog/index.js';
 import { kpItemsToPayload, useKp } from '../../core/kp/index.js';
 import { formatPhone, isPhoneComplete, submitRequest } from '../../core/request/index.js';
+import { DemoCaptcha } from '../../core/request/DemoCaptcha.jsx';
 import { SpamTrap } from '../../core/request/SpamTrap.jsx';
 import { trapFieldName } from '../../core/request/submit.js';
 import { toTel } from '../../core/ui/format.js';
@@ -119,6 +120,7 @@ export function QuickRequestForm({ inline = false, phoneOnly = false, officePhon
   const kp = useKp();
   const id = useId();
   const busy = useRef(false);
+  const captcha = useRef(null);
   const [state, setState] = useState('idle');
   const [error, setError] = useState('');
   const [invalid, setInvalid] = useState('');
@@ -142,9 +144,10 @@ export function QuickRequestForm({ inline = false, phoneOnly = false, officePhon
       form.elements[field].focus();
       return;
     }
-    busy.current = true;
     setInvalid('');
     setError('');
+    if (!captcha.current?.validate()) return;
+    busy.current = true;
     setState('sending');
     try {
       const result = await submitRequest({ variant: 'showroom', objectType: heading, spamTrap: fields.get(trapFieldName()), city: office?.label ?? city, officePhone, name,
@@ -180,6 +183,7 @@ export function QuickRequestForm({ inline = false, phoneOnly = false, officePhon
           aria-invalid={invalid === 'contact' || undefined} aria-describedby={invalid === 'contact' ? id + '-error' : undefined} /></label>
         {comment ? <label className="v2-full">Комментарий <span>(по желанию)</span><textarea className="v2-quick-input" name="comment" rows="2" maxLength="3000" /></label>
           : <button className="v2-add-note" type="button" onClick={() => setComment(true)}>+ Добавить комментарий</button>}
+        <DemoCaptcha verification={captcha} />
         <label className="v2-consent"><input name="consent" type="checkbox" required /><span>Я соглашаюсь на <a href={PRIVACY_URL} target="_blank" rel="noreferrer">обработку персональных данных</a></span></label>
         {error && <p role="alert" id={id + '-error'} className="v2-form-error">{error}</p>}
         <button type="submit" className="v2-send" disabled={state === 'sending'}>{state === 'sending' ? 'Отправляем…' : phoneOnly ? 'Перезвоните мне' : 'Свяжитесь со мной'} <ArrowUpRight size={16} /></button>

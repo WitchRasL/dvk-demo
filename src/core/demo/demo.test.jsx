@@ -45,6 +45,27 @@ describe('адреса режима показа', () => {
 describe('режим показа включён', () => {
   beforeEach(() => vi.stubEnv('VITE_DEMO', 'home'));
 
+  it('предлагает ссылки уже с первой буквы, переключает регион и закрывается по Escape', async () => {
+    await renderApp('/showroom');
+    const field = await screen.findByRole('searchbox', { name: 'Поиск по сайту' });
+    const suggestions = () => within(field.closest('form'));
+    fireEvent.change(field, { target: { value: 'в' } });
+    expect(suggestions().getAllByRole('link').length).toBeGreaterThan(1);
+    fireEvent.change(field, { target: { value: 'ВЕРСТ' } });
+    const result = () => suggestions().getByRole('link', { name: /Металлические верстаки/ });
+    // WebKit can blur the field before it sends the click to a suggestion.
+    fireEvent.blur(field, { relatedTarget: null });
+    expect(result().getAttribute('href')).toBe('https://dvk-style.ru/catalog/verstaki/');
+    fireEvent.click(within(document.querySelector('.sr-header')).getByRole('button', { name: 'Москва', exact: true }));
+    fireEvent.focus(field);
+    expect(result().getAttribute('href')).toBe('https://msk.dvk-style.ru/catalog/verstaki/');
+    fireEvent.keyDown(field, { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(result());
+    fireEvent.keyDown(result(), { key: 'Escape' });
+    expect(suggestions().queryAllByRole('link')).toHaveLength(0);
+    expect(document.activeElement).toBe(field);
+  });
+
   it.each(['/', '/showroom/catalog', '/showroom/product/torgovyy-modul-tmd-3210', '/ral', '/blueprint/projects', '/нет-такого'])(
     'адрес %s возвращает на главную «Шоурума»',
     async (path) => {
@@ -130,17 +151,17 @@ describe('режим показа включён', () => {
     expect(map.querySelector('.sr-geo-gallery').href).toBe('https://dvk-style.ru/projects/dizayn-oborudovaniya-dlya-aptek/');
   });
 
-  it('показывает подпись выбранного пункта и отличает район без подтверждённого проекта', async () => {
+  it('показывает подпись выбранного пункта и сохраняет происхождение названия по булавке', async () => {
     await renderApp('/showroom');
     const map = await screen.findByRole('region', { name: 'География наших заказчиков' });
-    const city = within(map).getByRole('combobox', { name: 'Город или район' });
+    const city = within(map).getByRole('combobox', { name: 'Населённый пункт' });
     const select = name => fireEvent.change(city, { target: { value: within(city).getByRole('option', { name }).value } });
     select('Яр-Сале');
     expect(map.querySelector('.sr-geo-pin').textContent).toBe('Яр-Сале');
     expect(map.querySelector('.sr-geo-case')).toBeNull();
-    select('Район Тигиля');
-    expect(map.querySelector('.sr-geo-result').textContent).toContain('Точный населённый пункт требует уточнения');
-    expect(map.querySelector('.sr-geo-pin').textContent).toBe('Район Тигиля');
+    select('Тигиль');
+    expect(map.querySelector('.sr-geo-result').textContent).toContain('Название определено по положению булавки');
+    expect(map.querySelector('.sr-geo-pin').textContent).toBe('Тигиль');
     fireEvent.click(within(map).getByRole('button', { name: 'Вся карта' }));
     expect(map.querySelector('.sr-atlas-canvas').dataset.zoom).toBe('1');
     expect(map.querySelectorAll('.sr-atlas-label').length).toBeGreaterThan(5);

@@ -4,7 +4,7 @@
 // Тексты пояснений берутся из данных (company.json); чего нет — видимая заглушка «[уточнить]».
 // Точки сняты с ролика покадрово — docs/hero-video/showroom.md.
 import { UNKNOWN, getCycleStep, getFactText } from '../../core/catalog/index.js';
-import { filmPoster, stillPoster } from './film-sources.js';
+import { filmSources } from './film-sources.js';
 
 /** Размер кадра ролика: в его долях заданы все точки ниже. */
 export const HERO_FRAME = Object.freeze({ width: 1920, height: 1080 });
@@ -32,9 +32,9 @@ export function frameToStage(point, stage, focus = HERO_FOCUS) {
 }
 
 export const HERO_PHASES = [
-  { id: 'design', label: 'Проектирование', from: 0, to: 0.34 },
-  { id: 'production', label: 'Производство', from: 0.34, to: 0.67 },
-  { id: 'install', label: 'Монтаж', from: 0.67, to: 1 },
+  { id: 'design', label: 'Проектирование', from: 0, to: 0.5 },
+  { id: 'production', label: 'Производство', from: 0.5, to: 0.75 },
+  { id: 'install', label: 'Монтаж', from: 0.75, to: 1 },
 ];
 
 /*
@@ -46,8 +46,8 @@ export const HERO_CALLOUTS = [
   {
     // Островок ещё тёмный: латунная рама навеса, правый край. Табличка — под рамой.
     id: 'measure',
-    from: 0.04,
-    to: 0.15,
+    from: 0.025,
+    to: 0.24,
     x: 0.76,
     y: 0.25,
     side: 'left',
@@ -58,8 +58,8 @@ export const HERO_CALLOUTS = [
   {
     // Витрины только что зажглись: правая стеклянная витрина островка, верхняя кромка.
     id: 'design',
-    from: 0.19,
-    to: 0.32,
+    from: 0.265,
+    to: 0.49,
     x: 0.75,
     y: 0.51,
     side: 'left',
@@ -70,8 +70,8 @@ export const HERO_CALLOUTS = [
   {
     // Включилась подсветка цоколя: ореховый шпон и латунная кромка левого блока островка.
     id: 'production',
-    from: 0.38,
-    to: 0.62,
+    from: 0.515,
+    to: 0.74,
     x: 0.52,
     y: 0.7,
     side: 'right',
@@ -85,8 +85,8 @@ export const HERO_CALLOUTS = [
   {
     // Островок собран и освещён, камера у его угла: рама навеса со спотами, правый край. Табличка — под рамой.
     id: 'install',
-    from: 0.7,
-    to: 0.94,
+    from: 0.765,
+    to: 0.985,
     x: 0.82,
     y: 0.14,
     side: 'left',
@@ -108,22 +108,22 @@ export const HERO_LAMPS = [
 
 const posterAlt = 'Торговый островок из ореха и латуни со стеклянными витринами в атриуме торгового центра';
 
-/** Кадры ролика: первый — постер и заглушка (островок тёмный), последний — статичный кадр при reduced-motion (островок освещён). */
+/** Первый кадр зацикленного ролика также показывается при уменьшенном движении. */
 export const HERO_POSTERS = {
-  first: { src: filmPoster, alt: posterAlt },
-  lit: { src: stillPoster, alt: posterAlt },
+  first: { src: filmSources.desktop.poster, alt: posterAlt },
+  lit: { src: filmSources.desktop.poster, alt: posterAlt },
 };
 
 
 
 export const heroConfig = {
-  sources: { desktop: 'media/showroom/hero.mp4', mobile: 'media/showroom/hero-mobile.mp4' },
+  sources: Object.fromEntries(Object.entries(filmSources).map(([size, film]) => [size, film.src])),
   poster: HERO_POSTERS.first,
   // Заглушка повторяет движение ролика: медленный наезд на островок.
   camera: { from: { x: 0, y: 0, scale: 1.02 }, to: { x: -2, y: -1, scale: 1.16 } },
   callouts: HERO_CALLOUTS,
   phases: HERO_PHASES,
-  // Ролик 15 с: сцена длиннее, чтобы облёт не проскакивал за пару прокруток.
+  // Длина запасной сцены для общих компонентов скролл-видео.
   lengthVh: 400,
   mobileLengthVh: 250,
 };

@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { filmPoster, stillPoster } from './src/variants/showroom/film-sources.js';
+import { filmSources } from './src/variants/showroom/film-sources.js';
 
 function preloadShowroomPoster() {
   let enabled = false;
@@ -12,9 +12,9 @@ function preloadShowroomPoster() {
       order: 'pre',
       handler() {
         if (!enabled) return;
-        return [[filmPoster, '(prefers-reduced-motion: no-preference)'], [stillPoster, '(prefers-reduced-motion: reduce)']].map(([file, media]) => ({
+        return Object.values(filmSources).map(({ poster, media }) => ({
           tag: 'link', injectTo: 'head-prepend',
-          attrs: { rel: 'preload', as: 'image', fetchpriority: 'high', media, href: '/' + file },
+          attrs: { rel: 'preload', as: 'image', fetchpriority: 'high', media, href: '/' + poster },
         }));
       },
     },

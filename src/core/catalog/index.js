@@ -33,3 +33,4 @@ export {
 } from './query.js';
 export { useCatalogQuery } from './useCatalogQuery.js';
 export { normalizeText } from './text.js';
+export { loadSiteSearch, makeSearchEntries, primarySearchEntries, searchHost, searchSite } from './site-search.js';

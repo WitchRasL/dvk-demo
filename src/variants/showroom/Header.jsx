@@ -2,7 +2,7 @@
 // город, телефон, счётчик запроса КП и золотая заявка. На главной лежит поверх hero и проявляется, когда hero ушёл.
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
-import { ArrowUpRight, ChevronDown, ShoppingCart, Phone, Search } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ShoppingCart, Phone } from 'lucide-react';
 import { cn } from '../../lib/utils.js';
 import { useCity } from '../../core/city/index.js';
 import { getCompany, getIndustry } from '../../core/catalog/index.js';
@@ -12,6 +12,7 @@ import { useFocusTrap } from '../../core/hooks/useFocusTrap.js';
 import { useHeaderMenu } from '../../core/hooks/useHeaderMenu.js';
 import { useKp } from '../../core/kp/index.js';
 import { catalogUrl, CatalogEntryLink, homeSections, SectionLink, SiteLink, useShowroomNav } from './navigation.jsx';
+import { HeaderSearch } from './HeaderSearch.jsx';
 import { CallbackPhone } from './QuickRequest.jsx';
 import { CitySwitch as CoreCitySwitch } from '../../core/ui/CitySwitch.jsx';
 import { wordFor } from '../../core/ui/format.js';
@@ -45,27 +46,6 @@ export function Logo({ to, className, onClick, id }) {
 /** Город в шапке: две кнопки, выбранная подсвечена. Меняет телефон, почту и адрес по всему сайту. */
 export function CitySwitch({ className }) {
   return <CoreCitySwitch className={cn('sr-city', className)} buttonClassName="sr-city__btn" label="Выбор города" />;
-}
-
-function HeaderSearch() {
-  const { city } = useCity();
-  const tollFree = getCompany().tollFreePhone;
-  const action = city === 'msk' ? 'https://msk.dvk-style.ru/search/' : 'https://dvk-style.ru/search/';
-  function submit(event) {
-    const field = event.currentTarget.elements.q;
-    field.value = field.value.trim();
-    if (!field.value) {
-      event.preventDefault();
-      field.reportValidity();
-    }
-  }
-  return <div className="sr-header__search-area">
-    <form className="sr-site-search" role="search" aria-label="Поиск по сайту" action={action} method="get" onSubmit={submit}>
-      <input type="search" name="q" enterKeyHint="search" aria-label="Поиск по сайту" placeholder="Поиск по сайту" autoComplete="off" maxLength={200} required />
-      <button type="submit" aria-label="Найти"><Search size={19} aria-hidden="true" /></button>
-    </form>
-    {tollFree && <CallbackPhone phone={tollFree} className="sr-header__toll-free tabular" />}
-  </div>;
 }
 
 function KpLink({ to, className, onClick }) {

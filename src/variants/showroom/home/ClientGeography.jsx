@@ -10,18 +10,16 @@ import { ClientMap } from './ClientMap.jsx';
 import { overview } from './map-layout.js';
 
 const map = getClientGeography();
-const cities = map.places.filter(p => !p.area).sort((a, b) => a.name.localeCompare(b.name, 'ru'));
-const areas = map.places.filter(p => p.area).sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+const cities = [...map.places].sort((a, b) => a.name.localeCompare(b.name, 'ru'));
 const projects = cities.filter(p => p.project);
 const otherPlaces = cities.filter(p => !p.project);
 const options = places => places.map(p => <option key={p.id} value={p.id}>{p.name}</option>);
 
 function PlaceSelect({ selected, onSelect }) {
-  return <label className="sr-geo-select">Город или район
+  return <label className="sr-geo-select">Населённый пункт
     <select value={selected.id} onChange={event => onSelect(map.places.find(p => p.id === event.target.value))}>
       <optgroup label="Города с проектами">{options(projects)}</optgroup>
       <optgroup label="Другие населённые пункты">{options(otherPlaces)}</optgroup>
-      <optgroup label="Приблизительные районы">{options(areas)}</optgroup>
     </select>
   </label>;
 }
@@ -63,7 +61,7 @@ export function ClientGeography() {
 
   function selectPlace(place) {
     setSelected(place);
-    setCamera(view => ({ x: place.x, y: place.y, zoom: Math.max(view.zoom, place.area ? 2 : 4) }));
+    setCamera(view => ({ x: place.x, y: place.y, zoom: Math.max(view.zoom, 4) }));
   }
   function openMap(event) {
     opener.current = event.currentTarget;
@@ -83,8 +81,7 @@ export function ClientGeography() {
           <ClientMap {...viewer} onExpand={openMap} />
           <figcaption className="sr-geo-caption">
             <span className="sr-atlas-key"><i aria-hidden="true" />Населённый пункт</span>
-            <span className="sr-atlas-key sr-atlas-key--area"><i aria-hidden="true" />Примерное расположение</span>
-            <details><summary>Источники карты</summary><span>Отметки с рабочей карты ДВК Стиль и из портфолио. Границы регионов — <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a>. Координаты населённых пунктов — <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>).</span></details>
+            <details><summary>Источники карты</summary><span>Отметки с рабочей карты ДВК Стиль и из портфолио. Часть названий определена по положению булавок на фотографиях. Границы регионов — <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a>. Координаты населённых пунктов — <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>).</span></details>
           </figcaption>
         </figure>
         <div className="sr-geo-projects">
@@ -105,7 +102,7 @@ export function ClientGeography() {
                 <span>{project.title} <ArrowUpRight size={16} aria-hidden="true" /></span>
               </SiteLink>
               <SiteLink className="sr-geo-gallery" to={'/' + id + '/projects'} sourceUrl={project.sourceUrl}>Раздел в портфолио</SiteLink>
-            </> : <p>{selected.area ? 'На рабочей карте булавкой отмечен этот район. Точный населённый пункт требует уточнения.' : 'Отметка на рабочей карте заказчиков ДВК Стиль.'}</p>}
+            </> : <p>{selected.inferred ? 'Название определено по положению булавки на фотографии.' : 'Отметка на рабочей карте заказчиков ДВК Стиль.'}</p>}
           </div>
         </div>
       </div>

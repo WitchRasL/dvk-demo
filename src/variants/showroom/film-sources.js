@@ -1,4 +1,8 @@
-// Первый кадр исходного ролика и освещённый статичный кадр для режима уменьшенного движения.
-export const mobileFilmMedia = '(max-width: 900px) and (orientation: portrait), (max-width: 767px)';
-export const filmPoster = 'media/showroom/hero-poster.jpg';
-export const stillPoster = 'media/showroom/hero-lit.jpg';
+const dir = 'media/showroom/island-loop';
+export const portraitFilmMedia = '(max-width: 900px) and (orientation: portrait)';
+export const mobileFilmMedia = '(max-width: 767px) and (orientation: landscape)';
+export const filmSources = {
+  desktop: { src: dir + '.mp4', poster: dir + '-poster.webp', media: '(min-width: 901px), (min-width: 768px) and (orientation: landscape)' },
+  mobile: { src: dir + '-mobile.mp4', poster: dir + '-poster-mobile.webp', media: mobileFilmMedia },
+  portrait: { src: dir + '-portrait.mp4', poster: dir + '-portrait.webp', media: portraitFilmMedia },
+};

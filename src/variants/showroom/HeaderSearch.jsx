@@ -1,0 +1,101 @@
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useLocation } from 'react-router';
+import { ArrowRight, Search } from 'lucide-react';
+import { useCity } from '../../core/city/index.js';
+import { getCompany, loadSiteSearch, makeSearchEntries, primarySearchEntries, searchHost, searchSite } from '../../core/catalog/index.js';
+import { DEMO_REQUEST_ID } from '../../core/demo/demo.js';
+import { homeSections, SectionLink } from './navigation.jsx';
+import { CallbackPhone } from './QuickRequest.jsx';
+
+const homeResults = makeSearchEntries([
+  ['Быстрая заявка', '#' + DEMO_REQUEST_ID],
+  ['Подробный подбор оборудования', '#sr-detailed-title'],
+  ['География наших заказчиков', '#geography'],
+  ['Полный цикл от замера до монтажа', '#' + homeSections.about],
+  ['Решения для вашего объекта', '#' + homeSections.solutions],
+  ['Госзаказ и тендеры', '#sr-trust-gov'],
+  ['Контакты офисов', '#' + homeSections.contacts],
+].map(([title, path]) => [title, path, 'На главной']));
+
+export function HeaderSearch() {
+  const { city } = useCity();
+  const { pathname } = useLocation();
+  const home = pathname === '/' || pathname.replace(/\/$/, '') === '/showroom';
+  const id = useId();
+  const field = useRef(null);
+  const form = useRef(null);
+  const [query, setQuery] = useState('');
+  const [open, setOpen] = useState(false);
+  const [index, setIndex] = useState(null);
+  const [unavailable, setUnavailable] = useState(false);
+  const host = searchHost(city);
+  const action = host + '/search/';
+  const term = query.trim();
+  const entries = useMemo(() => home ? homeResults.concat(index ?? primarySearchEntries) : index ?? primarySearchEntries, [home, index]);
+  const results = useMemo(() => searchSite(term, entries), [term, entries]);
+  const visible = open && Boolean(term);
+  const tollFree = getCompany().tollFreePhone;
+
+  useEffect(() => {
+    if (!visible) return;
+    function closeOutside(event) {
+      if (!form.current?.contains(event.target)) setOpen(false);
+    }
+    function close() { setOpen(false); }
+    document.addEventListener('pointerdown', closeOutside, true);
+    document.addEventListener('focusin', closeOutside);
+    window.addEventListener('blur', close);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside, true);
+      document.removeEventListener('focusin', closeOutside);
+      window.removeEventListener('blur', close);
+    };
+  }, [visible]);
+
+  function activate() {
+    setOpen(true);
+    if (!index) loadSiteSearch().then(data => { setIndex(data); setUnavailable(false); })
+      .catch(() => setUnavailable(true));
+  }
+  function handleKey(event) {
+    if (event.key === 'Escape' && visible) {
+      event.preventDefault();
+      event.stopPropagation();
+      field.current.focus();
+      setOpen(false);
+      return;
+    }
+    if (!term || !['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+    event.preventDefault();
+    if (!visible) { activate(); return; }
+    const links = Array.from(form.current.querySelectorAll('.sr-search-results a'));
+    const at = links.indexOf(document.activeElement);
+    const next = event.key === 'ArrowDown' ? Math.min(at + 1, links.length - 1) : at < 0 ? links.length - 1 : at - 1;
+    (links[next] ?? field.current).focus();
+  }
+  return <div className="sr-header__search-area">
+    <form ref={form} className="sr-site-search" role="search" aria-label="Поиск по сайту" action={action} method="get"
+      onSubmit={event => {
+        if (!term) { event.preventDefault(); field.current.value = ''; setQuery(''); field.current.reportValidity(); }
+        else field.current.value = term;
+      }} onKeyDown={handleKey}>
+      <input ref={field} type="search" name="q" value={query} enterKeyHint="search" aria-label="Поиск по сайту" placeholder="Поиск по сайту"
+        autoComplete="off" maxLength={200} required aria-controls={visible ? id : undefined}
+        onFocus={activate} onClick={activate} onChange={event => { setQuery(event.target.value); setOpen(true); if (!index && !open) activate(); }} />
+      <button type="submit" aria-label="Найти"><Search size={19} aria-hidden="true" /></button>
+      {visible && <div id={id} className="sr-search-results" role="region" aria-label="Подсказки поиска">
+        {results.length > 0 && <span className="sr-only" role="status">Найденные ссылки доступны ниже. Для выбора используйте стрелки.</span>}
+        {results.length > 0 ? <ul>
+          {results.map(item => {
+            const label = <><span>{item.title}</span><small>{item.kind}</small></>;
+            return <li key={item.path}>{item.path.startsWith('#')
+              ? <SectionLink targetId={item.path.slice(1)} to={'/showroom' + item.path} onClick={() => setOpen(false)}>{label}</SectionLink>
+              : <a href={host + item.path}>{label}</a>}</li>;
+          })}
+        </ul> : <p role="status">{index ? 'Совпадений не найдено' : unavailable ? 'Полный поиск доступен по ссылке ниже' : 'Ищем на сайте…'}</p>}
+        <a href={action + '?q=' + encodeURIComponent(term)} className="sr-search-all">Все результаты <ArrowRight size={16} aria-hidden="true" /></a>
+      </div>}
+    </form>
+    {tollFree && <CallbackPhone phone={tollFree} className="sr-header__toll-free tabular" />}
+  </div>;
+}

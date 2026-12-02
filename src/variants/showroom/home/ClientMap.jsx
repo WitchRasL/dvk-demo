@@ -86,16 +86,14 @@ export function ClientMap({ map, selected, camera, setCamera, onSelect, expanded
 
   return <div className="sr-atlas" data-expanded={expanded || undefined}>
     <svg className="sr-atlas-canvas" ref={svgRef} viewBox={'0 0 ' + size.width + ' ' + size.height}
-      role="img" aria-label="Карта заказчиков с подписями населённых пунктов и приблизительных районов"
+      role="img" aria-label="Карта заказчиков с подписями населённых пунктов"
       tabIndex={0} data-zoom={camera.zoom} onKeyDown={keyDown} onPointerDown={pointerDown}
       onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={() => { gesture.current = null; }}>
       <image href={background} x={view.left} y={view.top}
         width={map.width * view.scale} height={map.height * view.scale} preserveAspectRatio="none" />
-      {map.unidentified.map(screenPoint).filter(visible).map(p =>
-        <circle key={p.x + ',' + p.y} className="sr-atlas-approx" cx={p.px} cy={p.py} r="2.7" />)}
       {ordered.map(p => {
         const active = p.id === selected.id;
-        const showPin = !p.area && (labeled.has(p.id) || camera.zoom >= 4);
+        const showPin = labeled.has(p.id) || camera.zoom >= 4;
         const scale = active ? 1.1 : camera.zoom === 1 ? .75 : .94;
         return <g key={p.id} data-place={p.id} transform={'translate(' + p.px + ' ' + p.py + ')'}>
           <title>{p.name}</title>
@@ -103,7 +101,7 @@ export function ClientMap({ map, selected, camera, setCamera, onSelect, expanded
           {showPin ? <g transform={'scale(' + scale + ')'}>
             <path d={pin} fill={active ? '#ffdb87' : '#f1b458'} stroke="#493520" strokeWidth="1.25" />
             <circle cy="-10.6" r="2" fill="#573e25" />
-          </g> : <circle className={p.area ? 'sr-atlas-area' : 'sr-atlas-town'} r={active ? 6 : p.area ? 3.9 : 2.8} />}
+          </g> : <circle className="sr-atlas-town" r={active ? 6 : 2.8} />}
         </g>;
       })}
       {labels.map(({ point, box, padding, font }) => {

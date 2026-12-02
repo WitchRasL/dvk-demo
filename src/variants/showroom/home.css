@@ -754,7 +754,7 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 1.1rem;
+    gap: .5rem;
     padding: 1.25rem;
     overflow: hidden;
     background: var(--surface);
@@ -780,6 +780,10 @@
   .sr-bay__tiles,
   .sr-bay__foot {
     position: relative;
+  }
+
+  .sr-bay__head {
+    padding-block-end: .6rem;
   }
 
   .sr-bay__name {
@@ -1012,7 +1016,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
-    margin-top: auto;
+    margin-top: 0;
   }
 
   .sr-bay__more a {
@@ -1102,12 +1106,10 @@
       display: grid;
       grid-row: span 3;
       grid-template-rows: subgrid;
-      gap: 1.1rem;
     }
 
-    .sr-bay__foot {
-      margin-top: 0;
-      justify-content: flex-end;
+    .sr-bay__foot > :is(.v2-bay-sections, .sr-bay__all) {
+      margin-top: auto;
     }
   }
 

@@ -32,8 +32,9 @@ export const homeSections = { projects: 'sr-projects-title', about: 'sr-cycle-ti
 
 export function SectionLink({ to, targetId, onClick, children, ...props }) {
   const { pathname } = useLocation();
-  const quickOnHome = targetId === DEMO_REQUEST_ID && pathname.replace(/\/$/, '') === '/showroom';
-  if (!isHomeOnlyDemo() && !quickOnHome) return <Link to={to} onClick={onClick} {...props}>{children}</Link>;
+  const onHome = pathname.replace(/\/$/, '') === '/showroom';
+  const sameSection = onHome && (targetId === DEMO_REQUEST_ID || to === '/showroom#' + targetId);
+  if (!isHomeOnlyDemo() && !sameSection) return <Link to={to} onClick={onClick} {...props}>{children}</Link>;
   return <a href={'#' + targetId} {...props} onClick={event => {
     event.preventDefault();
     const inDialog = event.currentTarget.closest('dialog[open], [aria-modal="true"]');

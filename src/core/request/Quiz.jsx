@@ -9,11 +9,12 @@ import { CITIES, useCity } from '../city/index.js';
 import { useKp } from '../kp/index.js';
 import { Field, FieldError, fieldClass } from '../ui/form.jsx';
 import { useVariant } from '../variants/VariantContext.jsx';
+import { DemoCaptcha } from './DemoCaptcha.jsx';
 import { SpamTrap } from './SpamTrap.jsx';
 import { readSpamTrap } from './submit.js';
 import { formatPhone } from './phone.js';
 import { useQuiz } from './quiz.js';
-import { OTHER_CITY, validateFile } from './validation.js';
+import { OTHER_CITY, validateFile, validateStep } from './validation.js';
 
 const UNSURE_DIRECTION = 'Пока не знаю — нужна консультация';
 const OTHER_OBJECT = 'Другое';
@@ -103,6 +104,7 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref }) {
   const { contacts } = useCity();
   const company = getCompany();
   const formRef = useRef(null);
+  const captcha = useRef(null);
   const legendRef = useRef(null);
   const successRef = useRef(null);
   const shownStep = useRef(null);
@@ -140,6 +142,8 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref }) {
       return;
     }
     if (!values.city) quiz.set('city', contacts?.label ?? '');
+    const contactErrors = validateStep('contacts', { ...values, city: values.city || contacts?.label });
+    if (variantId === 'showroom' && !Object.keys(contactErrors).length && !captcha.current?.validate()) return;
     quiz.submit({ variant: variantId, spamTrap: readSpamTrap(event.currentTarget) });
   }
 
@@ -317,6 +321,7 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref }) {
                 )}
               </Field>
 
+              {variantId === 'showroom' && <DemoCaptcha verification={captcha} />}
               <div data-invalid={errors.consent ? 'true' : undefined}>
                 <ConsentField privacyUrl={privacyUrl} checked={values.consent} error={errors.consent} onChange={(checked) => quiz.set('consent', checked)} variantId={variantId} />
               </div>

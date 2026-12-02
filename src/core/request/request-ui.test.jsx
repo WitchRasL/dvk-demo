@@ -29,6 +29,9 @@ async function reachContacts() {
 }
 
 function fillContacts({ name = 'Анна', phone = '9123456789' } = {}) {
+  const answer = screen.getByLabelText(/Сколько будет/);
+  const sum = answer.labels[0].textContent.match(/\d+/g).reduce((total, digit) => total + Number(digit), 0);
+  fireEvent.change(answer, { target: { value: String(sum) } });
   fireEvent.change(screen.getByLabelText('Имя'), { target: { value: name } });
   fireEvent.change(screen.getByLabelText('Телефон'), { target: { value: phone } });
   fireEvent.click(screen.getByRole('checkbox', { name: /Согласен на обработку/ }));

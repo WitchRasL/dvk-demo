@@ -48,10 +48,10 @@ describe('heroConfig «Шоурума»', () => {
   const { heroConfig } = showroom;
 
   it('ролик лежит в media/showroom, постер — первый кадр ролика рядом с ним, есть версия для телефона', () => {
-    expect(heroConfig.sources.desktop).toBe('media/showroom/hero.mp4');
-    expect(heroConfig.sources.mobile).toBe('media/showroom/hero-mobile.mp4');
-    expect(heroConfig.poster.src).toBe('media/showroom/hero-poster.jpg');
-    for (const file of [heroConfig.sources.desktop, heroConfig.sources.mobile, heroConfig.poster.src]) {
+    expect(heroConfig.sources.desktop).toBe('media/showroom/island-loop.mp4');
+    expect(heroConfig.sources.mobile).toBe('media/showroom/island-loop-mobile.mp4');
+    expect(heroConfig.poster.src).toBe('media/showroom/island-loop-poster.webp');
+    for (const file of [heroConfig.sources.desktop, heroConfig.sources.mobile, heroConfig.sources.portrait, heroConfig.poster.src]) {
       expect(existsSync(resolve(process.cwd(), 'public', file)), `${file} лежит в public`).toBe(true);
     }
     expect(heroConfig.poster.alt.length).toBeGreaterThan(0);
@@ -127,7 +127,7 @@ describe('heroConfig «Шоурума»', () => {
 });
 
 describe('главная «Шоурума»', () => {
-  it('роликом управляет прокрутка, четыре подсказки собраны вместе, доступны этапы и обе формы', async () => {
+  it('ролик зациклен, на видео доступны направления, этапы и обе формы', async () => {
     const { container } = await renderApp('/showroom');
     const h1 = await screen.findByRole('heading', { level: 1 });
     expect(norm(h1.textContent)).toBe('Проектируем, производим и монтируем');
@@ -139,20 +139,16 @@ describe('главная «Шоурума»', () => {
     expect(equipment.classList.contains('sr-btn--secondary')).toBe(true);
     expect(quickRequest.classList.contains('sr-btn--primary')).toBe(true);
     expect(hero.querySelector('button[aria-label="Обратный звонок, +7 (812) 461-97-51"]')).toBeTruthy();
-    expect(hero.querySelector('.v2-poster').getAttribute('src')).toContain('media/showroom/hero-poster.jpg');
+    expect(hero.querySelector('.v2-poster').getAttribute('src')).toContain('media/showroom/island-loop-poster.webp');
     expect(within(within(hero).getByRole('navigation', { name: 'Направления' })).getAllByRole('link')).toHaveLength(3);
     const movie = hero.querySelector('video');
-    expect(movie.preload).toBe('none');
-    fireEvent.load(hero.querySelector('.v2-poster'));
     expect(movie.preload).toBe('auto');
-    expect(movie.autoplay).toBe(false);
-    expect(movie.loop).toBe(false);
+    expect(movie.autoplay).toBe(true);
+    expect(movie.loop).toBe(true);
     expect(movie.controls).toBe(false);
     expect(movie.muted && movie.playsInline).toBe(true);
-    expect(movie.getAttribute('src')).toContain('media/showroom/hero.mp4');
-    const notes = within(hero).getByRole('list', { name: 'Подсказки на видео' });
-    expect(within(notes).getAllByRole('listitem').map(item => item.querySelector('.sr-scene-notes__title').textContent))
-      .toEqual(showroom.heroConfig.callouts.map(note => note.title));
+    expect(movie.getAttribute('src')).toContain('media/showroom/island-loop.mp4');
+    expect(hero.querySelector('.v3-stage nav')).toBeTruthy();
     expect(within(hero).queryByText('Как мы работаем')).toBeNull();
     const promise = within(hero).getByText(company.promise);
     expect(quickRequest.compareDocumentPosition(promise) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -174,30 +170,21 @@ describe('главная «Шоурума»', () => {
     expect(screens.length).toBeLessThanOrEqual(8);
   });
 
-  it('прокрутка в обе стороны возвращает тот же кадр, переключает фазу и показывает подсказки вместе', async () => {
+  it('показ подсказок следует за видео, этапы доступны вручную, прокрутка не перематывает кадр', async () => {
     await renderApp('/showroom');
     const hero = (await screen.findByRole('heading', { level: 1 })).closest('section');
-    const track = hero.querySelector('.sr-scene-track');
-    const stage = hero.querySelector('.sr-scene-stage');
     const movie = hero.querySelector('video');
-    const notes = within(hero).getByRole('list', { name: 'Подсказки на видео' });
-    const play = vi.spyOn(movie, 'play');
-    let offset = 0;
-    vi.spyOn(track, 'getBoundingClientRect').mockImplementation(() => ({ top: -offset, height: 980 }));
-    vi.spyOn(stage, 'getBoundingClientRect').mockReturnValue({ height: 800 });
-    Object.defineProperties(movie, { readyState: { value: 4 }, duration: { value: 15 } });
-
-    for (const [position, time, phase] of [[90, 7.5, 'Производство'], [180, 14.95, 'Монтаж'], [90, 7.5, 'Производство'], [0, 0, 'Проектирование']]) {
-      offset = position;
+    Object.defineProperty(movie, 'duration', { value: 15 });
+    for (const [time, note] of [[3, 'measure'], [10, 'design'], [14.9, null], [2, 'production'], [10, 'install']]) {
+      movie.currentTime = time;
+      fireEvent.timeUpdate(movie);
+      expect(hero.querySelector('[data-note]')?.dataset.note ?? null).toBe(note);
       fireEvent.scroll(window);
-      await waitFor(() => {
-        expect(movie.currentTime).toBeCloseTo(time, 4);
-        expect(within(hero).getByRole('button', { name: phase }).getAttribute('aria-pressed')).toBe('true');
-        expect(notes.hasAttribute('data-visible')).toBe(position > 0);
-        expect(within(notes).getAllByRole('listitem')).toHaveLength(4);
-      });
+      expect(movie.currentTime).toBe(time);
     }
-    expect(play).not.toHaveBeenCalled();
+    fireEvent.click(within(hero).getByRole('button', { name: 'Проектирование' }));
+    expect(hero.querySelector('[data-note]').dataset.note).toBe('measure');
+    expect(movie.currentTime).toBeCloseTo(1.2);
   });
 
   it('каталог-витрина: товары с «В запрос КП» трёх направлений, кнопка кладёт товар в запрос', async () => {
@@ -266,8 +253,8 @@ describe('твики: выбор фото главной', () => {
 
     fireEvent.click(within(panel).getByRole('button', { name: 'Сбросить' }));
     expect(stored()).toEqual(TWEAK_DEFAULTS);
-    expect(hero.querySelector('video').loop).toBe(false);
-    expect(hero.querySelector('.v2-poster').getAttribute('src')).toContain('hero-poster.jpg');
+    expect(hero.querySelector('video').loop).toBe(true);
+    expect(hero.querySelector('.v2-poster').getAttribute('src')).toContain('island-loop-poster.webp');
   });
 
   it('сохранённый кадр-кандидат заменяет ролик фотографией с описанием', async () => {
