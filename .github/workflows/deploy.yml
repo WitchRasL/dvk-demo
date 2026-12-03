@@ -47,7 +47,7 @@ jobs:
       - name: Checkout V3
         uses: actions/checkout@v4
         with:
-          ref: 8213bbba49f2efe1713a3ab5c3c58ac0ff9c1250
+          ref: 7d54097e2f6513a6e5e4ae175ad58872db908f3e
           path: version-three
           persist-credentials: false
       - run: npm ci
@@ -58,6 +58,7 @@ jobs:
         env:
           VITE_DEMO: home
           VITE_MAX_PROFILE_URL: ${{ vars.VITE_MAX_PROFILE_URL }}
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
       - name: Include V3 in Pages
         run: mv version-three/dist dist/v3
       - uses: actions/configure-pages@v5
