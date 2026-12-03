@@ -146,12 +146,12 @@ export function QuickRequestForm({ active = true, inline = false, phoneOnly = fa
     }
     setInvalid('');
     setError('');
-    const captchaToken = captcha.current?.getToken();
-    if (!captchaToken) return;
+    const check = captcha.current?.verify();
+    if (!check) return;
     busy.current = true;
     setState('sending');
     try {
-      const result = await submitRequest({ variant: 'showroom', captchaToken, objectType: heading, spamTrap: fields.get(trapFieldName()), city: office?.label ?? city, officePhone, name,
+      const result = await submitRequest({ variant: 'showroom', captchaToken: check.token, objectType: heading, spamTrap: fields.get(trapFieldName()), city: office?.label ?? city, officePhone, name,
         email: email ? contact : '', phone: phone ? formatPhone(contact) : '', comment: fields.get('comment')?.trim() ?? '', consent: fields.has('consent'),
         items: kpItemsToPayload(kp.items) });
       if (result.ok) { setState(result.demo ? 'demo' : 'sent'); onCompletedChange?.(true); }

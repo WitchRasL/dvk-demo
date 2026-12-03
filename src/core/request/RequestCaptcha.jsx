@@ -5,7 +5,7 @@ import { captchaConfig, loadTurnstile } from './turnstile.js';
 const unavailable = 'Проверка не загрузилась. Проверьте соединение и попробуйте ещё раз.';
 
 export function RequestCaptcha({ verification }) {
-  const titleId = useId();
+  const messageId = useId();
   const panel = useRef(null);
   const host = useRef(null);
   const current = useRef(null);
@@ -14,10 +14,12 @@ export function RequestCaptcha({ verification }) {
   const [attempt, setAttempt] = useState(0);
   const [failed, setFailed] = useState(false);
   const [message, setMessage] = useState('');
-  const { demo, siteKey } = captchaConfig();
+  const [previewChecked, setPreviewChecked] = useState(false);
+  const { previewOnly, siteKey } = captchaConfig();
 
   // Load on approach or when someone starts filling out the form. A narrow form uses the compact widget.
   useEffect(() => {
+    if (!siteKey) return;
     const element = panel.current;
     const form = element.closest('form');
     let near = false;
@@ -44,7 +46,7 @@ export function RequestCaptcha({ verification }) {
       window.removeEventListener('resize', fit);
       form?.removeEventListener('focusin', start);
     };
-  }, []);
+  }, [siteKey]);
 
   useEffect(() => {
     if (!size || !siteKey) return;
@@ -90,29 +92,37 @@ export function RequestCaptcha({ verification }) {
 
   function restart() {
     token.current = '';
+    setPreviewChecked(false);
     setFailed(false);
     setMessage('');
     setAttempt(value => value + 1);
   }
   useImperativeHandle(verification, () => ({
-    getToken() {
+    verify() {
+      if (previewOnly && previewChecked) return { token: null };
       const widget = current.current;
-      if (widget && token.current && !widget.api.isExpired(widget.id)) return token.current;
+      if (widget && token.current && !widget.api.isExpired(widget.id)) return { token: token.current };
       token.current = '';
-      if (siteKey && !failed) setMessage('Подтвердите проверку перед отправкой.');
-      const target = panel.current.querySelector('button, iframe') || panel.current;
+      if ((previewOnly || siteKey) && !failed) setMessage('Подтвердите проверку перед отправкой.');
+      const target = panel.current.querySelector('input, button, iframe') || panel.current;
       target.focus();
-      return '';
+      return null;
     },
     reset: restart,
   }));
 
-  return <div ref={panel} className="sr-captcha" role="group" aria-labelledby={titleId} tabIndex={-1}>
-    <span className="sr-captcha__title" id={titleId}><ShieldCheck size={17} aria-hidden="true" />
-      {demo ? 'Демонстрационная проверка' : 'Проверка от спама'}
-    </span>
-    <div ref={host} className="sr-captcha__widget" hidden={!siteKey || failed} data-size={size} />
-    {(!siteKey || message) && <p className="sr-captcha__message" role="status">{siteKey ? message : 'Проверка временно недоступна.'}</p>}
+  const unavailableKey = !previewOnly && !siteKey;
+  return <div ref={panel} className="sr-captcha" role="group" aria-label="Проверка от спама" tabIndex={-1}>
+    {previewOnly ? <label className="sr-captcha__check">
+      <input type="checkbox" checked={previewChecked} aria-required="true" aria-invalid={Boolean(message) || undefined}
+        aria-describedby={message ? messageId : undefined} onChange={event => {
+          setPreviewChecked(event.target.checked);
+          setMessage('');
+        }} />
+      <span>Подтвердите, что вы человек</span>
+      <ShieldCheck size={23} strokeWidth={1.6} aria-hidden="true" />
+    </label> : <div ref={host} className="sr-captcha__widget" hidden={!siteKey || failed} data-size={size} />}
+    {(unavailableKey || message) && <p className="sr-captcha__message" id={messageId} role="status">{unavailableKey ? 'Проверка временно недоступна.' : message}</p>}
     {failed && <button type="button" className="sr-captcha__retry" onClick={restart}>Повторить проверку</button>}
   </div>;
 }

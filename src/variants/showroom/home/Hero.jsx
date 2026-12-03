@@ -7,7 +7,7 @@ import { phaseAt } from '../../../core/scroll-video/index.js';
 import { useVariant } from '../../../core/variants/VariantContext.jsx';
 import { asset } from '../../../lib/base-url.js';
 import { HERO_CALLOUTS, HERO_PHASES, HERO_POSTERS } from '../hero-config.js';
-import { filmSources, mobileFilmMedia, portraitLayoutMedia } from '../film-sources.js';
+import { filmSources, mobileFilmMedia, phonePortraitMedia } from '../film-sources.js';
 import { SectionLink, useShowroomNav } from '../navigation.jsx';
 import { CallbackPhone, useCallbackForm } from '../QuickRequest.jsx';
 import { heroPhoto } from '../tweaks/photos.js';
@@ -48,7 +48,7 @@ function PhaseStrip({ progress, seekTo }) {
   );
 }
 
-function HeroScene({ photo, still, source, portrait }) {
+function HeroScene({ photo, still, source, phonePortrait }) {
   const { id } = useVariant();
   const { contacts } = useCity();
   const { directions } = useShowroomNav();
@@ -59,7 +59,6 @@ function HeroScene({ photo, still, source, portrait }) {
   const [progress, setProgress] = useState(0);
   const showPlayLabel = ['idle', 'blocked', 'retry'].includes(status);
   const phone = contacts?.phones?.[0];
-  const phonePortrait = portrait && source === filmSources.mobile;
   const subtitle = phonePortrait && positioningTail ? '— ' + positioningTail : 'От витрины до детской площадки, по всей России.';
   const note = HERO_CALLOUTS.find(item => progress >= item.from && progress < item.to);
 
@@ -82,12 +81,12 @@ function HeroScene({ photo, still, source, portrait }) {
 
   return (
     <div className="v3-stage">
-      <div className="v3-media" data-photo={photo ? true : undefined}>
+      <div className="v3-media">
         <img className="v2-poster" src={asset(photo?.src ?? source.poster)} alt={photo?.alt ?? HERO_POSTERS.first.alt} fetchPriority="high" />
         {!photo && <>
           <video ref={video} className="v3-film" hidden={status === 'retry'} poster={asset(source.poster)} muted autoPlay={!still} loop playsInline
             preload={still ? 'none' : 'auto'} aria-hidden="true" onTimeUpdate={syncProgress} />
-          <FilmCallout note={status === 'retry' ? null : note} video={video} clock={clock} portrait={portrait} />
+          <FilmCallout note={status === 'retry' ? null : note} video={video} clock={clock} copyBelowFilm={phonePortrait} />
         </>}
       </div>
       {!photo && <button type="button" className="v3-film-toggle" onClick={toggle}
@@ -134,11 +133,11 @@ function HeroScene({ photo, still, source, portrait }) {
 export function Hero() {
   const photo = heroPhoto(useTweaks().values.hero);
   const reduced = usePrefersReducedMotion();
-  const portrait = useMediaQuery(portraitLayoutMedia);
+  const phonePortrait = useMediaQuery(phonePortraitMedia);
   const mobile = useMediaQuery(mobileFilmMedia);
-  const source = mobile ? filmSources.mobile : portrait ? filmSources.portrait : filmSources.desktop;
+  const source = mobile ? filmSources.mobile : filmSources.desktop;
   const still = Boolean(reduced || globalThis.navigator?.connection?.saveData);
   return <section className="sr-hero v2-hero" aria-labelledby="sr-hero-title">
-    <HeroScene key={photo?.id ?? source.src + still} photo={photo} still={still} source={source} portrait={portrait} />
+    <HeroScene key={photo?.id ?? source.src + still} photo={photo} still={still} source={source} phonePortrait={phonePortrait} />
   </section>;
 }

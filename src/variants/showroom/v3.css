@@ -73,21 +73,11 @@
 }
 .v3-cue__card strong { display: block; color: #ffe2a9; font: italic 400 clamp(1.13rem, 1.52vw, 1.48rem)/1.16 'PT Serif', Georgia, serif; }
 .v3-cue__card p { margin: .22rem 0 0; font: 500 .9rem/1.35 var(--font-body); }
-@media (min-width: 768px) and (max-width: 1100px) and (orientation: portrait) {
-  .v3-stage { min-height: 0; padding-top: calc(var(--sr-header-h) + 56.25vw - .4rem); }
-  .v3-media { top: var(--sr-header-h); }
-  .v3-media:not([data-photo]) :is(img, video) { width: 100%; height: 100%; object-fit: fill; }
-  .v3-media:not([data-photo]) { height: max(100% - var(--sr-header-h), 220vw); }
-  .v3-media::before {
-    top: 22%; background: linear-gradient(180deg, transparent, #241b184a 12%, #21191585 85%),
-      linear-gradient(90deg, #20191366, transparent 82%);
-    mask-image: linear-gradient(transparent, black 10%);
-  }
-  .v3-content { width: calc(100% - 2 * var(--v2-gutter)); padding: .62rem 0 .7rem; }
-  .v3-copy { margin-inline-start: -.18rem; }
-  .v3-cue { bottom: auto; height: 25.5682%; }
+/* A phone requesting the desktop site reports a wide but tall viewport. Size the hero to the shot. */
+@media (min-width: 768px) and (orientation: portrait) {
+  .v3-stage { min-height: 56.25vw; padding-top: calc(var(--sr-header-h) + 1.25rem); }
 }
-@media (max-width: 767px) and (orientation: portrait) {
+@media (width < 768px) and (orientation: portrait) {
   .v3-stage { min-height: 0; padding-top: var(--sr-header-h); background: var(--bg); }
   .v3-media { position: relative; z-index: 0; inset: auto; flex: none; width: 100%; aspect-ratio: 16 / 9; background: var(--bg); }
   .v3-media::before, .v3-console::before { content: none; }
@@ -419,9 +409,15 @@ button[aria-haspopup='dialog']:not([disabled]) { cursor: pointer; }
   .sr-atlas-dialog .sr-atlas-canvas { height: 54dvh; }
 }
 
-/* Cloudflare supplies the accessible challenge UI inside its own iframe. */
 .sr-captcha { grid-column: 1 / -1; display: grid; gap: .45rem; min-width: 0; color: #44331e; }
-.sr-captcha__title { display: flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 600; }
+.sr-captcha .sr-captcha__check {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; align-content: center;
+  gap: .75rem; min-height: 65px; padding: .75rem .9rem; border: 1px solid #a69b8a; border-radius: 4px;
+  background: #faf9f6; color: #2e2821; color-scheme: light; font: 500 .94rem/1.35 var(--font-body); cursor: pointer;
+}
+.sr-captcha__check input[type='checkbox'] { width: 1.45rem; height: 1.45rem; margin: 0; padding: 0; accent-color: #476943; cursor: pointer; }
+.sr-captcha__check input:focus-visible { outline: 2px solid #6f4a17; outline-offset: 3px; }
+.sr-captcha__check svg { color: #7d705b; }
 .sr-captcha__widget { width: 100%; min-width: 0; min-height: 65px; }
 .sr-captcha__widget[data-size='compact'] { min-height: 140px; }
 .sr-captcha__message { margin: 0; font-size: .875rem; line-height: 1.4; }

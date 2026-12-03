@@ -28,12 +28,16 @@ async function reachContacts() {
   await legend('Как с вами связаться?');
 }
 
-async function fillContacts({ name = 'Анна', phone = '9123456789' } = {}) {
-  fireEvent.focusIn(screen.getByLabelText('Имя'));
-  fireEvent.click(await screen.findByRole('button', { name: 'Пройти тестовую проверку' }));
+function enterContacts({ name = 'Анна', phone = '9123456789' } = {}) {
   fireEvent.change(screen.getByLabelText('Имя'), { target: { value: name } });
   fireEvent.change(screen.getByLabelText('Телефон'), { target: { value: phone } });
   fireEvent.click(screen.getByRole('checkbox', { name: /Согласен на обработку/ }));
+}
+
+async function fillContacts(values) {
+  fireEvent.focusIn(screen.getByLabelText('Имя'));
+  fireEvent.click(await screen.findByRole('button', { name: 'Пройти тестовую проверку' }));
+  enterContacts(values);
 }
 
 beforeEach(() => {
@@ -120,6 +124,41 @@ describe('квиз: четыре шага', () => {
     expect(screen.getByRole('link', { name: 'В каталог' }).getAttribute('href')).toBe('/showroom/catalog');
     fireEvent.click(screen.getByRole('button', { name: 'Новая заявка' }));
     expect(await legend('Какое направление вас интересует?')).toBeTruthy();
+  });
+
+  it('в предпросмотре подтверждает галочку локально с сохранением введённых контактов', async () => {
+    vi.stubEnv('VITE_FORM_ENDPOINT', '');
+    vi.stubEnv('VITE_TURNSTILE_SITE_KEY', '');
+    const send = vi.fn();
+    vi.stubGlobal('fetch', send);
+    await openRequest();
+    await reachContacts();
+    enterContacts();
+
+    const check = screen.getByRole('checkbox', { name: 'Подтвердите, что вы человек' });
+    const submit = screen.getByRole('button', { name: 'Отправить заявку' });
+    fireEvent.click(submit);
+    await screen.findByText('Подтвердите проверку перед отправкой.');
+    expect(document.activeElement).toBe(check);
+    expect(screen.getByLabelText('Имя').value).toBe('Анна');
+    fireEvent.click(check);
+    fireEvent.click(submit);
+    await screen.findByRole('heading', { name: 'Демо: заявка не отправлена' });
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it('рабочая форма без ключа показывает ошибку вместо локальной галочки', async () => {
+    vi.stubEnv('VITE_FORM_ENDPOINT', 'https://forms.example.test/send');
+    vi.stubEnv('VITE_TURNSTILE_SITE_KEY', '');
+    const send = vi.fn();
+    vi.stubGlobal('fetch', send);
+    await openRequest();
+    await reachContacts();
+    enterContacts();
+    fireEvent.click(screen.getByRole('button', { name: 'Отправить заявку' }));
+    expect(await screen.findByText('Проверка временно недоступна.')).toBeTruthy();
+    expect(screen.queryByRole('checkbox', { name: 'Подтвердите, что вы человек' })).toBeNull();
+    expect(send).not.toHaveBeenCalled();
   });
 
   it('просроченная проверка сохраняет контакты и требует повторного подтверждения', async () => {

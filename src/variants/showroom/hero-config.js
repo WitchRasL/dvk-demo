@@ -117,7 +117,7 @@ export const HERO_POSTERS = {
 
 
 export const heroConfig = {
-  sources: Object.fromEntries(Object.entries(filmSources).map(([size, film]) => [size, film.src])),
+  sources: { desktop: filmSources.desktop.src, mobile: filmSources.mobile.src, portrait: filmSources.desktop.src },
   poster: HERO_POSTERS.first,
   // Заглушка повторяет движение ролика: медленный наезд на островок.
   camera: { from: { x: 0, y: 0, scale: 1.02 }, to: { x: -2, y: -1, scale: 1.16 } },

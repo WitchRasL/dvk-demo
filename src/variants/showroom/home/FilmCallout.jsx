@@ -31,7 +31,7 @@ function cameraPoint(track, fraction) {
   return { x: x + (track[index + 1][0] - x) * blend, y: y + (track[index + 1][1] - y) * blend };
 }
 
-export function FilmCallout({ note, video, clock, portrait }) {
+export function FilmCallout({ note, video, clock, copyBelowFilm }) {
   const layer = useRef(null);
   const card = useRef(null);
   const pin = useRef(null);
@@ -58,14 +58,14 @@ export function FilmCallout({ note, video, clock, portrait }) {
       const stem = reveal(elapsed - .07, .28);
       const caption = reveal(elapsed - .19, .34);
       const shot = cameraPoint(bounds.track, fraction);
-      // On portrait layouts the overlay is exactly the uncropped 16:9 picture.
-      const point = portrait ? shot : frameToStage(shot, bounds);
+      // The pin follows the same centered 16:9 frame as the video, including any cover crop.
+      const point = frameToStage(shot, bounds);
       const { width, height, cardWidth, cardHeight, minLeft, minTop, controlLeft, controlBottom } = bounds;
       const x = point.x * width;
       const y = point.y * height;
-      const margin = portrait ? 10 : 16;
+      const margin = copyBelowFilm ? 10 : 16;
       const arm = clamp(width * .034, 18, 54);
-      const spaceOnRight = note.id === 'measure' && !portrait && x + arm + cardWidth <= width - margin;
+      const spaceOnRight = note.id === 'measure' && !copyBelowFilm && x + arm + cardWidth <= width - margin;
       const left = clamp(spaceOnRight ? x + arm : x - arm - cardWidth, minLeft, width - margin - cardWidth);
       const below = note.id === 'measure' || note.id === 'install';
       const minY = left + cardWidth + 8 > controlLeft ? controlBottom : minTop;
@@ -88,15 +88,15 @@ export function FilmCallout({ note, video, clock, portrait }) {
       if (!area.width || !area.height) return;
       const button = control.getBoundingClientRect();
       const cardWidth = label.offsetWidth;
-      const margin = portrait ? 10 : 16;
+      const margin = copyBelowFilm ? 10 : 16;
       bounds = {
         width: area.width, height: area.height, cardWidth, cardHeight: label.offsetHeight,
-        minLeft: portrait ? margin : clamp(copy.getBoundingClientRect().right - area.left + 18, margin, area.width - margin - cardWidth),
-        minTop: portrait ? margin : button.top - area.top,
+        minLeft: copyBelowFilm ? margin : clamp(copy.getBoundingClientRect().right - area.left + 18, margin, area.width - margin - cardWidth),
+        minTop: copyBelowFilm ? margin : button.top - area.top,
         controlLeft: button.left - area.left, controlBottom: button.bottom - area.top + 6,
       };
       const trackFits = tracks[note.id].every(([x, y]) => {
-        const point = portrait ? { x, y } : frameToStage({ x, y }, bounds);
+        const point = frameToStage({ x, y }, bounds);
         const px = point.x * area.width;
         const py = point.y * area.height;
         return px >= margin && px <= area.width - margin && py >= bounds.minTop && py <= area.height - margin
@@ -125,7 +125,7 @@ export function FilmCallout({ note, video, clock, portrait }) {
       film.removeEventListener('timeupdate', sync);
       if (frame !== undefined) film.cancelVideoFrameCallback(frame);
     };
-  }, [note, video, clock, portrait]);
+  }, [note, video, clock, copyBelowFilm]);
 
   if (!note) return null;
   return <div ref={layer} className="v3-cue" aria-label="Подсказка на видео">

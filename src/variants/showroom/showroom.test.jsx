@@ -170,19 +170,23 @@ describe('главная «Шоурума»', () => {
     expect(screens.length).toBeLessThanOrEqual(8);
   });
 
-  it('на вертикальном телефоне берёт горизонтальные видео и постер, под ними текст мобильной V1', async () => {
+  it.each([
+    { width: 390, film: 'island-loop-mobile.mp4', poster: 'island-loop-poster-mobile.webp', subtitle: '— от витрины до детской площадки, по всей России' },
+    { width: 980, film: 'island-loop.mp4', poster: 'island-loop-poster.webp', subtitle: 'От витрины до детской площадки, по всей России.' },
+  ])('на вертикальном экране шириной $width берёт широкий кадр и текст выбранного режима', async ({ width, film, poster, subtitle }) => {
     const original = window.matchMedia;
     window.matchMedia = query => ({
-      matches: ['(max-width: 767px)', '(max-width: 1100px) and (orientation: portrait)'].includes(query),
+      matches: query === '(orientation: portrait)' || query === '(max-width: 1100px) and (orientation: portrait)'
+        || (width < 768 && ['(width < 768px)', '(width < 768px) and (orientation: portrait)', '(max-width: 767px)'].includes(query)),
       addEventListener() {}, removeEventListener() {},
     });
     try {
       await renderApp('/showroom');
       const hero = (await screen.findByRole('heading', { level: 1 })).closest('section');
-      const film = hero.querySelector('video');
-      expect(film.src).toMatch(/island-loop-mobile\.mp4$/);
-      expect(film.poster).toMatch(/island-loop-poster-mobile\.webp$/);
-      expect(hero.querySelector('.v2-intro-copy').textContent).toBe('— от витрины до детской площадки, по всей России');
+      const video = hero.querySelector('video');
+      expect(video.src.split('/').pop()).toBe(film);
+      expect(video.poster.split('/').pop()).toBe(poster);
+      expect(hero.querySelector('.v2-intro-copy').textContent).toBe(subtitle);
     } finally { window.matchMedia = original; }
   });
 

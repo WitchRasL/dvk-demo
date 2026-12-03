@@ -145,8 +145,9 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref }) {
     const contactErrors = validateStep('contacts', { ...values, city: values.city || contacts?.label });
     let captchaToken;
     if (variantId === 'showroom' && !Object.keys(contactErrors).length) {
-      captchaToken = captcha.current?.getToken();
-      if (!captchaToken) return;
+      const check = captcha.current?.verify();
+      if (!check) return;
+      captchaToken = check.token;
     }
     const result = await quiz.submit({ variant: variantId, spamTrap: readSpamTrap(event.currentTarget), captchaToken });
     if (result && !result.ok) captcha.current?.reset();
