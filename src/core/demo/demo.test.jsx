@@ -162,6 +162,7 @@ describe('режим показа включён', () => {
     expect(within(section).queryByRole('link')).toBeNull();
     expect(within(section).queryByRole('combobox')).toBeNull();
     expect(section.querySelector('details')).toBeNull();
+    expect(section.querySelector('.sr-atlas').firstElementChild).toBe(section.querySelector('.sr-atlas-canvas'));
     const modal = section.querySelector('dialog');
     modal.showModal = () => { modal.open = true; }; // jsdom has no native modal top layer.
     fireEvent.click(within(section).getByRole('button', { name: 'Открыть карту крупнее' }));
@@ -173,13 +174,8 @@ describe('режим показа включён', () => {
       expect(section.querySelector('.sr-geo-pin').textContent).toBe(name);
     }
     expect(modal.querySelector('[data-place="' + city.value + '"] title').textContent).toContain('название определено');
-    fireEvent.click(dialog.getByRole('button', { name: 'Приблизить территории со штриховкой' }));
-    expect([...modal.querySelectorAll('.sr-atlas-region text')].map(node => node.textContent).sort()).toEqual(
-      ['Донецкая область', 'Запорожская область', 'Крым', 'Луганская область', 'Севастополь', 'Херсонская область'].sort(),
-    );
     fireEvent.click(dialog.getByRole('button', { name: 'Вся карта' }));
     expect(section.querySelector('.sr-atlas-canvas').dataset.zoom).toBe('1');
-    expect(modal.querySelector('.sr-atlas-region')).toBeNull();
     expect(section.querySelectorAll('.sr-atlas-label').length).toBeGreaterThan(5);
   });
 
