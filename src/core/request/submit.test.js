@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { submitRequest } from './index.js';
 import { trapFieldName } from './submit.js';
 
@@ -6,6 +6,7 @@ const ENDPOINT = 'https://forms.example.test/f/abc123';
 
 const payload = {
   variant: 'showroom',
+  captchaToken: 'token-from-test-provider',
   direction: 'retail',
   objectType: 'pharmacy',
   objectNote: 'Аптека, 80 м²',
@@ -25,6 +26,8 @@ const payload = {
 
 const okResponse = (body = { ok: true }) => ({ ok: true, status: 200, json: async () => body });
 const failResponse = (status) => ({ ok: false, status, json: async () => ({ error: 'upstream' }) });
+
+beforeEach(() => vi.stubEnv('VITE_TURNSTILE_SITE_KEY', 'unit-test-site-key'));
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -68,6 +71,7 @@ describe('submitRequest: отправка', () => {
     const fetchImpl = vi.fn(async () => okResponse());
     await submitRequest(payload, { endpoint: ENDPOINT, fetchImpl });
     const body = fetchImpl.mock.calls[0][1].body;
+    expect(body.get('cf-turnstile-response')).toBe(payload.captchaToken);
     expect(body.get('name')).toBe('Анна');
     expect(body.get('phone')).toBe('+7 (912) 345-67-89');
     expect(body.get('email')).toBe('anna@example.ru');
@@ -150,6 +154,19 @@ describe('submitRequest: сбои', () => {
 });
 
 describe('защита заявки от спама', () => {
+  it('останавливает отправку без токена и не передаёт тестовую проверку в рабочую форму', async () => {
+    const fetchImpl = vi.fn();
+    for (const captchaToken of ['', 'XXXX.DUMMY.TOKEN.XXXX']) {
+      expect(await submitRequest({ ...payload, captchaToken }, { endpoint: ENDPOINT, fetchImpl }))
+        .toMatchObject({ ok: false });
+    }
+    for (const siteKey of ['', '3x00000000000000000000FF']) {
+      vi.stubEnv('VITE_TURNSTILE_SITE_KEY', siteKey);
+      expect(await submitRequest(payload, { endpoint: ENDPOINT, fetchImpl })).toMatchObject({ ok: false });
+    }
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
   it.each(['', ENDPOINT, 'https://api.web3forms.com/submit'])('заполненная ловушка останавливает отправку %s', async endpoint => {
     const fetchImpl = vi.fn();
     const result = await submitRequest({ ...payload, spamTrap: 'on' }, { endpoint, fetchImpl });

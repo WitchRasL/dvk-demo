@@ -419,14 +419,14 @@ button[aria-haspopup='dialog']:not([disabled]) { cursor: pointer; }
   .sr-atlas-dialog .sr-atlas-canvas { height: 54dvh; }
 }
 
-.sr-captcha { grid-column: 1 / -1; display: grid; justify-items: start; gap: .3rem; padding: .65rem .85rem; border: 1px solid #927952; border-radius: var(--radius); background: #faefd9; color: #38281b; }
-.sr-captcha__title { display: flex; align-items: center; gap: .4rem; font-size: .88rem; font-weight: 600; }
-.sr-captcha__row { display: flex; align-items: center; gap: .55rem; }
-.sr-captcha .sr-captcha__task { display: inline; font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.sr-captcha input { width: 3.75rem; min-height: 2.75rem; padding: .3rem; border: 1px solid #826742; border-radius: var(--radius); background: #fffdf8; color: #322316; font-size: 1rem; text-align: center; }
-.sr-captcha__refresh { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: #664a27; cursor: pointer; }
-.sr-captcha :is(input, button):focus-visible { outline: 2px solid #6f4a17; outline-offset: 2px; }
-.sr-captcha__error { color: #842e20; font-size: .875rem; }
+/* Cloudflare supplies the accessible challenge UI inside its own iframe. */
+.sr-captcha { grid-column: 1 / -1; display: grid; gap: .45rem; min-width: 0; color: #44331e; }
+.sr-captcha__title { display: flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 600; }
+.sr-captcha__widget { width: 100%; min-width: 0; min-height: 65px; }
+.sr-captcha__widget[data-size='compact'] { min-height: 140px; }
+.sr-captcha__message { margin: 0; font-size: .875rem; line-height: 1.4; }
+.sr-captcha__retry { justify-self: start; min-height: 44px; padding: 0 .45rem; color: inherit; text-decoration: underline; cursor: pointer; }
+.sr-captcha:focus-visible, .sr-captcha__retry:focus-visible { outline: 2px solid #6f4a17; outline-offset: 3px; }
 
 .sr-site-search { position: relative; }
 .sr-search-results { position: absolute; z-index: 4; left: 0; top: calc(100% + .4rem); width: max(100%, 22rem); max-width: calc(100vw - 2rem); max-height: min(60svh, 29rem); overflow: auto; overscroll-behavior: contain; border: 1px solid #977d54; border-radius: var(--radius); background: #2b231c; color: #fff3da; box-shadow: 0 .7rem 2rem #100d0b85; }

@@ -28,16 +28,30 @@ async function reachContacts() {
   await legend('Как с вами связаться?');
 }
 
-function fillContacts({ name = 'Анна', phone = '9123456789' } = {}) {
-  const answer = screen.getByLabelText(/Сколько будет/);
-  const sum = answer.labels[0].textContent.match(/\d+/g).reduce((total, digit) => total + Number(digit), 0);
-  fireEvent.change(answer, { target: { value: String(sum) } });
+async function fillContacts({ name = 'Анна', phone = '9123456789' } = {}) {
+  fireEvent.focusIn(screen.getByLabelText('Имя'));
+  fireEvent.click(await screen.findByRole('button', { name: 'Пройти тестовую проверку' }));
   fireEvent.change(screen.getByLabelText('Имя'), { target: { value: name } });
   fireEvent.change(screen.getByLabelText('Телефон'), { target: { value: phone } });
   fireEvent.click(screen.getByRole('checkbox', { name: /Согласен на обработку/ }));
 }
 
-beforeEach(() => resetStores());
+beforeEach(() => {
+  vi.stubEnv('VITE_TURNSTILE_SITE_KEY', 'unit-test-site-key');
+  vi.stubGlobal('turnstile', {
+    render(host, options) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Пройти тестовую проверку';
+      button.onclick = () => options.callback('token-from-test-provider');
+      host.appendChild(button);
+      return button;
+    },
+    remove(button) { button.remove(); },
+    isExpired: () => false,
+  });
+  return resetStores();
+});
 afterEach(() => {
   cleanup();
   vi.unstubAllEnvs();
@@ -100,12 +114,36 @@ describe('квиз: четыре шага', () => {
   it('без настроенного адреса — демо: экран успеха с пометкой «Демо: заявка не отправлена»', async () => {
     await openRequest();
     await reachContacts();
-    fillContacts();
+    await fillContacts();
     fireEvent.click(screen.getByRole('button', { name: 'Отправить заявку' }));
     expect(await screen.findByRole('heading', { name: 'Демо: заявка не отправлена' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'В каталог' }).getAttribute('href')).toBe('/showroom/catalog');
     fireEvent.click(screen.getByRole('button', { name: 'Новая заявка' }));
     expect(await legend('Какое направление вас интересует?')).toBeTruthy();
+  });
+
+  it('просроченная проверка сохраняет контакты и требует повторного подтверждения', async () => {
+    vi.stubEnv('VITE_FORM_ENDPOINT', 'https://forms.example.test/send');
+    const send = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) });
+    vi.stubGlobal('fetch', send);
+    await openRequest();
+    await reachContacts();
+    await fillContacts();
+
+    const expired = vi.spyOn(window.turnstile, 'isExpired').mockReturnValue(true);
+    const submit = screen.getByRole('button', { name: 'Отправить заявку' });
+    fireEvent.click(submit);
+    expect(await screen.findByText('Подтвердите проверку перед отправкой.')).toBeTruthy();
+    expect(screen.getByLabelText('Имя').value).toBe('Анна');
+    expect(send).not.toHaveBeenCalled();
+
+    expired.mockReturnValue(false);
+    fireEvent.click(submit);
+    expect(send).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Пройти тестовую проверку' }));
+    fireEvent.click(submit);
+    await screen.findByRole('heading', { name: 'Заявка отправлена' });
+    expect(send.mock.calls[0][1].body.get('cf-turnstile-response')).toBe('token-from-test-provider');
   });
 
   it('после ошибки имя вводится целиком, другой город передаётся по названию', async () => {
@@ -121,7 +159,7 @@ describe('квиз: четыре шага', () => {
       fireEvent.change(name, { target: { value } });
       expect(document.activeElement).toBe(name);
     }
-    fillContacts({ name: 'Иван' });
+    await fillContacts({ name: 'Иван' });
     fireEvent.change(screen.getByLabelText('Город'), { target: { value: 'Другой город' } });
     fireEvent.click(submit);
     expect(await screen.findByText('Укажите ваш город')).toBeTruthy();
@@ -137,7 +175,7 @@ describe('квиз: четыре шага', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 500, json: async () => ({}) }));
     await openRequest();
     await reachContacts();
-    fillContacts({ name: 'Анна' });
+    await fillContacts({ name: 'Анна' });
     fireEvent.click(screen.getByRole('button', { name: 'Отправить заявку' }));
 
     const alert = await screen.findByText('Заявка не отправилась');
@@ -157,7 +195,7 @@ describe('квиз: четыре шага', () => {
     vi.stubGlobal('fetch', vi.fn(() => new Promise((resolve) => (release = () => resolve({ ok: true, json: async () => ({}) })))));
     await openRequest();
     await reachContacts();
-    fillContacts();
+    await fillContacts();
     const form = screen.getByRole('button', { name: 'Отправить заявку' }).closest('form');
     fireEvent.submit(form);
     fireEvent.submit(form);

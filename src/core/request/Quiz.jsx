@@ -9,7 +9,7 @@ import { CITIES, useCity } from '../city/index.js';
 import { useKp } from '../kp/index.js';
 import { Field, FieldError, fieldClass } from '../ui/form.jsx';
 import { useVariant } from '../variants/VariantContext.jsx';
-import { DemoCaptcha } from './DemoCaptcha.jsx';
+import { RequestCaptcha } from './RequestCaptcha.jsx';
 import { SpamTrap } from './SpamTrap.jsx';
 import { readSpamTrap } from './submit.js';
 import { formatPhone } from './phone.js';
@@ -133,7 +133,7 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref }) {
     if (status === 'success') successRef.current?.focus();
   }, [status]);
 
-  function onSubmit(event) {
+  async function onSubmit(event) {
     event.preventDefault();
     if (submitting) return;
     setSubmitAttempt(attempt => attempt + 1);
@@ -143,8 +143,13 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref }) {
     }
     if (!values.city) quiz.set('city', contacts?.label ?? '');
     const contactErrors = validateStep('contacts', { ...values, city: values.city || contacts?.label });
-    if (variantId === 'showroom' && !Object.keys(contactErrors).length && !captcha.current?.validate()) return;
-    quiz.submit({ variant: variantId, spamTrap: readSpamTrap(event.currentTarget) });
+    let captchaToken;
+    if (variantId === 'showroom' && !Object.keys(contactErrors).length) {
+      captchaToken = captcha.current?.getToken();
+      if (!captchaToken) return;
+    }
+    const result = await quiz.submit({ variant: variantId, spamTrap: readSpamTrap(event.currentTarget), captchaToken });
+    if (result && !result.ok) captcha.current?.reset();
   }
 
   const directions = getDirections();
@@ -321,7 +326,7 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref }) {
                 )}
               </Field>
 
-              {variantId === 'showroom' && <DemoCaptcha verification={captcha} />}
+              {variantId === 'showroom' && <RequestCaptcha verification={captcha} />}
               <div data-invalid={errors.consent ? 'true' : undefined}>
                 <ConsentField privacyUrl={privacyUrl} checked={values.consent} error={errors.consent} onChange={(checked) => quiz.set('consent', checked)} variantId={variantId} />
               </div>

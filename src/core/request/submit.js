@@ -1,11 +1,14 @@
 // Отправка заявки через адаптер. Адрес формы — только переменная VITE_FORM_ENDPOINT
 // (Formspree или Web3Forms). Пока её нет, заявка никуда не уходит: демо-режим.
 
+import { captchaConfig } from './turnstile.js';
+
 const TEXT_FIELDS = ['variant', 'direction', 'objectType', 'objectNote', 'timing', 'name', 'phone', 'email', 'city', 'officePhone', 'comment'];
 const DEFAULT_TIMEOUT_MS = 20000;
 
 export const SUBMIT_ERRORS = {
   spam: 'Отправка остановлена защитой от спама. Если вы заполняли форму вручную, обновите страницу и попробуйте ещё раз.',
+  captcha: 'Подтвердите проверку от спама и повторите отправку.',
   network: 'Нет соединения с сервисом заявок. Проверьте интернет и отправьте ещё раз.',
   service: 'Сервис приёма заявок сейчас недоступен. Повторите чуть позже или позвоните нам.',
 };
@@ -38,6 +41,7 @@ function buildFormData(payload, endpoint) {
   }
   // Web3Forms ожидает botcheck только у отмеченного флажка.
   if (trapFieldName(endpoint) === '_gotcha') form.append('_gotcha', payload.spamTrap ?? '');
+  if (payload.captchaToken) form.append('cf-turnstile-response', payload.captchaToken);
   form.append('consent', payload.consent ? 'yes' : 'no');
   if (payload.items?.length) form.append('items', formatItems(payload.items));
   if (payload.file) form.append('attachment', payload.file, payload.file.name);
@@ -52,7 +56,7 @@ function buildFormData(payload, endpoint) {
 }
 
 /**
- * @param {{ variant, direction, objectType, objectNote, timing, name, phone, email, city, officePhone, comment, consent, spamTrap,
+ * @param {{ variant, direction, objectType, objectNote, timing, name, phone, email, city, officePhone, comment, consent, spamTrap, captchaToken,
  *   items: { id, name, qty, sourceUrl }[], file: File|null }} payload
  * @param {{ endpoint?: string, fetchImpl?: typeof fetch, timeoutMs?: number }} [options]
  * @returns {Promise<{ ok: true, demo: boolean } | { ok: false, error: string }>}
@@ -64,6 +68,13 @@ export async function submitRequest(
   if (String(payload.spamTrap ?? '').trim()) return { ok: false, error: SUBMIT_ERRORS.spam };
   const url = typeof endpoint === 'string' ? endpoint.trim() : '';
   if (!url) return { ok: true, demo: true };
+
+  if (payload.variant === 'showroom') {
+    const token = payload.captchaToken;
+    if (!captchaConfig(url).siteKey || typeof token !== 'string' || !token.trim() || token.includes('.DUMMY.TOKEN.')) {
+      return { ok: false, error: SUBMIT_ERRORS.captcha };
+    }
+  }
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);

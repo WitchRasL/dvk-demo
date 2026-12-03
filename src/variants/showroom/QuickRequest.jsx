@@ -5,7 +5,7 @@ import { useMediaQuery } from '../../core/hooks/media.js';
 import { getCompany } from '../../core/catalog/index.js';
 import { kpItemsToPayload, useKp } from '../../core/kp/index.js';
 import { formatPhone, isPhoneComplete, submitRequest } from '../../core/request/index.js';
-import { DemoCaptcha } from '../../core/request/DemoCaptcha.jsx';
+import { RequestCaptcha } from '../../core/request/RequestCaptcha.jsx';
 import { SpamTrap } from '../../core/request/SpamTrap.jsx';
 import { trapFieldName } from '../../core/request/submit.js';
 import { toTel } from '../../core/ui/format.js';
@@ -76,7 +76,7 @@ export function CallbackProvider({ children }) {
     {Object.entries(drafts).map(([kind, draft]) => draft && (
       <Dialog key={kind} opener={draft.opener} title={kind === 'phone' ? 'Обратный звонок' : 'Быстрая заявка'}
         onClose={() => update(kind, current => current.sent ? null : { ...current, opener: null })}>
-        <QuickRequestForm phoneOnly={kind === 'phone'} officePhone={draft.officePhone}
+        <QuickRequestForm active={Boolean(draft.opener)} phoneOnly={kind === 'phone'} officePhone={draft.officePhone}
           onCompletedChange={sent => update(kind, current => current?.opener ? { ...current, sent } : null)} />
       </Dialog>
     ))}
@@ -115,7 +115,7 @@ export function Messengers() {
   </div>;
 }
 
-export function QuickRequestForm({ inline = false, phoneOnly = false, officePhone, onCompletedChange }) {
+export function QuickRequestForm({ active = true, inline = false, phoneOnly = false, officePhone, onCompletedChange }) {
   const { city } = useCity();
   const kp = useKp();
   const id = useId();
@@ -146,16 +146,17 @@ export function QuickRequestForm({ inline = false, phoneOnly = false, officePhon
     }
     setInvalid('');
     setError('');
-    if (!captcha.current?.validate()) return;
+    const captchaToken = captcha.current?.getToken();
+    if (!captchaToken) return;
     busy.current = true;
     setState('sending');
     try {
-      const result = await submitRequest({ variant: 'showroom', objectType: heading, spamTrap: fields.get(trapFieldName()), city: office?.label ?? city, officePhone, name,
+      const result = await submitRequest({ variant: 'showroom', captchaToken, objectType: heading, spamTrap: fields.get(trapFieldName()), city: office?.label ?? city, officePhone, name,
         email: email ? contact : '', phone: phone ? formatPhone(contact) : '', comment: fields.get('comment')?.trim() ?? '', consent: fields.has('consent'),
         items: kpItemsToPayload(kp.items) });
       if (result.ok) { setState(result.demo ? 'demo' : 'sent'); onCompletedChange?.(true); }
-      else { setError(result.error); setState('idle'); }
-    } catch { setError('Не удалось отправить заявку. Попробуйте ещё раз.'); setState('idle'); }
+      else { captcha.current?.reset(); setError(result.error); setState('idle'); }
+    } catch { captcha.current?.reset(); setError('Не удалось отправить заявку. Попробуйте ещё раз.'); setState('idle'); }
     finally { busy.current = false; }
   }
   const done = state === 'sent' || state === 'demo';
@@ -183,7 +184,7 @@ export function QuickRequestForm({ inline = false, phoneOnly = false, officePhon
           aria-invalid={invalid === 'contact' || undefined} aria-describedby={invalid === 'contact' ? id + '-error' : undefined} /></label>
         {comment ? <label className="v2-full">Комментарий <span>(по желанию)</span><textarea className="v2-quick-input" name="comment" rows="2" maxLength="3000" /></label>
           : <button className="v2-add-note" type="button" onClick={() => setComment(true)}>+ Добавить комментарий</button>}
-        <DemoCaptcha verification={captcha} />
+        {active && <RequestCaptcha verification={captcha} />}
         <label className="v2-consent"><input name="consent" type="checkbox" required /><span>Я соглашаюсь на <a href={PRIVACY_URL} target="_blank" rel="noreferrer">обработку персональных данных</a></span></label>
         {error && <p role="alert" id={id + '-error'} className="v2-form-error">{error}</p>}
         <button type="submit" className="v2-send" disabled={state === 'sending'}>{state === 'sending' ? 'Отправляем…' : phoneOnly ? 'Перезвоните мне' : 'Свяжитесь со мной'} <ArrowUpRight size={16} /></button>

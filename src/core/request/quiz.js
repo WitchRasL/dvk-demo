@@ -146,7 +146,7 @@ export function useQuiz({ store = defaultStore, kpStore, cityStore, submitOption
   const { city } = useCity(cityStore);
   const stepId = QUIZ_STEPS[state.step];
 
-  async function submit({ variant, spamTrap = '' } = {}) {
+  async function submit({ variant, spamTrap = '', captchaToken } = {}) {
     const before = store.getSnapshot();
     store.dispatch({ type: 'submitStart' });
     const after = store.getSnapshot();
@@ -155,7 +155,7 @@ export function useQuiz({ store = defaultStore, kpStore, cityStore, submitOption
     let result;
     try {
       const payload = buildPayload(after.values, { variant, items: kp.items, city });
-      result = await submitRequest({ ...payload, spamTrap }, submitOptions);
+      result = await submitRequest({ ...payload, spamTrap, captchaToken }, submitOptions);
     } catch {
       result = { ok: false, error: SUBMIT_ERRORS.service };
     }
