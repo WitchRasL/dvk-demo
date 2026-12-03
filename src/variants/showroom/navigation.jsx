@@ -1,12 +1,12 @@
 import { Link, useLocation } from 'react-router';
-import { getCategory, getSection } from '../../core/catalog/index.js';
+import { getCategory, getSection, museumProducts, museumRouteFor, museumSectionPath } from '../../core/catalog/index.js';
 import { DEMO_REQUEST_ID, isHomeOnlyDemo } from '../../core/demo/demo.js';
 import { useNav } from '../../core/layout/nav.js';
 
 export const catalogUrl = 'https://dvk-style.ru/catalog/';
 export const museumShowcases = {
   id: 'museum-equipment', name: 'Музейные витрины',
-  sourceUrl: catalogUrl + 'vitriny-dlya-muzeya/', count: 85,
+  sourceUrl: new URL(museumSectionPath, catalogUrl).href, count: museumProducts.length,
 };
 
 export function useShowroomNav() {
@@ -33,6 +33,9 @@ export const homeSections = { projects: 'sr-projects-title', about: 'sr-cycle-ti
 export function SectionLink({ to, targetId, onClick, children, ...props }) {
   const { pathname } = useLocation();
   const onHome = pathname.replace(/\/$/, '') === '/showroom';
+  if (isHomeOnlyDemo() && !onHome) {
+    return <Link to={'/showroom#' + targetId} onClick={onClick} {...props}>{children}</Link>;
+  }
   const sameSection = onHome && (targetId === DEMO_REQUEST_ID || to === '/showroom#' + targetId);
   if (!isHomeOnlyDemo() && !sameSection) return <Link to={to} onClick={onClick} {...props}>{children}</Link>;
   return <a href={'#' + targetId} {...props} onClick={event => {
@@ -53,6 +56,8 @@ export function SectionLink({ to, targetId, onClick, children, ...props }) {
 }
 
 export function SiteLink({ to, sourceUrl, children, ...props }) {
+  const museumRoute = museumRouteFor(sourceUrl);
+  if (museumRoute) return <Link to={museumRoute} {...props}>{children}</Link>;
   if (sourceUrl && (isHomeOnlyDemo() || !to)) {
     return <a href={sourceUrl} target="_blank" rel="noreferrer" {...props}>{children}</a>;
   }

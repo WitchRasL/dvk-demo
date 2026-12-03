@@ -88,6 +88,21 @@ describe('режим показа включён', () => {
     },
   );
 
+  it('открывает МВП-12 по адресу товара и сохраняет модель в подборке при возврате на главную', async () => {
+    await renderApp('/showroom/catalog/vitriny-dlya-muzeya/');
+    const categorySearch = await screen.findByPlaceholderText('Название или модель');
+    fireEvent.change(categorySearch, { target: { value: 'мвп12' } });
+    const productPath = screen.getByRole('link', { name: 'Музейная витрина МВП-12' }).getAttribute('href');
+    expect(productPath).toBe('/showroom/catalog/muzeynoe-oborudovanie/muzeynaya-vitrina-mvp-12/');
+    cleanup();
+    await renderApp(productPath);
+    await screen.findByRole('heading', { name: 'Музейная витрина МВП-12', level: 1 });
+    fireEvent.click(screen.getByRole('button', { name: 'Добавить в запрос КП' }));
+    fireEvent.click(screen.getByRole('link', { name: /Открыть запрос КП/ }));
+    const selection = await screen.findByRole('heading', { name: 'Ваша подборка' });
+    expect(within(selection.closest('section')).getByRole('link', { name: 'Музейная витрина МВП-12' }).getAttribute('href')).toBe(productPath);
+  });
+
   it('на главной нет переключателя вариантов, панели твиков и быстрого просмотра', async () => {
     await renderApp('/showroom');
     await screen.findByRole('heading', { level: 1 });
@@ -100,7 +115,7 @@ describe('режим показа включён', () => {
     await screen.findByRole('heading', { level: 1 });
     expect(document.querySelector('.sr-showcase__head a').href).toBe('https://dvk-style.ru/catalog/');
     const museumTile = document.querySelector('[data-section="museum-equipment"] a');
-    expect(museumTile.href).toBe('https://dvk-style.ru/catalog/vitriny-dlya-muzeya/');
+    expect(museumTile.getAttribute('href')).toBe('/showroom/catalog/vitriny-dlya-muzeya/');
     expect(museumTile.textContent).toContain('85');
     expect(document.querySelector('.sr-card__name a').href).toContain('/vitrina-dlya-chasov-vchyu-23/');
   });

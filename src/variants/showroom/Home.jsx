@@ -1,6 +1,8 @@
 // Главная «Шоурума»: ночной шоурум ДВК, где свет витрин и есть интерфейс.
 // Восемь экранов: hero-ролик → bento направлений → полный цикл → решения по отраслям → каталог-витрина →
 // проекты → клиенты, письма, госзаказ → заявка. Порядок и анимации — docs/variants/showroom.md.
+import { useLayoutEffect } from 'react';
+import { useLocation } from 'react-router';
 import '../../core/pages/pages.css';
 import { usePageTitle } from '../../core/pages/parts/usePageTitle.js';
 import { Bento } from './home/Bento.jsx';
@@ -16,6 +18,15 @@ import { TweaksPanel } from './tweaks/TweaksPanel.jsx';
 
 export function Home() {
   usePageTitle('Проектируем, производим и монтируем · V3');
+  const { hash } = useLocation();
+  useLayoutEffect(() => {
+    if (!hash) return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  }, [hash]);
   return (
     // Твики — инструмент отбора фото на этапе согласования; панель есть только при локальной работе.
     <TweaksProvider>

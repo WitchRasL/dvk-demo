@@ -1,8 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { useLocation } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { ArrowRight, Search } from 'lucide-react';
 import { useCity } from '../../core/city/index.js';
-import { getCompany, loadSiteSearch, makeSearchEntries, primarySearchEntries, searchHost, searchSite } from '../../core/catalog/index.js';
+import { getCompany, loadSiteSearch, makeSearchEntries, museumRouteFor, primarySearchEntries, searchHost, searchSite } from '../../core/catalog/index.js';
 import { DEMO_REQUEST_ID } from '../../core/demo/demo.js';
 import { homeSections, SectionLink } from './navigation.jsx';
 import { CallbackPhone } from './QuickRequest.jsx';
@@ -88,6 +88,8 @@ export function HeaderSearch() {
         {results.length > 0 ? <ul>
           {results.map(item => {
             const label = <><span>{item.title}</span><small>{item.kind}</small></>;
+            const route = museumRouteFor(host + item.path);
+            if (route) return <li key={item.path}><Link to={route} onClick={() => setOpen(false)}>{label}</Link></li>;
             return <li key={item.path}>{item.path.startsWith('#')
               ? <SectionLink targetId={item.path.slice(1)} to={'/showroom' + item.path} onClick={() => setOpen(false)}>{label}</SectionLink>
               : <a href={host + item.path}>{label}</a>}</li>;

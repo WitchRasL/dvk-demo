@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router';
 import { DEMO_VARIANT, isHomeOnlyDemo } from './core/demo/demo.js';
+import { museumPageAt } from './core/catalog/museum.js';
 import { ErrorBoundary } from './core/layout/ErrorBoundary.jsx';
 import { Shell } from './core/layout/Shell.jsx';
 import { fallbackVariantPath } from './core/variants/paths.js';
@@ -52,7 +53,15 @@ function VariantHome() {
   return <Home />;
 }
 
-/** Режим показа («только главная»): любой адрес, кроме главной выбранного варианта, возвращает на неё. */
+function CatalogRoute({ preview = false }) {
+  const { pathname } = useLocation();
+  const { module } = useVariant();
+  const page = museumPageAt(pathname);
+  if (page) return page.product ? <module.MuseumProduct key={page.product.id} product={page.product} /> : <module.MuseumCatalog />;
+  return preview ? <Navigate replace to={'/' + DEMO_VARIANT} /> : <CatalogPage />;
+}
+
+/** Показ V3: главная и подготовленные страницы каталога. */
 function DemoRoutes() {
   const home = <Navigate replace to={`/${DEMO_VARIANT}`} />;
   return (
@@ -60,6 +69,7 @@ function DemoRoutes() {
       <Route path="/" element={home} />
       <Route path=":variant" element={<VariantGate />}>
         <Route index element={<VariantHome />} />
+        <Route path="catalog/*" element={<CatalogRoute preview />} />
         <Route path="*" element={home} />
       </Route>
     </Routes>
@@ -81,7 +91,7 @@ export default function App() {
         <Route path=":variant" element={<VariantGate />}>
           <Route index element={<VariantHome />} />
           <Route path="catalog" element={<CatalogPage />} />
-          <Route path="catalog/:direction/:section?/:category?" element={<CatalogPage />} />
+          <Route path="catalog/:direction/:section?/:category?" element={<CatalogRoute />} />
           <Route path="product/:slug" element={<ProductPage />} />
           <Route path="solutions/:industry" element={<SolutionPage />} />
           <Route path="projects" element={<ProjectsPage />} />

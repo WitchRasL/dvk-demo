@@ -1,6 +1,7 @@
 // Вариант 1 «Шоурум»: ночной шоурум ДВК, где свет витрин и есть интерфейс.
 // Шрифты и CSS импортируются здесь — грузятся только вместе с этим вариантом (ленивый чанк).
 // Только нужные начертания: Tenor Sans 400, PT Serif Italic 400 (слово-акцент), Golos Text 400/500/600 — кириллица + латиница.
+import { lazy } from 'react';
 import '@fontsource/tenor-sans/cyrillic-400.css';
 import '@fontsource/tenor-sans/latin-400.css';
 import '@fontsource/pt-serif/cyrillic-400-italic.css';
@@ -31,6 +32,8 @@ export default {
   Header,
   Footer,
   Home,
+  MuseumCatalog: lazy(() => import('./MuseumCatalog.jsx')),
+  MuseumProduct: lazy(() => import('./MuseumProduct.jsx')),
   ui: { Button, PhoneLink: CallbackPhone, ProductCard, SectionHeading, PageHeader, Reveal },
   heroConfig,
 };

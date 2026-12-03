@@ -12,7 +12,7 @@ import { QuantityStepper } from './QuantityStepper.jsx';
  *   card — одна кнопка-переключатель (карточки, список); full — страница товара и быстрый просмотр:
  *   после добавления «В запросе · изменить количество», счётчик, «Убрать» и ссылка на запрос КП.
  */
-export function AddToKp({ product, mode = 'card', variant = mode === 'card' ? 'secondary' : 'primary', className }) {
+export function AddToKp({ product, mode = 'card', variant = mode === 'card' ? 'secondary' : 'primary', className, requestTo }) {
   const { id: variantId, ui } = useVariant();
   const kp = useKp();
   const [announcement, setAnnouncement] = useState('');
@@ -71,7 +71,7 @@ export function AddToKp({ product, mode = 'card', variant = mode === 'card' ? 's
           <span className="sr-only"> из запроса КП</span>
         </Button>
       </div>
-      <Link to={`/${variantId}/request`} className="w-fit text-sm underline underline-offset-4 hover:no-underline">
+      <Link to={requestTo ?? `/${variantId}/request`} className="w-fit text-sm underline underline-offset-4 hover:no-underline">
         Открыть запрос КП ({kp.count})
       </Link>
       {live}

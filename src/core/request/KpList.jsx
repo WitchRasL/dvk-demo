@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 import { Trash2 } from 'lucide-react';
 import { cn } from '../../lib/utils.js';
 import { imageSrc } from '../../lib/images.js';
-import { buildCatalogUrl } from '../catalog/index.js';
+import { buildCatalogUrl, museumRouteFor } from '../catalog/index.js';
 import { useKp } from '../kp/index.js';
 import { EmptyState } from '../pages/parts/EmptyState.jsx';
 import { formatPrice, plural } from '../ui/format.js';
@@ -66,6 +66,8 @@ export function KpList({ className, linkToSource = false }) {
         {kp.items.map(({ id, qty, product }) => {
           const name = product?.name ?? `Товар ${id}`;
           const image = product?.images?.[0];
+          const museumPath = variantId === 'showroom' && (linkToSource || product?.path) && museumRouteFor(product?.sourceUrl);
+          const external = !museumPath && linkToSource && product?.sourceUrl;
           return (
             <li key={id} className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 gap-y-3 border-b border-line py-4 sm:grid-cols-[5.5rem_minmax(0,1fr)_auto]">
               <div className="row-span-2 aspect-square self-start overflow-hidden rounded-base border border-line bg-[color:var(--stage)] sm:row-span-1">
@@ -75,8 +77,8 @@ export function KpList({ className, linkToSource = false }) {
               </div>
               <div className="min-w-0">
                 {product ? (
-                  <Link to={linkToSource && product.sourceUrl ? product.sourceUrl : `/${variantId}/product/${product.slug}`}
-                    target={linkToSource && product.sourceUrl ? '_blank' : undefined} rel={linkToSource ? 'noreferrer' : undefined}
+                  <Link to={museumPath || external || `/${variantId}/product/${product.slug}`}
+                    target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}
                     className="font-display text-lg leading-snug text-balance underline-offset-4 hover:underline">
                     {name}
                   </Link>

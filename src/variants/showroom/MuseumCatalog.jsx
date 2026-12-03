@@ -1,0 +1,92 @@
+import { useEffect, useState } from 'react';
+import { Search } from 'lucide-react';
+import { useNavigationType, useSearchParams } from 'react-router';
+import { museumProducts, museumSectionRoute, normalizeSearchKey } from '../../core/catalog/index.js';
+import { usePageTitle } from '../../core/pages/parts/usePageTitle.js';
+import { wordFor } from '../../core/ui/format.js';
+import { imageSrc, srcSet } from '../../lib/images.js';
+import { Crumbs, ProductCard } from './ui.jsx';
+import { TILE_PHOTOS } from './tweaks/photos.js';
+import './museum.css';
+
+const sectionName = 'Музейные витрины';
+const home = { label: 'Главная', to: '/showroom' };
+const section = { label: sectionName, to: museumSectionRoute };
+const pageSize = 12;
+
+export default function MuseumCatalog() {
+  usePageTitle(sectionName);
+  const [params, setParams] = useSearchParams();
+  const urlQuery = params.get('q') ?? '';
+  const [query, setQuery] = useState(urlQuery);
+  const navigationType = useNavigationType();
+  useEffect(() => {
+    if (navigationType !== 'REPLACE') setQuery(urlQuery);
+  }, [navigationType, urlQuery]);
+  const price = params.get('price') ?? '';
+  const order = params.get('sort') ?? '';
+  const words = normalizeSearchKey(query).split(' ').filter(Boolean);
+  const results = museumProducts.filter(product => {
+    const hasPrice = product.price != null;
+    if ((price === 'priced' && !hasPrice) || (price === 'request' && hasPrice)) return false;
+    const name = normalizeSearchKey(product.name);
+    return words.every(word => name.includes(word));
+  });
+  if (order === 'asc' || order === 'desc') {
+    results.sort((a, b) => {
+      if (a.price == null || b.price == null) return Number(a.price == null) - Number(b.price == null);
+      return order === 'asc' ? a.price - b.price : b.price - a.price;
+    });
+  }
+  const page = Math.max(1, Math.min(Math.ceil(results.length / pageSize), Number.parseInt(params.get('page'), 10) || 1));
+  const visible = results.slice(0, pageSize * page);
+  const cover = TILE_PHOTOS['museum-equipment'];
+  function change(key, value) {
+    const next = new URLSearchParams(params);
+    if (key !== 'page') next.delete('page');
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setParams(next, { replace: true, preventScrollReset: true });
+  }
+  return <main className="page sr-museum">
+    <div className="sr-wrap">
+      <Crumbs items={[home, section]} className="sr-museum__crumbs" />
+      <header className="sr-museum__hero">
+        <img src={imageSrc(cover.base, 1600)} srcSet={srcSet(cover.base)} sizes="(max-width: 1280px) 100vw, 1280px"
+          width={cover.w} height={cover.h} alt="" fetchPriority="high" />
+        <h1>Музейные <em>витрины</em></h1>
+      </header>
+      <div className="sr-museum__filters" role="search" aria-label="Поиск и фильтры по разделу">
+        <label><span>Поиск по разделу</span>
+          <span className="sr-museum__search"><Search size={18} aria-hidden="true" />
+            <input type="search" placeholder="Название или модель" value={query} onChange={event => {
+              const value = event.target.value;
+              setQuery(value);
+              change('q', value);
+            }} />
+          </span>
+        </label>
+        <label><span>Цена</span><select value={price} onChange={event => change('price', event.target.value)}>
+          <option value="">Любая</option><option value="priced">С указанной ценой</option><option value="request">По запросу</option>
+        </select></label>
+        <label><span>Сортировка</span><select value={order} onChange={event => change('sort', event.target.value)}>
+          <option value="">По каталогу</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option>
+        </select></label>
+      </div>
+      <div className="sr-museum__result">
+        <p role="status">{results.length} {wordFor(results.length, 'position')}</p>
+        {(query || price || order) && <button type="button" onClick={() => {
+          setQuery('');
+          setParams({}, { replace: true, preventScrollReset: true });
+        }}>Сбросить фильтры</button>}
+      </div>
+      {visible.length ? <ul className="sr-museum__grid">
+        {visible.map(product => <li key={product.bitrixId}><ProductCard product={product} /></li>)}
+      </ul> : <p className="sr-museum__empty">Подходящих позиций не найдено. Измените запрос или сбросьте фильтры.</p>}
+      {visible.length < results.length && <div className="sr-museum__more">
+        <button type="button" className="sr-btn sr-btn--secondary sr-btn--md" onClick={() => change('page', String(page + 1))}>Показать ещё</button>
+        <span>{visible.length} из {results.length}</span>
+      </div>}
+    </div>
+  </main>;
+}

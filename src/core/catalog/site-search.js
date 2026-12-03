@@ -1,4 +1,4 @@
-import { normalizeText } from './text.js';
+import { normalizeSearchKey } from './text.js';
 import { getDirections } from './lookup.js';
 
 const indexUrl = new URL('../../data/site-search.json', import.meta.url);
@@ -11,12 +11,8 @@ const preferred = [
 const regionalHosts = { spb: 'https://dvk-style.ru', msk: 'https://msk.dvk-style.ru' };
 export const searchHost = city => regionalHosts[city] ?? regionalHosts.spb;
 
-function searchable(text) {
-  return normalizeText(text).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-}
-
 export function makeSearchEntries(rows) {
-  return rows.map(([title, path, kind = 'Раздел каталога']) => ({ title, path, kind, key: searchable(title) }));
+  return rows.map(([title, path, kind = 'Раздел каталога']) => ({ title, path, kind, key: normalizeSearchKey(title) }));
 }
 
 const paths = new Set(preferred.map(([, path]) => path));
@@ -39,7 +35,7 @@ export function loadSiteSearch() {
 }
 
 export function searchSite(query, entries, limit = 7) {
-  const key = searchable(query);
+  const key = normalizeSearchKey(query);
   if (!key) return [];
   const tokens = key.split(' ');
   const scored = [];

@@ -1,7 +1,7 @@
-// Сторож режима показа: ссылки внутрь сайта не уводят с главной. Нажатие перехватывается на корне варианта
-// раньше, чем его увидит маршрутизатор; «Заявка» прокручивает к блоку заявки, остальное — короткая пометка.
+// В режиме показа пропускаем готовые страницы. Ссылки на заявку ведут к форме на главной.
 import { useEffect, useState } from 'react';
 import { DEMO_REQUEST_ID, internalPath, isDemoHome, isRequestPath } from './demo.js';
+import { museumPageAt } from '../catalog/museum.js';
 import './demo.css';
 
 const NOTICE_MS = 2600;
@@ -28,7 +28,7 @@ export function DemoGuard({ rootRef }) {
       const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
       if (!link || !root.contains(link)) return;
       const path = internalPath(link.getAttribute('href'));
-      if (path === null || isDemoHome(path)) return; // телефон, почта, внешний сайт, сама главная
+      if (path === null || isDemoHome(path) || museumPageAt(path)) return;
       event.preventDefault();
       event.stopPropagation();
       const request = isRequestPath(path) ? document.getElementById(DEMO_REQUEST_ID) : null;
@@ -47,7 +47,7 @@ export function DemoGuard({ rootRef }) {
 
   return (
     <p className="demo-notice" role="status" data-shown={shown ? '' : undefined}>
-      {shown ? 'Это демонстрация главной страницы — разделы сайта откроются на следующем этапе' : ''}
+      {shown ? 'Этот раздел появится на следующем этапе' : ''}
     </p>
   );
 }

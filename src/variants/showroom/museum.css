@@ -1,0 +1,171 @@
+.sr-museum {
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+.sr-museum__crumbs {
+  padding-block: 1.25rem;
+}
+.sr-museum__hero {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(12rem, 22vw, 19rem);
+  overflow: hidden;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  border: 1px solid var(--sr-hair);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+}
+.sr-museum__hero img,
+.sr-museum__hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.sr-museum__hero img {
+  object-fit: cover;
+  object-position: center 52%;
+}
+.sr-museum__hero::after {
+  content: '';
+  background: linear-gradient(90deg, rgb(22 16 11 / 0.78), transparent 82%),
+    linear-gradient(0deg, rgb(22 16 11 / 0.5), transparent 60%);
+}
+.sr-museum h1, .sr-museum h2 {
+  font-family: var(--font-display);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.sr-museum__hero h1 {
+  font-size: clamp(2.4rem, 5vw, 4.7rem);
+}
+.sr-museum__hero em {
+  color: var(--sr-brass-text);
+  font-family: var(--sr-font-accent);
+}
+.sr-museum__filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(2, minmax(10rem, 0.45fr));
+  gap: 1rem;
+  margin-top: clamp(1.75rem, 3vw, 3rem);
+}
+.sr-museum__filters label {
+  display: grid;
+  min-width: 0;
+  gap: 0.4rem;
+  color: var(--fg-muted);
+  font-size: 0.875rem;
+}
+.sr-museum__filters :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.85rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--sr-hair);
+  border-radius: var(--radius);
+  color: var(--fg);
+  font: inherit;
+  font-size: 1rem;
+}
+.sr-museum__search {
+  position: relative;
+}
+.sr-museum__search svg {
+  position: absolute;
+  top: 50%;
+  left: 0.8rem;
+  transform: translateY(-50%);
+  color: var(--accent);
+  pointer-events: none;
+}
+.sr-museum__search input {
+  padding-left: 2.5rem;
+}
+.sr-museum__result, .sr-museum__more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  color: var(--fg-muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.sr-museum__result {
+  min-height: 3.75rem;
+}
+.sr-museum__result button, .sr-museum__description button {
+  min-height: 2.75rem;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.sr-museum__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 1.7vw, 1.5rem);
+  padding: 0;
+  list-style: none;
+}
+.sr-museum__grid .sr-card {
+  height: 100%;
+}
+.sr-museum__more {
+  justify-content: center;
+  margin-top: 2rem;
+}
+.sr-museum__empty {
+  padding-block: 2rem;
+  border-block: 1px solid var(--line);
+}
+.sr-museum__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas: 'photo title' 'photo buy';
+  grid-template-rows: auto 1fr;
+  gap: 1.3rem clamp(1.5rem, 4vw, 4rem);
+  margin-block: 1rem 2rem;
+}
+.sr-museum__item h1 {
+  grid-area: title;
+  font-size: clamp(2rem, 3.4vw, 3.5rem);
+  overflow-wrap: anywhere;
+}
+.sr-museum__photo { grid-area: photo; }
+.sr-museum__buy { grid-area: buy; }
+.sr-museum__price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+  color: var(--accent);
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-variant-numeric: tabular-nums;
+}
+.sr-museum__price del {
+  font-size: 1rem;
+  color: var(--fg-muted);
+}
+.sr-museum__specs, .sr-museum__description {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--sr-hair);
+}
+.sr-museum h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+.sr-museum__description { max-width: 72ch; }
+.sr-museum__description p { margin-block: 0.65rem; line-height: 1.6; }
+@media (max-width: 54rem) {
+  .sr-museum__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sr-museum__filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sr-museum__filters label:first-child { grid-column: 1 / -1; }
+  .sr-museum__item { grid-template-columns: 1fr; grid-template-areas: 'title' 'photo' 'buy'; grid-template-rows: auto; }
+}
+@media (max-width: 34rem) {
+  .sr-museum__grid { grid-template-columns: 1fr; }
+  .sr-museum__filters { gap: 0.65rem; }
+}
