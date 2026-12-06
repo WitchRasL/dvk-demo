@@ -1831,8 +1831,7 @@
   .sr-proj__media {
     position: relative;
     display: block;
-    flex: 1;
-    min-height: 15rem;
+    flex: 0 0 15rem;
     overflow: hidden;
     border-radius: var(--radius-lg);
     background: var(--surface);
@@ -1959,11 +1958,45 @@
     }
 
     .sr-proj__media {
+      flex: 1;
       min-height: 0;
     }
 
     .sr-proj--a .sr-proj__title {
       font-size: 1.5rem;
+    }
+
+    @supports (grid-template-rows: subgrid) {
+      /* Парные карточки делят строки фотографий и подписей, включая музей в два ряда. */
+      .sr-projects__grid {
+        grid-template-rows: repeat(2, 12.625rem auto) 16.625rem auto;
+        grid-template-areas:
+          'a a a a a a a b b b b b'
+          'a a a a a a a b b b b b'
+          'a a a a a a a c c c c c'
+          'a a a a a a a c c c c c'
+          'd d d d d e e e e e e e'
+          'd d d d d e e e e e e e';
+      }
+
+      .sr-proj,
+      .sr-proj__link {
+        display: grid;
+        grid-template-rows: subgrid;
+        row-gap: 0.85rem;
+      }
+
+      .sr-proj__link {
+        grid-row: 1 / -1;
+        height: auto;
+      }
+
+      .sr-proj__media { grid-row: 1 / -2; }
+      .sr-proj__caption { grid-row: -2 / -1; justify-content: space-between; }
+    }
+
+    @supports not (grid-template-rows: subgrid) {
+      .sr-proj__title { min-height: 1.875rem; }
     }
   }
 

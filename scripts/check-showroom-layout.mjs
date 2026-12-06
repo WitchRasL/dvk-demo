@@ -7,7 +7,7 @@ const url = process.argv[2] ?? 'http://localhost:5173/dvk-demo/#/showroom';
 const browser = await puppeteer.launch(process.env.CHROME_PATH
   ? { executablePath: process.env.CHROME_PATH }
   : { channel: 'chrome' });
-const sizes = [[1440, 900], [2560, 1080], [1366, 768], [980, 1850], [768, 1024], [390, 844], [844, 390]];
+const sizes = [[1440, 900], [2560, 1080], [1366, 768], [1024, 768], [1023, 768], [980, 1850], [768, 1024], [390, 844], [844, 390]];
 
 try {
   const page = await browser.newPage();
@@ -28,6 +28,7 @@ try {
         frame: rect(video), poster: rect(poster), header: rect(get('.sr-header')),
         heading: rect(get('#sr-trust-title')), logos: rect(get('#sr-client-list')),
         firstLogo: rect(get('#sr-client-list li')), controls: rect(get('.sr-client-controls')),
+        projects: [...document.querySelectorAll('.sr-projects__grid .sr-proj__media')].map(rect),
         viewport: document.documentElement.clientWidth, height: window.innerHeight,
       };
     });
@@ -45,7 +46,18 @@ try {
       close(data.controls[edge], heading[edge], 'кнопки галереи ' + edge);
     }
     close(data.firstLogo.left, heading.left, 'первая плашка');
-    console.log(width + '×' + height + ' — кадр 16:9 целиком, галерея совпадает с сеткой');
+    const [museum, shop, pharmacy, playground, workshop] = data.projects;
+    if (width >= 1024) {
+      close(museum.top, shop.top, 'верх фотографий музея и дьюти-фри');
+      close(museum.bottom, pharmacy.bottom, 'низ фотографий музея и аптеки');
+      close(playground.bottom, workshop.bottom, 'низ фотографий нижнего ряда');
+    } else {
+      for (const project of data.projects) {
+        close(project.top, museum.top, 'верх фотографии в ленте');
+        close(project.bottom, museum.bottom, 'низ фотографии в ленте');
+      }
+    }
+    console.log(width + '×' + height + ' — кадр 16:9, поля логотипов и выравнивание фотографий проектов проверены');
   }
 } finally {
   await browser.close();
