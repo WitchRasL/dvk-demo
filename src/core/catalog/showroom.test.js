@@ -17,17 +17,20 @@ describe('Публикация всех разделов V3 с ограниче�
     expect(productsForScope(catalogRoot)).toHaveLength(100);
   });
 
-  it('показывает три новые обложки в каждом разделе и сохраняет исходные фотографии моделей', () => {
+  it('заменяет только заглавное фото первых трёх товаров в порядке каждого раздела', () => {
     const originals = new Map(selection.products.map(p => [p.bitrixId, p.images]));
     for (const section of catalogRoot.children.flatMap(d => d.children)) {
-      const prepared = productsForScope(section).filter(p => p.images[0].presentation === 'cover');
-      expect(prepared).toHaveLength(3);
-      for (const product of prepared) {
+      const items = productsForScope(section);
+      for (const product of items.slice(0, 3)) {
         const [cover, ...gallery] = product.images;
-        expect(gallery).toEqual(originals.get(product.bitrixId));
-        expect(cover.widths).toEqual([480, 800, 1600]);
+        expect(cover.presentation).toBe('cover');
+        expect(gallery).toEqual(originals.get(product.bitrixId).slice(1));
+        expect(cover.widths).toEqual([1280]);
         expect(cover.alt.replace(/["«»]/g, '')).toContain(product.name.replace(/["«»]/g, ''));
         expect(new URL(cover.source).origin).toBe(new URL(product.sourceUrl).origin);
+      }
+      for (const product of items.slice(3)) {
+        expect(product.images).toEqual(originals.get(product.bitrixId));
       }
     }
   });

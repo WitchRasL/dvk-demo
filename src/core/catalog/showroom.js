@@ -52,8 +52,8 @@ export const sampleProducts = selection.products.map(record => {
   ).map(i => i.id);
   const cover = productCovers[record.bitrixId];
   const images = cover ? [
-    { ...cover, w: 1600, h: 1280, widths: [480, 800, 1600], presentation: 'cover' },
-    ...record.images,
+    { ...cover, w: 1280, h: 1024, widths: [1280], presentation: 'cover' },
+    ...record.images.slice(1),
   ] : record.images;
   const product = { ...record, id: record.slug, path, industries, images };
   productsByPath.set(path, product);

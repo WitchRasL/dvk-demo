@@ -8,7 +8,7 @@ import { imageSrc, srcSet } from '../../../lib/images.js';
 function Photo({ image, alt, eager, sizes, className }) {
   return (
     <img
-      src={imageSrc(image.base, 1600)}
+      src={imageSrc(image.base, image.widths?.at(-1) ?? 1600)}
       srcSet={srcSet(image.base, image.widths)}
       sizes={sizes}
       width={image.w}

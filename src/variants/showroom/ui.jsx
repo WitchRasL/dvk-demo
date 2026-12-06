@@ -149,9 +149,9 @@ export function PageHeader({ title, lead, breadcrumbs = [], children, className 
  */
 export function ProductCard({ product, onQuickView, className, photo }) {
   const { id: variantId, ui } = useVariant();
-  // photo — кадр вместо первого фото товара (визуализация на главной); он всегда идёт во всю рамку
-  const image = photo ?? product.images?.[0];
-  const kind = photo ? 'photo' : image?.presentation ?? photoKind(product);
+  const primary = product.images?.[0];
+  const image = primary?.presentation === 'cover' ? primary : photo ?? primary;
+  const kind = image?.presentation ?? (photo ? 'photo' : photoKind(product));
   const to = `/${variantId}/product/${product.slug}`;
   const priced = typeof product.price === 'number';
   const name = displayName(product.name);
@@ -161,7 +161,7 @@ export function ProductCard({ product, onQuickView, className, photo }) {
         <span className="sr-card__lamp" />
         {image ? (
           <img
-            src={imageSrc(image.base)}
+            src={imageSrc(image.base, image.widths?.[0] ?? 800)}
             srcSet={srcSet(image.base, image.widths)}
             sizes="(min-width: 1280px) 26vw, (min-width: 640px) 45vw, 80vw"
             width={image.w}

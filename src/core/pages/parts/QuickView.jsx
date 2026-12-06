@@ -45,7 +45,7 @@ export function QuickView({ product, onClose }) {
         <div className="aspect-[4/3] bg-[color:var(--stage)] md:aspect-auto md:min-h-[24rem]">
           {image ? (
             <img
-              src={imageSrc(image.base, 800)}
+              src={imageSrc(image.base, image.widths?.[0] ?? 800)}
               srcSet={srcSet(image.base, image.widths)}
               sizes="(min-width: 768px) 28rem, 100vw"
               width={image.w}
