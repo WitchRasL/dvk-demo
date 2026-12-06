@@ -72,7 +72,7 @@ export function KpList({ className, linkToSource = false }) {
             <li key={id} className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 gap-y-3 border-b border-line py-4 sm:grid-cols-[5.5rem_minmax(0,1fr)_auto]">
               <div className="row-span-2 aspect-square self-start overflow-hidden rounded-base border border-line bg-[color:var(--stage)] sm:row-span-1">
                 {image ? (
-                  <img src={imageSrc(image.base)} width={image.w} height={image.h} alt={image.alt || name} loading="lazy" decoding="async" className="size-full object-contain p-1.5" />
+                  <img src={imageSrc(image.base, image.widths?.[0] ?? 800)} width={image.w} height={image.h} alt={image.alt || name} loading="lazy" decoding="async" className="size-full object-contain p-1.5" />
                 ) : null}
               </div>
               <div className="min-w-0">

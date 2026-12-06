@@ -46,7 +46,7 @@ export function QuickView({ product, onClose }) {
           {image ? (
             <img
               src={imageSrc(image.base, 800)}
-              srcSet={srcSet(image.base)}
+              srcSet={srcSet(image.base, image.widths)}
               sizes="(min-width: 768px) 28rem, 100vw"
               width={image.w}
               height={image.h}

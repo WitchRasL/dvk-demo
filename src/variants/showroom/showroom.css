@@ -580,6 +580,21 @@
     transform: scale(1.045);
   }
 
+  /* Готовая обложка уже скомпонована в пропорции карточки. */
+  .sr-card__niche[data-kind='cover'] .sr-card__photo {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: normal;
+    transform: none;
+  }
+  .sr-card__niche[data-kind='cover'] .sr-card__lamp,
+  .sr-card__niche[data-kind='cover'] .sr-card__plinth,
+  .sr-card__niche[data-kind='cover']::after {
+    display: none;
+  }
+
   .sr-card:hover .sr-card__lamp {
     opacity: 1;
   }

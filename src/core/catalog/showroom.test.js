@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import taxonomy from '../../data/categories.json';
+import selection from '../../data/showroom-catalog.json';
 import { catalogCrumbs, catalogRoot, productScope, productsForScope, sampleProducts,
   showroomCatalogAt, showroomPageAt, showroomPages, showroomProductAt, showroomRouteFor } from './showroom.js';
 
@@ -14,6 +15,21 @@ describe('Публикация всех разделов V3 с ограниче�
     });
     expect(new Set(products.map(p => p.bitrixId)).size).toBe(100);
     expect(productsForScope(catalogRoot)).toHaveLength(100);
+  });
+
+  it('показывает три новые обложки в каждом разделе и сохраняет исходные фотографии моделей', () => {
+    const originals = new Map(selection.products.map(p => [p.bitrixId, p.images]));
+    for (const section of catalogRoot.children.flatMap(d => d.children)) {
+      const prepared = productsForScope(section).filter(p => p.images[0].presentation === 'cover');
+      expect(prepared).toHaveLength(3);
+      for (const product of prepared) {
+        const [cover, ...gallery] = product.images;
+        expect(gallery).toEqual(originals.get(product.bitrixId));
+        expect(cover.widths).toEqual([480, 800, 1600]);
+        expect(cover.alt.replace(/["«»]/g, '')).toContain(product.name.replace(/["«»]/g, ''));
+        expect(new URL(cover.source).origin).toBe(new URL(product.sourceUrl).origin);
+      }
+    }
   });
 
   it('открывает исходные адреса категорий и старые ссылки навигации в одном разделе', () => {

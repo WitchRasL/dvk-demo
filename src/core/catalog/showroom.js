@@ -1,5 +1,6 @@
 import taxonomy from '../../data/categories.json';
 import selection from '../../data/showroom-catalog.json';
+import productCovers from '../../data/showroom-product-covers.json';
 import pages from '../../data/showroom-page-index.json';
 import projects from '../../data/projects.json';
 
@@ -49,7 +50,12 @@ export const sampleProducts = selection.products.map(record => {
     i.categoryIds?.some(id => record.groups.includes(categoryCodes.get(id))) ||
     (i.sourceUrl && record.groups.includes(sourcePath(i.sourceUrl).split('/')[2]))
   ).map(i => i.id);
-  const product = { ...record, id: record.slug, path, industries };
+  const cover = productCovers[record.bitrixId];
+  const images = cover ? [
+    { ...cover, w: 1600, h: 1280, widths: [480, 800, 1600], presentation: 'cover' },
+    ...record.images,
+  ] : record.images;
+  const product = { ...record, id: record.slug, path, industries, images };
   productsByPath.set(path, product);
   return product;
 });

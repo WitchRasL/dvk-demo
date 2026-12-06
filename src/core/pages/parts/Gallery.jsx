@@ -9,7 +9,7 @@ function Photo({ image, alt, eager, sizes, className }) {
   return (
     <img
       src={imageSrc(image.base, 1600)}
-      srcSet={srcSet(image.base)}
+      srcSet={srcSet(image.base, image.widths)}
       sizes={sizes}
       width={image.w}
       height={image.h}
@@ -22,7 +22,7 @@ function Photo({ image, alt, eager, sizes, className }) {
   );
 }
 
-/** @param {{ images?: { base: string, alt?: string, w?: number, h?: number }[], name: string, layout?: 'stage'|'stack', className?: string }} props */
+/** @param {{ images?: { base: string, alt?: string, w?: number, h?: number, widths?: number[], presentation?: string }[], name: string, layout?: 'stage'|'stack', className?: string }} props */
 export function Gallery({ images = [], name, layout = 'stage', className }) {
   const [active, setActive] = useState(0);
 
@@ -57,14 +57,14 @@ export function Gallery({ images = [], name, layout = 'stage', className }) {
   const current = images[active] ?? images[0];
   return (
     <div className={cn('gallery flex flex-col gap-3', className)}>
-      <div className="aspect-[4/3] overflow-hidden rounded-lg border border-line bg-[color:var(--stage)]">
+      <div className={cn('overflow-hidden rounded-lg border border-line bg-[color:var(--stage)]', images[0].presentation === 'cover' ? 'aspect-[5/4]' : 'aspect-[4/3]')}>
         <Photo
           key={current.base}
           image={current}
           alt={altOf(current, active)}
           eager={active === 0}
           sizes="(min-width: 1024px) 55vw, 100vw"
-          className="size-full object-contain p-4"
+          className={cn('size-full object-contain', current.presentation !== 'cover' && 'p-4')}
         />
       </div>
       {images.length > 1 ? (
@@ -81,7 +81,7 @@ export function Gallery({ images = [], name, layout = 'stage', className }) {
                   index === active ? 'border-fg' : 'border-line opacity-70 hover:opacity-100',
                 )}
               >
-                <img src={imageSrc(image.base, 800)} alt={`${name}, фото ${index + 1}`} width={image.w} height={image.h} loading="lazy" decoding="async" className="size-full object-contain p-1" />
+                <img src={imageSrc(image.base, image.widths?.[0] ?? 800)} alt={`${name}, фото ${index + 1}`} width={image.w} height={image.h} loading="lazy" decoding="async" className="size-full object-contain p-1" />
               </button>
             </li>
           ))}

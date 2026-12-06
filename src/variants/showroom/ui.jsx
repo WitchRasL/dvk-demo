@@ -151,18 +151,18 @@ export function ProductCard({ product, onQuickView, className, photo }) {
   const { id: variantId, ui } = useVariant();
   // photo — кадр вместо первого фото товара (визуализация на главной); он всегда идёт во всю рамку
   const image = photo ?? product.images?.[0];
+  const kind = photo ? 'photo' : image?.presentation ?? photoKind(product);
   const to = `/${variantId}/product/${product.slug}`;
   const priced = typeof product.price === 'number';
   const name = displayName(product.name);
   return (
     <article className={cn('sr-card', className)}>
-      {/* photo — съёмка в интерьере: кадр во всю рамку; product — предмет на белом: каменная ниша с подиумом */}
-      <SiteLink to={to} sourceUrl={product.sourceUrl} tabIndex={-1} aria-hidden="true" className="sr-card__niche" data-kind={photo ? 'photo' : image ? photoKind(product) : 'product'}>
+      <SiteLink to={to} sourceUrl={product.sourceUrl} tabIndex={-1} aria-hidden="true" className="sr-card__niche" data-kind={kind}>
         <span className="sr-card__lamp" />
         {image ? (
           <img
             src={imageSrc(image.base)}
-            srcSet={srcSet(image.base)}
+            srcSet={srcSet(image.base, image.widths)}
             sizes="(min-width: 1280px) 26vw, (min-width: 640px) 45vw, 80vw"
             width={image.w}
             height={image.h}
