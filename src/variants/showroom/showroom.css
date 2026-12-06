@@ -581,6 +581,11 @@
   }
 
   /* Готовая обложка уже скомпонована в пропорции карточки. */
+  .sr-card__niche[data-kind='cover'] {
+    background: white;
+    box-shadow: none;
+  }
+
   .sr-card__niche[data-kind='cover'] .sr-card__photo {
     inset: 0;
     width: 100%;

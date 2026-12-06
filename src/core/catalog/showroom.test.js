@@ -17,14 +17,14 @@ describe('Публикация всех разделов V3 с ограниче�
     expect(productsForScope(catalogRoot)).toHaveLength(100);
   });
 
-  it('заменяет только заглавное фото первых трёх товаров в порядке каждого раздела', () => {
+  it('оставляет по одному предметному фото у первых трёх товаров в каждом разделе', () => {
     const originals = new Map(selection.products.map(p => [p.bitrixId, p.images]));
     for (const section of catalogRoot.children.flatMap(d => d.children)) {
       const items = productsForScope(section);
       for (const product of items.slice(0, 3)) {
-        const [cover, ...gallery] = product.images;
+        expect(product.images).toHaveLength(1);
+        const [cover] = product.images;
         expect(cover.presentation).toBe('cover');
-        expect(gallery).toEqual(originals.get(product.bitrixId).slice(1));
         expect(cover.widths).toEqual([1280]);
         expect(cover.alt.replace(/["«»]/g, '')).toContain(product.name.replace(/["«»]/g, ''));
         expect(new URL(cover.source).origin).toBe(new URL(product.sourceUrl).origin);

@@ -57,7 +57,7 @@ export function Gallery({ images = [], name, layout = 'stage', className }) {
   const current = images[active] ?? images[0];
   return (
     <div className={cn('gallery flex flex-col gap-3', className)}>
-      <div className={cn('overflow-hidden rounded-lg border border-line bg-[color:var(--stage)]', images[0].presentation === 'cover' ? 'aspect-[5/4]' : 'aspect-[4/3]')}>
+      <div className={cn('overflow-hidden rounded-lg border border-line', images[0].presentation === 'cover' ? 'aspect-[5/4] bg-white' : 'aspect-[4/3] bg-[color:var(--stage)]')}>
         <Photo
           key={current.base}
           image={current}

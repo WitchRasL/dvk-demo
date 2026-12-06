@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { imageSrc, srcSet } from '../../../lib/images.js';
+import { cn } from '../../../lib/utils.js';
 import { AddToKp } from '../../ui/AddToKp.jsx';
 import { formatPrice } from '../../ui/format.js';
 import { useVariant } from '../../variants/VariantContext.jsx';
@@ -15,6 +16,7 @@ export function QuickView({ product, onClose }) {
   const opener = useRef(typeof document === 'undefined' ? null : document.activeElement);
   const titleId = useId();
   const image = product.images?.[0];
+  const isCover = image?.presentation === 'cover';
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -42,7 +44,7 @@ export function QuickView({ product, onClose }) {
       }}
     >
       <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div className="aspect-[4/3] bg-[color:var(--stage)] md:aspect-auto md:min-h-[24rem]">
+        <div className={cn('md:aspect-auto md:min-h-[24rem]', isCover ? 'aspect-[5/4] bg-white' : 'aspect-[4/3] bg-[color:var(--stage)]')}>
           {image ? (
             <img
               src={imageSrc(image.base, image.widths?.[0] ?? 800)}
@@ -52,7 +54,7 @@ export function QuickView({ product, onClose }) {
               height={image.h}
               alt={image.alt || product.name}
               decoding="async"
-              className="size-full object-contain p-4"
+              className={cn('size-full object-contain', !isCover && 'p-4')}
             />
           ) : (
             <span className="flex size-full items-center justify-center text-sm text-fg-muted">Фото [уточнить]</span>
