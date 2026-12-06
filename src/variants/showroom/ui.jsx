@@ -93,7 +93,7 @@ export function SectionHeading({ as: Tag = 'h2', title, lead, id, className }) {
   return (
     <div className={cn('sr-heading', className)}>
       <Tag id={id} className="sr-heading__title sr-section-identity">
-        <span>{title}</span><SectionMark />
+        <SectionMark /><span className="sr-heading__words">{title}</span>
       </Tag>
       {lead ? <p className="sr-heading__lead">{lead}</p> : null}
     </div>

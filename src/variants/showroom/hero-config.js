@@ -44,28 +44,28 @@ export const HERO_PHASES = [
  */
 export const HERO_CALLOUTS = [
   {
-    // Островок ещё тёмный: латунная рама навеса, правый край. Табличка — под рамой.
-    id: 'measure',
-    from: 0.025,
-    to: 0.24,
-    x: 0.76,
-    y: 0.25,
-    side: 'left',
-    grow: 'down',
-    title: getCycleStep('measure')?.title ?? 'Замер',
-    text: getFactText('same-day-measure'),
-  },
-  {
     // Витрины только что зажглись: правая стеклянная витрина островка, верхняя кромка.
     id: 'design',
-    from: 0.265,
-    to: 0.49,
+    from: 0.025,
+    to: 0.24,
     x: 0.75,
     y: 0.51,
     side: 'left',
     grow: 'up',
     title: getCycleStep('design')?.title ?? 'Дизайн-проект',
     text: getFactText('free-shop-design'),
+  },
+  {
+    // Островок ещё тёмный: латунная рама навеса, правый край. Табличка — под рамой.
+    id: 'measure',
+    from: 0.265,
+    to: 0.49,
+    x: 0.76,
+    y: 0.25,
+    side: 'left',
+    grow: 'down',
+    title: getCycleStep('measure')?.title ?? 'Замер',
+    text: getCycleStep('measure')?.overview?.text ?? UNKNOWN,
   },
   {
     // Включилась подсветка цоколя: ореховый шпон и латунная кромка левого блока островка.

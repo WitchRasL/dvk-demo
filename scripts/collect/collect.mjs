@@ -382,6 +382,12 @@ const CLIENT_SLUGS = {
   Ford: 'ford', Tikkurila: 'tikkurila', 'Natur Produkt': 'natur-produkt', 'Театр Ленсовета': 'lensovet-theatre',
 };
 
+// У этих знаков каталог отдаёт WebP-копию. Адреса оригиналов проверены отдельно.
+const CLIENT_ORIGINALS = {
+  pepsico: `${ORIGIN}/upload/iblock/3f7/3f71f61d8024e800bf0b5e4c6a07915d.jpg`,
+  'outlet-village-pulkovo': `${ORIGIN}/upload/iblock/94b/94bf4fe1e8fdace5e83304437e2ca3db.jpg`,
+};
+
 async function buildCompany(projects) {
   const home = await page('');
   const about = `${ORIGIN}/company/`;
@@ -391,30 +397,31 @@ async function buildCompany(projects) {
   await verify('', ['ДВК Стиль © 1998', 'ООО "ДВК Стиль"']);
   const promiseUrl = await verify('', ['Закажите бесплатный подбор', 'оборудования для решения', 'Мы свяжемся с вами в течение 2х часов']);
 
+  // Срок замера и условия дизайна согласованы заказчиком для V3.
   const cycle = [
     {
       id: 'measure', title: 'Замер и планировка',
       overview: {
-        title: 'Выезд в день обращения',
-        text: 'Специалист приедет на объект и снимет размеры.',
+        title: 'Замер',
+        text: 'Выезд на следующий день после обращения.',
       },
-      text: 'Выезд специалиста на замер в тот же день; выезд на место монтажа для ознакомления с помещением — бесплатно.',
+      text: 'Специалист выезжает на замер на следующий день после обращения. Выезд для ознакомления с помещением бесплатный.',
       sourceUrl: await verify('services/zamer/zamer-i-planirovka/', ['Выезд специалиста на замер в этот - же день', 'для ознакомления с помещением - бесплатно']),
     },
     {
       id: 'design', title: 'Дизайн-проект',
       overview: {
-        title: 'Проект для вашего магазина',
-        text: 'При заказе оборудования для магазина готовим дизайн-проект бесплатно.',
+        title: 'Дизайн',
+        text: 'Бесплатно при заключении договора.',
       },
-      text: 'Дизайн-проект любой сложности; при заказе оборудования для магазина дизайн-проект магазина предоставляется бесплатно.',
+      text: 'Готовим чертежи и подбираем оборудование под планировку. При заключении договора дизайн-проект бесплатный.',
       sourceUrl: await verify('services/dizayn-proekt/dizayn-magazina/', ['разработке дизайн-проекта любой сложности']),
     },
     {
       id: 'production', title: 'Собственное производство',
       overview: {
-        title: 'Производство в Колпино',
-        text: 'Изготавливаем оборудование в одном из цехов «Ижорских заводов».',
+        title: 'Производство',
+        text: 'Свой цех и импортное оборудование.',
       },
       text: 'Производство в одном из цехов «Ижорских заводов» в Колпино, на современном немецком оборудовании.',
       sourceUrl: await verify('company/nashe-proizvodstvo/', ['производственной базе военно-промышленного комплекса «Ижорские заводы»', 'в одном из цехов', 'на современном немецком оборудовании']),
@@ -427,8 +434,8 @@ async function buildCompany(projects) {
     {
       id: 'install', title: 'Монтаж и такелаж',
       overview: {
-        title: 'Монтаж в торговом центре',
-        text: 'Когда работы нужно провести ночью, наша бригада может выйти на объект.',
+        title: 'Монтаж',
+        text: 'Работаем днём и ночью.',
       },
       text: 'Монтаж (сборка) и такелаж торгового оборудования, сейфов, металлической мебели и стеллажей силами обученных сотрудников.',
       sourceUrl: await verify('services/montazh-takelazh/montazh/', ['профессиональный монтаж (сборку), такелаж', 'все они прошли обучение', 'торгового оборудования, сейфов, металлической мебели, стеллажей']),
@@ -471,8 +478,24 @@ async function buildCompany(projects) {
     if (!slug) throw new Error(`логотип «${name}»: нет slug в CLIENT_SLUGS`);
     clients.push({ name, logo: image('company/clients', slug, originalImageUrl($home(img).attr('src')), `Логотип: ${name}`), sourceUrl: home.url });
   });
+  // The client directory also links case studies that do not appear in the homepage strip.
+  for (const path of ['company/partners_and_clients/', 'company/partners_and_clients/?PAGEN_1=2']) {
+    const partners = cheerio.load((await page(path)).html);
+    partners('.bxr-section-container .bxr-element-image a').each((_, node) => {
+      const link = partners(node);
+      const img = link.find('img');
+      const rawName = squash(img.attr('alt'));
+      const name = rawName === 'Pepsico' ? 'PepsiCo' : fixQuotes(rawName);
+      const sourceUrl = new URL(link.attr('href'), ORIGIN).href;
+      const known = clients.find(client => client.name === name);
+      if (known) { known.sourceUrl = sourceUrl; return; }
+      const slug = new URL(sourceUrl).pathname.split('/').filter(Boolean).at(-1);
+      const original = originalImageUrl(img.attr('src')) ?? CLIENT_ORIGINALS[slug];
+      clients.push({ name, logo: original ? image('company/clients', slug, original, `Логотип: ${name}`) : null, sourceUrl });
+    });
+  }
   await verify('company/', ['Сбербанк РФ, ВТБ 24, Санкт-Петербургский Метрополитен', '"К-РАУТА"', '"ПИТ Продукт", ФГУП "Гознак"']);
-  for (const name of ['ВТБ 24', 'Санкт-Петербургский метрополитен', 'К-Раута', 'ПИТ Продукт', 'ФГУП «Гознак»'])
+  for (const name of ['ВТБ', 'Санкт-Петербургский метрополитен', 'К-Раута', 'ПИТ Продукт', 'ФГУП «Гознак»'])
     clients.push({ name, logo: null, sourceUrl: about });
 
   // Благодарственные письма: тексты со страницы «Отзывы» (сканов на сайте нет).
@@ -580,8 +603,8 @@ async function buildCompany(projects) {
     { id: 'izhora', text: 'Производство — в одном из цехов «Ижорских заводов» в Колпино', sourceUrl: production },
     { id: 'german-machines', text: 'Продукция производится на современном немецком оборудовании', sourceUrl: production },
     { id: 'own-fleet', text: 'Свой парк грузового автотранспорта, доставка по всей России', sourceUrl: cycle[3].sourceUrl },
-    { id: 'same-day-measure', text: 'Выезд специалиста на замер в тот же день', sourceUrl: cycle[0].sourceUrl },
-    { id: 'free-shop-design', text: 'При заказе оборудования для магазина дизайн-проект магазина — бесплатно', sourceUrl: `${ORIGIN}/projects/dizayn_magazinov/` },
+    { id: 'same-day-measure', text: 'Выезд специалиста на замер на следующий день после обращения', sourceUrl: cycle[0].sourceUrl },
+    { id: 'free-shop-design', text: 'Дизайн-проект бесплатно при заключении договора', sourceUrl: `${ORIGIN}/projects/dizayn_magazinov/` },
     { id: 'tenders', text: 'Более 9 лет участия в тендерах и аукционах', sourceUrl: services[1].sourceUrl },
     { id: 'moscow-office', text: 'Представительство в Москве — с конца 2012 года', sourceUrl: await verify('company/', ['В конце 2012 года для удобства заказчиков было открыто представительство']) },
     { id: 'night-install', text: 'Монтаж в торговых центрах — в том числе ночью', sourceUrl: await verify('services/transportnye-uslugi/dostavka-transportom-dvk-elit/', ['в ночное время для монтажа в торговых центрах']) },

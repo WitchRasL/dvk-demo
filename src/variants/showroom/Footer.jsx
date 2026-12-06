@@ -1,5 +1,6 @@
 // Футер «Шоурума»: витрина гаснет последней — позиционирование, заявка, разделы, обе площадки и пометка концепта.
 // Нижний отступ ≥ 72px: в левом нижнем углу плавает переключатель вариантов.
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { getCompany, getIndustry } from '../../core/catalog/index.js';
@@ -17,6 +18,28 @@ import { catalogUrl, homeSections, SectionLink, SiteLink } from './navigation.js
 
 const FOOTER_INDUSTRIES = ['pharmacy', 'jewelry', 'museums', 'mall-islands', 'yards-schools', 'warehouses'];
 
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const update = () => setVisible(window.scrollY > 24);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+
+  function backToTop() {
+    document.getElementById('sr-page-start')?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
+  }
+
+  return (
+    <button type="button" className="sr-back-to-top" data-visible={visible || undefined} disabled={!visible}
+      aria-label="Наверх" onClick={backToTop}>
+      <span>Наверх</span><ArrowUp size={19} aria-hidden="true" />
+    </button>
+  );
+}
+
 export function Footer() {
   const { id } = useVariant();
   const { pathname } = useLocation();
@@ -28,11 +51,6 @@ export function Footer() {
   const industries = (items.find((item) => item.id === 'solutions')?.children ?? []).filter((item) => FOOTER_INDUSTRIES.includes(item.id));
   const pages = items.filter((item) => !item.children);
   const cities = [city, ...CITIES.filter((other) => other !== city)].filter((cityId) => company.cities?.[cityId]);
-
-  function backToTop() {
-    document.getElementById('sr-page-start')?.focus({ preventScroll: true });
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
-  }
 
   return (
     <footer className="sr-footer">
@@ -126,9 +144,7 @@ export function Footer() {
 
       <div className="sr-wrap sr-footer__base">
         <a href={PRIVACY_URL} target="_blank" rel="noreferrer">Политика обработки персональных данных</a>
-        <button type="button" className="sr-back-to-top" onClick={backToTop}>
-          Наверх <ArrowUp size={19} aria-hidden="true" />
-        </button>
+        <BackToTop />
         {import.meta.env.BASE_URL.endsWith('/v2/') && <a href="../">Сравнить с V1 ↗</a>}
       </div>
     </footer>

@@ -115,6 +115,47 @@ function CatalogPanel({ id, variantId, directions, onNavigate, onPointerEnter })
   );
 }
 
+const buyerGroups = [
+  { title: 'Услуги', links: [
+    ['Замер и планировка', '#sr-step-measure'],
+    ['Дизайн-проект', '#sr-step-design'],
+    ['Доставка и самовывоз', '/services/transportnye-uslugi/dostavka-transportom-tk-samovyvoz/'],
+    ['Монтаж и такелаж', '/services/montazh-takelazh/montazh/'],
+    ['Оплата', '/services/oplata/oplata-torgovogo-oborudovaniya-metallicheskoy-mebeli-detskogo-oborudovaniya/'],
+    ['Госзаказ и тендеры', '#sr-trust-gov'],
+  ] },
+  { title: 'О компании', links: [
+    ['О ДВК Стиль', '/company/'],
+    ['Наше производство', '/company/nashe-proizvodstvo/'],
+    ['Заказчики', '#sr-trust-title'],
+    ['Отзывы и письма', '/reviews/'],
+    ['Сертификаты', '/company/licenses/'],
+    ['Реквизиты', '/company/requisites/'],
+  ] },
+  { title: 'Полезное', links: [
+    ['Акции', '/actions/'],
+    ['Частые вопросы', '#sr-faq-title'],
+    ['Статьи', '/articles/'],
+    ['Новости', '/news/'],
+  ] },
+];
+
+function BuyerLinks({ onNavigate }) {
+  return <div className="sr-buyers">
+    {buyerGroups.map(({ title, links }) => (
+      <div key={title}>
+        <h3>{title}</h3>
+        <ul>{links.map(([label, path]) => (
+          <li key={path}>{path.startsWith('#')
+            ? <SectionLink to={'/showroom' + path} targetId={path.slice(1)} onClick={onNavigate}>{label}</SectionLink>
+            : <SiteLink sourceUrl={new URL(path, catalogUrl).href} onClick={onNavigate}>{label}</SiteLink>}
+          </li>
+        ))}</ul>
+      </div>
+    ))}
+  </div>;
+}
+
 function MobileMenu({ id, variantId, items, directions, onClose }) {
   const company = getCompany();
   const solutions = items.find((item) => item.id === 'solutions');
@@ -167,6 +208,10 @@ function MobileMenu({ id, variantId, items, directions, onClose }) {
             </ul>
           </details>
         ) : null}
+        <details className="sr-drawer__solutions">
+          <summary>Покупателям <ChevronDown className="size-4" aria-hidden="true" /></summary>
+          <BuyerLinks onNavigate={onClose} />
+        </details>
         <ul className="sr-drawer__links">
           {plain.map((item) => (
             <li key={item.id}>
@@ -321,13 +366,21 @@ export function Header() {
                 );
               }
               return (
-                <li key={item.id} onPointerEnter={menu ? hoverClose : undefined}>
+                <li key={item.id} data-nav={item.id} onPointerEnter={menu ? hoverClose : undefined}>
                   <SectionLink to={item.to} targetId={homeSections[item.id]} className="sr-nav__item" data-active={active || undefined} aria-current={active ? 'page' : undefined}>
                     {item.label}
                   </SectionLink>
                 </li>
               );
             })}
+            <li onPointerEnter={hoverOpen('buyers')}>
+              <button type="button" className="sr-nav__item" {...triggerProps('buyers')} onClick={toggle('buyers')}>
+                Покупателям <ChevronDown className="sr-nav__chevron size-3.5" aria-hidden="true" />
+              </button>
+              {menu === 'buyers' && <section id={panelId('buyers')} aria-label="Покупателям" className="sr-mega sr-buyer-panel" onPointerEnter={hoverKeep}>
+                <div className="sr-mega__inner"><BuyerLinks onNavigate={closeMenu} /></div>
+              </section>}
+            </li>
           </ul>
         </nav>
 

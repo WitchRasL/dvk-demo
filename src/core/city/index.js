@@ -4,7 +4,7 @@ import { getCompany } from '../catalog/index.js';
 import { createPersistedStore, useStore } from '../kp/persisted-store.js';
 
 export const CITIES = ['spb', 'msk'];
-export const DEFAULT_CITY = 'spb';
+export const DEFAULT_CITY = 'msk';
 export const CITY_KEY = 'dvk-city';
 
 /** Действие: { type: 'set', city }; неизвестный город игнорируется. В хранилище лежит сам id ('spb' | 'msk'). */

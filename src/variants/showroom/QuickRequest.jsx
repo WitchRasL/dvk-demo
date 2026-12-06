@@ -9,7 +9,10 @@ import { RequestCaptcha } from '../../core/request/RequestCaptcha.jsx';
 import { SpamTrap } from '../../core/request/SpamTrap.jsx';
 import { trapFieldName } from '../../core/request/submit.js';
 import { toTel } from '../../core/ui/format.js';
+import { asset } from '../../lib/base-url.js';
 import { CursorLight } from './CursorLight.jsx';
+
+export const consultantPortrait = asset('images/company/consultant.webp');
 
 const CallbackContext = createContext(null);
 export const useCallbackForm = () => useContext(CallbackContext);
@@ -162,6 +165,7 @@ export function QuickRequestForm({ active = true, inline = false, phoneOnly = fa
   const done = state === 'sent' || state === 'demo';
   return <div className="v2-quick-card">
     <div className="v2-quick-intro">
+      <img src={consultantPortrait} alt="" width="360" height="360" loading={inline ? 'lazy' : 'eager'} decoding="async" />
       <div className="v2-quick-label">
         {phoneOnly ? <Phone size={24} aria-hidden="true" /> : <MessageCircle size={24} strokeWidth={1.6} aria-hidden="true" />}
         {inline ? <span>Быстрая заявка</span> : <h2 id={id + '-title'}>{heading}</h2>}

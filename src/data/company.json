@@ -18,19 +18,19 @@
       "title": "Замер и планировка",
       "overview": {
         "title": "Замер",
-        "text": "Выезд в день обращения."
+        "text": "Выезд на следующий день после обращения."
       },
-      "text": "Выезд специалиста на замер в тот же день; выезд на место монтажа для ознакомления с помещением — бесплатно.",
+      "text": "Специалист выезжает на замер на следующий день после обращения. Выезд для ознакомления с помещением бесплатный.",
       "sourceUrl": "https://dvk-style.ru/services/zamer/zamer-i-planirovka/"
     },
     {
       "id": "design",
       "title": "Дизайн-проект",
       "overview": {
-        "title": "Дизайн-проект",
-        "text": "Бесплатно при заказе оснащения магазина."
+        "title": "Дизайн",
+        "text": "Бесплатно при заключении договора."
       },
-      "text": "Дизайн-проект любой сложности; при заказе оборудования для магазина дизайн-проект магазина предоставляется бесплатно.",
+      "text": "Готовим чертежи и подбираем оборудование под планировку. При заключении договора дизайн-проект бесплатный.",
       "sourceUrl": "https://dvk-style.ru/services/dizayn-proekt/dizayn-magazina/"
     },
     {
@@ -38,7 +38,7 @@
       "title": "Собственное производство",
       "overview": {
         "title": "Производство",
-        "text": "Свой цех в Колпино."
+        "text": "Свой цех и импортное оборудование."
       },
       "text": "Производство в одном из цехов «Ижорских заводов» в Колпино, на современном немецком оборудовании.",
       "sourceUrl": "https://dvk-style.ru/company/nashe-proizvodstvo/"
@@ -54,7 +54,7 @@
       "title": "Монтаж и такелаж",
       "overview": {
         "title": "Монтаж",
-        "text": "Работаем в ТЦ и ночью."
+        "text": "Работаем днём и ночью."
       },
       "text": "Монтаж (сборка) и такелаж торгового оборудования, сейфов, металлической мебели и стеллажей силами обученных сотрудников.",
       "sourceUrl": "https://dvk-style.ru/services/montazh-takelazh/montazh/"
@@ -95,7 +95,7 @@
         "w": 199,
         "h": 199
       },
-      "sourceUrl": "https://dvk-style.ru/"
+      "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/sberbank/"
     },
     {
       "name": "Эрмитаж",
@@ -105,7 +105,7 @@
         "w": 350,
         "h": 350
       },
-      "sourceUrl": "https://dvk-style.ru/"
+      "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/ermitazh/"
     },
     {
       "name": "Natur Produkt",
@@ -115,7 +115,7 @@
         "w": 350,
         "h": 350
       },
-      "sourceUrl": "https://dvk-style.ru/"
+      "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/natur-produkt/"
     },
     {
       "name": "Makita",
@@ -125,7 +125,7 @@
         "w": 350,
         "h": 350
       },
-      "sourceUrl": "https://dvk-style.ru/"
+      "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/makita/"
     },
     {
       "name": "Knauf",
@@ -135,7 +135,7 @@
         "w": 350,
         "h": 350
       },
-      "sourceUrl": "https://dvk-style.ru/"
+      "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/knauf/"
     },
     {
       "name": "Газпром",
@@ -145,7 +145,7 @@
         "w": 350,
         "h": 350
       },
-      "sourceUrl": "https://dvk-style.ru/"
+      "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/gazprom/"
     },
     {
       "name": "Ford",
@@ -155,7 +155,7 @@
         "w": 350,
         "h": 350
       },
-      "sourceUrl": "https://dvk-style.ru/"
+      "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/ford/"
     },
     {
       "name": "Tikkurila",
@@ -165,7 +165,7 @@
         "w": 120,
         "h": 120
       },
-      "sourceUrl": "https://dvk-style.ru/"
+      "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/tikkurila/"
     },
     {
       "name": "Театр Ленсовета",
@@ -175,7 +175,7 @@
         "w": 120,
         "h": 120
       },
-      "sourceUrl": "https://dvk-style.ru/"
+      "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/teatr-lensovet/"
     },
     {
       "name": "Северсталь",
@@ -185,7 +185,97 @@
         "w": 197,
         "h": 197
       },
-      "sourceUrl": "https://dvk-style.ru/"
+      "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/severstal/"
+    },
+    {
+      "name": "Климов",
+      "logo": {
+        "base": "images/company/clients/klimov",
+        "alt": "Логотип: Климов",
+        "w": 150,
+        "h": 150
+      },
+      "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/klimov/"
+    },
+    {
+      "name": "Илим",
+      "logo": {
+        "base": "images/company/clients/ilim",
+        "alt": "Логотип: Илим",
+        "w": 250,
+        "h": 250
+      },
+      "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/ilim/"
+    },
+    {
+      "name": "Гидроприбор",
+      "logo": {
+        "base": "images/company/clients/gidropribor",
+        "alt": "Логотип: Гидроприбор",
+        "w": 261,
+        "h": 275
+      },
+      "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/gidropribor/"
+    },
+    {
+      "name": "Аптека «Доктор»",
+      "logo": {
+        "base": "images/company/clients/apteka-doktor",
+        "alt": "Логотип: Аптека «Доктор»",
+        "w": 322,
+        "h": 322
+      },
+      "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/apteka-doktor/"
+    },
+    {
+      "name": "PepsiCo",
+      "logo": {
+        "base": "images/company/clients/pepsico",
+        "alt": "Логотип: PepsiCo",
+        "w": 150,
+        "h": 150
+      },
+      "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/pepsico/"
+    },
+    {
+      "name": "Outlet Village Пулково",
+      "logo": {
+        "base": "images/company/clients/outlet-village-pulkovo",
+        "alt": "Логотип: Outlet Village Пулково",
+        "w": 100,
+        "h": 100
+      },
+      "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/outlet-village-pulkovo/"
+    },
+    {
+      "name": "Ledi Sharm",
+      "logo": {
+        "base": "images/company/clients/ledi-sharm",
+        "alt": "Логотип: Ledi Sharm",
+        "w": 350,
+        "h": 350
+      },
+      "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/ledi-sharm/"
+    },
+    {
+      "name": "Garmin",
+      "logo": {
+        "base": "images/company/clients/garmin",
+        "alt": "Логотип: Garmin",
+        "w": 350,
+        "h": 350
+      },
+      "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/garmin/"
+    },
+    {
+      "name": "Euro Auto",
+      "logo": {
+        "base": "images/company/clients/euro-auto",
+        "alt": "Логотип: Euro Auto",
+        "w": 350,
+        "h": 350
+      },
+      "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/euro-auto/"
     },
     {
       "name": "ВТБ",
@@ -671,12 +761,12 @@
     },
     {
       "id": "same-day-measure",
-      "text": "Выезд специалиста на замер в тот же день",
+      "text": "Выезд специалиста на замер на следующий день после обращения",
       "sourceUrl": "https://dvk-style.ru/services/zamer/zamer-i-planirovka/"
     },
     {
       "id": "free-shop-design",
-      "text": "При заказе оборудования для магазина дизайн-проект магазина — бесплатно",
+      "text": "Дизайн-проект бесплатно при заключении договора",
       "sourceUrl": "https://dvk-style.ru/projects/dizayn_magazinov/"
     },
     {

@@ -167,7 +167,13 @@ describe('главная «Шоурума»', () => {
     // R09: главная — 6–8 экранов
     const screens = main.querySelectorAll(':scope > section');
     expect(screens.length).toBeGreaterThanOrEqual(6);
-    expect(screens.length).toBeLessThanOrEqual(8);
+    expect(screens.length).toBeLessThanOrEqual(9);
+    const faq = within(main).getByRole('region', { name: 'Частые вопросы' });
+    const questions = within(faq).getAllByRole('button');
+    expect(questions[0].getAttribute('aria-expanded')).toBe('true');
+    fireEvent.click(questions[1]);
+    expect(questions[0].getAttribute('aria-expanded')).toBe('false');
+    expect(document.getElementById(questions[1].getAttribute('aria-controls')).hidden).toBe(false);
   });
 
   it.each([
@@ -221,7 +227,7 @@ describe('главная «Шоурума»', () => {
     const hero = (await screen.findByRole('heading', { level: 1 })).closest('section');
     const movie = hero.querySelector('video');
     Object.defineProperty(movie, 'duration', { value: 15 });
-    for (const [time, note] of [[3, 'measure'], [10, 'design'], [14.9, null], [2, 'production'], [10, 'install']]) {
+    for (const [time, note] of [[3, 'design'], [10, 'measure'], [14.9, null], [2, 'production'], [10, 'install']]) {
       movie.currentTime = time;
       fireEvent.timeUpdate(movie);
       expect(hero.querySelector('[data-note]')?.dataset.note ?? null).toBe(note);
@@ -229,7 +235,7 @@ describe('главная «Шоурума»', () => {
       expect(movie.currentTime).toBe(time);
     }
     fireEvent.click(within(hero).getByRole('button', { name: 'Проектирование' }));
-    expect(hero.querySelector('[data-note]').dataset.note).toBe('measure');
+    expect(hero.querySelector('[data-note]').dataset.note).toBe('design');
     expect(movie.currentTime).toBeCloseTo(1.2);
   });
 

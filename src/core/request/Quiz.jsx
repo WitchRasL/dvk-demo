@@ -97,7 +97,7 @@ function PhoneLine({ contacts, className, phoneLink: PhoneLink }) {
 }
 
 /** A containing section may supply its heading and contact links when embedding the quiz. */
-export function Quiz({ className, labelledBy, privacyUrl, catalogHref }) {
+export function Quiz({ className, labelledBy, privacyUrl, catalogHref, contactPortrait }) {
   const { id: variantId, ui } = useVariant();
   const quiz = useQuiz();
   const kp = useKp();
@@ -251,6 +251,7 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref }) {
             <fieldset className="flex min-w-0 flex-col gap-5">
               <legend ref={legendRef} tabIndex={-1} className="mb-1 font-display text-xl leading-snug text-balance outline-offset-4 md:text-2xl">
                 {STEP_TITLES.contacts}
+                {contactPortrait && <img className="quiz-contact-portrait" src={contactPortrait} alt="" width="360" height="360" decoding="async" />}
               </legend>
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label="Имя" error={errors.name}>

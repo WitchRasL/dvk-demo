@@ -21,7 +21,7 @@ function StepNumber({ index, total }) {
 
 function ListStep({ step, index, total, lit }) {
   return (
-    <li className="sr-cycle__item" data-lit={lit || undefined}>
+    <li id={'sr-step-' + step.id} className="sr-cycle__item" data-lit={lit || undefined}>
       <span className="sr-cycle__dot" aria-hidden="true" />
       <StepNumber index={index} total={total} />
       <h3 className="sr-cycle__title">

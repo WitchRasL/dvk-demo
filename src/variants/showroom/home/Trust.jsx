@@ -1,20 +1,65 @@
-// «Клиенты, письма и госзаказ» — спокойный экран без движения: логотипы на каменных табличках,
-// выдержки из благодарственных писем и работа с госзаказом. Только данные company.json.
 import { SiteLink } from '../navigation.jsx';
-import { ArrowUpRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { getCompany } from '../../../core/catalog/index.js';
+import { prefersReducedMotion } from '../../../core/hooks/media.js';
 import { imageSrc } from '../../../lib/images.js';
 import { useVariant } from '../../../core/variants/VariantContext.jsx';
 import { SectionHeading } from '../ui.jsx';
 
 const LETTERS_SHOWN = 3;
 
+function ClientGallery({ clients }) {
+  const track = useRef(null);
+  const [edges, setEdges] = useState({ first: true, last: false });
+
+  useEffect(() => {
+    const list = track.current;
+    function update() {
+      const first = list.scrollLeft <= 2;
+      const last = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2;
+      setEdges(previous => previous.first === first && previous.last === last ? previous : { first, last });
+    }
+    update();
+    list.addEventListener('scroll', update, { passive: true });
+    const resize = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
+    resize?.observe(list);
+    return () => { resize?.disconnect(); list.removeEventListener('scroll', update); };
+  }, []);
+
+  function move(direction) {
+    const list = track.current;
+    list.scrollBy({ left: direction * list.clientWidth * .78, behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
+  }
+
+  return (
+    <div className="sr-client-gallery">
+      <ul className="sr-trust__logos" ref={track} id="sr-client-list" aria-label="Заказчики ДВК Стиль">
+        {clients.map(client => (
+          <li key={client.name}>
+            <SiteLink sourceUrl={client.sourceUrl} className="sr-trust__plaque">
+              {client.logo
+                ? <img src={imageSrc(client.logo.base)} width={client.logo.w} height={client.logo.h} alt={client.name} loading="lazy" decoding="async" />
+                : <span>{client.name}</span>}
+            </SiteLink>
+          </li>
+        ))}
+      </ul>
+      <div className="sr-wrap sr-client-controls">
+        <a href="https://dvk-style.ru/company/partners_and_clients/" className="sr-link-arrow">Все заказчики <ArrowUpRight size={16} aria-hidden="true" /></a>
+        <div role="group" aria-label="Прокрутка списка заказчиков">
+          <button type="button" aria-label="Предыдущие заказчики" aria-controls="sr-client-list" disabled={edges.first} onClick={() => move(-1)}><ArrowLeft size={18} /></button>
+          <button type="button" aria-label="Следующие заказчики" aria-controls="sr-client-list" disabled={edges.last} onClick={() => move(1)}><ArrowRight size={18} /></button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Trust() {
   const { id } = useVariant();
   const company = getCompany();
   const clients = company.clients ?? [];
-  const withLogo = clients.filter((client) => client.logo);
-  const others = clients.filter((client) => !client.logo);
   const letters = (company.letters ?? []).slice(0, LETTERS_SHOWN);
   // Госзаказ: один факт (опыт и площадки) и одна услуга — без повтора заголовка и «более 9 лет».
   const services = company.services ?? [];
@@ -33,23 +78,9 @@ export function Trust() {
           }
         />
 
-        {withLogo.length ? (
-          <ul className="sr-trust__logos" aria-label="Клиенты">
-            {withLogo.map((client) => (
-              <li key={client.name}>
-                <span className="sr-trust__plaque">
-                  <img src={imageSrc(client.logo.base)} width={client.logo.w} height={client.logo.h} alt={client.name} loading="lazy" decoding="async" />
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        {others.length ? (
-          <p className="sr-trust__others">
-            Также среди клиентов: {others.map((client) => client.name).join(', ')}.
-          </p>
-        ) : null}
-
+      </div>
+      {clients.length > 0 && <ClientGallery clients={clients} />}
+      <div className="sr-wrap">
         <div className="sr-trust__columns">
           <div className="sr-trust__letters">
             <h3 className="sr-trust__subtitle">Из благодарственных писем</h3>

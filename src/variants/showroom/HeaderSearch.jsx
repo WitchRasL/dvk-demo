@@ -14,6 +14,7 @@ const homeResults = makeSearchEntries([
   ['Полный цикл от замера до монтажа', '#' + homeSections.about],
   ['Решения для вашего объекта', '#' + homeSections.solutions],
   ['Госзаказ и тендеры', '#sr-trust-gov'],
+  ['Частые вопросы и ответы', '#sr-faq-title'],
   ['Контакты офисов', '#' + homeSections.contacts],
 ].map(([title, path]) => [title, path, 'На главной']));
 

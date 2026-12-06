@@ -738,5 +738,50 @@
     "base": "images/company/certificates/20",
     "source": "https://dvk-style.ru/upload/iblock/494/494db620fb1677942e6d1e17e0680eaa.jpg",
     "alt": "Сертификат соответствия на стеллажи среднегрузовые"
+  },
+  {
+    "base": "images/company/clients/klimov",
+    "source": "https://dvk-style.ru/upload/iblock/0d5/0d52ecaf63e6e06f230e36877ae0cf22.gif",
+    "alt": "Логотип: Климов"
+  },
+  {
+    "base": "images/company/clients/ilim",
+    "source": "https://dvk-style.ru/upload/iblock/ff8/ff80e4802c54ded4007cf2dba645d084.gif",
+    "alt": "Логотип: Илим"
+  },
+  {
+    "base": "images/company/clients/gidropribor",
+    "source": "https://dvk-style.ru/upload/iblock/6ea/6eabc0ef131837378daf75d6edeede00.png",
+    "alt": "Логотип: Гидроприбор"
+  },
+  {
+    "base": "images/company/clients/apteka-doktor",
+    "source": "https://dvk-style.ru/upload/iblock/d0b/d0ba33acbda82f4c2c926ffde8ac04bf.jpg",
+    "alt": "Логотип: Аптека «Доктор»"
+  },
+  {
+    "base": "images/company/clients/ledi-sharm",
+    "source": "https://dvk-style.ru/upload/iblock/2a8/2a85c7423bc209742c7651406084c7f0.jpeg",
+    "alt": "Логотип: Ledi Sharm"
+  },
+  {
+    "base": "images/company/clients/garmin",
+    "source": "https://dvk-style.ru/upload/iblock/d5a/d5add7a6c9cc23c56703654cda15f333.jpg",
+    "alt": "Логотип: Garmin"
+  },
+  {
+    "base": "images/company/clients/euro-auto",
+    "source": "https://dvk-style.ru/upload/iblock/78f/78f8dea4e1bbd00bef5f87db916b0e47.jpg",
+    "alt": "Логотип: Euro Auto"
+  },
+  {
+    "base": "images/company/clients/pepsico",
+    "alt": "Логотип: PepsiCo",
+    "source": "https://dvk-style.ru/upload/iblock/3f7/3f71f61d8024e800bf0b5e4c6a07915d.jpg"
+  },
+  {
+    "base": "images/company/clients/outlet-village-pulkovo",
+    "alt": "Логотип: Outlet Village Пулково",
+    "source": "https://dvk-style.ru/upload/iblock/94b/94bf4fe1e8fdace5e83304437e2ca3db.jpg"
   }
 ]

@@ -8,7 +8,7 @@ import { DEMO_REQUEST_ID, isHomeOnlyDemo } from '../../../core/demo/demo.js';
 import { useKp } from '../../../core/kp/index.js';
 import { KpList } from '../../../core/request/KpList.jsx';
 import { Quiz } from '../../../core/request/Quiz.jsx';
-import { CallbackPhone, Messengers, PRIVACY_URL, QuickRequestForm, useCallbackForm } from '../QuickRequest.jsx';
+import { CallbackPhone, consultantPortrait, Messengers, PRIVACY_URL, QuickRequestForm, useCallbackForm } from '../QuickRequest.jsx';
 import { SectionHeading } from '../ui.jsx';
 import { catalogUrl } from '../navigation.jsx';
 
@@ -44,7 +44,7 @@ export function RequestScreen() {
           </div>}
           <div className="sr-detailed">
             <h3 id="sr-detailed-title">Подробный подбор</h3>
-            <Quiz labelledBy="sr-detailed-title" privacyUrl={PRIVACY_URL} catalogHref={isHomeOnlyDemo() ? catalogUrl : undefined} />
+            <Quiz contactPortrait={consultantPortrait} labelledBy="sr-detailed-title" privacyUrl={PRIVACY_URL} catalogHref={isHomeOnlyDemo() ? catalogUrl : undefined} />
           </div>
         </div>
         <ul id="sr-offices" className="sr-request__places" aria-label="Контакты офисов">

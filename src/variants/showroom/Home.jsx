@@ -1,12 +1,12 @@
 // Главная «Шоурума»: ночной шоурум ДВК, где свет витрин и есть интерфейс.
-// Восемь экранов: hero-ролик → bento направлений → полный цикл → решения по отраслям → каталог-витрина →
-// проекты → клиенты, письма, госзаказ → заявка. Порядок и анимации — docs/variants/showroom.md.
+// Раздел вопросов следует за письмами заказчиков и ведёт к формам заявки.
 import { useLayoutEffect } from 'react';
 import { useLocation } from 'react-router';
 import '../../core/pages/pages.css';
 import { usePageTitle } from '../../core/pages/parts/usePageTitle.js';
 import { Bento } from './home/Bento.jsx';
 import { Cycle } from './home/Cycle.jsx';
+import { Faq } from './home/Faq.jsx';
 import { Hero } from './home/Hero.jsx';
 import { Industries } from './home/Industries.jsx';
 import { Projects } from './home/Projects.jsx';
@@ -38,6 +38,7 @@ export function Home() {
         <Showcase />
         <Projects />
         <Trust />
+        <Faq />
         <RequestScreen />
       </main>
       {TWEAKS_ENABLED ? <TweaksPanel /> : null}

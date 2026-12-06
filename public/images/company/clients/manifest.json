@@ -1,6 +1,6 @@
 {
   "source": "https://dvk-style.ru",
-  "generatedAt": "2026-11-18",
+  "generatedAt": "2026-12-06",
   "files": [
     {
       "base": "images/company/clients/sberbank",
@@ -110,6 +110,105 @@
       "original": {
         "width": 197,
         "height": 197
+      }
+    },
+    {
+      "base": "images/company/clients/klimov",
+      "n": "klimov",
+      "source": "https://dvk-style.ru/upload/iblock/0d5/0d52ecaf63e6e06f230e36877ae0cf22.gif",
+      "width": 150,
+      "height": 150,
+      "original": {
+        "width": 150,
+        "height": 150
+      }
+    },
+    {
+      "base": "images/company/clients/ilim",
+      "n": "ilim",
+      "source": "https://dvk-style.ru/upload/iblock/ff8/ff80e4802c54ded4007cf2dba645d084.gif",
+      "width": 250,
+      "height": 250,
+      "original": {
+        "width": 250,
+        "height": 250
+      }
+    },
+    {
+      "base": "images/company/clients/gidropribor",
+      "n": "gidropribor",
+      "source": "https://dvk-style.ru/upload/iblock/6ea/6eabc0ef131837378daf75d6edeede00.png",
+      "width": 261,
+      "height": 275,
+      "original": {
+        "width": 261,
+        "height": 275
+      }
+    },
+    {
+      "base": "images/company/clients/apteka-doktor",
+      "n": "apteka-doktor",
+      "source": "https://dvk-style.ru/upload/iblock/d0b/d0ba33acbda82f4c2c926ffde8ac04bf.jpg",
+      "width": 322,
+      "height": 322,
+      "original": {
+        "width": 322,
+        "height": 322
+      }
+    },
+    {
+      "base": "images/company/clients/ledi-sharm",
+      "n": "ledi-sharm",
+      "source": "https://dvk-style.ru/upload/iblock/2a8/2a85c7423bc209742c7651406084c7f0.jpeg",
+      "width": 350,
+      "height": 350,
+      "original": {
+        "width": 350,
+        "height": 350
+      }
+    },
+    {
+      "base": "images/company/clients/garmin",
+      "n": "garmin",
+      "source": "https://dvk-style.ru/upload/iblock/d5a/d5add7a6c9cc23c56703654cda15f333.jpg",
+      "width": 350,
+      "height": 350,
+      "original": {
+        "width": 350,
+        "height": 350
+      }
+    },
+    {
+      "base": "images/company/clients/euro-auto",
+      "n": "euro-auto",
+      "source": "https://dvk-style.ru/upload/iblock/78f/78f8dea4e1bbd00bef5f87db916b0e47.jpg",
+      "width": 350,
+      "height": 350,
+      "original": {
+        "width": 350,
+        "height": 350
+      }
+    },
+    {
+      "base": "images/company/clients/pepsico",
+      "n": "pepsico",
+      "source": "https://dvk-style.ru/upload/iblock/3f7/3f71f61d8024e800bf0b5e4c6a07915d.jpg",
+      "width": 150,
+      "height": 150,
+      "original": {
+        "width": 150,
+        "height": 150
+      }
+    },
+    {
+      "base": "images/company/clients/outlet-village-pulkovo",
+      "n": "outlet-village-pulkovo",
+      "source": "https://dvk-style.ru/upload/iblock/94b/94bf4fe1e8fdace5e83304437e2ca3db.jpg",
+      "width": 100,
+      "height": 100,
+      "original": {
+        "width": 100,
+        "height": 100
       }
     }
   ]
