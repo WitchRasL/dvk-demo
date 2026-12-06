@@ -5,7 +5,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { buildCatalogUrl, getCategory, getSection, getIndustry, getProduct, getProject } from '../../../core/catalog/index.js';
 import { useTabs } from '../../../core/hooks/useTabs.js';
 import { useMediaQuery } from '../../../core/hooks/media.js';
-import { isHomeOnlyDemo } from '../../../core/demo/demo.js';
+import { isHomeOnlyDemo, isShowroomPreview } from '../../../core/demo/demo.js';
 import { museumShowcases, SiteLink } from '../navigation.jsx';
 import { countText } from '../../../core/ui/format.js';
 import { imageSrc, srcSet } from '../../../lib/images.js';
@@ -56,7 +56,7 @@ function IndustryLinks({ industry, variantId }) {
       Торговое оборудование в каталоге <ArrowUpRight size={16} aria-hidden="true" />
     </SiteLink>
   );
-  if (!isHomeOnlyDemo()) return <>
+  if (!isHomeOnlyDemo() && !isShowroomPreview()) return <>
     <Link to={`/${variantId}/solutions/${industry.slug}`} className="sr-link-arrow">Решение: {industry.name.toLowerCase()} <ArrowUpRight size={16} /></Link>
     <Link to={buildCatalogUrl(variantId, { industry: industry.id })} className="sr-link-arrow sr-link-arrow--muted">Товары отрасли в каталоге <ArrowUpRight size={16} /></Link>
   </>;

@@ -16,7 +16,7 @@ export const consultantPortrait = asset('images/company/consultant.webp?v=2');
 
 const CallbackContext = createContext(null);
 export const useCallbackForm = () => useContext(CallbackContext);
-export const PRIVACY_URL = 'https://dvk-style.ru/company/konfid.php';
+export const PRIVACY_URL = import.meta.env.VITE_DEMO === 'showroom' ? '#/showroom/company/konfid.php' : 'https://dvk-style.ru/company/konfid.php';
 
 function Dialog({ opener, onClose, title, children }) {
   const ref = useRef(null);

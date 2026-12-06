@@ -46,7 +46,7 @@ function ClientGallery({ clients }) {
         ))}
       </ul>
       <div className="sr-client-controls">
-        <a href="https://dvk-style.ru/company/partners_and_clients/" className="sr-link-arrow">Все заказчики <ArrowUpRight size={16} aria-hidden="true" /></a>
+        <SiteLink sourceUrl="https://dvk-style.ru/company/partners_and_clients/" className="sr-link-arrow">Все заказчики <ArrowUpRight size={16} aria-hidden="true" /></SiteLink>
         <div role="group" aria-label="Прокрутка списка заказчиков">
           <button type="button" aria-label="Предыдущие заказчики" aria-controls="sr-client-list" disabled={edges.first} onClick={() => move(-1)}><ArrowLeft size={18} /></button>
           <button type="button" aria-label="Следующие заказчики" aria-controls="sr-client-list" disabled={edges.last} onClick={() => move(1)}><ArrowRight size={18} /></button>

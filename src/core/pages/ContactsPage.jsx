@@ -119,9 +119,6 @@ function Requisites({ requisites }) {
           </div>
         ))}
       </dl>
-      <p className="max-w-[68ch] text-sm text-fg-muted">
-        [уточнить] Наименование юрлица: в реквизитах на dvk-style.ru — «ДВК Элит», в остальных текстах сайта — «ДВК Стиль».
-      </p>
     </div>
   );
 }
@@ -157,7 +154,7 @@ export default function ContactsPage() {
       {company.requisites ? (
         <Container className="mt-2 md:mt-6">
           <ui.Reveal>
-            <ui.SectionHeading title="Реквизиты" lead="По данным dvk-style.ru." />
+            <ui.SectionHeading title="Реквизиты" />
             <div className="mt-6">
               <Requisites requisites={company.requisites} />
             </div>

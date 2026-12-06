@@ -1,0 +1,5013 @@
+{
+  "sections": [
+    {
+      "code": "torgovoe-oborudovanie",
+      "name": "Торговое оборудование",
+      "parent": "retail",
+      "sectionId": "trade-equipment"
+    },
+    {
+      "code": "oborudovanie-dlya-odezhdy",
+      "name": "Оборудование для одежды",
+      "parent": "torgovoe-oborudovanie",
+      "sectionId": "trade-equipment"
+    },
+    {
+      "code": "vitriny",
+      "name": "Витрины",
+      "parent": "torgovoe-oborudovanie",
+      "sectionId": "trade-equipment"
+    },
+    {
+      "code": "prilavki",
+      "name": "Прилавки",
+      "parent": "torgovoe-oborudovanie",
+      "sectionId": "trade-equipment"
+    },
+    {
+      "code": "yuvelirnoe-torgovoe-oborudovanie",
+      "name": "Ювелирное торговое оборудование",
+      "parent": "torgovoe-oborudovanie",
+      "sectionId": "trade-equipment"
+    },
+    {
+      "code": "oborudovanie-dlya-optiki-i-ochkov",
+      "name": "Оборудование для оптики и очков",
+      "parent": "torgovoe-oborudovanie",
+      "sectionId": "trade-equipment"
+    },
+    {
+      "code": "muzeynoe-oborudovanie",
+      "name": "Музейное оборудование",
+      "parent": "torgovoe-oborudovanie",
+      "sectionId": "trade-equipment"
+    },
+    {
+      "code": "torgovye-ostrovki",
+      "name": "Торговые островки",
+      "parent": "retail",
+      "sectionId": "trade-islands"
+    },
+    {
+      "code": "oborudovanie-dlya-aptek",
+      "name": "Оборудование для аптек",
+      "parent": "retail",
+      "sectionId": "pharmacy-equipment"
+    },
+    {
+      "code": "vitriny-dlya-aptek",
+      "name": "Витрины для аптек",
+      "parent": "oborudovanie-dlya-aptek",
+      "sectionId": "pharmacy-equipment"
+    },
+    {
+      "code": "shkafy-dlya-aptek",
+      "name": "Шкафы для аптек",
+      "parent": "oborudovanie-dlya-aptek",
+      "sectionId": "pharmacy-equipment"
+    },
+    {
+      "code": "aptechnye-prilavki",
+      "name": "Аптечные прилавки",
+      "parent": "oborudovanie-dlya-aptek",
+      "sectionId": "pharmacy-equipment"
+    },
+    {
+      "code": "metallicheskie-shkafy",
+      "name": "Металлические шкафы",
+      "parent": "metal",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-dlya-odezhdy",
+      "name": "Шкафы для одежды",
+      "parent": "metallicheskie-shkafy",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-metallicheskie-arkhivnye",
+      "name": "Архивные шкафы",
+      "parent": "metallicheskie-shkafy",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "metallicheskie-stellazhi",
+      "name": "Металлические стеллажи",
+      "parent": "metal",
+      "sectionId": "metal-racks"
+    },
+    {
+      "code": "stellazhi-srednegruzovye",
+      "name": "Среднегрузовые стеллажи",
+      "parent": "metallicheskie-stellazhi",
+      "sectionId": "metal-racks"
+    },
+    {
+      "code": "metallicheskaya-mebel",
+      "name": "Металлическая мебель",
+      "parent": "metal",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "detskie-ploshchadki",
+      "name": "Детские игровые площадки",
+      "parent": "landscape",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "verstaki",
+      "name": "Верстаки",
+      "parent": "metallicheskaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "seyfy",
+      "name": "Сейфы",
+      "parent": "metallicheskaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "kartoteki-drayvera",
+      "name": "Картотеки и драйверы",
+      "parent": "metallicheskaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "telezhki-instrumentalnye",
+      "name": "Инструментальные тележки",
+      "parent": "metallicheskaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "detskie-gorodki",
+      "name": "Детские городки",
+      "parent": "detskie-ploshchadki",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "detskie-igrovye-kompleksy",
+      "name": "Детские игровые комплексы",
+      "parent": "detskie-ploshchadki",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "malye-arkhitekturnye-formy",
+      "name": "Малые архитектурные формы",
+      "parent": "landscape",
+      "sectionId": "small-architectural-forms"
+    },
+    {
+      "code": "kacheli",
+      "name": "Детские качели",
+      "parent": "detskie-ploshchadki",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "gorki-detskie",
+      "name": "Детские горки",
+      "parent": "detskie-ploshchadki",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "karuseli-detskie",
+      "name": "Детские карусели",
+      "parent": "detskie-ploshchadki",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "pesochnitsy-detskie",
+      "name": "Детские песочницы",
+      "parent": "detskie-ploshchadki",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "tsvetochnitsy-metallicheskie",
+      "name": "ЦВЕТОЧНИЦЫ МЕТАЛЛИЧЕСКИЕ",
+      "parent": "vazony-tsvetochnitsy",
+      "sectionId": "small-architectural-forms"
+    },
+    {
+      "code": "urny-ulichnye",
+      "name": "Уличные бетонные урны",
+      "parent": "malye-arkhitekturnye-formy",
+      "sectionId": "small-architectural-forms"
+    },
+    {
+      "code": "ulichnye-trenazhery",
+      "name": "Уличные тренажёры",
+      "parent": "malye-arkhitekturnye-formy",
+      "sectionId": "small-architectural-forms"
+    },
+    {
+      "code": "varkaut",
+      "name": "Воркаут",
+      "parent": "malye-arkhitekturnye-formy",
+      "sectionId": "small-architectural-forms"
+    },
+    {
+      "code": "skameyki",
+      "name": "Скамейки",
+      "parent": "landscape",
+      "sectionId": "benches"
+    },
+    {
+      "code": "skameyki-so-spinkoy",
+      "name": "Скамейки со спинкой",
+      "parent": "skameyki",
+      "sectionId": "benches"
+    },
+    {
+      "code": "skameyki-ulichnye-parkovye",
+      "name": "Уличные парковые скамейки",
+      "parent": "skameyki",
+      "sectionId": "benches"
+    },
+    {
+      "code": "skameyki-dlya-magazinov",
+      "name": "Скамейки для магазинов",
+      "parent": "skameyki",
+      "sectionId": "benches"
+    },
+    {
+      "code": "detskie-skameyki",
+      "name": "Детские скамейки",
+      "parent": "skameyki",
+      "sectionId": "benches"
+    },
+    {
+      "code": "verstaki-metallicheskie-serii-vs-do-3000-kg",
+      "name": "ВЕРСТАКИ металлические серии ВС до 3000 кг",
+      "parent": "verstaki",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "verstaki-metallicheskie-serii-vl-do-1500-kg",
+      "name": "Верстаки металлические серии ВЛ до 1500 кг",
+      "parent": "verstaki",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "kacheli-balansiry",
+      "name": "КАЧЕЛИ - БАЛАНСИРЫ",
+      "parent": "kacheli",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "kachalki-na-pruzhine",
+      "name": "КАЧАЛКИ НА ПРУЖИНЕ",
+      "parent": "kacheli",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "mayatnikovye-kacheli",
+      "name": "МАЯТНИКОВЫЕ КАЧЕЛИ",
+      "parent": "kacheli",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "stellazhi-peredvizhnye",
+      "name": "Передвижные стеллажи",
+      "parent": "metallicheskie-stellazhi",
+      "sectionId": "metal-racks"
+    },
+    {
+      "code": "stellazhi-dlya-kolyes",
+      "name": "Стеллажи для колёс",
+      "parent": "metallicheskie-stellazhi",
+      "sectionId": "metal-racks"
+    },
+    {
+      "code": "stellazhi-s-naklonnymi-polkami",
+      "name": "Стеллажи с наклонными полками",
+      "parent": "metallicheskie-stellazhi",
+      "sectionId": "metal-racks"
+    },
+    {
+      "code": "stellazhi-frontalnye",
+      "name": "СТЕЛЛАЖИ ФРОНТАЛЬНЫЕ",
+      "parent": "metallicheskie-stellazhi",
+      "sectionId": "metal-racks"
+    },
+    {
+      "code": "stellazhi-s-vykatnymi-platformami",
+      "name": "Стеллажи с выкатными платформами",
+      "parent": "metallicheskie-stellazhi",
+      "sectionId": "metal-racks"
+    },
+    {
+      "code": "stellazhi-s-konsolyami",
+      "name": "Консольные стеллажи",
+      "parent": "metallicheskie-stellazhi",
+      "sectionId": "metal-racks"
+    },
+    {
+      "code": "shkafy-instrumentalnye",
+      "name": "Инструментальные шкафы",
+      "parent": "metallicheskaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "sistema-khraneniya-instrumenta",
+      "name": "Системы хранения инструмента",
+      "parent": "metallicheskaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "tumby-instrumentalnye",
+      "name": "Инструментальные тумбы",
+      "parent": "metallicheskaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "kassetnitsy",
+      "name": "Кассетницы",
+      "parent": "metallicheskaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "stoyki-podkatnye",
+      "name": "Подкатные стойки",
+      "parent": "metallicheskaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "tumby-kompyuternye",
+      "name": "Компьютерные тумбы",
+      "parent": "metallicheskaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "telezhki-kompyuternye",
+      "name": "Компьютерные тележки",
+      "parent": "metallicheskaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "verstaki-metallicheskie-woker-do-1000-kg",
+      "name": "Верстаки металлические WOKER до 1000 кг",
+      "parent": "verstaki",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "verstaki-metallicheskie-serii-22-do-500-kg",
+      "name": "Верстаки металлические серии 22 до 500 кг",
+      "parent": "verstaki",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "verstaki-metallicheskie-serii-21-do-400-kg",
+      "name": "Верстаки металлические серии 21 до 400 кг",
+      "parent": "verstaki",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "shkafy-dlya-dokumentov",
+      "name": "Шкафы для документов",
+      "parent": "metallicheskie-shkafy",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-ofisnye-",
+      "name": "Офисные шкафы",
+      "parent": "metallicheskie-shkafy",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-kartotechnye",
+      "name": "Картотечные шкафы",
+      "parent": "metallicheskie-shkafy",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-dlya-abonentov",
+      "name": "Абонентские шкафы",
+      "parent": "metallicheskie-shkafy",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-sektsionnye",
+      "name": "Секционные шкафы",
+      "parent": "metallicheskie-shkafy",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-dlya-razdevalok",
+      "name": "Шкафы для раздевалок",
+      "parent": "metallicheskie-shkafy",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-dlya-sushki-odezhdy",
+      "name": "Шкафы для сушки одежды",
+      "parent": "metallicheskie-shkafy",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "mebel-dlya-fitnesa",
+      "name": "МЕБЕЛЬ ДЛЯ ФИТНЕСА",
+      "parent": "metallicheskie-shkafy",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "skameyki-v-razdevalku",
+      "name": "Скамейки для раздевалок",
+      "parent": "skameyki",
+      "sectionId": "benches"
+    },
+    {
+      "code": "verstaki-metallicheskie-serii-profi",
+      "name": "Верстаки металлические серии PROFI",
+      "parent": "verstaki",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "verstaki-metallicheskie-serii-expert-ws",
+      "name": "Верстаки металлические серии EXPERT WS",
+      "parent": "verstaki",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "verstaki-metallicheskie-serii-master",
+      "name": "Верстаки металлические серии MASTER",
+      "parent": "verstaki",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "shkafy-instrumentalnye-serii-modul-i-ergo",
+      "name": "Шкафы инструментальные серии MODUL и ERGO",
+      "parent": "shkafy-instrumentalnye",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "shkafy-instrumentalnye-serii-ts-amn-ts-i-hard",
+      "name": "Шкафы инструментальные серии ТС, АМН ТС и HARD",
+      "parent": "shkafy-instrumentalnye",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "shkafy-instrumentalnye-serii-vs-i-vl",
+      "name": "Шкафы инструментальные серии ВС и ВЛ",
+      "parent": "shkafy-instrumentalnye",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "yuvelirnye",
+      "name": "Островки для ювелирных изделий",
+      "parent": "torgovye-ostrovki",
+      "sectionId": "trade-islands"
+    },
+    {
+      "code": "bizhuteriya",
+      "name": "Островки для бижутерии",
+      "parent": "torgovye-ostrovki",
+      "sectionId": "trade-islands"
+    },
+    {
+      "code": "shkaf-instrumentalnyy-tc-1995",
+      "name": "Шкаф инструментальный TC-1995",
+      "parent": "shkafy-instrumentalnye-serii-ts-amn-ts-i-hard",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "shkaf-instrumentalnyy-tc-1095",
+      "name": "Шкаф инструментальный TC-1095",
+      "parent": "shkafy-instrumentalnye-serii-ts-amn-ts-i-hard",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "shkafy-instrumentalnye-tyazhelye-amh-tc",
+      "name": "Шкафы инструментальные тяжелые AMH TC",
+      "parent": "shkafy-instrumentalnye-serii-ts-amn-ts-i-hard",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "tyazhelye-modulnye-shkafy-serii-hard",
+      "name": "Тяжелые модульные шкафы серии HARD",
+      "parent": "shkafy-instrumentalnye-serii-ts-amn-ts-i-hard",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "elektronika-bytovaya-tekhnika",
+      "name": "Островки для электроники и бытовой техники",
+      "parent": "torgovye-ostrovki",
+      "sectionId": "trade-islands"
+    },
+    {
+      "code": "galantereynaya-produktsiya",
+      "name": "Островки для галантереи",
+      "parent": "torgovye-ostrovki",
+      "sectionId": "trade-islands"
+    },
+    {
+      "code": "ekspress-manikyur",
+      "name": "Островки для экспресс-маникюра",
+      "parent": "torgovye-ostrovki",
+      "sectionId": "trade-islands"
+    },
+    {
+      "code": "igrushki",
+      "name": "Островки для игрушек",
+      "parent": "torgovye-ostrovki",
+      "sectionId": "trade-islands"
+    },
+    {
+      "code": "suveniry-i-podarki",
+      "name": "Островки для сувениров и подарков",
+      "parent": "torgovye-ostrovki",
+      "sectionId": "trade-islands"
+    },
+    {
+      "code": "servisnye-stoyki",
+      "name": "Сервисные стойки",
+      "parent": "torgovye-ostrovki",
+      "sectionId": "trade-islands"
+    },
+    {
+      "code": "mobilnaya-svyaz",
+      "name": "Островки для мобильной связи и аксессуаров",
+      "parent": "torgovye-ostrovki",
+      "sectionId": "trade-islands"
+    },
+    {
+      "code": "kantselyarskie-tovary",
+      "name": "Островки для канцелярских товаров",
+      "parent": "torgovye-ostrovki",
+      "sectionId": "trade-islands"
+    },
+    {
+      "code": "ekspress-uslugi",
+      "name": "Островки для экспресс-услуг",
+      "parent": "torgovye-ostrovki",
+      "sectionId": "trade-islands"
+    },
+    {
+      "code": "shkafy-instrumentalnye-vl",
+      "name": "Шкафы инструментальные ВЛ",
+      "parent": "shkafy-instrumentalnye-serii-vs-i-vl",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "napitki-produkty",
+      "name": "Островки для напитков и продуктов",
+      "parent": "torgovye-ostrovki",
+      "sectionId": "trade-islands"
+    },
+    {
+      "code": "chasy",
+      "name": "Островки для часов",
+      "parent": "torgovye-ostrovki",
+      "sectionId": "trade-islands"
+    },
+    {
+      "code": "kosmetika-parfyumeriya",
+      "name": "Островки для косметики и парфюмерии",
+      "parent": "torgovye-ostrovki",
+      "sectionId": "trade-islands"
+    },
+    {
+      "code": "ochki",
+      "name": "Островки для очков",
+      "parent": "torgovye-ostrovki",
+      "sectionId": "trade-islands"
+    },
+    {
+      "code": "detskie-tovary",
+      "name": "Островки для детских товаров",
+      "parent": "torgovye-ostrovki",
+      "sectionId": "trade-islands"
+    },
+    {
+      "code": "shkafy-instrumentalnye-vs",
+      "name": "Шкафы инструментальные ВС",
+      "parent": "shkafy-instrumentalnye-serii-vs-i-vl",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "seriya-aptek-naturel",
+      "name": "Серия аптек \"НАТУРЕЛЬ\"",
+      "parent": "oborudovanie-dlya-aptek",
+      "sectionId": "pharmacy-equipment"
+    },
+    {
+      "code": "seriya-aptek-ampir",
+      "name": "Серия аптек \"АМПИР\"",
+      "parent": "oborudovanie-dlya-aptek",
+      "sectionId": "pharmacy-equipment"
+    },
+    {
+      "code": "seriya-aptek-orange",
+      "name": "Серия аптек \"ORANGE\"",
+      "parent": "oborudovanie-dlya-aptek",
+      "sectionId": "pharmacy-equipment"
+    },
+    {
+      "code": "seriya-aptek-modern",
+      "name": "Серия аптек \"МОДЕРН\"",
+      "parent": "oborudovanie-dlya-aptek",
+      "sectionId": "pharmacy-equipment"
+    },
+    {
+      "code": "skameyki-betonnye",
+      "name": "Бетонные скамейки",
+      "parent": "skameyki",
+      "sectionId": "benches"
+    },
+    {
+      "code": "stellazhi-dlya-aptek",
+      "name": "Стеллажи для аптек",
+      "parent": "oborudovanie-dlya-aptek",
+      "sectionId": "pharmacy-equipment"
+    },
+    {
+      "code": "seriya-aptek-grin",
+      "name": "Серия аптек \"ГРИН\"",
+      "parent": "oborudovanie-dlya-aptek",
+      "sectionId": "pharmacy-equipment"
+    },
+    {
+      "code": "seriya-pervaya-pomoshch",
+      "name": "Серия аптек \"ПЕРВАЯ ПОМОЩЬ\"",
+      "parent": "oborudovanie-dlya-aptek",
+      "sectionId": "pharmacy-equipment"
+    },
+    {
+      "code": "seriya-aptek-doktor",
+      "name": "Серия аптек \"ДОКТОР\"",
+      "parent": "oborudovanie-dlya-aptek",
+      "sectionId": "pharmacy-equipment"
+    },
+    {
+      "code": "seriya-rodnik-zdorovya",
+      "name": "Серия аптек \"РОДНИК ЗДОРОВЬЯ\"",
+      "parent": "oborudovanie-dlya-aptek",
+      "sectionId": "pharmacy-equipment"
+    },
+    {
+      "code": "seriya-aptek-ozerki",
+      "name": "Серия аптек \"ОЗЕРКИ\"",
+      "parent": "oborudovanie-dlya-aptek",
+      "sectionId": "pharmacy-equipment"
+    },
+    {
+      "code": "set-aptek-interfarm",
+      "name": "Серия аптек \"ИНТЕРФАРМ\"",
+      "parent": "oborudovanie-dlya-aptek",
+      "sectionId": "pharmacy-equipment"
+    },
+    {
+      "code": "seriya-aptek-orteka",
+      "name": "Серия аптек \"ОРТЕКА\"",
+      "parent": "oborudovanie-dlya-aptek",
+      "sectionId": "pharmacy-equipment"
+    },
+    {
+      "code": "seriya-aptek-fialka",
+      "name": "Серия аптек \"ФИАЛКА\"",
+      "parent": "oborudovanie-dlya-aptek",
+      "sectionId": "pharmacy-equipment"
+    },
+    {
+      "code": "dlya-magazinov-bytovoy-tekhniki",
+      "name": "Оборудование для магазинов бытовой техники",
+      "parent": "torgovoe-oborudovanie",
+      "sectionId": "trade-equipment"
+    },
+    {
+      "code": "dlya-magazinov-nizhnego-belya",
+      "name": "Оборудование для магазинов нижнего белья",
+      "parent": "torgovoe-oborudovanie",
+      "sectionId": "trade-equipment"
+    },
+    {
+      "code": "vystavochnye-stendy",
+      "name": "Выставочные стенды",
+      "parent": "torgovoe-oborudovanie",
+      "sectionId": "trade-equipment"
+    },
+    {
+      "code": "dlya-magazinov-kosmetiki-i-parfyumerii",
+      "name": "Оборудование для магазинов косметики и парфюмерии",
+      "parent": "torgovoe-oborudovanie",
+      "sectionId": "trade-equipment"
+    },
+    {
+      "code": "torgovaya-mebel",
+      "name": "Торговая мебель",
+      "parent": "retail",
+      "sectionId": "trade-furniture"
+    },
+    {
+      "code": "brendirovanie-oborudovaniya",
+      "name": "Брендирование торгового оборудования",
+      "parent": "torgovaya-mebel",
+      "sectionId": "trade-furniture"
+    },
+    {
+      "code": "oborudovanie-dlya-sporttovarov",
+      "name": "Оборудование для спорттоваров",
+      "parent": "torgovaya-mebel",
+      "sectionId": "trade-furniture"
+    },
+    {
+      "code": "oborudovanie-dlya-stroitelnykh-magazinov",
+      "name": "Оборудование для строительных магазинов",
+      "parent": "torgovaya-mebel",
+      "sectionId": "trade-furniture"
+    },
+    {
+      "code": "oborudovanie-dlya-torgovli",
+      "name": "Оборудование для торговли",
+      "parent": "torgovaya-mebel",
+      "sectionId": "trade-furniture"
+    },
+    {
+      "code": "vazony-betonnye",
+      "name": "ВАЗОНЫ БЕТОННЫЕ",
+      "parent": "vazony-tsvetochnitsy",
+      "sectionId": "small-architectural-forms"
+    },
+    {
+      "code": "vazony-plastikovye",
+      "name": "ВАЗОНЫ ПЛАСТИКОВЫЕ",
+      "parent": "vazony-tsvetochnitsy",
+      "sectionId": "small-architectural-forms"
+    },
+    {
+      "code": "dlya-obuvnogo-magazina",
+      "name": "Оборудование для обувного магазина",
+      "parent": "torgovoe-oborudovanie",
+      "sectionId": "trade-equipment"
+    },
+    {
+      "code": "skameyki-plastikovye",
+      "name": "Пластиковые скамейки",
+      "parent": "skameyki",
+      "sectionId": "benches"
+    },
+    {
+      "code": "stoyki-dlya-smesiteley",
+      "name": "СТОЙКИ ДЛЯ СМЕСИТЕЛЕЙ",
+      "parent": "oborudovanie-dlya-stroitelnykh-magazinov",
+      "sectionId": "trade-furniture"
+    },
+    {
+      "code": "stellazhi-dlya-khoztovarov",
+      "name": "СТЕЛЛАЖИ ДЛЯ ХОЗТОВАРОВ",
+      "parent": "oborudovanie-dlya-stroitelnykh-magazinov",
+      "sectionId": "trade-furniture"
+    },
+    {
+      "code": "vazony-tsvetochnitsy",
+      "name": "Вазоны и цветочницы",
+      "parent": "malye-arkhitekturnye-formy",
+      "sectionId": "small-architectural-forms"
+    },
+    {
+      "code": "verstaki-metallicheskie-serii-smart",
+      "name": "Верстаки металлические серии SMART",
+      "parent": "verstaki",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "verstaki-metallicheskie-serii-vp",
+      "name": "Верстаки металлические серии ВП",
+      "parent": "verstaki",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "arkhivnye-stellazhi",
+      "name": "Архивные стеллажи",
+      "parent": "metallicheskie-stellazhi",
+      "sectionId": "metal-racks"
+    },
+    {
+      "code": "vitriny-steklyannye",
+      "name": "ВИТРИНЫ СТЕКЛЯННЫЕ",
+      "parent": "vitriny",
+      "sectionId": "trade-equipment"
+    },
+    {
+      "code": "shkafy-metallicheskie-dvukhsektsionnye",
+      "name": "Двухсекционные шкафы",
+      "parent": "metallicheskie-shkafy",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-metallicheskie-napolnye",
+      "name": "Напольные шкафы",
+      "parent": "metallicheskie-shkafy",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "vitriny-dlya-muzeya",
+      "name": "ВИТРИНЫ ДЛЯ МУЗЕЯ",
+      "parent": "vitriny",
+      "sectionId": "trade-equipment"
+    },
+    {
+      "code": "metallicheskie-garderobnye-shkafy",
+      "name": "Гардеробные шкафы",
+      "parent": "metallicheskie-shkafy",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "ulichnye-silovye-trenazhyery",
+      "name": "УЛИЧНЫЕ СИЛОВЫЕ ТРЕНАЖЁРЫ",
+      "parent": "ulichnye-trenazhery",
+      "sectionId": "small-architectural-forms"
+    },
+    {
+      "code": "prilavki-vitriny",
+      "name": "ПРИЛАВКИ - ВИТРИНЫ",
+      "parent": "prilavki",
+      "sectionId": "trade-equipment"
+    },
+    {
+      "code": "vitriny-otkrytye",
+      "name": "ВИТРИНЫ ОТКРЫТЫЕ",
+      "parent": "vitriny",
+      "sectionId": "trade-equipment"
+    },
+    {
+      "code": "vitriny-s-podsvetkoy",
+      "name": "ВИТРИНЫ С ПОДСВЕТКОЙ",
+      "parent": "vitriny",
+      "sectionId": "trade-equipment"
+    },
+    {
+      "code": "skladskie-stellazhi",
+      "name": "Складские стеллажи",
+      "parent": "metallicheskie-stellazhi",
+      "sectionId": "metal-racks"
+    },
+    {
+      "code": "pavilony-dlya-torgovogo-tsentra",
+      "name": "Павильоны для торгового центра",
+      "parent": "torgovye-ostrovki",
+      "sectionId": "trade-islands"
+    },
+    {
+      "code": "torgovye-moduli",
+      "name": "Торговые модули",
+      "parent": "torgovye-ostrovki",
+      "sectionId": "trade-islands"
+    },
+    {
+      "code": "verstaki-dlya-garazha",
+      "name": "Верстаки для гаража",
+      "parent": "verstaki",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "pesochnitsa-dlya-detskogo-sada",
+      "name": "ПЕСОЧНИЦА ДЛЯ ДЕТСКОГО САДА",
+      "parent": "pesochnitsy-detskie",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "pesochnitsa-detskaya-derevyannaya",
+      "name": "ПЕСОЧНИЦА ДЕТСКАЯ ДЕРЕВЯННАЯ",
+      "parent": "pesochnitsy-detskie",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "gorki-dlya-detskoy-ploshchadki",
+      "name": "ГОРКИ ДЛЯ ДЕТСКОЙ ПЛОЩАДКИ",
+      "parent": "gorki-detskie",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "detskie-gorki-dlya-ulitsy",
+      "name": "ДЕТСКИЕ ГОРКИ ДЛЯ УЛИЦЫ",
+      "parent": "gorki-detskie",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "promyshlennaya-mebel",
+      "name": "ПРОМЫШЛЕННАЯ МЕБЕЛЬ",
+      "parent": "metallicheskaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "verstaki1",
+      "name": "Верстаки",
+      "parent": "promyshlennaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "verstaki-metallicheskie-serii-vs-do-3000-kg1",
+      "name": "Верстаки металлические серии ВС до 3000 кг",
+      "parent": "verstaki1",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "verstaki-metallicheskie-serii-vl-do-1500-kg1",
+      "name": "Верстаки металлические серии ВЛ до 1500 кг",
+      "parent": "verstaki1",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "verstaki-metallicheskie-serii-smart1",
+      "name": "Верстаки металлические серии SMART",
+      "parent": "verstaki1",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "verstaki-metallicheskie-serii-master1",
+      "name": "Верстаки металлические серии MASTER",
+      "parent": "verstaki1",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "verstaki-metallicheskie-woker-do-1000-kg1",
+      "name": "Верстаки металлические WOKER до 1000 кг",
+      "parent": "verstaki1",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "verstaki-metallicheskie-serii-22-do-500-kg1",
+      "name": "Верстаки металлические серии 22 до 500 кг",
+      "parent": "verstaki1",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "verstaki-metallicheskie-serii-21-do-400-kg1",
+      "name": "Верстаки металлические серии 21 до 400 кг",
+      "parent": "verstaki1",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "verstaki-metallicheskie-serii-vl-k-do-200-kg1",
+      "name": "Верстаки металлические серии ВЛ-К до 200 кг",
+      "parent": "verstaki1",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "verstaki-metallicheskie-serii-profi1",
+      "name": "Верстаки металлические серии PROFI",
+      "parent": "verstaki1",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "verstaki-metallicheskie-serii-expert-ws2",
+      "name": "Верстаки металлические серии EXPERT WS",
+      "parent": "verstaki1",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "verstaki-metallicheskie-serii-vp1",
+      "name": "Верстаки металлические серии ВП",
+      "parent": "verstaki1",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "shkafy-instrumentalnye1",
+      "name": "Шкафы инструментальные",
+      "parent": "promyshlennaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "shkafy-instrumentalnye-serii-modul-i-ergo1",
+      "name": "Шкафы инструментальные серии MODUL и ERGO",
+      "parent": "shkafy-instrumentalnye1",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "shkafy-instrumentalnye-serii-ts-amn-ts-i-hard1",
+      "name": "Шкафы инструментальные серии ТС, АМН ТС и HARD",
+      "parent": "shkafy-instrumentalnye1",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "shkafy-instrumentalnye-serii-vs-i-vl1",
+      "name": "Шкафы инструментальные серии ВС и ВЛ",
+      "parent": "shkafy-instrumentalnye1",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "shkaf-instrumentalnyy-tc-19951",
+      "name": "Шкаф инструментальный TC-1995",
+      "parent": "shkafy-instrumentalnye-serii-ts-amn-ts-i-hard1",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "shkaf-instrumentalnyy-tc-10951",
+      "name": "Шкаф инструментальный TC-1095",
+      "parent": "shkafy-instrumentalnye-serii-ts-amn-ts-i-hard1",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "shkafy-instrumentalnye-tyazhelye-amh-tc1",
+      "name": "Шкафы инструментальные тяжелые AMH TC",
+      "parent": "shkafy-instrumentalnye-serii-ts-amn-ts-i-hard1",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "tyazhelye-modulnye-shkafy-serii-hard1",
+      "name": "Тяжелые модульные шкафы серии HARD",
+      "parent": "shkafy-instrumentalnye-serii-ts-amn-ts-i-hard1",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "shkafy-instrumentalnye-vl1",
+      "name": "Шкафы инструментальные ВЛ",
+      "parent": "shkafy-instrumentalnye-serii-vs-i-vl1",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "shkafy-instrumentalnye-vs1",
+      "name": "Шкафы инструментальные ВС",
+      "parent": "shkafy-instrumentalnye-serii-vs-i-vl1",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "sistema-khraneniya-instrumenta1",
+      "name": "Система хранения инструмента",
+      "parent": "promyshlennaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "tumby-instrumentalnye1",
+      "name": "Тумбы инструментальные",
+      "parent": "promyshlennaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "telezhki-instrumentalnye1",
+      "name": "Тележки инструментальные",
+      "parent": "promyshlennaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "kassetnitsy1",
+      "name": "Кассетницы",
+      "parent": "promyshlennaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "stoyki-podkatnye1",
+      "name": "Стойки подкатные",
+      "parent": "promyshlennaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "tumby-kompyuternye1",
+      "name": "Тумбы компьютерные",
+      "parent": "promyshlennaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "telezhki-kompyuternye1",
+      "name": "Тележки компьютерные",
+      "parent": "promyshlennaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "seyfy1",
+      "name": "Сейфы",
+      "parent": "promyshlennaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "kartoteki-drayvera1",
+      "name": "Картотеки, драйвера",
+      "parent": "promyshlennaya-mebel",
+      "sectionId": "metal-furniture"
+    },
+    {
+      "code": "detskie-gorodki-mashinki",
+      "name": "ДЕТСКИЕ ГОРОДКИ-МАШИНКИ",
+      "parent": "detskie-gorodki",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "gorodki-dlya-dachi",
+      "name": "ГОРОДКИ ДЛЯ ДАЧИ",
+      "parent": "detskie-gorodki",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "ulichnye-gorodki-s-gorkoy",
+      "name": "УЛИЧНЫЕ ГОРОДКИ С ГОРКОЙ",
+      "parent": "detskie-gorodki",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "detskie-gorodki-s-kachelyami",
+      "name": "ДЕТСКИЕ ГОРОДКИ С КАЧЕЛЯМИ",
+      "parent": "detskie-gorodki",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "kompleksy-s-basketbolnym-shchitom",
+      "name": "КОМПЛЕКСЫ С БАСКЕТБОЛЬНЫМ ЩИТОМ",
+      "parent": "detskie-igrovye-kompleksy",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "kompleksy-so-sportivnymi-elementami",
+      "name": "КОМПЛЕКСЫ СО СПОРТИВНЫМИ ЭЛЕМЕНТАМИ",
+      "parent": "detskie-igrovye-kompleksy",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "detskie-kompleksy-korabliki",
+      "name": "ДЕТСКИЕ КОМПЛЕКСЫ - КОРАБЛИКИ",
+      "parent": "detskie-igrovye-kompleksy",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "dvoynye-kacheli",
+      "name": "ДВОЙНЫЕ КАЧЕЛИ",
+      "parent": "kacheli",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "detskie-kacheli-iz-dereva",
+      "name": "ДЕТСКИЕ КАЧЕЛИ ИЗ ДЕРЕВА",
+      "parent": "kacheli",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "ulichnye-kacheli",
+      "name": "УЛИЧНЫЕ КАЧЕЛИ",
+      "parent": "kacheli",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "gorki-dlya-detskikh-sadov",
+      "name": "ГОРКИ ДЛЯ ДЕТСКИХ САДОВ",
+      "parent": "gorki-detskie",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "detskie-gorki-dlya-dachi",
+      "name": "ДЕТСКИЕ ГОРКИ ДЛЯ ДАЧИ",
+      "parent": "gorki-detskie",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "karuseli-dlya-detskoy-ploshchadki",
+      "name": "КАРУСЕЛИ ДЛЯ ДЕТСКОЙ ПЛОЩАДКИ",
+      "parent": "karuseli-detskie",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "karuseli-detskie-ulichnye",
+      "name": "КАРУСЕЛИ ДЕТСКИЕ УЛИЧНЫЕ",
+      "parent": "karuseli-detskie",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "pesochnitsa",
+      "name": "ДЕТСКИЕ ПЕСОЧНИЦЫ КОМПЛЕКСЫ",
+      "parent": "pesochnitsy-detskie",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "pesochnitsy-dlya-detskikh-ploshchadok",
+      "name": "ПЕСОЧНИЦЫ ДЛЯ ДЕТСКИХ ПЛОЩАДОК",
+      "parent": "pesochnitsy-detskie",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "detskie-pesochnitsy-s-kryshkoy",
+      "name": "ДЕТСКИЕ ПЕСОЧНИЦЫ С КРЫШКОЙ",
+      "parent": "pesochnitsy-detskie",
+      "sectionId": "playgrounds"
+    },
+    {
+      "code": "shkafy-kartotechnye-dikom",
+      "name": "ШКАФЫ КАРТОТЕЧНЫЕ диком",
+      "parent": "shkafy-kartotechnye",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-kartotechnye-promet",
+      "name": "ШКАФЫ КАРТОТЕЧНЫЕ промет",
+      "parent": "shkafy-kartotechnye",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "kartoteki-praktik",
+      "name": "КАРТОТЕКИ  ПРАКТИК",
+      "parent": "shkafy-kartotechnye-promet",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "kartoteki-nobilis",
+      "name": "КАРТОТЕКИ  NOBILIS",
+      "parent": "shkafy-kartotechnye-promet",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "kartoteki-bolshikh-formatov",
+      "name": "КАРТОТЕКИ  БОЛЬШИХ ФОРМАТОВ",
+      "parent": "shkafy-kartotechnye-promet",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "mnogoyashchichnye-shkafy-praktik",
+      "name": "МНОГОЯЩИЧНЫЕ  ШКАФЫ ПРАКТИК",
+      "parent": "shkafy-kartotechnye-promet",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-kartotechnye-paks",
+      "name": "ШКАФЫ КАРТОТЕЧНЫЕ пакс",
+      "parent": "shkafy-kartotechnye",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-kartotechnye-metall-zavod-",
+      "name": "ШКАФЫ КАРТОТЕЧНЫЕ металл - завод",
+      "parent": "shkafy-kartotechnye",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-dlya-mobilnykh-telefonov",
+      "name": "Шкафы для мобильных телефонов",
+      "parent": "metallicheskie-shkafy",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-dlya-mobilnykh-telefonov-versiya",
+      "name": "ШКАФЫ ДЛЯ МОБИЛЬНЫХ ТЕЛЕФОНОВ версия",
+      "parent": "shkafy-dlya-mobilnykh-telefonov",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-dlya-mobilnykh-telefonov-dvk",
+      "name": "ШКАФЫ ДЛЯ МОБИЛЬНЫХ ТЕЛЕФОНОВ двк",
+      "parent": "shkafy-dlya-mobilnykh-telefonov",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-abonentskie-versiya",
+      "name": "ШКАФЫ АБОНЕНТСКИЕ версия",
+      "parent": "shkafy-dlya-abonentov",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-s-okoshkami",
+      "name": "ШКАФЫ С ОКОШКАМИ",
+      "parent": "shkafy-abonentskie-versiya",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-s-prorezyami",
+      "name": "ШКАФЫ С ПРОРЕЗЯМИ",
+      "parent": "shkafy-abonentskie-versiya",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-so-sploshnymi-dvertsami-",
+      "name": "ШКАФЫ СО СПЛОШНЫМИ ДВЕРЦАМИ",
+      "parent": "shkafy-abonentskie-versiya",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-abonentskie-promet",
+      "name": "ШКАФЫ АБОНЕНТСКИЕ промет",
+      "parent": "shkafy-dlya-abonentov",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-depozitnye-dvk",
+      "name": "ШКАФЫ ДЕПОЗИТНЫЕ двк",
+      "parent": "shkafy-dlya-abonentov",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-abonentskie-dikom",
+      "name": "ШКАФЫ АБОНЕНТСКИЕ ДиКом",
+      "parent": "shkafy-dlya-abonentov",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-arkhivnye-mz",
+      "name": "ШКАФЫ АРХИВНЫЕ мз",
+      "parent": "shkafy-dlya-dokumentov",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-arkhivnye-pa-",
+      "name": "ШКАФЫ АРХИВНЫЕ па",
+      "parent": "shkafy-dlya-dokumentov",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-ofisnye-dv-",
+      "name": "ШКАФЫ ОФИСНЫЕ дв",
+      "parent": "shkafy-dlya-dokumentov",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-ofisnye-di",
+      "name": "ШКАФЫ ОФИСНЫЕ ди",
+      "parent": "shkafy-dlya-dokumentov",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "shkafy-ofisnye-pr",
+      "name": "ШКАФЫ ОФИСНЫЕ пр",
+      "parent": "shkafy-dlya-dokumentov",
+      "sectionId": "metal-cabinets"
+    },
+    {
+      "code": "metallicheskie-skameyki",
+      "name": "Металлические скамейки",
+      "parent": "skameyki",
+      "sectionId": "benches"
+    },
+    {
+      "code": "sadovye-skameyki",
+      "name": "Садовые скамейки",
+      "parent": "skameyki",
+      "sectionId": "benches"
+    },
+    {
+      "code": "lavki-skameyki",
+      "name": "Лавки",
+      "parent": "skameyki",
+      "sectionId": "benches"
+    },
+    {
+      "code": "krasivye-skameyki",
+      "name": "Красивые скамейки",
+      "parent": "skameyki",
+      "sectionId": "benches"
+    },
+    {
+      "code": "gorizontalnye-muzeynye-vitriny",
+      "name": "ГОРИЗОНТАЛЬНЫЕ МУЗЕЙНЫЕ ВИТРИНЫ",
+      "parent": "muzeynoe-oborudovanie",
+      "sectionId": "trade-equipment"
+    },
+    {
+      "code": "muzeynye-kompleksy",
+      "name": "Музейные комплексы",
+      "parent": "muzeynoe-oborudovanie",
+      "sectionId": "trade-equipment"
+    }
+  ],
+  "products": [
+    {
+      "bitrixId": 5515,
+      "slug": "muzeynaya-vitrina-mvp-12",
+      "name": "Музейная витрина МВП-12",
+      "direction": "retail",
+      "sectionId": "trade-equipment",
+      "categoryId": "museum-equipment",
+      "groups": [
+        "muzeynoe-oborudovanie",
+        "torgovoe-oborudovanie",
+        "vitriny",
+        "vitriny-dlya-muzeya",
+        "vitriny-s-podsvetkoy",
+        "vitriny-steklyannye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/muzeynoe-oborudovanie/muzeynaya-vitrina-mvp-12/",
+      "images": [
+        {
+          "base": "images/museum/5515/1",
+          "alt": "Музейная витрина МВП-12",
+          "w": 1600,
+          "h": 1200
+        }
+      ],
+      "price": 20870,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "ДСП 16мм, стекло 5мм, фурнитура импортная, тросиковая система"
+        }
+      ],
+      "oldPrice": 24700
+    },
+    {
+      "bitrixId": 2182,
+      "slug": "vitrina-dlya-chasov-vchyu-23",
+      "name": "Витрина для часов ВЧЮ-23",
+      "direction": "retail",
+      "sectionId": "trade-equipment",
+      "categoryId": "jewelry-equipment",
+      "groups": [
+        "torgovoe-oborudovanie",
+        "vitriny",
+        "vitriny-steklyannye",
+        "yuvelirnoe-torgovoe-oborudovanie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/yuvelirnoe-torgovoe-oborudovanie/vitrina-dlya-chasov-vchyu-23/",
+      "images": [
+        {
+          "base": "images/products/vitrina-dlya-chasov-vchyu-23/1",
+          "alt": "Витрина для часов ВЧЮ-23",
+          "w": 1000,
+          "h": 825
+        },
+        {
+          "base": "images/products/vitrina-dlya-chasov-vchyu-23/2",
+          "alt": "Витрина для часов ВЧЮ-23, фото 2",
+          "w": 1000,
+          "h": 750
+        }
+      ],
+      "price": 11260,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1800х800х400"
+        },
+        {
+          "label": "Материалы",
+          "value": "ДСП ламинированное 16 мм, пластик, противоударная кромка, фурнитура МДМ"
+        }
+      ],
+      "oldPrice": 13340
+    },
+    {
+      "bitrixId": 1934,
+      "slug": "vitrina-pristennaya-s-nakopitelem-vod-24",
+      "name": "Витрина пристенная с накопителем ВОД-24",
+      "direction": "retail",
+      "sectionId": "trade-equipment",
+      "categoryId": "optics-equipment",
+      "groups": [
+        "oborudovanie-dlya-optiki-i-ochkov",
+        "torgovoe-oborudovanie",
+        "vitriny",
+        "vitriny-otkrytye",
+        "vitriny-s-podsvetkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/oborudovanie-dlya-optiki-i-ochkov/vitrina-pristennaya-s-nakopitelem-vod-24/",
+      "images": [
+        {
+          "base": "images/products/vitrina-pristennaya-s-nakopitelem-vod-24/1",
+          "alt": "Витрина пристенная с накопителем ВОД-24",
+          "w": 1038,
+          "h": 864
+        },
+        {
+          "base": "images/products/vitrina-pristennaya-s-nakopitelem-vod-24/2",
+          "alt": "Витрина пристенная с накопителем ВОД-24, фото 2",
+          "w": 1152,
+          "h": 864
+        },
+        {
+          "base": "images/products/vitrina-pristennaya-s-nakopitelem-vod-24/3",
+          "alt": "Витрина пристенная с накопителем ВОД-24, фото 3",
+          "w": 1152,
+          "h": 864
+        },
+        {
+          "base": "images/products/vitrina-pristennaya-s-nakopitelem-vod-24/4",
+          "alt": "Витрина пристенная с накопителем ВОД-24, фото 4",
+          "w": 1152,
+          "h": 864
+        },
+        {
+          "base": "images/products/vitrina-pristennaya-s-nakopitelem-vod-24/5",
+          "alt": "Витрина пристенная с накопителем ВОД-24, фото 5",
+          "w": 1152,
+          "h": 864
+        },
+        {
+          "base": "images/products/vitrina-pristennaya-s-nakopitelem-vod-24/6",
+          "alt": "Витрина пристенная с накопителем ВОД-24, фото 6",
+          "w": 1152,
+          "h": 864
+        }
+      ],
+      "price": 14020,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "Рассчитывается индивидуально"
+        },
+        {
+          "label": "Материалы",
+          "value": "ламинированное ДСП 16 мм; кромка противоударная; стекло полированное 5 мм; крепеж и фурнитура"
+        }
+      ],
+      "oldPrice": 16480
+    },
+    {
+      "bitrixId": 1663,
+      "slug": "prilavok-steklyannyy-vs-1",
+      "name": "Прилавок стеклянный ВС-1",
+      "direction": "retail",
+      "sectionId": "trade-equipment",
+      "categoryId": "counters",
+      "groups": [
+        "dlya-magazinov-nizhnego-belya",
+        "gorizontalnye-muzeynye-vitriny",
+        "muzeynoe-oborudovanie",
+        "prilavki",
+        "prilavki-vitriny",
+        "torgovoe-oborudovanie",
+        "vitriny",
+        "vitriny-dlya-muzeya",
+        "vitriny-steklyannye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/prilavki/prilavok-steklyannyy-vs-1/",
+      "images": [
+        {
+          "base": "images/museum/1663/1",
+          "alt": "Прилавок стеклянный ВС-1",
+          "w": 1024,
+          "h": 768
+        }
+      ],
+      "price": 17920,
+      "specs": [],
+      "oldPrice": 24840
+    },
+    {
+      "bitrixId": 1708,
+      "slug": "stellazh-dlya-odezhdy-sp-4",
+      "name": "Стеллаж для одежды СП-4",
+      "direction": "retail",
+      "sectionId": "trade-equipment",
+      "categoryId": "apparel-equipment",
+      "groups": [
+        "oborudovanie-dlya-odezhdy",
+        "torgovoe-oborudovanie",
+        "vitriny",
+        "vitriny-otkrytye",
+        "vitriny-s-podsvetkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/oborudovanie-dlya-odezhdy/stellazh-dlya-odezhdy-sp-4/",
+      "images": [
+        {
+          "base": "images/products/stellazh-dlya-odezhdy-sp-4/1",
+          "alt": "Стеллаж для одежды СП-4",
+          "w": 1024,
+          "h": 768
+        },
+        {
+          "base": "images/products/stellazh-dlya-odezhdy-sp-4/2",
+          "alt": "Стеллаж для одежды СП-4, фото 2",
+          "w": 768,
+          "h": 1024
+        },
+        {
+          "base": "images/products/stellazh-dlya-odezhdy-sp-4/3",
+          "alt": "Стеллаж для одежды СП-4, фото 3",
+          "w": 1024,
+          "h": 768
+        }
+      ],
+      "price": 13680,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "2000x1000х300"
+        },
+        {
+          "label": "Материалы",
+          "value": "ДСП ламинированное 16мм, Кромка противоударная, Труба 20 мм \"Джокер\" (хром), Стекло матированное полированное 5мм, Фурнитура МДМ."
+        }
+      ],
+      "oldPrice": 18680
+    },
+    {
+      "bitrixId": 1874,
+      "slug": "mobilnyy-vystavochnyy-stend-svm-67",
+      "name": "Мобильный выставочный стенд СВМ-67",
+      "direction": "retail",
+      "sectionId": "trade-equipment",
+      "categoryId": "exhibition-stands",
+      "groups": [
+        "torgovoe-oborudovanie",
+        "vystavochnye-stendy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/vystavochnye-stendy/mobilnyy-vystavochnyy-stend-svm-67/",
+      "images": [
+        {
+          "base": "images/products/mobilnyy-vystavochnyy-stend-svm-67/1",
+          "alt": "Мобильный выставочный стенд СВМ-67",
+          "w": 690,
+          "h": 570
+        }
+      ],
+      "price": 26415,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "2000x250x2000"
+        },
+        {
+          "label": "Материалы",
+          "value": "ДСП ламинированное 16мм, ДСП ламинированное 20мм, кромка противоударная 2мм, труба металлическая 20x20мм, лампы галогеновые поставляются дополнительно"
+        },
+        {
+          "label": "Цвет",
+          "value": "выбирается по желанию заказчика"
+        }
+      ],
+      "oldPrice": 29350
+    },
+    {
+      "bitrixId": 1903,
+      "slug": "stellazh-demonstratsionnyy-sd-12",
+      "name": "Стеллаж демонстрационный СД-12",
+      "direction": "retail",
+      "sectionId": "trade-equipment",
+      "categoryId": "cosmetics-store-equipment",
+      "groups": [
+        "dlya-magazinov-kosmetiki-i-parfyumerii",
+        "torgovoe-oborudovanie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/dlya-magazinov-kosmetiki-i-parfyumerii/stellazh-demonstratsionnyy-sd-12/",
+      "images": [
+        {
+          "base": "images/products/stellazh-demonstratsionnyy-sd-12/1",
+          "alt": "Стеллаж демонстрационный СД-12",
+          "w": 576,
+          "h": 480
+        }
+      ],
+      "price": 17793,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1300х800х800"
+        },
+        {
+          "label": "Материалы",
+          "value": "ДСП ламинированное 16мм, кромка противоударная 2мм, лампы галогеновые"
+        }
+      ],
+      "oldPrice": 19770
+    },
+    {
+      "bitrixId": 1539,
+      "slug": "prilavok-pe-1",
+      "name": "Прилавок ПЭ-1",
+      "direction": "retail",
+      "sectionId": "trade-equipment",
+      "categoryId": "counters",
+      "groups": [
+        "dlya-magazinov-bytovoy-tekhniki",
+        "prilavki",
+        "prilavki-vitriny",
+        "torgovoe-oborudovanie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/prilavki/prilavok-pe-1/",
+      "images": [
+        {
+          "base": "images/selection/1539",
+          "alt": "Прилавок ПЭ-1",
+          "w": 759,
+          "h": 569
+        }
+      ],
+      "price": 39440,
+      "specs": [],
+      "oldPrice": 63440
+    },
+    {
+      "bitrixId": 2679,
+      "slug": "kassovyy-prilavok-obuvnoi-kpo-34",
+      "name": "Кассовый прилавок обувной КПО-34",
+      "direction": "retail",
+      "sectionId": "trade-equipment",
+      "categoryId": "shoe-equipment",
+      "groups": [
+        "dlya-obuvnogo-magazina",
+        "torgovoe-oborudovanie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/dlya-obuvnogo-magazina/kassovyy-prilavok-obuvnoi-kpo-34/",
+      "images": [
+        {
+          "base": "images/selection/2679",
+          "alt": "Кассовый прилавок обувной КПО-34",
+          "w": 971,
+          "h": 800
+        }
+      ],
+      "price": 17600,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "Подбираются индивидуально из  расчёта помещения Заказчика"
+        },
+        {
+          "label": "Материалы",
+          "value": "Ламинированное ДСП, противоударная кромка 2мм, мебельная фурнитура."
+        }
+      ],
+      "oldPrice": 23450
+    },
+    {
+      "bitrixId": 1930,
+      "slug": "prilavok-dlya-optiki-pod-20",
+      "name": "Прилавок для оптики ПОД-20",
+      "direction": "retail",
+      "sectionId": "trade-equipment",
+      "categoryId": "counters",
+      "groups": [
+        "oborudovanie-dlya-optiki-i-ochkov",
+        "prilavki",
+        "prilavki-vitriny",
+        "torgovoe-oborudovanie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/prilavki/prilavok-dlya-optiki-pod-20/",
+      "images": [
+        {
+          "base": "images/products/prilavok-dlya-optiki-pod-20/1",
+          "alt": "Прилавок для оптики ПОД-20",
+          "w": 1000,
+          "h": 834
+        },
+        {
+          "base": "images/products/prilavok-dlya-optiki-pod-20/2",
+          "alt": "Прилавок для оптики ПОД-20, фото 2",
+          "w": 1000,
+          "h": 563
+        }
+      ],
+      "price": 17800,
+      "specs": [
+        {
+          "label": "Дополнительные опции",
+          "value": "подсветка витрин, замки, противоударная кромка для стекла"
+        },
+        {
+          "label": "Материалы",
+          "value": "ламинированное ДСП 16 мм; стекло 5 мм; фурнитура; кромка противоударная"
+        }
+      ],
+      "oldPrice": 26780
+    },
+    {
+      "bitrixId": 2648,
+      "slug": "stellazh-dlya-bytovykh-tovarov-sdp-215",
+      "name": "Стеллаж для бытовых товаров СДП-215",
+      "direction": "retail",
+      "sectionId": "trade-furniture",
+      "categoryId": "hardware-store-equipment",
+      "groups": [
+        "oborudovanie-dlya-stroitelnykh-magazinov",
+        "stellazhi-dlya-khoztovarov",
+        "torgovaya-mebel"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/oborudovanie-dlya-stroitelnykh-magazinov/stellazh-dlya-bytovykh-tovarov-sdp-215/",
+      "images": [
+        {
+          "base": "images/selection/2648",
+          "alt": "Стеллаж для бытовых товаров СДП-215",
+          "w": 951,
+          "h": 800
+        }
+      ],
+      "price": 15300,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1800х400х800"
+        },
+        {
+          "label": "Материалы",
+          "value": "ДСП ламинированное 16-32мм, труба квадратная  40х40мм, колёсики со стопором, стекло матовое 5-6 мм."
+        }
+      ],
+      "oldPrice": 23600
+    },
+    {
+      "bitrixId": 1690,
+      "slug": "prilavok-polukruglyy-pp-1",
+      "name": "Прилавок полукруглый ПП-1",
+      "direction": "retail",
+      "sectionId": "trade-furniture",
+      "categoryId": "retail-equipment",
+      "groups": [
+        "oborudovanie-dlya-torgovli",
+        "torgovaya-mebel"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/oborudovanie-dlya-odezhdy/prilavok-polukruglyy-pp-1/",
+      "images": [
+        {
+          "base": "images/selection/1690",
+          "alt": "Прилавок полукруглый ПП-1",
+          "w": 1024,
+          "h": 768
+        }
+      ],
+      "price": 26670,
+      "specs": [],
+      "oldPrice": 57670
+    },
+    {
+      "bitrixId": 2140,
+      "slug": "vitrina-dlya-modeley-i-sumok",
+      "name": "Витрина для моделей и сумок ВДС-31",
+      "direction": "retail",
+      "sectionId": "trade-furniture",
+      "categoryId": "branded-equipment",
+      "groups": [
+        "brendirovanie-oborudovaniya",
+        "torgovaya-mebel"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/brendirovanie-oborudovaniya/vitrina-dlya-modeley-i-sumok/",
+      "images": [
+        {
+          "base": "images/selection/2140",
+          "alt": "Витрина для моделей и сумок ВДС-31",
+          "w": 1000,
+          "h": 825
+        }
+      ],
+      "price": 9260,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "Ламинированное ДСП, окрашенный МДФ, фурнитура ( производство Германия), стекло полированное 6мм, подсветка галогеновая и светодиодная, регулируемые ножки, металлическая труба 20мм х 20мм"
+        }
+      ],
+      "oldPrice": 19480
+    },
+    {
+      "bitrixId": 2230,
+      "slug": "primerochnaya-b-1",
+      "name": "Примерочная Б-1",
+      "direction": "retail",
+      "sectionId": "trade-furniture",
+      "categoryId": "sports-store-equipment",
+      "groups": [
+        "oborudovanie-dlya-sporttovarov",
+        "torgovaya-mebel"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/oborudovanie-dlya-sporttovarov/primerochnaya-b-1/",
+      "images": [
+        {
+          "base": "images/selection/2230",
+          "alt": "Примерочная Б-1",
+          "w": 1449,
+          "h": 1200
+        }
+      ],
+      "price": 9982,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "ламинированное ДСП 16 мм; перфолист; экономпанель; кромка, крепеж, фурнитура"
+        }
+      ],
+      "oldPrice": 13981
+    },
+    {
+      "bitrixId": 2663,
+      "slug": "stoyka-dlya-smesiteley-2",
+      "name": "Стойка для смесителей 2",
+      "direction": "retail",
+      "sectionId": "trade-furniture",
+      "categoryId": "hardware-store-equipment",
+      "groups": [
+        "oborudovanie-dlya-stroitelnykh-magazinov",
+        "stoyki-dlya-smesiteley",
+        "torgovaya-mebel"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/oborudovanie-dlya-stroitelnykh-magazinov/stoyka-dlya-smesiteley-2/",
+      "images": [
+        {
+          "base": "images/selection/2663",
+          "alt": "Стойка для смесителей 2",
+          "w": 1067,
+          "h": 800
+        }
+      ],
+      "price": 8790,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "2000х1000х500"
+        },
+        {
+          "label": "Материалы",
+          "value": "ламинированное ДСП 16мм, кромка ABC, фурнитура, подпятники."
+        }
+      ],
+      "oldPrice": 12080
+    },
+    {
+      "bitrixId": 1691,
+      "slug": "resepshn-pr-2",
+      "name": "Ресепшн ПР-2",
+      "direction": "retail",
+      "sectionId": "trade-furniture",
+      "categoryId": "retail-equipment",
+      "groups": [
+        "oborudovanie-dlya-torgovli",
+        "torgovaya-mebel"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/oborudovanie-dlya-odezhdy/resepshn-pr-2/",
+      "images": [
+        {
+          "base": "images/selection/1691",
+          "alt": "Ресепшн ПР-2",
+          "w": 1024,
+          "h": 768
+        }
+      ],
+      "price": 48670,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "Стекло полированное 5 мм, ламинированное ДСП 16 мм, фанера 5 мм, пластик, труба 25 мм хром, крепеж, фурнитура МДМ."
+        }
+      ],
+      "oldPrice": 57850
+    },
+    {
+      "bitrixId": 1694,
+      "slug": "resepshn-ru-2",
+      "name": "Ресепшн РУ-2",
+      "direction": "retail",
+      "sectionId": "trade-furniture",
+      "categoryId": "retail-equipment",
+      "groups": [
+        "oborudovanie-dlya-torgovli",
+        "torgovaya-mebel"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/oborudovanie-dlya-odezhdy/resepshn-ru-2/",
+      "images": [
+        {
+          "base": "images/selection/1694",
+          "alt": "Ресепшн РУ-2",
+          "w": 1024,
+          "h": 768
+        }
+      ],
+      "price": 19600,
+      "specs": [],
+      "oldPrice": 36420
+    },
+    {
+      "bitrixId": 1695,
+      "slug": "stolik-st-1-s-prikatnoy-tumboy-pt-1",
+      "name": "Столик СТ-1 с прикатной тумбой ПТ-1",
+      "direction": "retail",
+      "sectionId": "trade-furniture",
+      "categoryId": "retail-equipment",
+      "groups": [
+        "oborudovanie-dlya-torgovli",
+        "torgovaya-mebel"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/oborudovanie-dlya-odezhdy/stolik-st-1-s-prikatnoy-tumboy-pt-1/",
+      "images": [
+        {
+          "base": "images/selection/1695",
+          "alt": "Столик СТ-1 с прикатной тумбой ПТ-1",
+          "w": 1024,
+          "h": 768
+        }
+      ],
+      "price": 14600,
+      "specs": [],
+      "oldPrice": 26260
+    },
+    {
+      "bitrixId": 1696,
+      "slug": "ostrovnoy-stellazh-os-1",
+      "name": "Островной стеллаж ОС-1",
+      "direction": "retail",
+      "sectionId": "trade-furniture",
+      "categoryId": "retail-equipment",
+      "groups": [
+        "oborudovanie-dlya-torgovli",
+        "torgovaya-mebel"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/oborudovanie-dlya-odezhdy/ostrovnoy-stellazh-os-1/",
+      "images": [
+        {
+          "base": "images/selection/1696",
+          "alt": "Островной стеллаж ОС-1",
+          "w": 1024,
+          "h": 768
+        }
+      ],
+      "price": 11200,
+      "specs": [],
+      "oldPrice": 25200
+    },
+    {
+      "bitrixId": 1697,
+      "slug": "tumby-dlya-demonstratsii-tovara-td-1",
+      "name": "Тумбы для демонстрации товара ТД-1",
+      "direction": "retail",
+      "sectionId": "trade-furniture",
+      "categoryId": "retail-equipment",
+      "groups": [
+        "oborudovanie-dlya-torgovli",
+        "torgovaya-mebel"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/oborudovanie-dlya-odezhdy/tumby-dlya-demonstratsii-tovara-td-1/",
+      "images": [
+        {
+          "base": "images/selection/1697",
+          "alt": "Тумбы для демонстрации товара ТД-1",
+          "w": 1024,
+          "h": 768
+        }
+      ],
+      "price": 16150,
+      "specs": [],
+      "oldPrice": 25100
+    },
+    {
+      "bitrixId": 1524,
+      "slug": "ostrovnoy-stellazh-osf-22",
+      "name": "Островной стеллаж ОСФ-22",
+      "direction": "retail",
+      "sectionId": "pharmacy-equipment",
+      "categoryId": "pharmacy-racks",
+      "groups": [
+        "oborudovanie-dlya-aptek",
+        "seriya-aptek-fialka",
+        "stellazhi-dlya-aptek"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/stellazhi-dlya-aptek/ostrovnoy-stellazh-osf-22/",
+      "images": [
+        {
+          "base": "images/products/ostrovnoy-stellazh-osf-22/1",
+          "alt": "Островной стеллаж ОСФ-22",
+          "w": 775,
+          "h": 600
+        },
+        {
+          "base": "images/products/ostrovnoy-stellazh-osf-22/2",
+          "alt": "Островной стеллаж ОСФ-22, фото 2",
+          "w": 750,
+          "h": 1000
+        }
+      ],
+      "price": 19700,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1400х1000х600"
+        },
+        {
+          "label": "Материалы",
+          "value": "противоударная кромка АБС 2мм, крепеж, фурнитура МДМ, стекло полированное 5 - 6 мм, фурнитура импортного производства в 'хроме' или 'золоте', ламинированное ДСП 16 мм"
+        }
+      ],
+      "oldPrice": 22700
+    },
+    {
+      "bitrixId": 1954,
+      "slug": "kassovyy-prilavok-bolshoy",
+      "name": "Кассовый прилавок большой КПБ-40",
+      "direction": "retail",
+      "sectionId": "pharmacy-equipment",
+      "categoryId": "pharmacy-counters",
+      "groups": [
+        "aptechnye-prilavki",
+        "oborudovanie-dlya-aptek",
+        "seriya-aptek-ozerki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/aptechnye-prilavki/kassovyy-prilavok-bolshoy/",
+      "images": [
+        {
+          "base": "images/products/kassovyy-prilavok-bolshoy/1",
+          "alt": "Кассовый прилавок большой КПБ-40",
+          "w": 1000,
+          "h": 828
+        },
+        {
+          "base": "images/products/kassovyy-prilavok-bolshoy/2",
+          "alt": "Кассовый прилавок большой КПБ-40, фото 2",
+          "w": 1500,
+          "h": 1000
+        },
+        {
+          "base": "images/products/kassovyy-prilavok-bolshoy/3",
+          "alt": "Кассовый прилавок большой КПБ-40, фото 3",
+          "w": 1500,
+          "h": 1000
+        },
+        {
+          "base": "images/products/kassovyy-prilavok-bolshoy/4",
+          "alt": "Кассовый прилавок большой КПБ-40, фото 4",
+          "w": 1500,
+          "h": 1000
+        }
+      ],
+      "price": 14260,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "Подбираются индивидуально"
+        },
+        {
+          "label": "Материалы",
+          "value": "Меламин цветной 16мм, кромочная лента 2мм"
+        }
+      ],
+      "oldPrice": 21780
+    },
+    {
+      "bitrixId": 1254,
+      "slug": "stellazh-ostrovnoy-sn-1",
+      "name": "Стеллаж островной СН-1",
+      "direction": "retail",
+      "sectionId": "pharmacy-equipment",
+      "categoryId": "pharmacy-showcases",
+      "groups": [
+        "oborudovanie-dlya-aptek",
+        "seriya-aptek-naturel",
+        "vitriny-dlya-aptek"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/vitriny-dlya-aptek/stellazh-ostrovnoy-sn-1/",
+      "images": [
+        {
+          "base": "images/selection/1254",
+          "alt": "Стеллаж островной СН-1",
+          "w": 667,
+          "h": 554
+        }
+      ],
+      "price": 19800,
+      "specs": [],
+      "oldPrice": 21440
+    },
+    {
+      "bitrixId": 1383,
+      "slug": "shkaf-1-3-orange",
+      "name": "Шкаф 1-3 orange",
+      "direction": "retail",
+      "sectionId": "pharmacy-equipment",
+      "categoryId": "pharmacy-cabinets",
+      "groups": [
+        "oborudovanie-dlya-aptek",
+        "seriya-aptek-orange",
+        "shkafy-dlya-aptek"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-aptek/shkaf-1-3-orange/",
+      "images": [
+        {
+          "base": "images/selection/1383",
+          "alt": "Шкаф 1-3 orange",
+          "w": 1024,
+          "h": 768
+        }
+      ],
+      "price": 23350,
+      "specs": [],
+      "oldPrice": 39350
+    },
+    {
+      "bitrixId": 1352,
+      "slug": "vitrina-zadney-linii-vzl-1-svetlaya",
+      "name": "Витрина задней линии ВЗЛ-1 светлая",
+      "direction": "retail",
+      "sectionId": "pharmacy-equipment",
+      "categoryId": "pharmacy-showcases",
+      "groups": [
+        "oborudovanie-dlya-aptek",
+        "seriya-aptek-ampir",
+        "vitriny-dlya-aptek"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/vitriny-dlya-aptek/vitrina-zadney-linii-vzl-1-svetlaya/",
+      "images": [
+        {
+          "base": "images/selection/1352",
+          "alt": "Витрина задней линии ВЗЛ-1 светлая",
+          "w": 1024,
+          "h": 768
+        }
+      ],
+      "price": 15780,
+      "specs": []
+    },
+    {
+      "bitrixId": 1390,
+      "slug": "kassovyy-uzel-ku-1",
+      "name": "Кассовый узел КУ-1",
+      "direction": "retail",
+      "sectionId": "pharmacy-equipment",
+      "categoryId": "pharmacy-showcases",
+      "groups": [
+        "oborudovanie-dlya-aptek",
+        "seriya-aptek-modern",
+        "vitriny-dlya-aptek"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/vitriny-dlya-aptek/kassovyy-uzel-ku-1/",
+      "images": [
+        {
+          "base": "images/selection/1390",
+          "alt": "Кассовый узел КУ-1",
+          "w": 1024,
+          "h": 768
+        }
+      ],
+      "price": 34545,
+      "specs": []
+    },
+    {
+      "bitrixId": 1405,
+      "slug": "ostrovnoy-stellazh-gd-1",
+      "name": "Островной стеллаж ГД-1",
+      "direction": "retail",
+      "sectionId": "pharmacy-equipment",
+      "categoryId": "pharmacy-racks",
+      "groups": [
+        "oborudovanie-dlya-aptek",
+        "seriya-pervaya-pomoshch",
+        "stellazhi-dlya-aptek"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/stellazhi-dlya-aptek/ostrovnoy-stellazh-gd-1/",
+      "images": [
+        {
+          "base": "images/selection/1405",
+          "alt": "Островной стеллаж ГД-1",
+          "w": 1024,
+          "h": 768
+        }
+      ],
+      "price": 23700,
+      "specs": [],
+      "oldPrice": 29700
+    },
+    {
+      "bitrixId": 1414,
+      "slug": "resepshn-peredney-linii-vpl-5",
+      "name": "Ресепшн передней линии ВПЛ-5",
+      "direction": "retail",
+      "sectionId": "pharmacy-equipment",
+      "categoryId": null,
+      "groups": [
+        "oborudovanie-dlya-aptek",
+        "seriya-aptek-doktor"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/seriya-aptek-doktor/resepshn-peredney-linii-vpl-5/",
+      "images": [
+        {
+          "base": "images/selection/1414",
+          "alt": "Ресепшн передней линии ВПЛ-5",
+          "w": 1024,
+          "h": 768
+        }
+      ],
+      "price": 14360,
+      "specs": [],
+      "oldPrice": 20920
+    },
+    {
+      "bitrixId": 1427,
+      "slug": "displey-podstavka-2-kh-storonniy",
+      "name": "Дисплей-подставка 2-х сторонний",
+      "direction": "retail",
+      "sectionId": "pharmacy-equipment",
+      "categoryId": "pharmacy-racks",
+      "groups": [
+        "oborudovanie-dlya-aptek",
+        "set-aptek-interfarm",
+        "stellazhi-dlya-aptek"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/stellazhi-dlya-aptek/displey-podstavka-2-kh-storonniy/",
+      "images": [
+        {
+          "base": "images/selection/1427",
+          "alt": "Дисплей-подставка 2-х сторонний",
+          "w": 1024,
+          "h": 768
+        }
+      ],
+      "price": 18284,
+      "specs": [],
+      "oldPrice": 23284
+    },
+    {
+      "bitrixId": 1440,
+      "slug": "pristennyy-stellazh-ps-1",
+      "name": "Пристенный стеллаж ПС-1",
+      "direction": "retail",
+      "sectionId": "pharmacy-equipment",
+      "categoryId": "pharmacy-racks",
+      "groups": [
+        "oborudovanie-dlya-aptek",
+        "seriya-rodnik-zdorovya",
+        "stellazhi-dlya-aptek"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/stellazhi-dlya-aptek/pristennyy-stellazh-ps-1/",
+      "images": [
+        {
+          "base": "images/selection/1440",
+          "alt": "Пристенный стеллаж ПС-1",
+          "w": 1024,
+          "h": 768
+        }
+      ],
+      "price": 17270,
+      "specs": []
+    },
+    {
+      "bitrixId": 1204,
+      "slug": "torgovyy-modul-tmd-3210",
+      "name": "Торговый островок ТМД-3210",
+      "direction": "retail",
+      "sectionId": "trade-islands",
+      "categoryId": "islands-jewelry",
+      "groups": [
+        "bizhuteriya",
+        "chasy",
+        "kantselyarskie-tovary",
+        "kosmetika-parfyumeriya",
+        "mobilnaya-svyaz",
+        "ochki",
+        "pavilony-dlya-torgovogo-tsentra",
+        "suveniry-i-podarki",
+        "torgovye-moduli",
+        "torgovye-ostrovki",
+        "yuvelirnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/yuvelirnye/torgovyy-modul-tmd-3210/",
+      "images": [
+        {
+          "base": "images/products/torgovyy-modul-tmd-3210/1",
+          "alt": "Торговый островок ТМД-3210",
+          "w": 1000,
+          "h": 750
+        },
+        {
+          "base": "images/products/torgovyy-modul-tmd-3210/2",
+          "alt": "Торговый островок ТМД-3210, фото 2",
+          "w": 1000,
+          "h": 725
+        },
+        {
+          "base": "images/products/torgovyy-modul-tmd-3210/3",
+          "alt": "Торговый островок ТМД-3210, фото 3",
+          "w": 1000,
+          "h": 706
+        }
+      ],
+      "price": 140730,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1200х2800х2000"
+        },
+        {
+          "label": "Материалы",
+          "value": "противоударная кромка АБС 2мм, крепеж, фурнитура МДМ, зеркало 4 мм, стекло полированное 5 - 6 мм, подпятники регулируемые, ламинированное ДСП 16 мм"
+        },
+        {
+          "label": "Страна производитель",
+          "value": "Россия"
+        }
+      ],
+      "oldPrice": 217730
+    },
+    {
+      "bitrixId": 1137,
+      "slug": "torgovyy-ostrovok-tmd-565",
+      "name": "Торговый островок ТМД-565",
+      "direction": "retail",
+      "sectionId": "trade-islands",
+      "categoryId": "islands-electronics",
+      "groups": [
+        "detskie-tovary",
+        "ekspress-uslugi",
+        "elektronika-bytovaya-tekhnika",
+        "galantereynaya-produktsiya",
+        "igrushki",
+        "mobilnaya-svyaz",
+        "pavilony-dlya-torgovogo-tsentra",
+        "servisnye-stoyki",
+        "suveniry-i-podarki",
+        "torgovye-moduli",
+        "torgovye-ostrovki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/elektronika-bytovaya-tekhnika/torgovyy-ostrovok-tmd-565/",
+      "images": [
+        {
+          "base": "images/selection/1137",
+          "alt": "Торговый островок ТМД-565",
+          "w": 760,
+          "h": 570
+        }
+      ],
+      "price": 177930,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "Ламинированное ДСП 16 мм, кромка противоударная АБС, стекло 5 - 6мм., подпятники регулируемые, фурнитура МДМ"
+        },
+        {
+          "label": "Страна производитель",
+          "value": "Россия"
+        }
+      ]
+    },
+    {
+      "bitrixId": 1186,
+      "slug": "torgovyy-modul-tmd-570",
+      "name": "Торговый островок ТМД-570",
+      "direction": "retail",
+      "sectionId": "trade-islands",
+      "categoryId": "islands-food",
+      "groups": [
+        "napitki-produkty",
+        "pavilony-dlya-torgovogo-tsentra",
+        "torgovye-moduli",
+        "torgovye-ostrovki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/napitki-produkty/torgovyy-modul-tmd-570/",
+      "images": [
+        {
+          "base": "images/selection/1186",
+          "alt": "Торговый островок ТМД-570",
+          "w": 1200,
+          "h": 800
+        }
+      ],
+      "price": 88790,
+      "specs": [
+        {
+          "label": "Страна производитель",
+          "value": "Россия"
+        }
+      ],
+      "oldPrice": 118640
+    },
+    {
+      "bitrixId": 1114,
+      "slug": "torgovyy-modul-tmd-18",
+      "name": "Торговый островок ТМД-160",
+      "direction": "retail",
+      "sectionId": "trade-islands",
+      "categoryId": "islands-manicure",
+      "groups": [
+        "ekspress-manikyur",
+        "pavilony-dlya-torgovogo-tsentra",
+        "torgovye-moduli",
+        "torgovye-ostrovki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ekspress-manikyur/torgovyy-modul-tmd-18/",
+      "images": [
+        {
+          "base": "images/selection/1114",
+          "alt": "Торговый островок ТМД-160",
+          "w": 760,
+          "h": 570
+        }
+      ],
+      "price": 117650,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "Ламинированное ДСП 16 мм, кромка противоударная АБС, стекло 5 - 6мм., подпятники регулируемые, фурнитура МДМ"
+        },
+        {
+          "label": "Страна производитель",
+          "value": "Россия"
+        }
+      ],
+      "oldPrice": 174560
+    },
+    {
+      "bitrixId": 826,
+      "slug": "torgovyy-modul-tmd-271",
+      "name": "Торговый островок ТМД-271",
+      "direction": "retail",
+      "sectionId": "trade-islands",
+      "categoryId": "islands-jewelry",
+      "groups": [
+        "bizhuteriya",
+        "chasy",
+        "elektronika-bytovaya-tekhnika",
+        "mobilnaya-svyaz",
+        "ochki",
+        "pavilony-dlya-torgovogo-tsentra",
+        "suveniry-i-podarki",
+        "torgovye-moduli",
+        "torgovye-ostrovki",
+        "yuvelirnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/yuvelirnye/torgovyy-modul-tmd-271/",
+      "images": [
+        {
+          "base": "images/selection/826",
+          "alt": "Торговый островок ТМД-271",
+          "w": 1600,
+          "h": 1200
+        }
+      ],
+      "price": 150240,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "Ламинированное ДСП 16 мм, кромка противоударная АБС, стекло 5 - 6мм., подпятники регулируемые, фурнитура МДМ"
+        },
+        {
+          "label": "Страна производитель",
+          "value": "Россия"
+        }
+      ],
+      "oldPrice": 284320
+    },
+    {
+      "bitrixId": 1144,
+      "slug": "torgovyy-ostrovok-tmd-310",
+      "name": "Торговый островок ТМД-310",
+      "direction": "retail",
+      "sectionId": "trade-islands",
+      "categoryId": "islands-jewelry",
+      "groups": [
+        "bizhuteriya",
+        "chasy",
+        "kosmetika-parfyumeriya",
+        "mobilnaya-svyaz",
+        "pavilony-dlya-torgovogo-tsentra",
+        "suveniry-i-podarki",
+        "torgovye-moduli",
+        "torgovye-ostrovki",
+        "yuvelirnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/yuvelirnye/torgovyy-ostrovok-tmd-310/",
+      "images": [
+        {
+          "base": "images/selection/1144",
+          "alt": "Торговый островок ТМД-310",
+          "w": 760,
+          "h": 570
+        }
+      ],
+      "price": 134830,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "Ламинированное ДСП 16 мм, кромка противоударная АБС, стекло 5 - 6мм., подпятники регулируемые, фурнитура МДМ"
+        },
+        {
+          "label": "Страна производитель",
+          "value": "Россия"
+        }
+      ],
+      "oldPrice": 197890
+    },
+    {
+      "bitrixId": 1145,
+      "slug": "torgovyy-ostrovok-tmd-320",
+      "name": "Торговый островок ТМД-320",
+      "direction": "retail",
+      "sectionId": "trade-islands",
+      "categoryId": "islands-jewelry",
+      "groups": [
+        "bizhuteriya",
+        "detskie-tovary",
+        "ekspress-uslugi",
+        "elektronika-bytovaya-tekhnika",
+        "galantereynaya-produktsiya",
+        "kantselyarskie-tovary",
+        "pavilony-dlya-torgovogo-tsentra",
+        "servisnye-stoyki",
+        "suveniry-i-podarki",
+        "torgovye-moduli",
+        "torgovye-ostrovki",
+        "yuvelirnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/yuvelirnye/torgovyy-ostrovok-tmd-320/",
+      "images": [
+        {
+          "base": "images/selection/1145",
+          "alt": "Торговый островок ТМД-320",
+          "w": 1200,
+          "h": 881
+        }
+      ],
+      "price": 206900,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "Ламинированное ДСП 16 мм, кромка противоударная АБС, стекло 5 - 6мм., подпятники регулируемые, фурнитура МДМ"
+        },
+        {
+          "label": "Страна производитель",
+          "value": "Россия"
+        }
+      ],
+      "oldPrice": 291900
+    },
+    {
+      "bitrixId": 1146,
+      "slug": "torgovyy-ostrovok-tmd-330",
+      "name": "Торговый островок ТМД-330",
+      "direction": "retail",
+      "sectionId": "trade-islands",
+      "categoryId": "islands-jewelry",
+      "groups": [
+        "bizhuteriya",
+        "chasy",
+        "galantereynaya-produktsiya",
+        "igrushki",
+        "kantselyarskie-tovary",
+        "mobilnaya-svyaz",
+        "pavilony-dlya-torgovogo-tsentra",
+        "suveniry-i-podarki",
+        "torgovye-moduli",
+        "torgovye-ostrovki",
+        "yuvelirnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/yuvelirnye/torgovyy-ostrovok-tmd-330/",
+      "images": [
+        {
+          "base": "images/selection/1146",
+          "alt": "Торговый островок ТМД-330",
+          "w": 760,
+          "h": 570
+        }
+      ],
+      "price": 149400,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "Ламинированное ДСП 16 мм, кромка противоударная АБС, стекло 5 - 6мм., подпятники регулируемые, фурнитура МДМ"
+        },
+        {
+          "label": "Страна производитель",
+          "value": "Россия"
+        }
+      ],
+      "oldPrice": 231640
+    },
+    {
+      "bitrixId": 1164,
+      "slug": "torgovyy-modul-tmd-470",
+      "name": "Торговый островок ТМД-470",
+      "direction": "retail",
+      "sectionId": "trade-islands",
+      "categoryId": "islands-jewelry",
+      "groups": [
+        "bizhuteriya",
+        "chasy",
+        "kantselyarskie-tovary",
+        "kosmetika-parfyumeriya",
+        "mobilnaya-svyaz",
+        "ochki",
+        "pavilony-dlya-torgovogo-tsentra",
+        "suveniry-i-podarki",
+        "torgovye-moduli",
+        "torgovye-ostrovki",
+        "yuvelirnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/yuvelirnye/torgovyy-modul-tmd-470/",
+      "images": [
+        {
+          "base": "images/selection/1164",
+          "alt": "Торговый островок ТМД-470",
+          "w": 760,
+          "h": 507
+        }
+      ],
+      "price": 95430,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "Ламинированное ДСП 16 мм, кромка противоударная АБС, стекло 5 - 6мм., подпятники регулируемые, фурнитура МДМ"
+        },
+        {
+          "label": "Страна производитель",
+          "value": "Россия"
+        }
+      ],
+      "oldPrice": 168650
+    },
+    {
+      "bitrixId": 1167,
+      "slug": "torgovyy-modul-tmd-500",
+      "name": "Торговый островок ТМД-500",
+      "direction": "retail",
+      "sectionId": "trade-islands",
+      "categoryId": "islands-costume-jewelry",
+      "groups": [
+        "bizhuteriya",
+        "detskie-tovary",
+        "elektronika-bytovaya-tekhnika",
+        "galantereynaya-produktsiya",
+        "igrushki",
+        "kantselyarskie-tovary",
+        "pavilony-dlya-torgovogo-tsentra",
+        "suveniry-i-podarki",
+        "torgovye-moduli",
+        "torgovye-ostrovki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/bizhuteriya/torgovyy-modul-tmd-500/",
+      "images": [
+        {
+          "base": "images/selection/1167",
+          "alt": "Торговый островок ТМД-500",
+          "w": 717,
+          "h": 449
+        }
+      ],
+      "price": 98420,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "Ламинированное ДСП 16 мм, кромка противоударная АБС, стекло 5 - 6мм., подпятники регулируемые, фурнитура МДМ"
+        },
+        {
+          "label": "Страна производитель",
+          "value": "Россия"
+        }
+      ],
+      "oldPrice": 128130
+    },
+    {
+      "bitrixId": 4136,
+      "slug": "igrovoy-kompleks-mgm-78-korablik",
+      "name": "Игровой комплекс МГМ-78 \"Кораблик\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-kompleksy-korabliki",
+        "detskie-ploshchadki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/detskie-kompleksy-korabliki/igrovoy-kompleks-mgm-78-korablik/",
+      "images": [
+        {
+          "base": "images/products/igrovoy-kompleks-mgm-78-korablik/1",
+          "alt": "Игровой комплекс МГМ-78 \"Кораблик\"",
+          "w": 1000,
+          "h": 600
+        },
+        {
+          "base": "images/products/igrovoy-kompleks-mgm-78-korablik/2",
+          "alt": "Игровой комплекс МГМ-78 \"Кораблик\", фото 2",
+          "w": 1000,
+          "h": 600
+        }
+      ],
+      "price": 297800,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "5010х2410х2325"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        }
+      ]
+    },
+    {
+      "bitrixId": 4452,
+      "slug": "detskaya-gorka-g-713-srednevekove",
+      "name": "Детская горка Г-713 Средневековье",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "slides",
+      "groups": [
+        "detskie-gorki-dlya-ulitsy",
+        "detskie-ploshchadki",
+        "gorki-detskie",
+        "gorki-dlya-detskikh-sadov",
+        "gorki-dlya-detskoy-ploshchadki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/gorki-dlya-detskikh-sadov/detskaya-gorka-g-713-srednevekove/",
+      "images": [
+        {
+          "base": "images/products/detskaya-gorka-g-713-srednevekove/1",
+          "alt": "Детская горка Г-713 «Средневековье»",
+          "w": 1000,
+          "h": 600
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "4010х1540х4560"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        },
+        {
+          "label": "Материалы",
+          "value": "Нержавеющая сталь, крепёж и фурнитура, брус хвойных пород"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 3820,
+      "slug": "kachalka-na-pruzhine-eko-mk-1102-mashinka",
+      "name": "Качалка на пружине ЭКО МК-1102 Машинка",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-gorodki-mashinki",
+        "detskie-kacheli-iz-dereva",
+        "detskie-ploshchadki",
+        "kachalki-na-pruzhine",
+        "kacheli",
+        "ulichnye-kacheli"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/detskie-gorodki-mashinki/kachalka-na-pruzhine-eko-mk-1102-mashinka/",
+      "images": [
+        {
+          "base": "images/selection/3820",
+          "alt": "Качалка на пружине ЭКО МК-1102 Машинка",
+          "w": 1303,
+          "h": 782
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "700х510х620"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4692,
+      "slug": "pesochnyy-dvorik-s-gorkoy-dps-pe-50",
+      "name": "Песочный дворик с горкой ДПС ПЕ-50",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-pesochnitsy-s-kryshkoy",
+        "detskie-ploshchadki",
+        "pesochnitsa",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie",
+        "pesochnitsy-dlya-detskikh-ploshchadok"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnyy-dvorik-s-gorkoy-dps-pe-50/",
+      "images": [
+        {
+          "base": "images/selection/4692",
+          "alt": "Песочный дворик с горкой ДПС ПЕ-50",
+          "w": 1000,
+          "h": 600
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "5110х4200х2200"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4600,
+      "slug": "karusel-next-mk-27",
+      "name": "Карусель NEXT МК-27",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "carousels",
+      "groups": [
+        "detskie-ploshchadki",
+        "karuseli-detskie",
+        "karuseli-detskie-ulichnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/karuseli-detskie/karusel-next-mk-27/",
+      "images": [
+        {
+          "base": "images/products/karusel-next-mk-27/1",
+          "alt": "Карусель NEXT МК-27",
+          "w": 1000,
+          "h": 600
+        },
+        {
+          "base": "images/products/karusel-next-mk-27/2",
+          "alt": "Карусель NEXT МК-27, фото 2",
+          "w": 1000,
+          "h": 600
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1920х1920х630"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "129"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 3827,
+      "slug": "igrovoy-kompleks-eko-mg-356",
+      "name": "Игровой комплекс ЭКО МГ-356",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "gorodki-dlya-dachi",
+        "kompleksy-so-sportivnymi-elementami",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/gorodki-dlya-dachi/igrovoy-kompleks-eko-mg-356/",
+      "images": [
+        {
+          "base": "images/selection/3827",
+          "alt": "Игровой комплекс ЭКО МГ-356",
+          "w": 1280,
+          "h": 768
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "4920х2585х3295"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 12 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4203,
+      "slug": "kachalka-balansir-skazka-mk-8n-printsessa-003",
+      "name": "Качалка-балансир Сказка МК-8н Принцесса (003)",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "swings",
+      "groups": [
+        "detskie-ploshchadki",
+        "dvoynye-kacheli",
+        "kacheli",
+        "kacheli-balansiry",
+        "ulichnye-kacheli"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kacheli-balansiry/kachalka-balansir-skazka-mk-8n-printsessa-003/",
+      "images": [
+        {
+          "base": "images/selection/4203",
+          "alt": "Качалка-балансир Сказка МК-8н Принцесса (003)",
+          "w": 1000,
+          "h": 600
+        }
+      ],
+      "price": 57600,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "2640х770х840"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        }
+      ]
+    },
+    {
+      "bitrixId": 4038,
+      "slug": "detskiy-gorodok-mgk-8-1-bukashki",
+      "name": "Детский городок МГК-8/1 \"Букашки\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-gorodki-s-kachelyami",
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-s-basketbolnym-shchitom"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/detskie-gorodki-s-kachelyami/detskiy-gorodok-mgk-8-1-bukashki/",
+      "images": [
+        {
+          "base": "images/selection/4038",
+          "alt": "Детский городок МГК-8/1 \"Букашки\"",
+          "w": 1000,
+          "h": 600
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "5375х3930х3130"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4483,
+      "slug": "detskaya-gorka-mgs-3-vverkh-nogami",
+      "name": "Детская горка МГС-3 \"Вверх ногами\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "slides",
+      "groups": [
+        "detskie-gorki-dlya-dachi",
+        "detskie-gorki-dlya-ulitsy",
+        "detskie-ploshchadki",
+        "gorki-detskie",
+        "gorki-dlya-detskoy-ploshchadki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/detskie-gorki-dlya-dachi/detskaya-gorka-mgs-3-vverkh-nogami/",
+      "images": [
+        {
+          "base": "images/products/detskaya-gorka-mgs-3-vverkh-nogami/1",
+          "alt": "Детская горка МГС-3 \"Вверх ногами\"",
+          "w": 1000,
+          "h": 600
+        }
+      ],
+      "price": 57200,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "2400х850х1600"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        }
+      ]
+    },
+    {
+      "bitrixId": 4387,
+      "slug": "detskie-mayatnikovye-kacheli-next-k-2013-s-tsepnym-podvesom-tip-2",
+      "name": "Детские маятниковые качели NEXT К-2013 с цепным подвесом Тип-2",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "swings",
+      "groups": [
+        "detskie-ploshchadki",
+        "kacheli",
+        "mayatnikovye-kacheli",
+        "ulichnye-kacheli"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/mayatnikovye-kacheli/detskie-mayatnikovye-kacheli-next-k-2013-s-tsepnym-podvesom-tip-2/",
+      "images": [
+        {
+          "base": "images/products/detskie-mayatnikovye-kacheli-next-k-2013-s-tsepnym-podvesom-tip-2/1",
+          "alt": "Детские маятниковые качели NEXT К-2013 с цепным подвесом Тип-2",
+          "w": 1000,
+          "h": 600
+        },
+        {
+          "base": "images/products/detskie-mayatnikovye-kacheli-next-k-2013-s-tsepnym-podvesom-tip-2/2",
+          "alt": "Детские маятниковые качели NEXT К-2013 с цепным подвесом Тип-2, фото 2",
+          "w": 1280,
+          "h": 768
+        },
+        {
+          "base": "images/products/detskie-mayatnikovye-kacheli-next-k-2013-s-tsepnym-podvesom-tip-2/3",
+          "alt": "Детские маятниковые качели NEXT К-2013 с цепным подвесом Тип-2, фото 3",
+          "w": 1000,
+          "h": 600
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "2580х1455х2520"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 12 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "93"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 5181,
+      "slug": "skameyka-stalnaya-gorod",
+      "name": "Скамейка стальная «Город»",
+      "direction": "landscape",
+      "sectionId": "benches",
+      "categoryId": "metal-benches",
+      "groups": [
+        "krasivye-skameyki",
+        "lavki-skameyki",
+        "metallicheskie-skameyki",
+        "sadovye-skameyki",
+        "skameyki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/metallicheskie-skameyki/skameyka-stalnaya-gorod/",
+      "images": [
+        {
+          "base": "images/selection/5181",
+          "alt": "Скамейка стальная «Город»",
+          "w": 1000,
+          "h": 833
+        }
+      ],
+      "price": 24420,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1980x760x800"
+        },
+        {
+          "label": "Материалы",
+          "value": "Опоры: Сталь. Покрыты порошковой полимерной краской. Стандартный цвет – чёрный RAL 9005 или серый RAL 7040.  Сиденье и спинка: Брус из хвойных пород древесины. Покрытие - атмосферостойкая лессирующая акриловая пропитка с лаком. Стандартные цвета: Палисандр, Махагон, Тик."
+        }
+      ]
+    },
+    {
+      "bitrixId": 686,
+      "slug": "skameyka-universalnaya-su-1",
+      "name": "Скамейка универсальная СУ-1",
+      "direction": "landscape",
+      "sectionId": "benches",
+      "categoryId": "benches-with-backrest",
+      "groups": [
+        "skameyki",
+        "skameyki-dlya-magazinov",
+        "skameyki-so-spinkoy",
+        "skameyki-ulichnye-parkovye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/skameyki-so-spinkoy/skameyka-universalnaya-su-1/",
+      "images": [
+        {
+          "base": "images/selection/686",
+          "alt": "Скамейка универсальная СУ-1",
+          "w": 1000,
+          "h": 750
+        }
+      ],
+      "price": 12666,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "натуральный брус;, нержавеющая сталь/металл, закладные штыри"
+        }
+      ],
+      "oldPrice": 18740
+    },
+    {
+      "bitrixId": 2813,
+      "slug": "skamya-parkovaya-s-75-v-arkhitekturnoy-kroshke-1",
+      "name": "Скамейка бетонная парковая С-75 в архитектурной крошке №1",
+      "direction": "landscape",
+      "sectionId": "benches",
+      "categoryId": "park-benches",
+      "groups": [
+        "skameyki",
+        "skameyki-betonnye",
+        "skameyki-ulichnye-parkovye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/skameyki-ulichnye-parkovye/skamya-parkovaya-s-75-v-arkhitekturnoy-kroshke-1/",
+      "images": [
+        {
+          "base": "images/products/skamya-parkovaya-s-75-v-arkhitekturnoy-kroshke-1/1",
+          "alt": "Скамейка бетонная парковая С-75 в архитектурной крошке №1",
+          "w": 600,
+          "h": 498
+        }
+      ],
+      "price": 21000,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "2050 х 2050 х 450"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "437"
+        }
+      ]
+    },
+    {
+      "bitrixId": 1042,
+      "slug": "skameyka-800-razb-",
+      "name": "Скамейка 800 (разб.)",
+      "direction": "landscape",
+      "sectionId": "benches",
+      "categoryId": "locker-room-benches",
+      "groups": [
+        "skameyki",
+        "skameyki-v-razdevalku"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/skameyki-v-razdevalku/skameyka-800-razb-/",
+      "images": [
+        {
+          "base": "images/selection/1042",
+          "alt": "Скамейка 800 (разб.)",
+          "w": 600,
+          "h": 450
+        }
+      ],
+      "price": 3300,
+      "specs": []
+    },
+    {
+      "bitrixId": 2610,
+      "slug": "skameyka-veloparkovka",
+      "name": "Скамейка пластиковая велопарковка",
+      "direction": "landscape",
+      "sectionId": "benches",
+      "categoryId": "park-benches",
+      "groups": [
+        "skameyki",
+        "skameyki-dlya-magazinov",
+        "skameyki-plastikovye",
+        "skameyki-ulichnye-parkovye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/skameyki-ulichnye-parkovye/skameyka-veloparkovka/",
+      "images": [
+        {
+          "base": "images/selection/2610",
+          "alt": "Скамейка пластиковая велопарковка",
+          "w": 806,
+          "h": 667
+        }
+      ],
+      "price": 51800,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "3400х750х450"
+        },
+        {
+          "label": "Материалы",
+          "value": "Армированный композитный материал - Стеклопластик"
+        }
+      ],
+      "oldPrice": 64300
+    },
+    {
+      "bitrixId": 5014,
+      "slug": "detskaya-skameyka-s-yashchikom-dlya-igrushek-ps-01-kosmos",
+      "name": "Детская скамейка с ящиком для игрушек ПС-01 \"Космос\"",
+      "direction": "landscape",
+      "sectionId": "benches",
+      "categoryId": "kids-benches",
+      "groups": [
+        "detskie-skameyki",
+        "skameyki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/detskie-skameyki/detskaya-skameyka-s-yashchikom-dlya-igrushek-ps-01-kosmos/",
+      "images": [
+        {
+          "base": "images/selection/5014",
+          "alt": "Детская скамейка с ящиком для игрушек ПС-01 \"Космос\"",
+          "w": 1000,
+          "h": 600
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1400х560х840"
+        },
+        {
+          "label": "Материалы",
+          "value": "Фанера, металл"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 5084,
+      "slug": "skameyka-na-betonnom-osnovanii-s-222",
+      "name": "Скамейка на бетонном основании С-222",
+      "direction": "landscape",
+      "sectionId": "benches",
+      "categoryId": "concrete-benches",
+      "groups": [
+        "skameyki",
+        "skameyki-betonnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/skameyki-betonnye/skameyka-na-betonnom-osnovanii-s-222/",
+      "images": [
+        {
+          "base": "images/products/skameyka-na-betonnom-osnovanii-s-222/1",
+          "alt": "Скамейка на бетонном основании С-222",
+          "w": 1000,
+          "h": 600
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1460х590х450"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "244"
+        },
+        {
+          "label": "Материалы",
+          "value": "Бетон, брус хвойных пород"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 639,
+      "slug": "skameyka-obemnaya-stilnaya-so",
+      "name": "Скамейка объемная стильная СО",
+      "direction": "landscape",
+      "sectionId": "benches",
+      "categoryId": "store-benches",
+      "groups": [
+        "skameyki",
+        "skameyki-dlya-magazinov"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/skameyki-dlya-magazinov/skameyka-obemnaya-stilnaya-so/",
+      "images": [
+        {
+          "base": "images/selection/639",
+          "alt": "Скамейка объемная стильная СО",
+          "w": 1000,
+          "h": 750
+        }
+      ],
+      "price": 43809,
+      "specs": [],
+      "oldPrice": 51540
+    },
+    {
+      "bitrixId": 640,
+      "slug": "skameyka-reklamnaya-so-spinkoy-sr-2",
+      "name": "Скамейка рекламная со спинкой СР-2",
+      "direction": "landscape",
+      "sectionId": "benches",
+      "categoryId": "benches-with-backrest",
+      "groups": [
+        "skameyki",
+        "skameyki-dlya-magazinov",
+        "skameyki-so-spinkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/skameyki-so-spinkoy/skameyka-reklamnaya-so-spinkoy-sr-2/",
+      "images": [
+        {
+          "base": "images/selection/640",
+          "alt": "Скамейка рекламная со спинкой СР-2",
+          "w": 1000,
+          "h": 750
+        }
+      ],
+      "price": 25870,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "нержавеющая сталь ( возможно изготовление из чёрного металла); натуральный брус; влагостойкая фанера; крепеж и фурнитура"
+        }
+      ],
+      "oldPrice": 30300
+    },
+    {
+      "bitrixId": 641,
+      "slug": "skameyka-reklamnaya-so-spinkoy-sr-1",
+      "name": "Скамейка рекламная со спинкой СР-1",
+      "direction": "landscape",
+      "sectionId": "benches",
+      "categoryId": "benches-with-backrest",
+      "groups": [
+        "skameyki",
+        "skameyki-dlya-magazinov",
+        "skameyki-so-spinkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/skameyki-so-spinkoy/skameyka-reklamnaya-so-spinkoy-sr-1/",
+      "images": [
+        {
+          "base": "images/selection/641",
+          "alt": "Скамейка рекламная со спинкой СР-1",
+          "w": 1000,
+          "h": 750
+        }
+      ],
+      "price": 25870,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "нержавеющая сталь ( возможно изготовление из чёрного металла); натуральный брус; влагостойкая фанера; крепеж и фурнитура"
+        }
+      ],
+      "oldPrice": 30300
+    },
+    {
+      "bitrixId": 2025,
+      "slug": "trk-1-1-trenazhernaya-besedka-iz-10-trenazherov-na-rame",
+      "name": "Тренажерная беседка ТРК-1.1 из 10 тренажеров на раме",
+      "direction": "landscape",
+      "sectionId": "small-architectural-forms",
+      "categoryId": "outdoor-fitness",
+      "groups": [
+        "malye-arkhitekturnye-formy",
+        "ulichnye-silovye-trenazhyery",
+        "ulichnye-trenazhery"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-trenazhery/trk-1-1-trenazhernaya-besedka-iz-10-trenazherov-na-rame/",
+      "images": [
+        {
+          "base": "images/products/trk-1-1-trenazhernaya-besedka-iz-10-trenazherov-na-rame/1",
+          "alt": "Тренажерная беседка ТРК-1.1 из 10 тренажеров на раме",
+          "w": 645,
+          "h": 533
+        },
+        {
+          "base": "images/products/trk-1-1-trenazhernaya-besedka-iz-10-trenazherov-na-rame/2",
+          "alt": "Тренажерная беседка ТРК-1.1 из 10 тренажеров на раме, фото 2",
+          "w": 800,
+          "h": 533
+        },
+        {
+          "base": "images/products/trk-1-1-trenazhernaya-besedka-iz-10-trenazherov-na-rame/3",
+          "alt": "Тренажерная беседка ТРК-1.1 из 10 тренажеров на раме, фото 3",
+          "w": 800,
+          "h": 533
+        },
+        {
+          "base": "images/products/trk-1-1-trenazhernaya-besedka-iz-10-trenazherov-na-rame/4",
+          "alt": "Тренажерная беседка ТРК-1.1 из 10 тренажеров на раме, фото 4",
+          "w": 800,
+          "h": 533
+        },
+        {
+          "base": "images/products/trk-1-1-trenazhernaya-besedka-iz-10-trenazherov-na-rame/5",
+          "alt": "Тренажерная беседка ТРК-1.1 из 10 тренажеров на раме, фото 5",
+          "w": 800,
+          "h": 533
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "6000х4000"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 14 лет"
+        },
+        {
+          "label": "Количество тренажеров",
+          "value": "10"
+        },
+        {
+          "label": "Материалы",
+          "value": "цельнометаллические стальные балки ; листовая сталь; шариковые подшипники закрытого типа; усиленная рёбрами жёсткости пластмасса; пластиковые заглушки; порошковая краска на полиэфирной основе; сотовый поликарбонат 8 мм; атмосферостойкий полиэтилен; многослойная ламинированная фанера с износостойким перфорированным слоем"
+        },
+        {
+          "label": "Общая высота, мм",
+          "value": "3200"
+        },
+        {
+          "label": "Площадь основания, м2",
+          "value": "24"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 649,
+      "slug": "vazon-nes-5-k-skameykam-nes",
+      "name": "Вазон NES-5 к скамейкам NES",
+      "direction": "landscape",
+      "sectionId": "small-architectural-forms",
+      "categoryId": "planters",
+      "groups": [
+        "malye-arkhitekturnye-formy",
+        "tsvetochnitsy-metallicheskie",
+        "vazony-tsvetochnitsy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/tsvetochnitsy-metallicheskie/vazon-nes-5-k-skameykam-nes/",
+      "images": [
+        {
+          "base": "images/selection/649",
+          "alt": "Вазон NES-5 к скамейкам NES",
+          "w": 1000,
+          "h": 750
+        }
+      ],
+      "price": 16497,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "сталь нержавеющая;   брус хвойных пород"
+        }
+      ],
+      "oldPrice": 18330
+    },
+    {
+      "bitrixId": 2097,
+      "slug": "vorkaut-w-07-008",
+      "name": "Воркаут площадка W-07-008",
+      "direction": "landscape",
+      "sectionId": "small-architectural-forms",
+      "categoryId": "workout",
+      "groups": [
+        "malye-arkhitekturnye-formy",
+        "varkaut"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/varkaut/vorkaut-w-07-008/",
+      "images": [
+        {
+          "base": "images/products/vorkaut-w-07-008/1",
+          "alt": "Воркаут площадка W-07-008",
+          "w": 645,
+          "h": 533
+        },
+        {
+          "base": "images/products/vorkaut-w-07-008/2",
+          "alt": "Воркаут площадка W-07-008, фото 2",
+          "w": 800,
+          "h": 533
+        },
+        {
+          "base": "images/products/vorkaut-w-07-008/3",
+          "alt": "Воркаут площадка W-07-008, фото 3",
+          "w": 450,
+          "h": 405
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "4200х4700"
+        },
+        {
+          "label": "Материалы",
+          "value": "покрытые порошковыми красками металлические элементы; клееный брус 100х100 мм; оцинкованный крепеж; двухкомпонентная краска для деревянных элементов; покрытые порошковыми красками опорные столбы d=108 мм"
+        },
+        {
+          "label": "Общая высота, мм",
+          "value": "2600"
+        },
+        {
+          "label": "Площадь зоны безопасности, м2",
+          "value": "43"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 2583,
+      "slug": "urna-u-205",
+      "name": "Урна бетонная У-205",
+      "direction": "landscape",
+      "sectionId": "small-architectural-forms",
+      "categoryId": "street-bins",
+      "groups": [
+        "malye-arkhitekturnye-formy",
+        "urny-ulichnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/urny-ulichnye/urna-u-205/",
+      "images": [
+        {
+          "base": "images/products/urna-u-205/1",
+          "alt": "Урна бетонная У-205",
+          "w": 640,
+          "h": 528
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "400х400х610"
+        },
+        {
+          "label": "Материалы",
+          "value": "армированный фибробетон улучшенной марки с присадками для усиления прочностных характеристик, в комплект входит оцинкованное ведро – вставка. По желанию Заказчика окрашивается атмосферостойкими красками любого цвета, или краситель добавляется в бетонный раствор на этапе приготовления этого компонента."
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 1775,
+      "slug": "vazony-tsvetochnitsy-v-9-2",
+      "name": "Бетонный вазон В-9/2",
+      "direction": "landscape",
+      "sectionId": "small-architectural-forms",
+      "categoryId": "planters",
+      "groups": [
+        "malye-arkhitekturnye-formy",
+        "vazony-betonnye",
+        "vazony-tsvetochnitsy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/vazony-betonnye/vazony-tsvetochnitsy-v-9-2/",
+      "images": [
+        {
+          "base": "images/selection/1775",
+          "alt": "Бетонный вазон В-9/2",
+          "w": 403,
+          "h": 338
+        }
+      ],
+      "price": 4680,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "800х800х380"
+        },
+        {
+          "label": "Материалы",
+          "value": "фибробетон, атмосферостойкая краска"
+        }
+      ],
+      "oldPrice": 9100
+    },
+    {
+      "bitrixId": 2597,
+      "slug": "vazon-aman",
+      "name": "Вазон Аман",
+      "direction": "landscape",
+      "sectionId": "small-architectural-forms",
+      "categoryId": "planters",
+      "groups": [
+        "malye-arkhitekturnye-formy",
+        "vazony-plastikovye",
+        "vazony-tsvetochnitsy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/vazony-plastikovye/vazon-aman/",
+      "images": [
+        {
+          "base": "images/selection/2597",
+          "alt": "Вазон Аман",
+          "w": 970,
+          "h": 800
+        }
+      ],
+      "price": 11280,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "345 х 345 х 325"
+        },
+        {
+          "label": "Материалы",
+          "value": "Армированный композитный материал; стеклопластик."
+        }
+      ],
+      "oldPrice": 15340
+    },
+    {
+      "bitrixId": 1802,
+      "slug": "vazony-tsvetochnitsy-v-102-1",
+      "name": "Бетонный вазон В-102/1",
+      "direction": "landscape",
+      "sectionId": "small-architectural-forms",
+      "categoryId": "planters",
+      "groups": [
+        "malye-arkhitekturnye-formy",
+        "vazony-betonnye",
+        "vazony-tsvetochnitsy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/vazony-betonnye/vazony-tsvetochnitsy-v-102-1/",
+      "images": [
+        {
+          "base": "images/selection/1802",
+          "alt": "Бетонный вазон В-102/1",
+          "w": 490,
+          "h": 412
+        }
+      ],
+      "price": 6860,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "700х700х400"
+        },
+        {
+          "label": "Материалы",
+          "value": "фибробетон, атмосферостойкая краска"
+        }
+      ],
+      "oldPrice": 9100
+    },
+    {
+      "bitrixId": 1808,
+      "slug": "vazony-tsvetochnitsy-v-125",
+      "name": "Вазоны-цветочницы В-125",
+      "direction": "landscape",
+      "sectionId": "small-architectural-forms",
+      "categoryId": "planters",
+      "groups": [
+        "malye-arkhitekturnye-formy",
+        "tsvetochnitsy-metallicheskie",
+        "vazony-tsvetochnitsy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/tsvetochnitsy-metallicheskie/vazony-tsvetochnitsy-v-125/",
+      "images": [
+        {
+          "base": "images/selection/1808",
+          "alt": "Вазоны-цветочницы В-125",
+          "w": 535,
+          "h": 450
+        }
+      ],
+      "price": 11660,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "987х987х435"
+        },
+        {
+          "label": "Материалы",
+          "value": "металлическая труба, антикоррозионная краска"
+        }
+      ],
+      "oldPrice": 15340
+    },
+    {
+      "bitrixId": 2004,
+      "slug": "tr-1-61-ulichnyy-trenazher-imitatsiya-grebli",
+      "name": "Уличный тренажер ТР-1.61 «Имитация гребли»",
+      "direction": "landscape",
+      "sectionId": "small-architectural-forms",
+      "categoryId": "outdoor-fitness",
+      "groups": [
+        "malye-arkhitekturnye-formy",
+        "ulichnye-silovye-trenazhyery",
+        "ulichnye-trenazhery"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-trenazhery/tr-1-61-ulichnyy-trenazher-imitatsiya-grebli/",
+      "images": [
+        {
+          "base": "images/selection/2004",
+          "alt": "Уличный тренажер ТР-1.61 «Имитация гребли»",
+          "w": 645,
+          "h": 533
+        }
+      ],
+      "price": 11260,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "цельнометаллические стальные балки ; листовая сталь; шариковые подшипники закрытого типа; усиленная рёбрами жёсткости пластмасса; пластиковые заглушки; порошковая краска на полиэфирной основе"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 14 лет"
+        }
+      ],
+      "oldPrice": 15340
+    },
+    {
+      "bitrixId": 2028,
+      "slug": "vorkaut-w-01-001",
+      "name": "Воркаут площадка W-01-001",
+      "direction": "landscape",
+      "sectionId": "small-architectural-forms",
+      "categoryId": "workout",
+      "groups": [
+        "malye-arkhitekturnye-formy",
+        "varkaut"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/varkaut/vorkaut-w-01-001/",
+      "images": [
+        {
+          "base": "images/selection/2028",
+          "alt": "Воркаут площадка W-01-001",
+          "w": 645,
+          "h": 533
+        }
+      ],
+      "price": 11260,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "покрытые порошковыми красками металлические элементы; оцинкованный крепеж; покрытые порошковыми красками опорные столбы d=108 мм"
+        }
+      ],
+      "oldPrice": 15340
+    },
+    {
+      "bitrixId": 187,
+      "slug": "shkaf-dlya-odezhdy-praktik-ls-21",
+      "name": "Шкаф для одежды Практик LS-21",
+      "direction": "metal",
+      "sectionId": "metal-cabinets",
+      "categoryId": "clothes-cabinets",
+      "groups": [
+        "metallicheskie-garderobnye-shkafy",
+        "metallicheskie-shkafy",
+        "shkafy-dlya-odezhdy",
+        "shkafy-dlya-razdevalok",
+        "shkafy-metallicheskie-dvukhsektsionnye",
+        "shkafy-metallicheskie-napolnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-odezhdy/shkaf-dlya-odezhdy-praktik-ls-21/",
+      "images": [
+        {
+          "base": "images/selection/187",
+          "alt": "Шкаф для одежды Практик LS-21",
+          "w": 1024,
+          "h": 768
+        }
+      ],
+      "price": 5700,
+      "specs": [],
+      "oldPrice": 9077
+    },
+    {
+      "bitrixId": 4768,
+      "slug": "kartoteka-praktik-afc-02",
+      "name": "Картотека ПРАКТИК AFC-02",
+      "direction": "metal",
+      "sectionId": "metal-cabinets",
+      "categoryId": "card-index-cabinets",
+      "groups": [
+        "kartoteki-praktik",
+        "metallicheskie-shkafy",
+        "shkafy-kartotechnye",
+        "shkafy-kartotechnye-promet"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kartoteki-praktik/kartoteka-praktik-afc-02/",
+      "images": [
+        {
+          "base": "images/selection/4768",
+          "alt": "Картотека ПРАКТИК AFC-02",
+          "w": 1024,
+          "h": 768
+        }
+      ],
+      "price": 12620,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "Металл"
+        }
+      ],
+      "oldPrice": 15790
+    },
+    {
+      "bitrixId": 4869,
+      "slug": "shkaf-abonentskiy-na-podstavke-9-yacheek-s-okoshkami",
+      "name": "Шкаф абонентский на подставке (9 ячеек) с окошками",
+      "direction": "metal",
+      "sectionId": "metal-cabinets",
+      "categoryId": "subscriber-cabinets",
+      "groups": [
+        "metallicheskie-shkafy",
+        "shkafy-abonentskie-versiya",
+        "shkafy-dlya-abonentov",
+        "shkafy-s-okoshkami"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/shkafy-s-okoshkami/shkaf-abonentskiy-na-podstavke-9-yacheek-s-okoshkami/",
+      "images": [
+        {
+          "base": "images/selection/4869",
+          "alt": "Шкаф абонентский на подставке (9 ячеек) с окошками",
+          "w": 800,
+          "h": 1200
+        }
+      ],
+      "price": 38100,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "Металл"
+        }
+      ],
+      "oldPrice": 40120
+    },
+    {
+      "bitrixId": 4836,
+      "slug": "shkaf-shmt-05-ec",
+      "name": "Шкаф ШМТ-05 EC",
+      "direction": "metal",
+      "sectionId": "metal-cabinets",
+      "categoryId": "phone-lockers",
+      "groups": [
+        "metallicheskie-shkafy",
+        "shkafy-dlya-mobilnykh-telefonov",
+        "shkafy-dlya-mobilnykh-telefonov-dvk"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-mobilnykh-telefonov-dvk/shkaf-shmt-05-ec/",
+      "images": [
+        {
+          "base": "images/selection/4836",
+          "alt": "Шкаф ШМТ-05 EC",
+          "w": 1000,
+          "h": 1000
+        }
+      ],
+      "price": 21753,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "Металл"
+        }
+      ],
+      "oldPrice": 24170
+    },
+    {
+      "bitrixId": 4941,
+      "slug": "shkaf-arkhivnyy-shkha-2-900-50",
+      "name": "Шкаф архивный ШХА/2-900(50)",
+      "direction": "metal",
+      "sectionId": "metal-cabinets",
+      "categoryId": "document-cabinets",
+      "groups": [
+        "metallicheskie-shkafy",
+        "shkafy-arkhivnye-mz",
+        "shkafy-dlya-dokumentov"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/shkafy-arkhivnye-mz/shkaf-arkhivnyy-shkha-2-900-50/",
+      "images": [
+        {
+          "base": "images/selection/4941",
+          "alt": "Шкаф архивный ШХА/2-900(50)",
+          "w": 392,
+          "h": 615
+        }
+      ],
+      "price": 9990,
+      "specs": [
+        {
+          "label": "Материалы",
+          "value": "Металл"
+        }
+      ],
+      "oldPrice": 11850
+    },
+    {
+      "bitrixId": 3342,
+      "slug": "shkaf-arkhivnyy-sham-11-920",
+      "name": "Шкаф архивный ШАМ-11-920 11/920",
+      "direction": "metal",
+      "sectionId": "metal-cabinets",
+      "categoryId": "archive-cabinets",
+      "groups": [
+        "metallicheskie-shkafy",
+        "shkafy-metallicheskie-arkhivnye",
+        "shkafy-metallicheskie-dvukhsektsionnye",
+        "shkafy-metallicheskie-napolnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/shkafy-metallicheskie-arkhivnye/shkaf-arkhivnyy-sham-11-920/",
+      "images": [
+        {
+          "base": "images/products/shkaf-arkhivnyy-sham-11-920/1",
+          "alt": "Шкаф архивный ШАМ-11-920 11/920",
+          "w": 600,
+          "h": 600
+        },
+        {
+          "base": "images/products/shkaf-arkhivnyy-sham-11-920/2",
+          "alt": "Шкаф архивный ШАМ-11-920 11/920, фото 2",
+          "w": 600,
+          "h": 600
+        }
+      ],
+      "price": 13310,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1830x450x920"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "51"
+        },
+        {
+          "label": "Цвет",
+          "value": "Серый-полуматовый (RAL 7035)"
+        }
+      ],
+      "oldPrice": 16640
+    },
+    {
+      "bitrixId": 996,
+      "slug": "shkaf-ofisnyy-kd-114-bez-polki-razbornyy",
+      "name": "Шкаф офисный КД-114 (без полки) разборный",
+      "direction": "metal",
+      "sectionId": "metal-cabinets",
+      "categoryId": "office-cabinets",
+      "groups": [
+        "metallicheskie-shkafy",
+        "shkafy-metallicheskie-napolnye",
+        "shkafy-ofisnye-"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/shkafy-ofisnye-/shkaf-ofisnyy-kd-114-bez-polki-razbornyy/",
+      "images": [
+        {
+          "base": "images/selection/996",
+          "alt": "Шкаф офисный КД-114 (без полки) разборный",
+          "w": 600,
+          "h": 450
+        }
+      ],
+      "price": 17200,
+      "specs": []
+    },
+    {
+      "bitrixId": 1025,
+      "slug": "shkaf-sektsionnyy-shrk-28-600",
+      "name": "Шкаф секционный ШРК 28-600",
+      "direction": "metal",
+      "sectionId": "metal-cabinets",
+      "categoryId": "sectional-cabinets",
+      "groups": [
+        "metallicheskie-shkafy",
+        "shkafy-metallicheskie-napolnye",
+        "shkafy-sektsionnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/shkafy-sektsionnye/shkaf-sektsionnyy-shrk-28-600/",
+      "images": [
+        {
+          "base": "images/selection/1025",
+          "alt": "Шкаф секционный ШРК 28-600",
+          "w": 621,
+          "h": 621
+        }
+      ],
+      "price": 14750,
+      "specs": [],
+      "oldPrice": 17350
+    },
+    {
+      "bitrixId": 1035,
+      "slug": "shkaf-sushilnyy-shs-1985",
+      "name": "Шкаф сушильный ШС 1985",
+      "direction": "metal",
+      "sectionId": "metal-cabinets",
+      "categoryId": "drying-cabinets",
+      "groups": [
+        "metallicheskie-shkafy",
+        "shkafy-dlya-sushki-odezhdy",
+        "shkafy-metallicheskie-dvukhsektsionnye",
+        "shkafy-metallicheskie-napolnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-sushki-odezhdy/shkaf-sushilnyy-shs-1985/",
+      "images": [
+        {
+          "base": "images/selection/1035",
+          "alt": "Шкаф сушильный ШС 1985",
+          "w": 350,
+          "h": 350
+        }
+      ],
+      "price": 51000,
+      "specs": [
+        {
+          "label": "Количество полок",
+          "value": "4 перфорированные"
+        },
+        {
+          "label": "Максимально допустимая нагрузка на полку, кг",
+          "value": "10"
+        }
+      ],
+      "oldPrice": 63830
+    },
+    {
+      "bitrixId": 4831,
+      "slug": "shkaf-kartotechnyy-shk-8-a4",
+      "name": "Шкаф картотечный ШК-8(A4)",
+      "direction": "metal",
+      "sectionId": "metal-cabinets",
+      "categoryId": "card-index-cabinets",
+      "groups": [
+        "metallicheskie-shkafy",
+        "shkafy-kartotechnye",
+        "shkafy-kartotechnye-metall-zavod-"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/shkafy-kartotechnye-metall-zavod-/shkaf-kartotechnyy-shk-8-a4/",
+      "images": [
+        {
+          "base": "images/products/shkaf-kartotechnyy-shk-8-a4/1",
+          "alt": "Шкаф картотечный ШК-8(A4)",
+          "w": 473,
+          "h": 800
+        },
+        {
+          "base": "images/products/shkaf-kartotechnyy-shk-8-a4/2",
+          "alt": "Шкаф картотечный ШК-8(A4), фото 2",
+          "w": 473,
+          "h": 800
+        },
+        {
+          "base": "images/products/shkaf-kartotechnyy-shk-8-a4/3",
+          "alt": "Шкаф картотечный ШК-8(A4), фото 3",
+          "w": 473,
+          "h": 800
+        },
+        {
+          "base": "images/products/shkaf-kartotechnyy-shk-8-a4/4",
+          "alt": "Шкаф картотечный ШК-8(A4), фото 4",
+          "w": 473,
+          "h": 800
+        }
+      ],
+      "price": 49817,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1740x680x600"
+        },
+        {
+          "label": "Материалы",
+          "value": "Металл"
+        }
+      ],
+      "oldPrice": 55352
+    },
+    {
+      "bitrixId": 3520,
+      "slug": "stellazh-arkhivnyy-stf-1034-2-5",
+      "name": "Стеллаж архивный СТФ 1034-2.5",
+      "direction": "metal",
+      "sectionId": "metal-racks",
+      "categoryId": "archive-racks",
+      "groups": [
+        "arkhivnye-stellazhi",
+        "metallicheskie-stellazhi",
+        "skladskie-stellazhi"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/arkhivnye-stellazhi/stellazh-arkhivnyy-stf-1034-2-5/",
+      "images": [
+        {
+          "base": "images/products/stellazh-arkhivnyy-stf-1034-2-5/1",
+          "alt": "Стеллаж архивный СТФ 1034-2.5",
+          "w": 600,
+          "h": 600
+        },
+        {
+          "base": "images/products/stellazh-arkhivnyy-stf-1034-2-5/2",
+          "alt": "Стеллаж архивный СТФ 1034-2.5, фото 2",
+          "w": 600,
+          "h": 600
+        },
+        {
+          "base": "images/products/stellazh-arkhivnyy-stf-1034-2-5/3",
+          "alt": "Стеллаж архивный СТФ 1034-2.5, фото 3",
+          "w": 600,
+          "h": 600
+        }
+      ],
+      "price": 4500,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "2500х1000х300"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "22"
+        }
+      ],
+      "oldPrice": 5670
+    },
+    {
+      "bitrixId": 3540,
+      "slug": "stellazh-metallicheskiy-ms-pro-2500-1010x800-4",
+      "name": "Стеллаж металлический MS Pro 2500/1010x800/4",
+      "direction": "metal",
+      "sectionId": "metal-racks",
+      "categoryId": "medium-duty-racks",
+      "groups": [
+        "metallicheskie-stellazhi",
+        "skladskie-stellazhi",
+        "stellazhi-srednegruzovye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/stellazhi-srednegruzovye/stellazh-metallicheskiy-ms-pro-2500-1010x800-4/",
+      "images": [
+        {
+          "base": "images/products/stellazh-metallicheskiy-ms-pro-2500-1010x800-4/1",
+          "alt": "Стеллаж металлический MS Pro 2500/1010x800/4",
+          "w": 748,
+          "h": 748
+        },
+        {
+          "base": "images/products/stellazh-metallicheskiy-ms-pro-2500-1010x800-4/2",
+          "alt": "Стеллаж металлический MS Pro 2500/1010x800/4, фото 2",
+          "w": 1024,
+          "h": 768
+        },
+        {
+          "base": "images/products/stellazh-metallicheskiy-ms-pro-2500-1010x800-4/3",
+          "alt": "Стеллаж металлический MS Pro 2500/1010x800/4, фото 3",
+          "w": 1024,
+          "h": 768
+        },
+        {
+          "base": "images/products/stellazh-metallicheskiy-ms-pro-2500-1010x800-4/4",
+          "alt": "Стеллаж металлический MS Pro 2500/1010x800/4, фото 4",
+          "w": 1024,
+          "h": 757
+        }
+      ],
+      "price": 13670,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "2500x1010x800"
+        },
+        {
+          "label": "Цвет",
+          "value": "Серый полуматовый (RAL 7038)"
+        }
+      ],
+      "oldPrice": 14740
+    },
+    {
+      "bitrixId": 414,
+      "slug": "stellazh-polochnyy-st-012-s-naklonnymi-polkami",
+      "name": "Стеллаж полочный СТ-012 с наклонными полками",
+      "direction": "metal",
+      "sectionId": "metal-racks",
+      "categoryId": "inclined-shelf-racks",
+      "groups": [
+        "metallicheskie-stellazhi",
+        "skladskie-stellazhi",
+        "stellazhi-s-naklonnymi-polkami"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/stellazhi-s-naklonnymi-polkami/stellazh-polochnyy-st-012-s-naklonnymi-polkami/",
+      "images": [
+        {
+          "base": "images/selection/414",
+          "alt": "Стеллаж полочный СТ-012 с наклонными полками",
+          "w": 580,
+          "h": 600
+        }
+      ],
+      "price": 15080,
+      "specs": [
+        {
+          "label": "Количество полок",
+          "value": "5 шт."
+        },
+        {
+          "label": "Максимально допустимая нагрузка на полку, кг",
+          "value": "60"
+        },
+        {
+          "label": "Страна производитель",
+          "value": "Россия"
+        }
+      ]
+    },
+    {
+      "bitrixId": 419,
+      "slug": "stellazh-peredvizhnoy-st-012",
+      "name": "Стеллаж мобильный передвижной СТ-012",
+      "direction": "metal",
+      "sectionId": "metal-racks",
+      "categoryId": "mobile-racks",
+      "groups": [
+        "metallicheskie-stellazhi",
+        "skladskie-stellazhi",
+        "stellazhi-peredvizhnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/stellazhi-peredvizhnye/stellazh-peredvizhnoy-st-012/",
+      "images": [
+        {
+          "base": "images/selection/419",
+          "alt": "Стеллаж мобильный передвижной СТ-012",
+          "w": 600,
+          "h": 580
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Максимально допустимая нагрузка на полку, кг",
+          "value": "60"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 429,
+      "slug": "stellazhi-konsolnye-nagruzka-na-konsol-do-150-kg",
+      "name": "Стеллажи консольные нагрузка на консоль до 150 кг",
+      "direction": "metal",
+      "sectionId": "metal-racks",
+      "categoryId": "cantilever-racks",
+      "groups": [
+        "metallicheskie-stellazhi",
+        "skladskie-stellazhi",
+        "stellazhi-s-konsolyami"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/stellazhi-s-konsolyami/stellazhi-konsolnye-nagruzka-na-konsol-do-150-kg/",
+      "images": [
+        {
+          "base": "images/selection/429",
+          "alt": "Стеллажи консольные нагрузка на консоль до 150 кг",
+          "w": 450,
+          "h": 450
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Максимальная нагрузка на стойку, кг",
+          "value": "600"
+        },
+        {
+          "label": "Страна производитель",
+          "value": "Россия"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 432,
+      "slug": "stellazh-s-vykatnymi-platformami",
+      "name": "Стеллаж с выкатными платформами",
+      "direction": "metal",
+      "sectionId": "metal-racks",
+      "categoryId": "roll-out-racks",
+      "groups": [
+        "metallicheskie-stellazhi",
+        "skladskie-stellazhi",
+        "stellazhi-s-vykatnymi-platformami"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/stellazhi-s-vykatnymi-platformami/stellazh-s-vykatnymi-platformami/",
+      "images": [
+        {
+          "base": "images/selection/432",
+          "alt": "Стеллаж с выкатными платформами",
+          "w": 600,
+          "h": 580
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Максимально допустимая нагрузка на полку, кг",
+          "value": "500"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 720,
+      "slug": "stellazh-st-023-dlya-kolyes-mnogosektsionnyy",
+      "name": "Стеллаж для колёс многосекционный СТ-023",
+      "direction": "metal",
+      "sectionId": "metal-racks",
+      "categoryId": "tire-racks",
+      "groups": [
+        "metallicheskie-stellazhi",
+        "skladskie-stellazhi",
+        "stellazhi-dlya-kolyes"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/stellazhi-dlya-kolyes/stellazh-st-023-dlya-kolyes-mnogosektsionnyy/",
+      "images": [
+        {
+          "base": "images/selection/720",
+          "alt": "Стеллаж для колёс многосекционный СТ-023",
+          "w": 580,
+          "h": 600
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Страна производитель",
+          "value": "Россия"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 415,
+      "slug": "stellazh-polochnyy-st-023-s-naklonnymi-polkami",
+      "name": "Стеллаж полочный СТ-023 с  наклонными полками",
+      "direction": "metal",
+      "sectionId": "metal-racks",
+      "categoryId": "inclined-shelf-racks",
+      "groups": [
+        "metallicheskie-stellazhi",
+        "skladskie-stellazhi",
+        "stellazhi-s-naklonnymi-polkami"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/stellazhi-s-naklonnymi-polkami/stellazh-polochnyy-st-023-s-naklonnymi-polkami/",
+      "images": [
+        {
+          "base": "images/selection/415",
+          "alt": "Стеллаж полочный СТ-023 с  наклонными полками",
+          "w": 600,
+          "h": 580
+        }
+      ],
+      "price": 16950,
+      "specs": [
+        {
+          "label": "Количество полок",
+          "value": "от 4 до 7 шт."
+        },
+        {
+          "label": "Максимально допустимая нагрузка на полку, кг",
+          "value": "400"
+        }
+      ]
+    },
+    {
+      "bitrixId": 423,
+      "slug": "stellazh-polochnyy-srednegruzovoy-st-051",
+      "name": "Стеллаж полочный среднегрузовой СТ-051",
+      "direction": "metal",
+      "sectionId": "metal-racks",
+      "categoryId": "medium-duty-racks",
+      "groups": [
+        "metallicheskie-stellazhi",
+        "skladskie-stellazhi",
+        "stellazhi-srednegruzovye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/stellazhi-srednegruzovye/stellazh-polochnyy-srednegruzovoy-st-051/",
+      "images": [
+        {
+          "base": "images/selection/423",
+          "alt": "Стеллаж полочный среднегрузовой СТ-051",
+          "w": 600,
+          "h": 580
+        }
+      ],
+      "price": 23744,
+      "specs": [
+        {
+          "label": "Количество полок",
+          "value": "от 3 до 7"
+        },
+        {
+          "label": "Максимально допустимая нагрузка на полку, кг",
+          "value": "750"
+        }
+      ]
+    },
+    {
+      "bitrixId": 706,
+      "slug": "stellazh-polochnyy-ms-standart",
+      "name": "Стеллаж полочный MS Standart",
+      "direction": "metal",
+      "sectionId": "metal-racks",
+      "categoryId": "medium-duty-racks",
+      "groups": [
+        "metallicheskie-stellazhi",
+        "skladskie-stellazhi",
+        "stellazhi-srednegruzovye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/stellazhi-srednegruzovye/stellazh-polochnyy-ms-standart/",
+      "images": [
+        {
+          "base": "images/selection/706",
+          "alt": "Стеллаж полочный MS Standart",
+          "w": 662,
+          "h": 662
+        }
+      ],
+      "price": 2505,
+      "specs": [
+        {
+          "label": "Страна производитель",
+          "value": "Россия"
+        }
+      ],
+      "oldPrice": 3500
+    },
+    {
+      "bitrixId": 1129,
+      "slug": "shkaf-instrumentalnyy-hard-2000-062000",
+      "name": "Шкаф инструментальный HARD 2000-062000",
+      "direction": "metal",
+      "sectionId": "metal-furniture",
+      "categoryId": "tool-cabinets",
+      "groups": [
+        "metallicheskaya-mebel",
+        "promyshlennaya-mebel",
+        "shkafy-instrumentalnye",
+        "shkafy-instrumentalnye-serii-ts-amn-ts-i-hard",
+        "shkafy-instrumentalnye-serii-ts-amn-ts-i-hard1",
+        "shkafy-instrumentalnye1",
+        "tyazhelye-modulnye-shkafy-serii-hard",
+        "tyazhelye-modulnye-shkafy-serii-hard1"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/tyazhelye-modulnye-shkafy-serii-hard/shkaf-instrumentalnyy-hard-2000-062000/",
+      "images": [
+        {
+          "base": "images/products/shkaf-instrumentalnyy-hard-2000-062000/1",
+          "alt": "Шкаф инструментальный HARD 2000-062000",
+          "w": 1024,
+          "h": 768
+        }
+      ],
+      "price": 64460,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1998x1150x650"
+        },
+        {
+          "label": "Страна-производитель",
+          "value": "Россия"
+        },
+        {
+          "label": "Гарантия",
+          "value": "1 год"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "105"
+        }
+      ],
+      "oldPrice": 82690
+    },
+    {
+      "bitrixId": 400,
+      "slug": "verstak-vl-200-05-s-ekranom-vl-200-e4",
+      "name": "Верстак слесарный ВЛ-200-05 с экраном ВЛ-200-Э4",
+      "direction": "metal",
+      "sectionId": "metal-furniture",
+      "categoryId": "workbenches",
+      "groups": [
+        "metallicheskaya-mebel",
+        "promyshlennaya-mebel",
+        "verstaki",
+        "verstaki-dlya-garazha",
+        "verstaki-metallicheskie-serii-vl-do-1500-kg",
+        "verstaki-metallicheskie-serii-vl-do-1500-kg1",
+        "verstaki1"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/verstaki-metallicheskie-serii-vl-do-1500-kg/verstak-vl-200-05-s-ekranom-vl-200-e4/",
+      "images": [
+        {
+          "base": "images/products/verstak-vl-200-05-s-ekranom-vl-200-e4/1",
+          "alt": "Верстак слесарный ВЛ-200-05 с экраном ВЛ-200-Э4",
+          "w": 722,
+          "h": 600
+        }
+      ],
+      "price": 44300,
+      "specs": [
+        {
+          "label": "Ширина верстака, мм",
+          "value": "2000"
+        },
+        {
+          "label": "Размеры ВШГ, мм",
+          "value": "2052 х 2000 х 700"
+        },
+        {
+          "label": "Наличие экрана",
+          "value": "есть"
+        },
+        {
+          "label": "Конструкция",
+          "value": "сборно-разборная модульная"
+        },
+        {
+          "label": "Максимальная нагрузка, кг",
+          "value": "1000"
+        },
+        {
+          "label": "Максимально допустимая нагрузка на ящик тумбы, кг",
+          "value": "60"
+        },
+        {
+          "label": "Максимально допустимая нагрузка на экран, кг",
+          "value": "50"
+        },
+        {
+          "label": "Вариант столешницы Ф",
+          "value": "фанера 24 мм"
+        },
+        {
+          "label": "Вариант столешницы ЦФ",
+          "value": "фанера 24 мм покрытая оцинкованным листовым металлом"
+        },
+        {
+          "label": "Вариант столешницы МФ",
+          "value": "фанера 24 мм со стальным листом сверху (3 мм, окрашен порошковой краской"
+        },
+        {
+          "label": "Окраска",
+          "value": "эпоксидная порошковая краска"
+        },
+        {
+          "label": "Замок",
+          "value": "EURO-LOCKS Германия"
+        },
+        {
+          "label": "Страна-производитель",
+          "value": "Россия"
+        },
+        {
+          "label": "Гарантия",
+          "value": "12 месяцев"
+        },
+        {
+          "label": "Максимальная нагрузка на пару консолей, кг",
+          "value": "дополнительно"
+        }
+      ],
+      "oldPrice": 53300
+    },
+    {
+      "bitrixId": 444,
+      "slug": "seyf-ofisnyy-ls-052f",
+      "name": "Сейф офисный LS-052F",
+      "direction": "metal",
+      "sectionId": "metal-furniture",
+      "categoryId": "safes",
+      "groups": [
+        "metallicheskaya-mebel",
+        "promyshlennaya-mebel",
+        "seyfy",
+        "seyfy1"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/seyfy/seyf-ofisnyy-ls-052f/",
+      "images": [
+        {
+          "base": "images/products/seyf-ofisnyy-ls-052f/1",
+          "alt": "Сейф офисный LS-052F",
+          "w": 1000,
+          "h": 750
+        },
+        {
+          "base": "images/products/seyf-ofisnyy-ls-052f/2",
+          "alt": "Сейф офисный LS-052F, фото 2",
+          "w": 686,
+          "h": 514
+        },
+        {
+          "base": "images/products/seyf-ofisnyy-ls-052f/3",
+          "alt": "Сейф офисный LS-052F, фото 3",
+          "w": 1000,
+          "h": 750
+        }
+      ],
+      "price": 36000,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1339х440х380"
+        },
+        {
+          "label": "Внутренние размеры ВхШхГ, мм",
+          "value": "858х414х300"
+        },
+        {
+          "label": "Замок",
+          "value": "ключевой"
+        },
+        {
+          "label": "Страна-производитель",
+          "value": "Россия"
+        },
+        {
+          "label": "Гарантия",
+          "value": "6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "111,7"
+        },
+        {
+          "label": "Количество полок",
+          "value": "3"
+        },
+        {
+          "label": "Взломостойкость",
+          "value": "0 класс ГОСТ-Р 50862-2005"
+        }
+      ],
+      "oldPrice": 65915
+    },
+    {
+      "bitrixId": 849,
+      "slug": "tumba-instrumentalnaya-ti-7-006",
+      "name": "Тумба инструментальная ТИ-7.006",
+      "direction": "metal",
+      "sectionId": "metal-furniture",
+      "categoryId": "tool-pedestals",
+      "groups": [
+        "metallicheskaya-mebel",
+        "promyshlennaya-mebel",
+        "tumby-instrumentalnye",
+        "tumby-instrumentalnye1"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/tumby-instrumentalnye/tumba-instrumentalnaya-ti-7-006/",
+      "images": [
+        {
+          "base": "images/products/tumba-instrumentalnaya-ti-7-006/1",
+          "alt": "Тумба инструментальная ТИ-7.006",
+          "w": 600,
+          "h": 450
+        }
+      ],
+      "price": 18431,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1010 x 500 x 482"
+        },
+        {
+          "label": "Максимально допустимая нагрузка на ящик тумбы, кг",
+          "value": "20"
+        },
+        {
+          "label": "Страна-производитель",
+          "value": "Россия"
+        },
+        {
+          "label": "Гарантия",
+          "value": "1 год"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "48,5"
+        },
+        {
+          "label": "Цвет",
+          "value": "комбинированный (синий RAL5005/серый RAL7035)"
+        }
+      ],
+      "oldPrice": 25431
+    },
+    {
+      "bitrixId": 909,
+      "slug": "sistema-khraneniya-boxes-1-2",
+      "name": "Система хранения инструмента BOXES №1-2",
+      "direction": "metal",
+      "sectionId": "metal-furniture",
+      "categoryId": "tool-storage",
+      "groups": [
+        "metallicheskaya-mebel",
+        "promyshlennaya-mebel",
+        "sistema-khraneniya-instrumenta",
+        "sistema-khraneniya-instrumenta1"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/sistema-khraneniya-instrumenta/sistema-khraneniya-boxes-1-2/",
+      "images": [
+        {
+          "base": "images/products/sistema-khraneniya-boxes-1-2/1",
+          "alt": "Система хранения инструмента BOXES №1-2",
+          "w": 1600,
+          "h": 1200
+        },
+        {
+          "base": "images/products/sistema-khraneniya-boxes-1-2/2",
+          "alt": "Система хранения инструмента BOXES №1-2, фото 2",
+          "w": 1600,
+          "h": 1200
+        },
+        {
+          "base": "images/products/sistema-khraneniya-boxes-1-2/3",
+          "alt": "Система хранения инструмента BOXES №1-2, фото 3",
+          "w": 1600,
+          "h": 1200
+        }
+      ],
+      "price": 55166,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "2000 x 1370 x 530"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "123,2"
+        },
+        {
+          "label": "Цвет",
+          "value": "комбинированный (синий RAL5005/серый RAL7035)"
+        }
+      ],
+      "oldPrice": 67166
+    },
+    {
+      "bitrixId": 462,
+      "slug": "telezhka-perfo-1",
+      "name": "Тележка инструментальная PERFO №1",
+      "direction": "metal",
+      "sectionId": "metal-furniture",
+      "categoryId": "tool-trolleys",
+      "groups": [
+        "metallicheskaya-mebel",
+        "promyshlennaya-mebel",
+        "telezhki-instrumentalnye",
+        "telezhki-instrumentalnye1"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/telezhki-instrumentalnye/telezhka-perfo-1/",
+      "images": [
+        {
+          "base": "images/selection/462",
+          "alt": "Тележка инструментальная PERFO №1",
+          "w": 1024,
+          "h": 768
+        }
+      ],
+      "price": 14700,
+      "specs": [
+        {
+          "label": "Количество полок",
+          "value": "1"
+        },
+        {
+          "label": "Максимально допустимая нагрузка на полку, кг",
+          "value": "50"
+        }
+      ],
+      "oldPrice": 19997
+    },
+    {
+      "bitrixId": 752,
+      "slug": "stoyka-podkatnaya-sr-022-03-esd",
+      "name": "Стойка подкатная СР-022-03 ESD",
+      "direction": "metal",
+      "sectionId": "metal-furniture",
+      "categoryId": "roll-stands",
+      "groups": [
+        "metallicheskaya-mebel",
+        "promyshlennaya-mebel",
+        "stoyki-podkatnye",
+        "stoyki-podkatnye1"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/stoyki-podkatnye/stoyka-podkatnaya-sr-022-03-esd/",
+      "images": [
+        {
+          "base": "images/selection/752",
+          "alt": "Стойка подкатная СР-022-03 ESD",
+          "w": 580,
+          "h": 600
+        }
+      ],
+      "price": 70200,
+      "specs": [
+        {
+          "label": "Максимальная нагрузка на стойку, кг",
+          "value": "250"
+        },
+        {
+          "label": "Количество полок",
+          "value": "2"
+        },
+        {
+          "label": "Максимально допустимая нагрузка на полку, кг",
+          "value": "40"
+        },
+        {
+          "label": "Страна производитель",
+          "value": "Россия"
+        }
+      ],
+      "oldPrice": 72500
+    },
+    {
+      "bitrixId": 758,
+      "slug": "rabochee-mesto-comtex-3",
+      "name": "Рабочее место COMTEX №3",
+      "direction": "metal",
+      "sectionId": "metal-furniture",
+      "categoryId": "computer-pedestals",
+      "groups": [
+        "metallicheskaya-mebel",
+        "promyshlennaya-mebel",
+        "tumby-kompyuternye",
+        "tumby-kompyuternye1"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/tumby-kompyuternye/rabochee-mesto-comtex-3/",
+      "images": [
+        {
+          "base": "images/selection/758",
+          "alt": "Рабочее место COMTEX №3",
+          "w": 2000,
+          "h": 1500
+        }
+      ],
+      "price": 98895,
+      "specs": [
+        {
+          "label": "Максимально допустимая нагрузка на полку, кг",
+          "value": "30"
+        }
+      ],
+      "oldPrice": 119895
+    },
+    {
+      "bitrixId": 768,
+      "slug": "rabochee-mesto-comtex-1",
+      "name": "Рабочее место COMTEX №1",
+      "direction": "metal",
+      "sectionId": "metal-furniture",
+      "categoryId": "computer-trolleys",
+      "groups": [
+        "metallicheskaya-mebel",
+        "promyshlennaya-mebel",
+        "telezhki-kompyuternye",
+        "telezhki-kompyuternye1"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/telezhki-kompyuternye/rabochee-mesto-comtex-1/",
+      "images": [
+        {
+          "base": "images/selection/768",
+          "alt": "Рабочее место COMTEX №1",
+          "w": 2000,
+          "h": 1500
+        }
+      ],
+      "price": 16700,
+      "specs": [
+        {
+          "label": "Максимально допустимая нагрузка на полку, кг",
+          "value": "30"
+        }
+      ],
+      "oldPrice": 20798
+    },
+    {
+      "bitrixId": 822,
+      "slug": "kassetnitsa-k-01-yarus",
+      "name": "Кассетница К-01 ярус",
+      "direction": "metal",
+      "sectionId": "metal-furniture",
+      "categoryId": "cassette-cabinets",
+      "groups": [
+        "kassetnitsy",
+        "kassetnitsy1",
+        "metallicheskaya-mebel",
+        "promyshlennaya-mebel"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kassetnitsy/kassetnitsa-k-01-yarus/",
+      "images": [
+        {
+          "base": "images/selection/822",
+          "alt": "Кассетница К-01 ярус",
+          "w": 580,
+          "h": 600
+        }
+      ],
+      "price": 12640,
+      "specs": [],
+      "oldPrice": 13200
+    }
+  ]
+}

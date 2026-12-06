@@ -28,6 +28,8 @@ try {
         frame: rect(video), poster: rect(poster), header: rect(get('.sr-header')),
         heading: rect(get('#sr-trust-title')), logos: rect(get('#sr-client-list')),
         firstLogo: rect(get('#sr-client-list li')), controls: rect(get('.sr-client-controls')),
+        marks: [...document.querySelectorAll('.sr-section-identity .sr-section-mark')].map(rect),
+        industryMark: rect(get('#sr-industries-title .sr-section-mark')),
         projects: [...document.querySelectorAll('.sr-projects__grid .sr-proj__media')].map(rect),
         viewport: document.documentElement.clientWidth, height: window.innerHeight,
       };
@@ -46,6 +48,11 @@ try {
       close(data.controls[edge], heading[edge], 'кнопки галереи ' + edge);
     }
     close(data.firstLogo.left, heading.left, 'первая плашка');
+    assert.ok(data.marks.length >= 9, 'знаки заголовков, включая карту');
+    for (const mark of data.marks) {
+      close(mark.left, data.industryMark.left, 'левая граница знака у заголовка');
+      close(mark.right, data.industryMark.right, 'правая граница знака у заголовка');
+    }
     const [museum, shop, pharmacy, playground, workshop] = data.projects;
     if (width >= 1024) {
       close(museum.top, shop.top, 'верх фотографий музея и дьюти-фри');

@@ -4,7 +4,7 @@
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { getCompany } from '../../../core/catalog/index.js';
 import { CITIES, useCity } from '../../../core/city/index.js';
-import { DEMO_REQUEST_ID, isHomeOnlyDemo } from '../../../core/demo/demo.js';
+import { DEMO_REQUEST_ID, isHomeOnlyDemo, isShowroomPreview } from '../../../core/demo/demo.js';
 import { useKp } from '../../../core/kp/index.js';
 import { KpList } from '../../../core/request/KpList.jsx';
 import { Quiz } from '../../../core/request/Quiz.jsx';
@@ -44,7 +44,7 @@ export function RequestScreen() {
           </div>}
           <div className="sr-detailed">
             <h3 id="sr-detailed-title">Подробный подбор</h3>
-            <Quiz contactPortrait={consultantPortrait} labelledBy="sr-detailed-title" privacyUrl={PRIVACY_URL} catalogHref={isHomeOnlyDemo() ? catalogUrl : undefined} />
+            <Quiz contactPortrait={consultantPortrait} labelledBy="sr-detailed-title" privacyUrl={isShowroomPreview() ? '/showroom/company/konfid.php' : PRIVACY_URL} catalogHref={isHomeOnlyDemo() ? catalogUrl : undefined} />
           </div>
         </div>
         <ul id="sr-offices" className="sr-request__places" aria-label="Контакты офисов">

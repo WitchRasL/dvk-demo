@@ -1,0 +1,59 @@
+import { describe, expect, it } from 'vitest';
+import taxonomy from '../../data/categories.json';
+import { catalogCrumbs, catalogRoot, productScope, productsForScope, sampleProducts,
+  showroomCatalogAt, showroomPageAt, showroomPages, showroomProductAt, showroomRouteFor } from './showroom.js';
+
+describe('Публикация всех разделов V3 с ограниченной выборкой', () => {
+  it('показывает по десять уникальных карточек во всех основных разделах', () => {
+    const sections = catalogRoot.children.flatMap(d => d.children);
+    expect(sections).toHaveLength(10);
+    const products = sections.flatMap(node => {
+      const items = productsForScope(node);
+      expect(items).toHaveLength(10);
+      return items;
+    });
+    expect(new Set(products.map(p => p.bitrixId)).size).toBe(100);
+    expect(productsForScope(catalogRoot)).toHaveLength(100);
+  });
+
+  it('открывает исходные адреса категорий и старые ссылки навигации в одном разделе', () => {
+    for (const direction of taxonomy.directions) {
+      for (const section of direction.sections) {
+        const node = showroomCatalogAt(new URL(section.sourceUrl).pathname);
+        expect(node.parent.direction).toBe(direction.id);
+        for (const category of section.categories) {
+          const original = new URL(category.sourceUrl).pathname;
+          const link = '/catalog/' + [direction.slug, section.slug, category.slug].join('/');
+          expect(showroomCatalogAt(link)).toBe(showroomCatalogAt(original));
+          expect(showroomRouteFor(category.sourceUrl)).toBe('/showroom' + original);
+        }
+      }
+    }
+  });
+
+  it('сохраняет собственный URL товара независимо от витрины, на которой он показан', () => {
+    const museum = showroomCatalogAt('/catalog/vitriny-dlya-muzeya/');
+    const mvp = productsForScope(museum).find(p => p.slug === 'muzeynaya-vitrina-mvp-12');
+    expect(mvp.path).toBe('/catalog/muzeynoe-oborudovanie/muzeynaya-vitrina-mvp-12/');
+    for (const product of sampleProducts) {
+      expect(showroomProductAt(product.path.slice(0, -1))).toBe(product);
+      expect(showroomRouteFor(product.sourceUrl)).toBe('/showroom' + product.path);
+      expect(showroomRouteFor('https://msk.dvk-style.ru' + product.path)).toBe('/showroom' + product.path);
+      expect(catalogCrumbs(productScope(product))[1].to).toBe('/showroom/catalog/');
+      expect(product.images.length).toBeGreaterThan(0);
+    }
+    expect(showroomRouteFor('https://example.org' + mvp.path)).toBeNull();
+  });
+
+  it('находит информационные страницы, их родительские разделы и старый адрес доставки', () => {
+    for (const page of showroomPages) {
+      expect(showroomPageAt(page.path)).toBe(page);
+      if (page.parent) expect(showroomPageAt(page.parent)).toBeDefined();
+      expect(showroomRouteFor(page.path)).toBeTruthy();
+    }
+    expect(showroomRouteFor('/services/dostavka-transportom-tk-samovyvoz/')).toBe('/showroom/services/transportnye-uslugi/');
+    expect(showroomRouteFor('/company/contacts/')).toBe('/showroom/contacts');
+    expect(showroomRouteFor('/company/index.php')).toBe('/showroom/company/');
+    expect(showroomRouteFor('/company/partners_and_clients/clients/')).toBe('/showroom/company/partners_and_clients/');
+  });
+});

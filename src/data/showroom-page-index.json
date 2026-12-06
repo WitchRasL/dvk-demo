@@ -1,0 +1,984 @@
+[
+  {
+    "path": "/services/",
+    "title": "Услуги"
+  },
+  {
+    "path": "/company/",
+    "title": "О компании"
+  },
+  {
+    "path": "/news/",
+    "title": "Новости"
+  },
+  {
+    "path": "/articles/",
+    "title": "Статьи"
+  },
+  {
+    "path": "/actions/",
+    "title": "Акции"
+  },
+  {
+    "path": "/reviews/",
+    "title": "Отзывы и письма"
+  },
+  {
+    "path": "/manufacturers/",
+    "title": "Производители"
+  },
+  {
+    "path": "/company/nashe-proizvodstvo/",
+    "title": "Наше производство",
+    "parent": "/company/"
+  },
+  {
+    "path": "/company/employees/",
+    "title": "Сотрудники",
+    "parent": "/company/"
+  },
+  {
+    "path": "/company/licenses/",
+    "title": "Лицензии и сертификаты",
+    "parent": "/company/"
+  },
+  {
+    "path": "/company/partners_and_clients/",
+    "title": "Партнёры и клиенты",
+    "parent": "/company/"
+  },
+  {
+    "path": "/company/requisites/",
+    "title": "Реквизиты",
+    "parent": "/company/"
+  },
+  {
+    "path": "/company/vacancies/",
+    "title": "Вакансии",
+    "parent": "/company/"
+  },
+  {
+    "path": "/company/konfid.php",
+    "title": "Политика конфиденциальности",
+    "parent": "/company/"
+  },
+  {
+    "path": "/company/contacts/",
+    "title": "Контакты",
+    "parent": "/company/"
+  },
+  {
+    "path": "/projects/",
+    "title": "Проекты"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/",
+    "title": "Торговое оборудование",
+    "parent": "/articles/"
+  },
+  {
+    "path": "/articles/metallicheskaya-mebel/",
+    "title": "Металлическая мебель",
+    "parent": "/articles/"
+  },
+  {
+    "path": "/articles/detskie-ploshchadki/",
+    "title": "Детские площадки",
+    "parent": "/articles/"
+  },
+  {
+    "path": "/services/montazh-takelazh/",
+    "title": "Монтаж, такелаж",
+    "parent": "/services/"
+  },
+  {
+    "path": "/services/zamer/",
+    "title": "Замер и планировка",
+    "parent": "/services/"
+  },
+  {
+    "path": "/services/dizayn-proekt/",
+    "title": "Дизайн-проект",
+    "parent": "/services/"
+  },
+  {
+    "path": "/projects/dizayn_magazinov/",
+    "title": "Дизайн магазинов",
+    "parent": "/projects/"
+  },
+  {
+    "path": "/projects/metallicheskaya-mebel/",
+    "title": "Проекты металлической мебели",
+    "parent": "/projects/"
+  },
+  {
+    "path": "/projects/detskie-igrovye-ploshchadki/",
+    "title": "Проекты детских площадок",
+    "parent": "/projects/"
+  },
+  {
+    "path": "/services/transportnye-uslugi/",
+    "title": "Доставка транспортом ТК, самовывоз",
+    "parent": "/services/"
+  },
+  {
+    "path": "/services/goszakazy-tendery/",
+    "title": "Госзаказы, тендеры",
+    "parent": "/services/"
+  },
+  {
+    "path": "/services/oplata/",
+    "title": "Оплата",
+    "parent": "/services/"
+  },
+  {
+    "path": "/services/dostavka-transportom-tk-samovyvoz/",
+    "title": "Доставка транспортом ТК, самовывоз",
+    "parent": "/services/",
+    "alias": "/services/transportnye-uslugi/"
+  },
+  {
+    "path": "/projects/dizayn-oborudovaniya-dlya-aptek/",
+    "title": "Дизайн оборудования для аптек",
+    "parent": "/projects/"
+  },
+  {
+    "path": "/projects/dizayn-torgovogo-oborudovaniya/",
+    "title": "Дизайн торгового оборудования",
+    "parent": "/projects/"
+  },
+  {
+    "path": "/manufacturers/kmew/",
+    "title": "KMEW",
+    "parent": "/manufacturers/"
+  },
+  {
+    "path": "/company/vacancies/menedzher-po-prodazham/",
+    "title": "Менеджер по продажам",
+    "parent": "/company/vacancies/"
+  },
+  {
+    "path": "/company/vacancies/konstruktor-torgovogo-oborudovaniya/",
+    "title": "Конструктор торгового оборудования",
+    "parent": "/company/vacancies/"
+  },
+  {
+    "path": "/company/vacancies/master-mebelnogo-proizvodstva/",
+    "title": "Слесарь - сборщик мебели полного цикла",
+    "parent": "/company/vacancies/"
+  },
+  {
+    "path": "/company/vacancies/seo-optimizator-vebmaster/",
+    "title": "СЕО-оптимизатор, вебмастер",
+    "parent": "/company/vacancies/"
+  },
+  {
+    "path": "/company/vacancies/ekonomist-menedzher-po-raschetu-sebestoimosti/",
+    "title": "Экономист-менеджер по расчету себестоимости",
+    "parent": "/company/vacancies/"
+  },
+  {
+    "path": "/company/vacancies/dizayner-torgovogo-oborudovaniya/",
+    "title": "Дизайнер торгового оборудования",
+    "parent": "/company/vacancies/"
+  },
+  {
+    "path": "/actions/dizayn-puoekt-v-podarok/",
+    "title": "Дизайн-проект в подарок",
+    "parent": "/actions/"
+  },
+  {
+    "path": "/actions/besplatnaya-dostavka/",
+    "title": "Бесплатная доставка",
+    "parent": "/actions/"
+  },
+  {
+    "path": "/actions/10-izdelie/",
+    "title": "Дарим каждое 20-е изделие",
+    "parent": "/actions/"
+  },
+  {
+    "path": "/actions/skidra-10/",
+    "title": "Скидка 10%",
+    "parent": "/actions/"
+  },
+  {
+    "path": "/services/transportnye-uslugi/dostavka-transportom-tk-samovyvoz/",
+    "title": "Доставка транспортом ТК, самовывоз",
+    "parent": "/services/transportnye-uslugi/"
+  },
+  {
+    "path": "/services/transportnye-uslugi/dostavka-transportom-dvk-elit/",
+    "title": "Доставка транспортом \"ДВК Элит\"",
+    "parent": "/services/transportnye-uslugi/"
+  },
+  {
+    "path": "/services/montazh-takelazh/montazh/",
+    "title": "МОНТАЖ, ТАКЕЛАЖ",
+    "parent": "/services/montazh-takelazh/"
+  },
+  {
+    "path": "/services/dizayn-proekt/dizayn-magazina/",
+    "title": "ДИЗАЙН - ПРОЕКТ",
+    "parent": "/services/dizayn-proekt/"
+  },
+  {
+    "path": "/services/goszakazy-tendery/podgotovka-tekhzadaniya/",
+    "title": "ГОСЗАКАЗЫ, ТЕНДЕРЫ",
+    "parent": "/services/goszakazy-tendery/"
+  },
+  {
+    "path": "/news/torgovoe-oborudovanie-v-sankt-peterburge/",
+    "title": "Торговое оборудование в Санкт-Петербурге",
+    "parent": "/news/",
+    "date": "2011-08-14"
+  },
+  {
+    "path": "/news/torgovoe-oborudovanie-dizayna-2025-goda/",
+    "title": "Торговое оборудование дизайна 2025 года",
+    "parent": "/news/",
+    "date": "2024-06-06"
+  },
+  {
+    "path": "/news/prilavki-i-vitriny-dlya-vas/",
+    "title": "Прилавки и витрины для Вас!",
+    "parent": "/news/",
+    "date": "2023-07-14"
+  },
+  {
+    "path": "/news/metallicheskaya-mebel-dlya-proizvodstva/",
+    "title": "Металлическая мебель для производства",
+    "parent": "/news/",
+    "date": "2023-01-21"
+  },
+  {
+    "path": "/news/mnogofunktsionalnye-detskie-ploshchadki/",
+    "title": "Многофункциональные детские площадки",
+    "parent": "/news/",
+    "date": "2024-01-16"
+  },
+  {
+    "path": "/news/kompaniya-dvk-stil-zaklyuchaet-novyy-krupnyy-dogovor/",
+    "title": "Компания ДВК Стиль заключает новый крупный договор",
+    "parent": "/news/",
+    "date": "2022-09-16"
+  },
+  {
+    "path": "/news/blagopriyatnye-usloviya-dlya-otkrytiya-biznesa/",
+    "title": "Благоприятные условия для открытия бизнеса",
+    "parent": "/news/",
+    "date": "2022-03-13"
+  },
+  {
+    "path": "/news/obustroystvo-novykh-zhilykh-kompleksov-detskimi-ploshchadkami/",
+    "title": "Обустройство новых жилых комплексов детскими площадками",
+    "parent": "/news/",
+    "date": "2021-10-12"
+  },
+  {
+    "path": "/news/detskie-ploshchadki-pomogayut-detyam-zavodit-novykh-druzey/",
+    "title": "Детские площадки помогают детям заводить новых друзей",
+    "parent": "/news/",
+    "date": "2020-04-15"
+  },
+  {
+    "path": "/news/avgust-goryachaya-pora-otpuskov-samoe-podkhodyashchee-vremya-dlya-obustroystva-ploshchadok/",
+    "title": "Август - горячая пора отпусков. Самое подходящее время для обустройства площадок.",
+    "parent": "/news/",
+    "date": "2019-10-08"
+  },
+  {
+    "path": "/news/bespretsedentnye-skidki-do-30-ot-kompanii-dvk-stil/",
+    "title": "Беспрецедентные скидки до 30% от компании ДВК Стиль",
+    "parent": "/news/",
+    "date": "2019-05-10"
+  },
+  {
+    "path": "/news/gde-deti-proveli-mayskie-prazdniki/",
+    "title": "Где дети провели майские праздники",
+    "parent": "/news/",
+    "date": "2018-11-15"
+  },
+  {
+    "path": "/news/kompaniya-dvk-stil-predstavlyaet-vam-detskie-gorki/",
+    "title": "Компания ДВК Стиль представляет Вам детские горки",
+    "parent": "/news/",
+    "date": "2018-04-14"
+  },
+  {
+    "path": "/news/novye-resheniya-v-sfere-dizayna-magazina-odezhdy/",
+    "title": "Новые решения в сфере дизайна магазина одежды",
+    "parent": "/news/",
+    "date": "2017-01-17"
+  },
+  {
+    "path": "/news/torgovye-stoyki-vazhnaya-detal-torgovogo-biznesa/",
+    "title": "Торговые стойки - важная деталь торгового бизнеса",
+    "parent": "/news/",
+    "date": "2017-02-12"
+  },
+  {
+    "path": "/news/kak-povysit-svoyu-samootsenku-i-prezentabelnost-dvora-za-schet-malykh-arkhitekturnykh-form/",
+    "title": "Как повысить свою самооценку и презентабельность двора за счет малых архитектурных форм",
+    "parent": "/news/",
+    "date": "2016-12-16"
+  },
+  {
+    "path": "/news/otkrytie-sezona-malykh-arkhitekturnykh-form/",
+    "title": "Открытие сезона малых архитектурных форм",
+    "parent": "/news/",
+    "date": "2017-03-16"
+  },
+  {
+    "path": "/news/novye-karuseli-pod-novyy-zakaz/",
+    "title": "Новые карусели под новый заказ",
+    "parent": "/news/",
+    "date": "2016-11-02"
+  },
+  {
+    "path": "/news/kupit-oborudovanie-dlya-magazina/",
+    "title": "Купить оборудование для магазина",
+    "parent": "/news/",
+    "date": "2016-10-12"
+  },
+  {
+    "path": "/news/novye-muzeynye-vitriny/",
+    "title": "Новые музейные витрины",
+    "parent": "/news/",
+    "date": "2016-09-03"
+  },
+  {
+    "path": "/news/importozameshchenie-detskikh-ploshchadok/",
+    "title": "Импортозамещение детских площадок",
+    "parent": "/news/",
+    "date": "2016-08-05"
+  },
+  {
+    "path": "/news/aktsiya-10-na-vse/",
+    "title": "Акция -10% на все",
+    "parent": "/news/",
+    "date": "2016-07-06"
+  },
+  {
+    "path": "/news/torgovoe-oborudovanie-iz-alyuminievogo-profilya/",
+    "title": "Торговое оборудование из алюминиевого профиля",
+    "parent": "/news/",
+    "date": "2016-06-12"
+  },
+  {
+    "path": "/news/novye-tekhnologii-proizvodstva-verstakov/",
+    "title": "Новые технологии производства верстаков",
+    "parent": "/news/",
+    "date": "2016-05-14"
+  },
+  {
+    "path": "/news/apteka-poruchenie-sozdat-gos-apteki/",
+    "title": "Аптека: поручение создать гос аптеки",
+    "parent": "/news/",
+    "date": "2016-04-12"
+  },
+  {
+    "path": "/news/popolnenie-kollektsii-yuvelirnogo-oborudovaniya/",
+    "title": "Пополнение коллекции ювелирного оборудования",
+    "parent": "/news/",
+    "date": "2024-12-02"
+  },
+  {
+    "path": "/news/torgovoe-oborudovanie-dlya-magazina-ot-kompanii-dvk-stil/",
+    "title": "Торговое оборудование для магазина от компании ДВК Стиль",
+    "parent": "/news/",
+    "date": "2016-02-21"
+  },
+  {
+    "path": "/news/kompaniya-dvk-stil-gotova-razrabotat-vystavochnuyu-programmu-dlya-muzeya-blokady/",
+    "title": "Компания ДВК Стиль готова разработать выставочную программу для музея Блокады",
+    "parent": "/news/",
+    "date": "2016-01-13"
+  },
+  {
+    "path": "/news/dizayn-torgovogo-oborudovaniya/",
+    "title": "Дизайн торгового оборудования от ДВК Стиль",
+    "parent": "/news/",
+    "date": "2015-11-12"
+  },
+  {
+    "path": "/news/popolnenie-assortimenta-torgovykh-moduley/",
+    "title": "Пополнение ассортимента торговых модулей",
+    "parent": "/news/",
+    "date": "2015-12-11"
+  },
+  {
+    "path": "/news/novye-obraztsy-muzeynogo-oborudovaniya/",
+    "title": "Новые образцы музейного оборудования",
+    "parent": "/news/",
+    "date": "2015-10-22"
+  },
+  {
+    "path": "/news/skidki-na-torgovye-moduli-i-skameyki-ot-dvk-stil/",
+    "title": "Скидки на торговые модули и скамейки от ДВК Стиль",
+    "parent": "/news/",
+    "date": "2015-09-05"
+  },
+  {
+    "path": "/news/parki-razvlecheniy-zakroyutsya/",
+    "title": "Парки развлечений закроются",
+    "parent": "/news/",
+    "date": "2014-10-24"
+  },
+  {
+    "path": "/news/vitriny-kak-sposob-privlecheniya-pokupateley/",
+    "title": "Витрины как способ привлечения покупателей",
+    "parent": "/news/",
+    "date": "2015-08-15"
+  },
+  {
+    "path": "/news/reklamu-aptek-na-ulitse-obeshchayut-ubrat/",
+    "title": "Рекламу аптек на улице обещают убрать",
+    "parent": "/news/",
+    "date": "2014-11-06"
+  },
+  {
+    "path": "/news/kak-karuseli-deystvuyut-na-detey/",
+    "title": "Как карусели действуют на детей",
+    "parent": "/news/",
+    "date": "2014-09-06"
+  },
+  {
+    "path": "/news/chto-pomozhet-pravilno-organizovat-rabochiy-protsess-v-ofise-magazine-na-sklade/",
+    "title": "Что поможет правильно организовать рабочий процесс в офисе, магазине, на складе",
+    "parent": "/news/",
+    "date": "2015-07-10"
+  },
+  {
+    "path": "/news/kak-oformit-litsenziyu-na-travmaticheskoe-oruzhie/",
+    "title": "Как оформить лицензию на травматическое оружие",
+    "parent": "/news/",
+    "date": "2015-06-03"
+  },
+  {
+    "path": "/news/obnovlenie-katalogov-metallicheskoy-mebeli-i-torgovogo-oborudovaniya/",
+    "title": "Обновление каталогов металлической мебели и торгового оборудования",
+    "parent": "/news/",
+    "date": "2015-04-12"
+  },
+  {
+    "path": "/news/novye-resheniya-dlya-dizayna-magazina-odezhdy/",
+    "title": "Новые решения для дизайна магазина одежды",
+    "parent": "/news/",
+    "date": "2015-03-11"
+  },
+  {
+    "path": "/news/detskie-igrovye-ploshchadki/",
+    "title": "Детские игровые площадки от компании «ДВК Стиль»",
+    "parent": "/news/",
+    "date": "2015-02-01"
+  },
+  {
+    "path": "/news/torgovoe-oborudovanie-novinki/",
+    "title": "Торговое оборудование - новинки",
+    "parent": "/news/",
+    "date": "2015-01-15"
+  },
+  {
+    "path": "/news/sovremennoe-torgovoe-oborudovanie-ot-dvk-stil/",
+    "title": "Современное торговое оборудование от \"ДВК Стиль\"",
+    "parent": "/news/",
+    "date": "2014-12-05"
+  },
+  {
+    "path": "/news/metallicheskie-palletnye-stellazhi/",
+    "title": "Металлические паллетные стеллажи",
+    "parent": "/news/",
+    "date": "2014-08-07"
+  },
+  {
+    "path": "/news/prilavok-vitrina-ot-dvk-stil/",
+    "title": "Прилавок витрина от  ДВК Стиль.",
+    "parent": "/news/",
+    "date": "2014-07-12"
+  },
+  {
+    "path": "/news/otkryta-set-magazinov-detskoy-odezhdy-salyut/",
+    "title": "Открыта сеть магазинов детской одежды \"Салют\"",
+    "parent": "/news/",
+    "date": "2014-06-13"
+  },
+  {
+    "path": "/news/novinki-torgovykh-metallicheskikh-stellazhey/",
+    "title": "Новинки торговых металлических стеллажей",
+    "parent": "/news/",
+    "date": "2014-05-04"
+  },
+  {
+    "path": "/news/spetsialnoe-predlozhenie-po-muzeynomu-oborudovaniyu/",
+    "title": "Специальное предложение по музейному оборудованию",
+    "parent": "/news/",
+    "date": "2014-04-08"
+  },
+  {
+    "path": "/news/otgruzhena-bolshaya-partiya-skameek-dlya-torgovykh-tsentrov/",
+    "title": "Отгружена большая партия скамеек для торговых центров",
+    "parent": "/news/",
+    "date": "2014-03-12"
+  },
+  {
+    "path": "/news/novoe-torgovoe-oborudovanie/",
+    "title": "Новое торговое оборудование",
+    "parent": "/news/",
+    "date": "2013-02-04"
+  },
+  {
+    "path": "/news/novinki-torgovogo-oborudovaniya-dlya-magazinov-optiki/",
+    "title": "Новинки торгового оборудования для магазинов оптики",
+    "parent": "/news/",
+    "date": "2014-01-03"
+  },
+  {
+    "path": "/news/torgovoe-oborudovanie-dlya-magazinov-odezhdy/",
+    "title": "Оснащение торговым оборудованием магазинов одежды сети \"Империя моды\".",
+    "parent": "/news/",
+    "date": "2013-12-24"
+  },
+  {
+    "path": "/news/dvk-stil-razrabotalo-seriyu-torgovogo-oborudovaniya-dlya-seti-nizhnego-belya-victoria-dreams/",
+    "title": "ДВК Стиль разработало серию торгового оборудования для сети нижнего белья \"Victoria dreams\"",
+    "parent": "/news/",
+    "date": "2013-11-04"
+  },
+  {
+    "path": "/news/novinki-skameek-dlya-magazinov/",
+    "title": "Новинки скамеек для магазинов",
+    "parent": "/news/",
+    "date": "2013-10-11"
+  },
+  {
+    "path": "/news/novye-torgovye-vitriny-dlya-optiki/",
+    "title": "Новые торговые витрины для оптики",
+    "parent": "/news/",
+    "date": "2013-09-13"
+  },
+  {
+    "path": "/news/novinki-torgovykh-moduley/",
+    "title": "Новинки торговых модулей",
+    "parent": "/news/",
+    "date": "2013-08-06"
+  },
+  {
+    "path": "/news/novye-resheniya-v-dizayne-torgovogo-oborudovaniya/",
+    "title": "Новые решения в дизайне торгового оборудования",
+    "parent": "/news/",
+    "date": "2013-07-02"
+  },
+  {
+    "path": "/news/rasshirenie-geografii-prodazh-torgovogo-oborudovaniya/",
+    "title": "Расширение географии продаж торгового оборудования.",
+    "parent": "/news/",
+    "date": "2013-01-05"
+  },
+  {
+    "path": "/news/podvodim-itogi-2012-goda/",
+    "title": "Подводим итоги 2012 года",
+    "parent": "/news/",
+    "date": "2012-12-26"
+  },
+  {
+    "path": "/news/novinki-torgovogo-oborudovaniya/",
+    "title": "новые торговые модули для различных видов товаров",
+    "parent": "/news/",
+    "date": "2012-11-10"
+  },
+  {
+    "path": "/news/obnovleniya-v-razdele-torgovoe-oborudovanie/",
+    "title": "Обновления в разделе \"Торговое оборудование\"",
+    "parent": "/news/",
+    "date": "2012-10-12"
+  },
+  {
+    "path": "/news/novye-skameyki-v-kataloge/",
+    "title": "Новые скамейки в каталоге",
+    "parent": "/news/",
+    "date": "2012-08-03"
+  },
+  {
+    "path": "/news/novinki-torgovogo-oborudovaniya-2012/",
+    "title": "Новинки торговых модулей ДВК Стиль",
+    "parent": "/news/",
+    "date": "2012-07-01"
+  },
+  {
+    "path": "/news/novinki-v-razdele-kataloga-aptechnaya-mebel/",
+    "title": "Новинки в разделе каталога \"Аптечная мебель\"",
+    "parent": "/news/",
+    "date": "2012-06-12"
+  },
+  {
+    "path": "/news/oborudovanie-pod-zakaz/",
+    "title": "Оборудование под заказ",
+    "parent": "/news/",
+    "date": "2012-05-11"
+  },
+  {
+    "path": "/news/vitriny-dlya-magazinov-vitriny-torgovye-i-vystavochnye/",
+    "title": "Витрины для магазинов, витрины торговые и выставочные",
+    "parent": "/news/",
+    "date": "2012-04-10"
+  },
+  {
+    "path": "/news/novinki-metallicheskoy-mebeli/",
+    "title": "Новинки металлической мебели",
+    "parent": "/news/",
+    "date": "2012-03-02"
+  },
+  {
+    "path": "/news/dvk-stil-predstavlyaet-torgovye-moduli/",
+    "title": "ДВК Стиль представляет торговые модули",
+    "parent": "/news/",
+    "date": "2012-04-04"
+  },
+  {
+    "path": "/news/metallicheskoe-oborudovanie/",
+    "title": "Металлическое оборудование",
+    "parent": "/news/",
+    "date": "2012-03-05"
+  },
+  {
+    "path": "/news/torgovoe-oborudovanie-dvk-stil/",
+    "title": "Торговое оборудование ДВК Стиль",
+    "parent": "/news/",
+    "date": "2012-02-06"
+  },
+  {
+    "path": "/news/vybirayte-nadyezhnuyu-kompaniyu/",
+    "title": "Выбирайте надёжную компанию",
+    "parent": "/news/",
+    "date": "2012-01-12"
+  },
+  {
+    "path": "/news/novinki-torgovogo-oborudovaniya-2011/",
+    "title": "Глобальное обновление нашего каталога",
+    "parent": "/news/",
+    "date": "2011-12-26"
+  },
+  {
+    "path": "/news/vitriny-i-prilavki/",
+    "title": "Витрины и прилавки",
+    "parent": "/news/",
+    "date": "2011-12-03"
+  },
+  {
+    "path": "/news/novinki-torgovogo-oborudovaniya-2011-1/",
+    "title": "Новинки торгового оборудования для магазинов",
+    "parent": "/news/",
+    "date": "2011-11-14"
+  },
+  {
+    "path": "/news/shkafy-metallicheskie/",
+    "title": "Шкафы металлические от ДВК Стиль",
+    "parent": "/news/",
+    "date": "2011-11-07"
+  },
+  {
+    "path": "/news/modernizatsiya-proizvodstva/",
+    "title": "Модернизация производства",
+    "parent": "/news/",
+    "date": "2011-11-01"
+  },
+  {
+    "path": "/news/detskie-ploshchadki-next/",
+    "title": "Детские площадки NEXT",
+    "parent": "/news/",
+    "date": "2011-10-17"
+  },
+  {
+    "path": "/news/metallicheskaya-mebel/",
+    "title": "Новости металлической мебели",
+    "parent": "/news/",
+    "date": "2011-09-28"
+  },
+  {
+    "path": "/articles/metallicheskaya-mebel/metallicheskie-palletnye-stellazhi-ot-dvk-stil/",
+    "title": "Металлические паллетные стеллажи от \"ДВК Стиль\"",
+    "parent": "/articles/metallicheskaya-mebel/"
+  },
+  {
+    "path": "/articles/metallicheskaya-mebel/ctellazhi-metallicheskie-razbornye/",
+    "title": "Cтеллажи металлические разборные",
+    "parent": "/articles/metallicheskaya-mebel/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/torgovye-stellazhi/",
+    "title": "Торговые стеллажи",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/metallicheskaya-mebel/metallicheskie-stellazhi/",
+    "title": "Металлические стеллажи",
+    "parent": "/articles/metallicheskaya-mebel/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/seyfy/",
+    "title": "Сейфы",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/vitriny-iz-dsp/",
+    "title": "Витрины из ДСП",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-na-zakaz/",
+    "title": "Торговое оборудование на заказ",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/stellazhi-pristennye/",
+    "title": "Стеллажи пристенные",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-dlya-magazinov-odezhdy/",
+    "title": "Торговое оборудование для магазинов одежды",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/steklyannye-vitriny/",
+    "title": "Стеклянные витрины",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/dizayn-vitrin-magazinov/",
+    "title": "Дизайн витрин магазинов",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/postavki-torgovogo-oborudovaniya/",
+    "title": "Поставки торгового оборудования",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-dlya-magazinov/",
+    "title": "Торговое оборудование для магазинов",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/kontseptsiya-torgovogo-oborudovaniya/",
+    "title": "Концепция торгового оборудования",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-dlya-supermarketov/",
+    "title": "Торговое оборудование для супермаркетов",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-cd-i-dvd/",
+    "title": "Торговое оборудование CD и DVD",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/metallicheskaya-mebel/mebel-na-zakaz/",
+    "title": "Мебель на заказ",
+    "parent": "/articles/metallicheskaya-mebel/"
+  },
+  {
+    "path": "/articles/metallicheskaya-mebel/mebel-dlya-magazina/",
+    "title": "Мебель для магазина",
+    "parent": "/articles/metallicheskaya-mebel/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-dlya-yuvelirnykh-magazinov/",
+    "title": "Торговое оборудование для ювелирных",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/izgotovlenie-torgovogo-oborudovaniya/",
+    "title": "Изготовление торгового оборудования",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/prodazha-torgovogo-oborudovaniya/",
+    "title": "Продажа торгового оборудования",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/prilavki-i-vitriny/",
+    "title": "Прилавки и витрины",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/zakazat-oborudovanie-u-proizvoditelya/",
+    "title": "Заказать оборудование у производителя",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/oborudovanie-dlya-torgovli/",
+    "title": "Оборудование для торговли",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/metallicheskaya-mebel/sovety-po-vyboru-ofisnykh-shkafov/",
+    "title": "Советы по выбору офисных шкафов",
+    "parent": "/articles/metallicheskaya-mebel/"
+  },
+  {
+    "path": "/articles/metallicheskaya-mebel/vkhodnaya-dver-dostavka-i-ustanovka/",
+    "title": "Входная дверь - доставка и установка",
+    "parent": "/articles/metallicheskaya-mebel/"
+  },
+  {
+    "path": "/articles/metallicheskaya-mebel/metallicheskie-dveri/",
+    "title": "Металлические двери",
+    "parent": "/articles/metallicheskaya-mebel/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/kak-vygodno-nachat-svoy-torgovyy-biznes/",
+    "title": "Как выгодно начать свой торговый бизнес",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/sposoby-privlech-pokupateley-nashi-vitriny-vam-pomogut/",
+    "title": "Способы привлечь покупателей: наши витрины  Вам помогут",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/services/oplata/oplata-torgovogo-oborudovaniya-metallicheskoy-mebeli-detskogo-oborudovaniya/",
+    "title": "ОПЛАТА",
+    "parent": "/services/oplata/"
+  },
+  {
+    "path": "/services/zamer/zamer-i-planirovka/",
+    "title": "ЗАМЕР И ПЛАНИРОВКА",
+    "parent": "/services/zamer/"
+  },
+  {
+    "path": "/news/rasshirenie-modelnogo-ryada-detskikh-ulichnykh-gorodkov/",
+    "title": "Расширение модельного ряда детских уличных городков",
+    "parent": "/news/",
+    "date": "2025-03-09"
+  },
+  {
+    "path": "/articles/detskie-ploshchadki/opasnoe-sosedstvo-s-parazitami/",
+    "title": "Опасное соседство с паразитами, или Почему песочницу необходимо накрывать крышкой",
+    "parent": "/articles/detskie-ploshchadki/"
+  },
+  {
+    "path": "/articles/detskie-ploshchadki/pravila-obustroystva-detskoy-ploshchadki/",
+    "title": "Правила обустройства детской площадки",
+    "parent": "/articles/detskie-ploshchadki/"
+  },
+  {
+    "path": "/articles/detskie-ploshchadki/kakie-skameyki-vybirat-dlya-obshchestvennykh-mest/",
+    "title": "Какие скамейки выбирать для общественных мест?",
+    "parent": "/articles/detskie-ploshchadki/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/kak-privlech-i-uderzhat-klientov-v-magazine-ochkov/",
+    "title": "Как привлечь и удержать клиентов в магазине очков и ювелирных украшений: советы и идеи",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/marketing-dlya-torgovykh-ostrovkov-kak-privlech-klientov/",
+    "title": "Маркетинг для торговых островков: как привлечь клиентов",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/articles/torgovoe-oborudovanie/kak-sozdat-unikalnuyu-vitrinu-dlya-eksponatov/",
+    "title": "Как создать уникальную витрину для экспонатов",
+    "parent": "/articles/torgovoe-oborudovanie/"
+  },
+  {
+    "path": "/company/partners_and_clients/sberbank/",
+    "title": "Сбербанк",
+    "parent": "/company/partners_and_clients/"
+  },
+  {
+    "path": "/company/partners_and_clients/ermitazh/",
+    "title": "Эрмитаж",
+    "parent": "/company/partners_and_clients/"
+  },
+  {
+    "path": "/company/partners_and_clients/natur-produkt/",
+    "title": "Natur Produkt",
+    "parent": "/company/partners_and_clients/"
+  },
+  {
+    "path": "/company/partners_and_clients/makita/",
+    "title": "Makita",
+    "parent": "/company/partners_and_clients/"
+  },
+  {
+    "path": "/company/partners_and_clients/knauf/",
+    "title": "Knauf",
+    "parent": "/company/partners_and_clients/"
+  },
+  {
+    "path": "/company/partners_and_clients/gazprom/",
+    "title": "Газпром",
+    "parent": "/company/partners_and_clients/"
+  },
+  {
+    "path": "/company/partners_and_clients/ford/",
+    "title": "Ford",
+    "parent": "/company/partners_and_clients/"
+  },
+  {
+    "path": "/company/partners_and_clients/tikkurila/",
+    "title": "Tikkurila",
+    "parent": "/company/partners_and_clients/"
+  },
+  {
+    "path": "/company/partners_and_clients/teatr-lensovet/",
+    "title": "Театр Ленсовета",
+    "parent": "/company/partners_and_clients/"
+  },
+  {
+    "path": "/company/partners_and_clients/severstal/",
+    "title": "Северсталь",
+    "parent": "/company/partners_and_clients/"
+  },
+  {
+    "path": "/company/partners_and_clients/klimov/",
+    "title": "Климов",
+    "parent": "/company/partners_and_clients/"
+  },
+  {
+    "path": "/company/partners_and_clients/ilim/",
+    "title": "Илим",
+    "parent": "/company/partners_and_clients/"
+  },
+  {
+    "path": "/company/partners_and_clients/gidropribor/",
+    "title": "Гидроприбор",
+    "parent": "/company/partners_and_clients/"
+  },
+  {
+    "path": "/company/partners_and_clients/apteka-doktor/",
+    "title": "Аптека «Доктор»",
+    "parent": "/company/partners_and_clients/"
+  },
+  {
+    "path": "/company/partners_and_clients/pepsico/",
+    "title": "PepsiCo",
+    "parent": "/company/partners_and_clients/"
+  },
+  {
+    "path": "/company/partners_and_clients/outlet-village-pulkovo/",
+    "title": "Outlet Village Пулково",
+    "parent": "/company/partners_and_clients/"
+  },
+  {
+    "path": "/company/partners_and_clients/ledi-sharm/",
+    "title": "Ledi Sharm",
+    "parent": "/company/partners_and_clients/"
+  },
+  {
+    "path": "/company/partners_and_clients/garmin/",
+    "title": "Garmin",
+    "parent": "/company/partners_and_clients/"
+  },
+  {
+    "path": "/company/partners_and_clients/euro-auto/",
+    "title": "Euro Auto",
+    "parent": "/company/partners_and_clients/"
+  }
+]

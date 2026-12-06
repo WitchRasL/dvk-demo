@@ -1,26 +1,18 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { ArrowRight, Search } from 'lucide-react';
 import { useCity } from '../../core/city/index.js';
-import { getCompany, loadSiteSearch, makeSearchEntries, museumRouteFor, primarySearchEntries, searchHost, searchSite } from '../../core/catalog/index.js';
-import { DEMO_REQUEST_ID } from '../../core/demo/demo.js';
-import { homeSections, SectionLink } from './navigation.jsx';
+import { getCompany, loadSiteSearch, museumRouteFor, primarySearchEntries, searchHost, searchSite } from '../../core/catalog/index.js';
+import { isShowroomPreview } from '../../core/demo/demo.js';
+import { SectionLink } from './navigation.jsx';
+import { fullSearchEntries, homeSearchEntries } from './search-entries.js';
 import { CallbackPhone } from './QuickRequest.jsx';
-
-const homeResults = makeSearchEntries([
-  ['Быстрая заявка', '#' + DEMO_REQUEST_ID],
-  ['Подробный подбор оборудования', '#sr-detailed-title'],
-  ['География наших заказчиков', '#geography'],
-  ['Полный цикл от замера до монтажа', '#' + homeSections.about],
-  ['Решения для вашего объекта', '#' + homeSections.solutions],
-  ['Госзаказ и тендеры', '#sr-trust-gov'],
-  ['Частые вопросы и ответы', '#sr-faq-title'],
-  ['Контакты офисов', '#' + homeSections.contacts],
-].map(([title, path]) => [title, path, 'На главной']));
 
 export function HeaderSearch() {
   const { city } = useCity();
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const preview = isShowroomPreview();
   const home = pathname === '/' || pathname.replace(/\/$/, '') === '/showroom';
   const id = useId();
   const field = useRef(null);
@@ -30,9 +22,14 @@ export function HeaderSearch() {
   const [index, setIndex] = useState(null);
   const [unavailable, setUnavailable] = useState(false);
   const host = searchHost(city);
-  const action = host + '/search/';
+  const action = preview ? '#/showroom/search' : host + '/search/';
   const term = query.trim();
-  const entries = useMemo(() => home ? homeResults.concat(index ?? primarySearchEntries) : index ?? primarySearchEntries, [home, index]);
+  const resultsRoute = '/showroom/search?q=' + encodeURIComponent(term);
+  const entries = useMemo(() => {
+    if (preview) return fullSearchEntries;
+    const available = index ?? primarySearchEntries;
+    return home ? homeSearchEntries.concat(available) : available;
+  }, [home, index, preview]);
   const results = useMemo(() => searchSite(term, entries), [term, entries]);
   const visible = open && Boolean(term);
   const tollFree = getCompany().tollFreePhone;
@@ -55,7 +52,7 @@ export function HeaderSearch() {
 
   function activate() {
     setOpen(true);
-    if (!index) loadSiteSearch().then(data => { setIndex(data); setUnavailable(false); })
+    if (!preview && !index) loadSiteSearch().then(data => { setIndex(data); setUnavailable(false); })
       .catch(() => setUnavailable(true));
   }
   function handleKey(event) {
@@ -78,6 +75,7 @@ export function HeaderSearch() {
     <form ref={form} className="sr-site-search" role="search" aria-label="Поиск по сайту" action={action} method="get"
       onSubmit={event => {
         if (!term) { event.preventDefault(); field.current.value = ''; setQuery(''); field.current.reportValidity(); }
+        else if (preview) { event.preventDefault(); setOpen(false); navigate(resultsRoute); }
         else field.current.value = term;
       }} onKeyDown={handleKey}>
       <input ref={field} type="search" name="q" value={query} enterKeyHint="search" aria-label="Поиск по сайту" placeholder="Поиск по сайту"
@@ -89,14 +87,15 @@ export function HeaderSearch() {
         {results.length > 0 ? <ul>
           {results.map(item => {
             const label = <><span>{item.title}</span><small>{item.kind}</small></>;
-            const route = museumRouteFor(host + item.path);
+            const route = preview && !item.path.startsWith('#') ? '/showroom' + item.path : museumRouteFor(host + item.path);
             if (route) return <li key={item.path}><Link to={route} onClick={() => setOpen(false)}>{label}</Link></li>;
             return <li key={item.path}>{item.path.startsWith('#')
               ? <SectionLink targetId={item.path.slice(1)} to={'/showroom' + item.path} onClick={() => setOpen(false)}>{label}</SectionLink>
               : <a href={host + item.path}>{label}</a>}</li>;
           })}
-        </ul> : <p role="status">{index ? 'Совпадений не найдено' : unavailable ? 'Полный поиск доступен по ссылке ниже' : 'Ищем на сайте…'}</p>}
-        <a href={action + '?q=' + encodeURIComponent(term)} className="sr-search-all">Все результаты <ArrowRight size={16} aria-hidden="true" /></a>
+        </ul> : <p role="status">{preview || index ? 'Совпадений не найдено' : unavailable ? 'Полный поиск доступен по ссылке ниже' : 'Ищем на сайте…'}</p>}
+        {preview ? <Link to={resultsRoute} onClick={() => setOpen(false)} className="sr-search-all">Все результаты <ArrowRight size={16} aria-hidden="true" /></Link>
+          : <a href={action + '?q=' + encodeURIComponent(term)} className="sr-search-all">Все результаты <ArrowRight size={16} aria-hidden="true" /></a>}
       </div>}
     </form>
     {tollFree && <CallbackPhone phone={tollFree} className="sr-header__toll-free tabular" />}

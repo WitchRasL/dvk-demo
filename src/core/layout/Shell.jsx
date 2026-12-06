@@ -1,7 +1,7 @@
 import { Fragment, Suspense, useLayoutEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { DemoGuard } from '../demo/DemoGuard.jsx';
-import { isDemoHome, isHomeOnlyDemo } from '../demo/demo.js';
+import { isDemoHome, isHomeOnlyDemo, isShowroomPreview } from '../demo/demo.js';
 import { useVariant } from '../variants/VariantContext.jsx';
 import { VariantSwitcher } from './VariantSwitcher.jsx';
 
@@ -24,7 +24,8 @@ export function Shell() {
   const demo = isHomeOnlyDemo();
 
   // При повторном переходе по логотипу путь прежний, но ключ записи истории меняется.
-  const homeEntry = demo && isDemoHome(pathname) ? key : null;
+  const singleVariant = demo || isShowroomPreview();
+  const homeEntry = singleVariant && isDemoHome(pathname) ? key : null;
   useLayoutEffect(() => {
     if (hash) return;
     function openAtTop() { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
@@ -48,7 +49,7 @@ export function Shell() {
         </ShellProvider>
         {demo ? <DemoGuard rootRef={rootRef} /> : null}
       </div>
-      {demo ? null : <VariantSwitcher />}
+      {singleVariant ? null : <VariantSwitcher />}
     </>
   );
 }

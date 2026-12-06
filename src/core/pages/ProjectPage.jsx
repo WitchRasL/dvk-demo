@@ -1,9 +1,10 @@
 // Кейс: /projects/:slug — фото, объект, город, что сделано. Только данные projects.json; пусто — не показываем.
 import './pages.css';
 import { Link, useParams } from 'react-router';
-import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { buildCatalogUrl, getDirection, getIndustry, getProject, getProjects, queryProducts } from '../catalog/index.js';
 import { Container } from '../ui/layout.jsx';
+import { SourceLink } from '../ui/SourceLink.jsx';
 import { useVariant } from '../variants/VariantContext.jsx';
 import { Gallery } from './parts/Gallery.jsx';
 import { useQuickView } from './parts/QuickView.jsx';
@@ -82,16 +83,13 @@ function ProjectView({ project }) {
             ) : null}
           </dl>
           {project.sourceUrl ? (
-            <a
-              href={project.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <SourceLink
+              sourceUrl={project.sourceUrl}
               className="inline-flex w-fit items-center gap-1.5 text-sm text-fg underline underline-offset-4 hover:no-underline"
             >
-              Проект на dvk-style.ru
-              <ExternalLink className="size-3.5" aria-hidden="true" />
-              <span className="sr-only">(откроется в новой вкладке)</span>
-            </a>
+              Проекты этого раздела
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </SourceLink>
           ) : null}
           <ui.Button to={`/${variantId}/request`} className="w-full sm:w-fit">
             Заказать такое же

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Search } from 'lucide-react';
-import { useNavigationType, useSearchParams } from 'react-router';
-import { museumProducts, museumSectionRoute, normalizeSearchKey } from '../../core/catalog/index.js';
+import { Link, useNavigationType, useSearchParams } from 'react-router';
+import { getIndustry, museumProducts, museumSectionRoute, normalizeSearchKey } from '../../core/catalog/index.js';
+import { catalogCrumbs, productsForScope, showroomPath } from '../../core/catalog/showroom.js';
 import { usePageTitle } from '../../core/pages/parts/usePageTitle.js';
 import { wordFor } from '../../core/ui/format.js';
 import { imageSrc, srcSet } from '../../lib/images.js';
@@ -14,8 +15,9 @@ const home = { label: 'Главная', to: '/showroom' };
 const section = { label: sectionName, to: museumSectionRoute };
 const pageSize = 12;
 
-export default function MuseumCatalog() {
-  usePageTitle(sectionName);
+export default function MuseumCatalog({ scope }) {
+  const title = scope?.name ?? sectionName;
+  usePageTitle(title);
   const [params, setParams] = useSearchParams();
   const urlQuery = params.get('q') ?? '';
   const [query, setQuery] = useState(urlQuery);
@@ -26,7 +28,10 @@ export default function MuseumCatalog() {
   const price = params.get('price') ?? '';
   const order = params.get('sort') ?? '';
   const words = normalizeSearchKey(query).split(' ').filter(Boolean);
-  const results = museumProducts.filter(product => {
+  const industry = scope && getIndustry(params.get('industry'));
+  const source = scope ? productsForScope(scope) : museumProducts;
+  const results = source.filter(product => {
+    if (industry && !product.industries.includes(industry.id)) return false;
     const hasPrice = product.price != null;
     if ((price === 'priced' && !hasPrice) || (price === 'request' && hasPrice)) return false;
     const name = normalizeSearchKey(product.name);
@@ -40,7 +45,8 @@ export default function MuseumCatalog() {
   }
   const page = Math.max(1, Math.min(Math.ceil(results.length / pageSize), Number.parseInt(params.get('page'), 10) || 1));
   const visible = results.slice(0, pageSize * page);
-  const cover = TILE_PHOTOS['museum-equipment'];
+  const museum = !scope || scope.code === 'vitriny-dlya-muzeya' || scope.code === 'muzeynoe-oborudovanie';
+  const cover = TILE_PHOTOS[museum ? 'museum-equipment' : scope.sectionId ?? { metal: 'metal-cabinets', landscape: 'playgrounds' }[scope.direction] ?? 'trade-equipment'];
   function change(key, value) {
     const next = new URLSearchParams(params);
     if (key !== 'page') next.delete('page');
@@ -50,12 +56,16 @@ export default function MuseumCatalog() {
   }
   return <main className="page sr-museum">
     <div className="sr-wrap">
-      <Crumbs items={[home, section]} className="sr-museum__crumbs" />
+      <Crumbs items={scope ? catalogCrumbs(scope) : [home, section]} className="sr-museum__crumbs" />
       <header className="sr-museum__hero">
-        <img src={imageSrc(cover.base, 1600)} srcSet={srcSet(cover.base)} sizes="(max-width: 1280px) 100vw, 1280px"
-          width={cover.w} height={cover.h} alt="" fetchPriority="high" />
-        <h1>Музейные <em>витрины</em></h1>
+        {cover && <img src={imageSrc(cover.base, 1600)} srcSet={srcSet(cover.base)} sizes="(max-width: 1280px) 100vw, 1280px"
+          width={cover.w} height={cover.h} alt="" fetchPriority="high" />}
+        <h1>{!scope || scope.code === 'vitriny-dlya-muzeya' ? <>Музейные <em>витрины</em></> : title}</h1>
       </header>
+      {scope?.children.length > 0 && <nav aria-label="Подразделы каталога" className="sr-catalog-children">
+        {scope.children.map(child => <Link key={child.path} to={showroomPath(child.path)}>{child.name}<span aria-hidden="true">↗</span></Link>)}
+      </nav>}
+      {industry && <p className="sr-catalog-industry">Подборка по отрасли «{industry.name}» · <Link to={showroomPath(scope.path)}>Все товары раздела</Link></p>}
       <div className="sr-museum__filters" role="search" aria-label="Поиск и фильтры по разделу">
         <label><span>Поиск по разделу</span>
           <span className="sr-museum__search"><Search size={18} aria-hidden="true" />
@@ -82,7 +92,10 @@ export default function MuseumCatalog() {
       </div>
       {visible.length ? <ul className="sr-museum__grid">
         {visible.map(product => <li key={product.bitrixId}><ProductCard product={product} /></li>)}
-      </ul> : <p className="sr-museum__empty">Подходящих позиций не найдено. Измените запрос или сбросьте фильтры.</p>}
+      </ul> : !source.length && scope ? <div className="sr-museum__empty">
+        <p>Примеры товаров из этого подраздела пока не добавлены.</p>
+        <Link className="sr-link-arrow" to={showroomPath(scope.parent.path)}>Перейти в раздел «{scope.parent.name}» ↗</Link>
+      </div> : <p className="sr-museum__empty">Подходящих позиций не найдено. Измените запрос или сбросьте фильтры.</p>}
       {visible.length < results.length && <div className="sr-museum__more">
         <button type="button" className="sr-btn sr-btn--secondary sr-btn--md" onClick={() => change('page', String(page + 1))}>Показать ещё</button>
         <span>{visible.length} из {results.length}</span>

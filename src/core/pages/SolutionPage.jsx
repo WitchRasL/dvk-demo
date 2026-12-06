@@ -2,12 +2,14 @@
 // серии и типы оборудования показываются, только если они есть в данных (у аптек — есть).
 import './pages.css';
 import { Link, useParams } from 'react-router';
-import { ExternalLink } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { buildCatalogUrl, getCategory, getIndustries, getIndustry, getProjects, queryProducts } from '../catalog/index.js';
 import { imageSrc, srcSet } from '../../lib/images.js';
 import { cn } from '../../lib/utils.js';
 import { plural } from '../ui/format.js';
 import { Container } from '../ui/layout.jsx';
+import { SourceLink } from '../ui/SourceLink.jsx';
+import { isShowroomPreview } from '../demo/demo.js';
 import { useVariant } from '../variants/VariantContext.jsx';
 import { useQuickView } from './parts/QuickView.jsx';
 import { RequestCta } from './parts/RequestCta.jsx';
@@ -52,10 +54,8 @@ function SeriesList({ series }) {
     <ul className="rail relative -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-pl-4 px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
       {series.map((item) => (
         <li key={item.slug} className="w-[72%] min-w-0 shrink-0 snap-start sm:w-auto">
-          <a
-            href={item.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          <SourceLink
+            sourceUrl={item.sourceUrl}
             className="group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface transition-[opacity] duration-fast ease-out hover:bg-surface-2"
           >
             <span className="block aspect-square overflow-hidden bg-surface-2">
@@ -76,8 +76,7 @@ function SeriesList({ series }) {
             <span className="flex flex-1 flex-col gap-1 p-4">
               <span className="inline-flex items-center gap-1.5 font-display text-lg leading-snug">
                 {item.name}
-                <ExternalLink className="size-3.5 shrink-0 text-fg-muted" aria-hidden="true" />
-                <span className="sr-only">(откроется на dvk-style.ru в новой вкладке)</span>
+                <ArrowUpRight className="size-3.5 shrink-0 text-fg-muted" aria-hidden="true" />
               </span>
               {item.count ? (
                 <span className="tabular text-sm text-fg-muted">
@@ -85,7 +84,7 @@ function SeriesList({ series }) {
                 </span>
               ) : null}
             </span>
-          </a>
+          </SourceLink>
         </li>
       ))}
     </ul>
@@ -125,7 +124,7 @@ function IndustryView({ industry }) {
           <ui.Reveal>
             <ui.SectionHeading
               title="Серии оборудования"
-              lead={`${series.length} ${plural(series.length, SERIES_FORMS)} из каталога dvk-style.ru. Число позиций — по данным сайта.`}
+              lead={`${series.length} ${plural(series.length, SERIES_FORMS)} из каталога ${isShowroomPreview() ? 'ДВК Стиль' : 'dvk-style.ru'}.`}
             />
             <div className="mt-6">
               <SeriesList series={series} />
@@ -153,7 +152,7 @@ function IndustryView({ industry }) {
       {preview.length ? (
         <Container className="mt-12 md:mt-20">
           <ui.Reveal>
-            <ui.SectionHeading title={`Товары: ${industry.name.toLowerCase()}`} lead={`В прототипе — ${found.total} ${plural(found.total, PRODUCT_FORMS)} отрасли.`} />
+            <ui.SectionHeading title={`Товары: ${industry.name.toLowerCase()}`} lead={`В подборке ${found.total} ${plural(found.total, PRODUCT_FORMS)}.`} />
             <div className="mt-6">
               <ui.ProductList products={preview} onQuickView={openQuickView} />
             </div>

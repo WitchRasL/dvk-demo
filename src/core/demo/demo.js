@@ -10,6 +10,10 @@ export function isHomeOnlyDemo() {
   return import.meta.env.VITE_DEMO === 'home';
 }
 
+export function isShowroomPreview() {
+  return import.meta.env.VITE_DEMO === 'showroom';
+}
+
 /** Адрес ссылки внутри сайта → путь маршрута ('#/showroom/catalog?x=1' → '/showroom/catalog'); внешняя ссылка → null. */
 export function internalPath(href) {
   const value = String(href ?? '').replace(/^#/, '');

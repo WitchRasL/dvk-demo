@@ -15,6 +15,7 @@ import { ClientGeography } from './home/ClientGeography.jsx';
 import { Logo } from './Header.jsx';
 import { Button } from './ui.jsx';
 import { catalogUrl, homeSections, SectionLink, SiteLink } from './navigation.jsx';
+import { isShowroomPreview } from '../../core/demo/demo.js';
 
 const FOOTER_INDUSTRIES = ['pharmacy', 'jewelry', 'museums', 'mall-islands', 'yards-schools', 'warehouses'];
 
@@ -143,6 +144,7 @@ export function Footer() {
       </div>
 
       <div className="sr-wrap sr-footer__base">
+        {isShowroomPreview() && <SiteLink to="/showroom/site-map">Все разделы сайта</SiteLink>}
         <a href={PRIVACY_URL} target="_blank" rel="noreferrer">Политика обработки персональных данных</a>
         <BackToTop />
         {import.meta.env.BASE_URL.endsWith('/v2/') && <a href="../">Сравнить с V1 ↗</a>}

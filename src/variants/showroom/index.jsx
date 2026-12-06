@@ -18,6 +18,7 @@ import './home.css';
 import './pages.css';
 import './v2.css';
 import './v3.css';
+import './directory.css';
 import { CallbackPhone, CallbackProvider } from './QuickRequest.jsx';
 import './tweaks/tweaks.css';
 import { Footer } from './Footer.jsx';
@@ -34,6 +35,9 @@ export default {
   Home,
   MuseumCatalog: lazy(() => import('./MuseumCatalog.jsx')),
   MuseumProduct: lazy(() => import('./MuseumProduct.jsx')),
+  InformationPage: lazy(() => import('./InformationPage.jsx')),
+  SiteMap: lazy(() => import('./SiteMap.jsx')),
+  SearchPage: lazy(() => import('./SearchPage.jsx')),
   ui: { Button, PhoneLink: CallbackPhone, ProductCard, SectionHeading, PageHeader, Reveal },
   heroConfig,
 };

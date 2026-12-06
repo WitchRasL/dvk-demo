@@ -1,5 +1,6 @@
 import { normalizeSearchKey } from './text.js';
 import { getDirections } from './lookup.js';
+import { showroomSearchRows } from './showroom.js';
 
 const indexUrl = new URL('../../data/site-search.json', import.meta.url);
 const preferred = [
@@ -14,6 +15,7 @@ export const searchHost = city => regionalHosts[city] ?? regionalHosts.spb;
 export function makeSearchEntries(rows) {
   return rows.map(([title, path, kind = 'Раздел каталога']) => ({ title, path, kind, key: normalizeSearchKey(title) }));
 }
+export const showroomSearchEntries = makeSearchEntries(showroomSearchRows);
 
 const paths = new Set(preferred.map(([, path]) => path));
 const sections = getDirections().flatMap(direction => direction.sections.flatMap(section => [section, ...section.categories]));

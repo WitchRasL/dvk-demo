@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router';
 import { getCategory, getSection, museumProducts, museumRouteFor, museumSectionPath } from '../../core/catalog/index.js';
-import { DEMO_REQUEST_ID, isHomeOnlyDemo } from '../../core/demo/demo.js';
+import { DEMO_REQUEST_ID, isHomeOnlyDemo, isShowroomPreview } from '../../core/demo/demo.js';
+import { showroomRouteFor } from '../../core/catalog/showroom.js';
 import { useNav } from '../../core/layout/nav.js';
 
 export const catalogUrl = 'https://dvk-style.ru/catalog/';
@@ -33,6 +34,9 @@ export const homeSections = { projects: 'sr-projects-title', about: 'sr-cycle-ti
 export function SectionLink({ to, targetId, onClick, children, ...props }) {
   const { pathname } = useLocation();
   const onHome = pathname.replace(/\/$/, '') === '/showroom';
+  if (isShowroomPreview() && !onHome && targetId === DEMO_REQUEST_ID) {
+    return <Link to={'/showroom#' + targetId} onClick={onClick} {...props}>{children}</Link>;
+  }
   if (isHomeOnlyDemo() && !onHome) {
     return <Link to={'/showroom#' + targetId} onClick={onClick} {...props}>{children}</Link>;
   }
@@ -56,6 +60,11 @@ export function SectionLink({ to, targetId, onClick, children, ...props }) {
 }
 
 export function SiteLink({ to, sourceUrl, children, ...props }) {
+  if (isShowroomPreview()) {
+    const specific = to && (to.startsWith('/showroom/projects/') || to.startsWith('/showroom/solutions/'));
+    const target = specific ? to : showroomRouteFor(sourceUrl) ?? to;
+    if (target) return <Link to={target} {...props}>{children}</Link>;
+  }
   const museumRoute = museumRouteFor(sourceUrl);
   if (museumRoute) return <Link to={museumRoute} {...props}>{children}</Link>;
   if (sourceUrl && (isHomeOnlyDemo() || !to)) {

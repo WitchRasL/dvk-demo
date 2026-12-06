@@ -7,7 +7,7 @@ import { cn } from '../../lib/utils.js';
 import { asset } from '../../lib/base-url.js';
 import { useCity } from '../../core/city/index.js';
 import { getCompany, getIndustry } from '../../core/catalog/index.js';
-import { DEMO_REQUEST_ID } from '../../core/demo/demo.js';
+import { DEMO_REQUEST_ID, isShowroomPreview } from '../../core/demo/demo.js';
 import { useMediaQuery } from '../../core/hooks/media.js';
 import { useFocusTrap } from '../../core/hooks/useFocusTrap.js';
 import { useHeaderMenu } from '../../core/hooks/useHeaderMenu.js';
@@ -43,7 +43,7 @@ export function CitySwitch({ className }) {
 function KpLink({ to, className, onClick }) {
   const { count } = useKp();
   return (
-    <SectionLink to={to} targetId={count ? 'sr-kp-review' : DEMO_REQUEST_ID} onClick={onClick} className={cn('sr-kp', className)} data-filled={count > 0 || undefined}>
+    <SectionLink to={to} targetId={count || isShowroomPreview() ? 'sr-kp-review' : DEMO_REQUEST_ID} onClick={onClick} className={cn('sr-kp', className)} data-filled={count > 0 || undefined}>
       <ShoppingCart className="size-[1.15rem]" aria-hidden="true" />
       <span className="sr-only">Корзина запроса,</span>
       <span className="sr-kp__count tabular">
