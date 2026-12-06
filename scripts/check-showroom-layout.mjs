@@ -1,0 +1,52 @@
+// Проверка опубликованной V3 или локального превью в Chrome.
+// node scripts/check-showroom-layout.mjs [URL]
+import assert from 'node:assert/strict';
+import puppeteer from 'puppeteer-core';
+
+const url = process.argv[2] ?? 'http://localhost:5173/dvk-demo/#/showroom';
+const browser = await puppeteer.launch(process.env.CHROME_PATH
+  ? { executablePath: process.env.CHROME_PATH }
+  : { channel: 'chrome' });
+const sizes = [[1440, 900], [2560, 1080], [1366, 768], [980, 1850], [768, 1024], [390, 844], [844, 390]];
+
+try {
+  const page = await browser.newPage();
+  for (const [width, height] of sizes) {
+    const phone = width < 600 || height < 500;
+    await page.setViewport({ width, height, isMobile: phone, hasTouch: phone });
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.querySelector('.v3-media video')?.videoWidth > 0);
+    await page.evaluate(() => document.fonts.ready);
+    const data = await page.evaluate(() => {
+      const get = selector => document.querySelector(selector);
+      const video = get('.v3-media video');
+      const poster = get('.v3-media img');
+      const rect = element => element.getBoundingClientRect().toJSON();
+      return {
+        ratio: video.videoWidth / video.videoHeight,
+        fits: [video, poster].map(el => getComputedStyle(el).objectFit),
+        frame: rect(video), poster: rect(poster), header: rect(get('.sr-header')),
+        heading: rect(get('#sr-trust-title')), logos: rect(get('#sr-client-list')),
+        firstLogo: rect(get('#sr-client-list li')), controls: rect(get('.sr-client-controls')),
+        viewport: document.documentElement.clientWidth, height: window.innerHeight,
+      };
+    });
+    const { frame, heading, logos } = data;
+    const close = (actual, expected, what) => assert.ok(Math.abs(actual - expected) <= 1,
+      width + '×' + height + ' ' + what + ': ' + actual + ' / ' + expected);
+    assert.deepEqual(data.fits, ['contain', 'contain']);
+    assert.equal(data.ratio, 16 / 9);
+    close(frame.height, frame.width / data.ratio, 'пропорции ролика');
+    for (const edge of ['top', 'left', 'bottom', 'right']) close(data.poster[edge], frame[edge], 'постер ' + edge);
+    assert.ok(frame.top >= data.header.bottom - 1 && frame.bottom <= data.height + 1, 'высота видимого кадра');
+    assert.ok(frame.left >= -1 && frame.right <= data.viewport + 1, 'ширина видимого кадра');
+    for (const edge of ['left', 'right']) {
+      close(logos[edge], heading[edge], 'граница галереи ' + edge);
+      close(data.controls[edge], heading[edge], 'кнопки галереи ' + edge);
+    }
+    close(data.firstLogo.left, heading.left, 'первая плашка');
+    console.log(width + '×' + height + ' — кадр 16:9 целиком, галерея совпадает с сеткой');
+  }
+} finally {
+  await browser.close();
+}

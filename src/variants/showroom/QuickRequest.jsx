@@ -12,7 +12,7 @@ import { toTel } from '../../core/ui/format.js';
 import { asset } from '../../lib/base-url.js';
 import { CursorLight } from './CursorLight.jsx';
 
-export const consultantPortrait = asset('images/company/consultant.webp');
+export const consultantPortrait = asset('images/company/consultant.webp?v=2');
 
 const CallbackContext = createContext(null);
 export const useCallbackForm = () => useContext(CallbackContext);

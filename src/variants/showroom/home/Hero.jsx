@@ -86,7 +86,7 @@ function HeroScene({ photo, still, source, phonePortrait }) {
         {!photo && <>
           <video ref={video} className="v3-film" hidden={status === 'retry'} poster={asset(source.poster)} muted autoPlay={!still} loop playsInline
             preload={still ? 'none' : 'auto'} aria-hidden="true" onTimeUpdate={syncProgress} />
-          <FilmCallout note={status === 'retry' ? null : note} video={video} clock={clock} copyBelowFilm={phonePortrait} />
+          <FilmCallout note={status === 'retry' ? null : note} video={video} clock={clock} />
         </>}
       </div>
       {!photo && <button type="button" className="v3-film-toggle" onClick={toggle}

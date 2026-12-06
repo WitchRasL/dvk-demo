@@ -92,27 +92,27 @@ describe('heroConfig «Шоурума»', () => {
     });
   });
 
-  it('точка кадра ролика переводится в точку сцены: кадр закрывает сцену (cover), лишнее обрезается поровну', () => {
+  it('показывает полный кадр 16:9 и удерживает подсказки на его деталях', () => {
     // Ролик 1920×1080 (16:9). Сцена тех же пропорций — точка на месте.
     expect(HERO_FRAME).toEqual({ width: 1920, height: 1080 });
     const same = frameToStage({ x: 0.25, y: 0.4 }, { width: 1280, height: 720 });
     expect(same.x).toBeCloseTo(0.25, 5);
     expect(same.y).toBeCloseTo(0.4, 5);
     expect(same.visible).toBe(true);
-    // 1440×900: кадр растянут по высоте до 1600 px, слева и справа срезано по 80 px.
+    // В сцене 1440×900 кадр занимает 1440×810 с полями по 45 px.
     const desktop = frameToStage({ x: 0.89, y: 0.37 }, { width: 1440, height: 900 });
-    expect(desktop.x).toBeCloseTo((0.89 * 1600 - 80) / 1440, 4);
-    expect(desktop.y).toBeCloseTo(0.37, 5);
+    expect(desktop.x).toBeCloseTo(0.89, 5);
+    expect(desktop.y).toBeCloseTo((45 + .37 * 810) / 900, 5);
     expect(desktop.visible).toBe(true);
-    // 1920×800: кадр растянут по ширине до 1080 px по высоте, сверху и снизу срезано по 140 px.
-    const wide = frameToStage({ x: 0.5, y: 0.25 }, { width: 1920, height: 800 });
-    expect(wide.x).toBeCloseTo(0.5, 5);
-    expect(wide.y).toBeCloseTo((0.25 * 1080 - 140) / 800, 4);
-    // Портрет 390×844: правая витрина остаётся за краем сцены.
-    expect(frameToStage({ x: 0.89, y: 0.37 }, { width: 390, height: 844 }).visible).toBe(false);
-    // Смещение кадра (object-position): 100 % по горизонтали — срезается только слева.
-    const shifted = frameToStage({ x: 1, y: 0.5 }, { width: 1440, height: 900 }, { x: 1, y: 0.5 });
-    expect(shifted.x).toBeCloseTo(1, 5);
+    const wide = { width: 1920, height: 800 };
+    const left = frameToStage({ x: 0, y: .25 }, wide);
+    expect(left.x).toBeCloseTo((1920 - 800 * 16 / 9) / 2 / 1920, 5);
+    expect(left.y).toBeCloseTo(.25, 5);
+    for (const stage of [wide, { width: 980, height: 1700 }, { width: 390, height: 844 }]) {
+      for (const x of [0, 1]) for (const y of [0, 1]) {
+        expect(frameToStage({ x, y }, stage).visible).toBe(true);
+      }
+    }
   });
 
   it('светильники заглушки зажигаются по скроллу справа налево и к середине ролика горят все', () => {

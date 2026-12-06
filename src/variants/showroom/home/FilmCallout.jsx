@@ -9,7 +9,7 @@ const tracks = {
   production: [[.895, .708], [.892, .716], [.875, .725], [.870, .738]],
   install: [[.821, .385], [.802, .382], [.797, .381], [.798, .378]],
 };
-// When cover crops the outer case, use the matching joint on the front-facing case for the whole shot.
+// In compact layouts an inner joint keeps the pin clear of the playback control.
 const innerTracks = {
   measure: tracks.measure,
   design: [[.581, .567], [.528, .570], [.480, .575], [.437, .578]],
@@ -31,7 +31,7 @@ function cameraPoint(track, fraction) {
   return { x: x + (track[index + 1][0] - x) * blend, y: y + (track[index + 1][1] - y) * blend };
 }
 
-export function FilmCallout({ note, video, clock, copyBelowFilm }) {
+export function FilmCallout({ note, video, clock }) {
   const layer = useRef(null);
   const card = useRef(null);
   const pin = useRef(null);
@@ -58,14 +58,13 @@ export function FilmCallout({ note, video, clock, copyBelowFilm }) {
       const stem = reveal(elapsed - .07, .28);
       const caption = reveal(elapsed - .19, .34);
       const shot = cameraPoint(bounds.track, fraction);
-      // The pin follows the same centered 16:9 frame as the video, including any cover crop.
+      // The pin and the video share the same centered 16:9 frame.
       const point = frameToStage(shot, bounds);
-      const { width, height, cardWidth, cardHeight, minLeft, minTop, controlLeft, controlBottom } = bounds;
+      const { width, height, cardWidth, cardHeight, minLeft, minTop, controlLeft, controlBottom, margin, copyOverFilm } = bounds;
       const x = point.x * width;
       const y = point.y * height;
-      const margin = copyBelowFilm ? 10 : 16;
       const arm = clamp(width * .034, 18, 54);
-      const spaceOnRight = note.id === 'measure' && !copyBelowFilm && x + arm + cardWidth <= width - margin;
+      const spaceOnRight = note.id === 'measure' && copyOverFilm && x + arm + cardWidth <= width - margin;
       const left = clamp(spaceOnRight ? x + arm : x - arm - cardWidth, minLeft, width - margin - cardWidth);
       const below = note.id === 'measure' || note.id === 'install';
       const minY = left + cardWidth + 8 > controlLeft ? controlBottom : minTop;
@@ -88,11 +87,13 @@ export function FilmCallout({ note, video, clock, copyBelowFilm }) {
       if (!area.width || !area.height) return;
       const button = control.getBoundingClientRect();
       const cardWidth = label.offsetWidth;
-      const margin = copyBelowFilm ? 10 : 16;
+      const text = copy.getBoundingClientRect();
+      const copyOverFilm = text.left < area.right && text.right > area.left && text.top < area.bottom && text.bottom > area.top;
+      const margin = copyOverFilm ? 16 : 10;
       bounds = {
-        width: area.width, height: area.height, cardWidth, cardHeight: label.offsetHeight,
-        minLeft: copyBelowFilm ? margin : clamp(copy.getBoundingClientRect().right - area.left + 18, margin, area.width - margin - cardWidth),
-        minTop: copyBelowFilm ? margin : button.top - area.top,
+        width: area.width, height: area.height, cardWidth, cardHeight: label.offsetHeight, copyOverFilm, margin,
+        minLeft: copyOverFilm ? clamp(text.right - area.left + 18, margin, area.width - margin - cardWidth) : margin,
+        minTop: copyOverFilm ? button.top - area.top : margin,
         controlLeft: button.left - area.left, controlBottom: button.bottom - area.top + 6,
       };
       const trackFits = tracks[note.id].every(([x, y]) => {
@@ -125,7 +126,7 @@ export function FilmCallout({ note, video, clock, copyBelowFilm }) {
       film.removeEventListener('timeupdate', sync);
       if (frame !== undefined) film.cancelVideoFrameCallback(frame);
     };
-  }, [note, video, clock, copyBelowFilm]);
+  }, [note, video, clock]);
 
   if (!note) return null;
   return <div ref={layer} className="v3-cue" aria-label="Подсказка на видео">

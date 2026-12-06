@@ -30,22 +30,41 @@
   opacity: .96;
 }
 
-/* The lighter side of the shot stays clear of the scrim and the headings. */
-.v3-stage { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 100svh; padding-top: var(--sr-header-h); overflow: clip; }
-.v3-media { position: absolute; z-index: -2; inset: 0; overflow: hidden; background: #30251d; }
-.v3-media img, .v3-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+/* The V2 film keeps its own 16:9 frame. Copy can grow without resizing the shot. */
+.v3-stage {
+  position: relative;
+  isolation: isolate;
+  container: showroom-stage / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, calc((100svh - var(--sr-header-h)) * 16 / 9));
+  margin-inline: auto;
+  padding-top: var(--sr-header-h);
+  overflow: clip;
+}
+.v3-media {
+  grid-area: 1 / 1;
+  align-self: start;
+  position: relative;
+  z-index: -1;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg);
+}
+.v3-media img, .v3-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .v3-media::before {
   content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: radial-gradient(ellipse 66% 81% at 17% 39%, #2c1c12d9 0%, #302017c7 32%, #31201587 57%, #33221635 78%, transparent 100%);
 }
 .v3-content {
-  flex: 1;
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   width: min(var(--v2-page), 83rem);
   margin-inline: auto;
-  padding-block: clamp(2rem, 6.5svh, 5rem) clamp(1rem, 3svh, 2rem);
+  padding-block: clamp(1rem, min(4vw, 6.5svh), 5rem) clamp(.6rem, 1.6vw, 1.5rem);
 }
 .v3-copy .v2-intro h1 {
   font-size: clamp(3.2rem, min(6.65vw, 10.1svh), 7.25rem);
@@ -66,7 +85,8 @@
 .v3-console .v2-directions strong { font-family: var(--font-display); font-size: clamp(1.05rem, 1.5vw, 1.55rem); }
 .v3-console .v2-directions span { font-size: .88rem; color: #f0e2cd; }
 .v3-film-toggle {
-  position: absolute; z-index: 3; top: calc(var(--sr-header-h) + .75rem); right: max(var(--v2-gutter), (100% - 77rem) / 2);
+  grid-area: 1 / 1; align-self: start; justify-self: end; position: relative; z-index: 3;
+  margin: .75rem max(var(--v2-gutter), (100% - 77rem) / 2) 0 0;
   display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-width: 2.75rem; min-height: 2.75rem; padding: 0 .72rem;
   border: 1px solid #dfc28a99; border-radius: 2rem; background: #231b13c9; color: #ffe4ab;
   font: 600 .85rem/1.2 var(--font-body); cursor: pointer;
@@ -90,15 +110,11 @@
 }
 .v3-cue__card strong { display: block; color: #ffe2a9; font: 600 clamp(.78rem, 1vw, .98rem)/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .09em; }
 .v3-cue__card p { margin: .22rem 0 0; font: 500 .9rem/1.35 var(--font-body); }
-/* A phone requesting the desktop site reports a wide but tall viewport. Size the hero to the shot. */
-@media (min-width: 768px) and (orientation: portrait) {
-  .v3-stage { min-height: 56.25vw; padding-top: calc(var(--sr-header-h) + 1.25rem); }
-}
 @media (width < 768px) and (orientation: portrait) {
-  .v3-stage { min-height: 0; padding-top: var(--sr-header-h); background: var(--bg); }
-  .v3-media { position: relative; z-index: 0; inset: auto; flex: none; width: 100%; aspect-ratio: 16 / 9; background: var(--bg); }
+  .v3-stage { width: 100%; }
+  .v3-media { z-index: 0; }
   .v3-media::before, .v3-console::before { content: none; }
-  .v3-content { width: 100%; margin: 0; padding: 1rem var(--sr-gutter) 1rem; background: var(--bg); }
+  .v3-content { grid-area: 2 / 1; width: 100%; margin: 0; padding: 1rem var(--sr-gutter); background: var(--bg); }
   .v3-copy { width: 100%; margin: 0; gap: .7rem; }
   .v3-copy .v2-intro h1 { font-size: clamp(2.35rem, 9.8vw, 4rem); letter-spacing: -.031em; color: var(--fg); }
   .v3-copy .v2-intro-copy { max-width: 34ch; font: 400 clamp(1.05rem, .85rem + .9vw, 1.6rem)/1.3 var(--font-display); color: #ddd0b9; text-wrap: balance; }
@@ -110,7 +126,7 @@
   .v3-cue__card { width: clamp(9.2rem, 44vw, 13rem); padding: .44rem .6rem .5rem; }
   .v3-cue__card strong { font-size: .76rem; }
   .v3-cue__card p { margin-top: .13rem; font-size: .79rem; }
-  .v3-film-toggle { right: .75rem; top: calc(var(--sr-header-h) + .5rem); }
+  .v3-film-toggle { margin: .5rem .75rem 0 0; }
   .v3-console { margin-top: 1rem; }
   .v3-console .v2-directions a, .v3-console .v2-directions a:first-child { border: 0; padding: .65rem .4rem; border-left: 1px solid #d5bd8d50; justify-content: flex-start; }
   .v3-console .v2-directions a:first-child { border: 0; padding-left: 0; }
@@ -129,6 +145,35 @@
 @media (max-width: 420px) {
   .v3-console .sr-phases { gap: .3rem; }
   .v3-console .sr-phases__step { font-size: .63rem; letter-spacing: .075em; }
+}
+@media (min-width: 768px) {
+  @container showroom-stage (max-width: 74rem) {
+    .v3-content { padding-block: .8rem .5rem; }
+    .v3-copy { gap: .45rem; }
+    .v3-copy .v2-offer {
+      display: grid;
+      grid-template-columns: auto auto;
+      align-items: center;
+      gap: .4rem .7rem;
+    }
+    .v3-copy .v2-intro-copy { grid-column: 1 / -1; }
+    .v3-copy .v2-scene-actions { display: contents; }
+    .v3-copy .v2-hero-phone { grid-column: 1; }
+    .v3-copy .sr-hero__promise { max-width: 24ch; margin: 0; font-size: .79rem; line-height: 1.3; }
+    .v3-console { margin-top: .5rem; }
+    .v3-console .sr-phases { padding-bottom: 0; }
+    .v3-console .v2-directions a, .v3-console .v2-directions a:first-child {
+      min-height: 2.75rem; padding-block: .4rem;
+    }
+  }
+  @container showroom-stage (max-width: 60rem) {
+    .v3-console .v2-directions a, .v3-console .v2-directions a:first-child {
+      flex-direction: row; align-items: center; justify-content: space-between; padding-right: .4rem;
+    }
+    .v3-console .v2-directions strong { font-size: 1rem; }
+    .v3-console .v2-directions span { display: none; }
+    .v3-console .v2-directions svg { position: static; flex: none; }
+  }
 }
 @media (max-width: 359px) {
   .sr-header__bar { gap: .3rem; padding-inline: .55rem; }
@@ -158,6 +203,23 @@
 }
 @media (max-height: 530px) and (orientation: landscape) {
   .v3-copy .v2-intro h1 { font-size: clamp(2.15rem, 8.8svh, 3rem); }
+}
+@media (max-width: 959px) and (max-height: 530px) and (orientation: landscape) {
+  .v3-stage {
+    width: 100%;
+    grid-template-columns: minmax(0, min(100% - 17rem, calc((100svh - var(--sr-header-h)) * 16 / 9))) minmax(0, 1fr);
+    gap: .75rem var(--sr-gutter);
+  }
+  .v3-media::before, .v3-console::before { content: none; }
+  .v3-content { display: contents; }
+  .v3-copy { grid-area: 1 / 2; align-self: center; width: 100%; padding: .5rem var(--sr-gutter) .5rem 0; }
+  .v3-copy .v2-intro h1 { font-size: clamp(1.65rem, 3.8vw, 2.3rem); }
+  .v3-copy .v2-offer { display: block; width: 100%; max-width: none; }
+  .v3-copy .v2-scene-actions { display: flex; flex-wrap: wrap; gap: .15rem .4rem; margin-top: .45rem; }
+  .v3-copy .v2-scene-actions .sr-btn { min-height: 2.75rem; padding: .35rem .55rem; font-size: .88rem; }
+  .v3-copy .sr-hero__promise { max-width: 45ch; font-size: .8rem; }
+  .v3-film-toggle { margin: .5rem .5rem 0 0; }
+  .v3-console { grid-area: 2 / 1 / 3 / -1; margin: 0 var(--sr-gutter) .75rem; }
 }
 [data-variant='showroom'] .sr-bay[data-direction] {
   --bg: inherit;
@@ -213,7 +275,7 @@
   grid-auto-columns: max(8.5rem, 9.8%);
   gap: .55rem;
   margin: 0;
-  padding: .3rem .6rem .5rem;
+  padding: .3rem 0 .5rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
@@ -232,7 +294,7 @@
   font: 600 clamp(.76rem, 1vw, .98rem)/1.2 var(--font-body);
   text-decoration: none;
 }
-.sr-trust__plaque:focus-visible { outline: 2px solid #fff1ba; outline-offset: 2px; }
+.sr-trust__plaque:focus-visible { outline: 2px solid #60431e; outline-offset: -3px; }
 .sr-trust__plaque:hover { background: #fff2d6; }
 .sr-trust__plaque img { width: auto; height: 100%; max-width: 92%; max-height: 100%; mix-blend-mode: multiply; }
 .sr-client-controls { display: flex; align-items: center; justify-content: space-between; margin-block-start: .65rem; }

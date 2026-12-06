@@ -9,25 +9,24 @@ import { filmSources } from './film-sources.js';
 /** Размер кадра ролика: в его долях заданы все точки ниже. */
 export const HERO_FRAME = Object.freeze({ width: 1920, height: 1080 });
 
-/** Какая часть кадра остаётся в сцене, когда он обрезается (совпадает с object-position в home.css). */
+/** Выравнивание ролика в свободном пространстве, как у object-position в v3.css. */
 export const HERO_FOCUS = Object.freeze({ x: 0.5, y: 0.5 });
 
 /**
- * Точка кадра ролика → точка сцены. Кадр закрывает сцену целиком (object-fit: cover): по одной оси он
- * совпадает со сценой, по другой выходит за край, и лишнее срезается согласно focus.
+ * Точка исходного кадра → точка сцены. Ролик вписан целиком (object-fit: contain).
  * @param {{ x: number, y: number }} point доли кадра 0..1
  * @param {{ width: number, height: number }} stage размер сцены в px
- * @param {{ x: number, y: number }} [focus] доля лишнего, срезаемая слева и сверху (0.5 — поровну)
+ * @param {{ x: number, y: number }} [focus] доля свободного пространства слева и сверху
  * @returns {{ x: number, y: number, visible: boolean }} доли сцены; visible — точка попала в сцену
  */
 export function frameToStage(point, stage, focus = HERO_FOCUS) {
   const width = Number(stage?.width);
   const height = Number(stage?.height);
   if (!(width > 0) || !(height > 0)) return { x: point.x, y: point.y, visible: true };
-  const scale = Math.max(width / HERO_FRAME.width, height / HERO_FRAME.height);
+  const scale = Math.min(width / HERO_FRAME.width, height / HERO_FRAME.height);
   const shown = { width: HERO_FRAME.width * scale, height: HERO_FRAME.height * scale };
-  const x = (point.x * shown.width - (shown.width - width) * focus.x) / width;
-  const y = (point.y * shown.height - (shown.height - height) * focus.y) / height;
+  const x = (point.x * shown.width + (width - shown.width) * focus.x) / width;
+  const y = (point.y * shown.height + (height - shown.height) * focus.y) / height;
   return { x, y, visible: x >= 0 && x <= 1 && y >= 0 && y <= 1 };
 }
 

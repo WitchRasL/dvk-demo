@@ -45,7 +45,7 @@ function ClientGallery({ clients }) {
           </li>
         ))}
       </ul>
-      <div className="sr-wrap sr-client-controls">
+      <div className="sr-client-controls">
         <a href="https://dvk-style.ru/company/partners_and_clients/" className="sr-link-arrow">Все заказчики <ArrowUpRight size={16} aria-hidden="true" /></a>
         <div role="group" aria-label="Прокрутка списка заказчиков">
           <button type="button" aria-label="Предыдущие заказчики" aria-controls="sr-client-list" disabled={edges.first} onClick={() => move(-1)}><ArrowLeft size={18} /></button>
@@ -77,10 +77,7 @@ export function Trust() {
             </>
           }
         />
-
-      </div>
-      {clients.length > 0 && <ClientGallery clients={clients} />}
-      <div className="sr-wrap">
+        {clients.length > 0 && <ClientGallery clients={clients} />}
         <div className="sr-trust__columns">
           <div className="sr-trust__letters">
             <h3 className="sr-trust__subtitle">Из благодарственных писем</h3>
