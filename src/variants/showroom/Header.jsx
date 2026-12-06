@@ -1,9 +1,10 @@
 // Шапка «Шоурума»: знак и меню, мега-меню каталога по трём равным направлениям, решения по отраслям,
 // город, телефон, счётчик запроса КП и золотая заявка. На главной лежит поверх hero и проявляется, когда hero ушёл.
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { ArrowUpRight, ChevronDown, ShoppingCart, Phone } from 'lucide-react';
 import { cn } from '../../lib/utils.js';
+import { asset } from '../../lib/base-url.js';
 import { useCity } from '../../core/city/index.js';
 import { getCompany, getIndustry } from '../../core/catalog/index.js';
 import { DEMO_REQUEST_ID } from '../../core/demo/demo.js';
@@ -24,19 +25,10 @@ const HOVER_CLOSE_MS = 220;
 
 /** Знак ДВК: две латунные наклонные планки (развитие знака из референса) и словесный знак. */
 export function Logo({ to, className, onClick, id }) {
-  const gradient = useId();
   return (
     <Link id={id} to={to} onClick={onClick} className={cn('sr-logo', className)} aria-label="ДВК Стиль — на главную">
       <svg className="sr-logo__mark" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#f6dfa4" />
-            <stop offset="0.55" stopColor="#d4a659" />
-            <stop offset="1" stopColor="#8d6730" />
-          </linearGradient>
-        </defs>
-        <path d="M11.5 28 22 2h4.5L16 28z" fill={`url(#${gradient})`} />
-        <path d="M3.5 28 9 14.5h3.4L6.9 28z" fill={`url(#${gradient})`} opacity="0.72" />
+        <use href={asset('images/brand/dvk-style-modern.svg#mark')} />
       </svg>
       <span className="sr-logo__word">ДВК Стиль</span>
     </Link>
