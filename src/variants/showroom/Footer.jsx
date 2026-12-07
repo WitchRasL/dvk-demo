@@ -1,6 +1,6 @@
 // Футер «Шоурума»: витрина гаснет последней — позиционирование, заявка, разделы, обе площадки и пометка концепта.
 // Нижний отступ ≥ 72px: в левом нижнем углу плавает переключатель вариантов.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { getCompany, getIndustry } from '../../core/catalog/index.js';
@@ -12,21 +12,35 @@ import { useNav } from '../../core/layout/nav.js';
 import { CallbackPhone, Messengers, PRIVACY_URL } from './QuickRequest.jsx';
 import { useVariant } from '../../core/variants/VariantContext.jsx';
 import { ClientGeography } from './home/ClientGeography.jsx';
-import { Logo } from './Header.jsx';
 import { Button } from './ui.jsx';
 import { catalogUrl, homeSections, SectionLink, SiteLink } from './navigation.jsx';
 import { isShowroomPreview } from '../../core/demo/demo.js';
 
 const FOOTER_INDUSTRIES = ['pharmacy', 'jewelry', 'museums', 'mall-islands', 'yards-schools', 'warehouses'];
 
-function BackToTop() {
+function BackToTop({ privacy }) {
+  const button = useRef(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
-    const update = () => setVisible(window.scrollY > 24);
+    const update = () => {
+      setVisible(window.scrollY > 24);
+      const link = privacy.current;
+      if (!link || !button.current) return;
+      const rect = link.getBoundingClientRect();
+      const bottom = window.innerHeight - rect.top - rect.height / 2 - button.current.offsetHeight / 2;
+      button.current.style.setProperty('--privacy-offset', Math.max(0, bottom) + 'px');
+    };
     update();
     window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
-  }, []);
+    window.addEventListener('resize', update);
+    const resize = typeof ResizeObserver !== 'undefined' && new ResizeObserver(update);
+    if (privacy.current) resize?.observe?.(privacy.current.parentElement);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      resize?.disconnect?.();
+    };
+  }, [privacy]);
 
   function backToTop() {
     document.getElementById('sr-page-start')?.focus({ preventScroll: true });
@@ -34,7 +48,7 @@ function BackToTop() {
   }
 
   return (
-    <button type="button" className="sr-back-to-top" data-visible={visible || undefined} disabled={!visible}
+    <button ref={button} type="button" className="sr-back-to-top" data-visible={visible || undefined} disabled={!visible}
       aria-label="Наверх" onClick={backToTop}>
       <span>Наверх</span><ArrowUp size={19} aria-hidden="true" />
     </button>
@@ -42,6 +56,7 @@ function BackToTop() {
 }
 
 export function Footer() {
+  const privacy = useRef(null);
   const { id } = useVariant();
   const { pathname } = useLocation();
   const { items, directions } = useNav();
@@ -59,7 +74,6 @@ export function Footer() {
       {isDemoHome(pathname.replace(/\/$/, '') || '/') && <ClientGeography />}
       <div className="sr-wrap sr-footer__top">
         <div className="sr-footer__brand">
-          <Logo to={`/${id}`} />
           <p className="sr-footer__claim">{company.positioning}</p>
         </div>
         <div className="sr-footer__act">
@@ -73,7 +87,6 @@ export function Footer() {
               <span className="sr-only">, {contacts.label}</span>
             </CallbackPhone>
           ) : null}
-          <Messengers />
           <p className="sr-footer__promise">{company.promise}</p>
         </div>
       </div>
@@ -124,6 +137,7 @@ export function Footer() {
                 <li key={cityId}>
                   <h3 className="sr-footer__city">{place.label}</h3>
                   <p className="sr-footer__address">{place.address}</p>
+                  <Messengers compact city={place.label} />
                   {place.phones?.[0] ? (
                     <CallbackPhone phone={place.phones[0]} className="tabular">
                       <span className="sr-only">{place.label}: </span>
@@ -145,8 +159,8 @@ export function Footer() {
 
       <div className="sr-wrap sr-footer__base">
         {isShowroomPreview() && <SiteLink to="/showroom/site-map">Все разделы сайта</SiteLink>}
-        <a href={PRIVACY_URL} target="_blank" rel="noreferrer">Политика обработки персональных данных</a>
-        <BackToTop />
+        <a ref={privacy} href={PRIVACY_URL} target="_blank" rel="noreferrer">Политика обработки персональных данных</a>
+        <BackToTop privacy={privacy} />
         {import.meta.env.BASE_URL.endsWith('/v2/') && <a href="../">Сравнить с V1 ↗</a>}
       </div>
     </footer>

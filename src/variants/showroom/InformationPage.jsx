@@ -3,6 +3,8 @@ import { getCompany, getProjects } from '../../core/catalog/index.js';
 import { showroomPageAt, showroomPages, showroomPath, showroomRouteFor } from '../../core/catalog/showroom.js';
 import { imageSrc, srcSet } from '../../lib/images.js';
 import { asset } from '../../lib/base-url.js';
+import { EditorialBody } from './EditorialBody.jsx';
+import articles from '../../data/showroom-editorial.json';
 import copy from '../../data/showroom-page-text.json';
 import { Directory, PageLinks } from './Directory.jsx';
 
@@ -25,6 +27,7 @@ export default function InformationPage({ page }) {
   const documents = page.path === '/company/licenses/';
   const partners = page.path === '/company/partners_and_clients/';
   const content = copy[page.path] ?? {};
+  const article = articles[page.path];
   const paragraphs = (content.paragraphs ?? []).filter(line => (!documents || !company.certificates.some(c => c.title === line)) && (!partners || !company.clients.some(c => c.name === line)));
   const children = showroomPages.filter(p => p.parent === page.path && !p.alias).sort((a,b) => (b.date ?? '').localeCompare(a.date ?? ''));
   const relatives = (content.links ?? []).map(([title,path]) => ({ title, to: showroomRouteFor(path) })).filter(i => i.to && i.to !== showroomPath(page.path));
@@ -32,7 +35,15 @@ export default function InformationPage({ page }) {
   return <Directory title={page.title} crumbs={crumbs}>
     {page.date && <time dateTime={page.date}>{printedDate(page.date)}</time>}
     {client?.logo && <img className="sr-directory__logo" src={imageSrc(client.logo.base, 800)} width={client.logo.w} height={client.logo.h} alt={client.name} />}
+    {article && <EditorialBody nodes={article} />}
     {paragraphs.length > 0 && <div className="sr-directory__copy">{paragraphs.map((line,i) => <p key={i}>{line}</p>)}</div>}
+    {content.fields && <dl className="sr-directory__facts">{content.fields.map(([label, value]) =>
+      <div key={label}><dt>{label}</dt><dd>{label === 'Электронная почта' ? <a href={'mailto:' + value}>{value}</a> : value}</dd></div>)}</dl>}
+    {page.path === '/reviews/' && <div className="sr-directory__letters">{company.letters.map(letter =>
+      <figure key={letter.from + letter.date}>
+        <blockquote>{letter.summary}</blockquote>
+        <figcaption>{letter.from}{letter.date && ' · ' + letter.date}</figcaption>
+      </figure>)}</div>}
     {content.gallery?.length > 0 && <ul className="sr-directory__projects">{content.gallery.map(image =>
       <li key={image.file}><a href={asset(image.file)} target="_blank" rel="noreferrer">
         <img src={asset(image.file)} width={image.w} height={image.h} alt="" loading="lazy" />

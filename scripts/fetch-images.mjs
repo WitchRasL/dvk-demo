@@ -108,6 +108,17 @@ export async function fetchImages({ jobs, publicDir = join(ROOT, 'public'), clie
     files.push(entry);
   }
 
+  // Логотипы из брендовых источников также входят в общий реестр при повторной сборке.
+  const clientFolder = 'images/company/clients';
+  const clientManifest = folderManifests.get(clientFolder);
+  const previousClients = clientManifest?.previous ?? readJson(join(publicDir, clientFolder, 'manifest.json'), {}).files ?? [];
+  for (const entry of previousClients) {
+    if (entry.credit && !clientManifest?.files.some(file => file.base === entry.base)) {
+      clientManifest?.files.push(entry);
+      files.push(entry);
+    }
+  }
+
   const generatedAt = new Date().toISOString().slice(0, 10);
   for (const [folder, manifest] of folderManifests) {
     writeJson(join(publicDir, folder, 'manifest.json'), { source: 'https://dvk-style.ru', generatedAt, files: manifest.files });

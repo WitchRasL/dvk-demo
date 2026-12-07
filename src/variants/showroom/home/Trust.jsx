@@ -38,9 +38,7 @@ function ClientGallery({ clients }) {
         {clients.map(client => (
           <li key={client.name}>
             <SiteLink sourceUrl={client.sourceUrl} className="sr-trust__plaque">
-              {client.logo
-                ? <img src={imageSrc(client.logo.base)} width={client.logo.w} height={client.logo.h} alt={client.name} loading="lazy" decoding="async" />
-                : <span>{client.name}</span>}
+              <img src={imageSrc(client.logo.base)} width={client.logo.w} height={client.logo.h} alt={client.name} loading="lazy" decoding="async" />
             </SiteLink>
           </li>
         ))}
@@ -59,7 +57,7 @@ function ClientGallery({ clients }) {
 export function Trust() {
   const { id } = useVariant();
   const company = getCompany();
-  const clients = company.clients ?? [];
+  const clients = (company.clients ?? []).filter(client => client.logo);
   const letters = (company.letters ?? []).slice(0, LETTERS_SHOWN);
   // Госзаказ: один факт (опыт и площадки) и одна услуга — без повтора заголовка и «более 9 лет».
   const services = company.services ?? [];
@@ -106,16 +104,19 @@ export function Trust() {
           </div>
 
           {govFact || tenderSpecs ? (
-            <section className="sr-trust__gov" aria-labelledby="sr-trust-gov">
-              <h3 id="sr-trust-gov" className="sr-trust__subtitle">
-                Госзаказ и тендеры
-              </h3>
-              {govFact ? <p className="sr-trust__gov-fact">{govFact.text}</p> : null}
-              {tenderSpecs ? (
-                <p className="sr-trust__gov-service">
-                  <span>{tenderSpecs.title}.</span> {tenderSpecs.text}
-                </p>
-              ) : null}
+            <section aria-labelledby="sr-trust-gov">
+              <SiteLink className="sr-trust__gov" aria-labelledby="sr-trust-gov sr-tender-link" sourceUrl={(tenderSpecs ?? govFact).sourceUrl}>
+                <h3 id="sr-trust-gov" className="sr-trust__subtitle">
+                  Госзаказ и тендеры
+                </h3>
+                {govFact ? <p className="sr-trust__gov-fact">{govFact.text}</p> : null}
+                {tenderSpecs ? (
+                  <p className="sr-trust__gov-service">
+                    <span>{tenderSpecs.title}.</span> {tenderSpecs.text}
+                  </p>
+                ) : null}
+                <span id="sr-tender-link" className="sr-link-arrow">Подготовка технического задания <ArrowUpRight size={16} aria-hidden="true" /></span>
+              </SiteLink>
             </section>
           ) : null}
         </div>

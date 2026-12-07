@@ -62,7 +62,7 @@ export function SectionLink({ to, targetId, onClick, children, ...props }) {
 export function SiteLink({ to, sourceUrl, children, ...props }) {
   if (isShowroomPreview()) {
     const specific = to && (to.startsWith('/showroom/projects/') || to.startsWith('/showroom/solutions/'));
-    const target = specific ? to : showroomRouteFor(sourceUrl) ?? to;
+    const target = specific ? to : showroomRouteFor(sourceUrl) ?? museumRouteFor(sourceUrl) ?? to;
     if (target) return <Link to={target} {...props}>{children}</Link>;
   }
   const museumRoute = museumRouteFor(sourceUrl);

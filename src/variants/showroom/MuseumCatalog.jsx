@@ -3,6 +3,7 @@ import { Search } from 'lucide-react';
 import { Link, useNavigationType, useSearchParams } from 'react-router';
 import { getIndustry, museumProducts, museumSectionRoute, normalizeSearchKey } from '../../core/catalog/index.js';
 import { catalogCrumbs, productsForScope, showroomPath } from '../../core/catalog/showroom.js';
+import { dimensionAxes, dimensionRanges, fitsDimensions } from '../../core/catalog/showroom-matching.js';
 import { usePageTitle } from '../../core/pages/parts/usePageTitle.js';
 import { wordFor } from '../../core/ui/format.js';
 import { imageSrc, srcSet } from '../../lib/images.js';
@@ -18,19 +19,22 @@ const pageSize = 12;
 export default function MuseumCatalog({ scope }) {
   const title = scope?.name ?? sectionName;
   usePageTitle(title);
-  const [params, setParams] = useSearchParams();
-  const urlQuery = params.get('q') ?? '';
-  const [query, setQuery] = useState(urlQuery);
+  const [urlParams, setParams] = useSearchParams();
+  const [params, setDraft] = useState(urlParams);
   const navigationType = useNavigationType();
   useEffect(() => {
-    if (navigationType !== 'REPLACE') setQuery(urlQuery);
-  }, [navigationType, urlQuery]);
+    if (navigationType !== 'REPLACE') setDraft(urlParams);
+  }, [navigationType, urlParams]);
+  const query = params.get('q') ?? '';
   const price = params.get('price') ?? '';
   const order = params.get('sort') ?? '';
   const words = normalizeSearchKey(query).split(' ').filter(Boolean);
   const industry = scope && getIndustry(params.get('industry'));
   const source = scope ? productsForScope(scope) : museumProducts;
+  const { ranges, error } = dimensionRanges(params);
+  const hasDimensions = !!error || ranges.length > 0;
   const results = source.filter(product => {
+    if (error || !fitsDimensions(product, ranges)) return false;
     if (industry && !product.industries.includes(industry.id)) return false;
     const hasPrice = product.price != null;
     if ((price === 'priced' && !hasPrice) || (price === 'request' && hasPrice)) return false;
@@ -47,12 +51,17 @@ export default function MuseumCatalog({ scope }) {
   const visible = results.slice(0, pageSize * page);
   const museum = !scope || scope.code === 'vitriny-dlya-muzeya' || scope.code === 'muzeynoe-oborudovanie';
   const cover = TILE_PHOTOS[museum ? 'museum-equipment' : scope.sectionId ?? { metal: 'metal-cabinets', landscape: 'playgrounds' }[scope.direction] ?? 'trade-equipment'];
+  // The hash router can commit a replace after the next keypress. Keep typing synchronous.
+  function apply(next) {
+    setDraft(next);
+    setParams(next, { replace: true, preventScrollReset: true });
+  }
   function change(key, value) {
     const next = new URLSearchParams(params);
     if (key !== 'page') next.delete('page');
     if (value) next.set(key, value);
     else next.delete(key);
-    setParams(next, { replace: true, preventScrollReset: true });
+    apply(next);
   }
   return <main className="page sr-museum">
     <div className="sr-wrap">
@@ -69,11 +78,7 @@ export default function MuseumCatalog({ scope }) {
       <div className="sr-museum__filters" role="search" aria-label="Поиск и фильтры по разделу">
         <label><span>Поиск по разделу</span>
           <span className="sr-museum__search"><Search size={18} aria-hidden="true" />
-            <input type="search" placeholder="Название или модель" value={query} onChange={event => {
-              const value = event.target.value;
-              setQuery(value);
-              change('q', value);
-            }} />
+            <input type="search" placeholder="Название или модель" value={query} onChange={event => change('q', event.target.value)} />
           </span>
         </label>
         <label><span>Цена</span><select value={price} onChange={event => change('price', event.target.value)}>
@@ -82,12 +87,28 @@ export default function MuseumCatalog({ scope }) {
         <label><span>Сортировка</span><select value={order} onChange={event => change('sort', event.target.value)}>
           <option value="">По каталогу</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option>
         </select></label>
+        <div className="sr-dimensions">
+          {dimensionAxes.map(({ key, label }) => <fieldset key={key}>
+            <legend>{label}, мм</legend>
+            <div>{[['Min', 'от'], ['Max', 'до']].map(([suffix, boundary]) => {
+              const param = key + suffix;
+              return <label key={param}><span>{boundary}</span>
+                <input type="text" inputMode="decimal" autoComplete="off" maxLength={12}
+                  aria-label={label + ' ' + boundary + ', мм'} value={params.get(param) ?? ''}
+                  onChange={event => change(param, event.target.value)} />
+              </label>;
+            })}</div>
+          </fieldset>)}
+        </div>
+        <p className="sr-dimensions-note">Для изделий с размерами Д × Ш × В в поле «Глубина» учитывается длина.</p>
+        {error && <p className="sr-dimensions-error" role="alert">{error}</p>}
       </div>
       <div className="sr-museum__result">
         <p role="status">{results.length} {wordFor(results.length, 'position')}</p>
-        {(query || price || order) && <button type="button" onClick={() => {
-          setQuery('');
-          setParams({}, { replace: true, preventScrollReset: true });
+        {(query || price || order || hasDimensions) && <button type="button" onClick={() => {
+          const next = new URLSearchParams(params);
+          for (const key of ['q', 'price', 'sort', 'page', ...dimensionAxes.flatMap(axis => [axis.key + 'Min', axis.key + 'Max'])]) next.delete(key);
+          apply(next);
         }}>Сбросить фильтры</button>}
       </div>
       {visible.length ? <ul className="sr-museum__grid">

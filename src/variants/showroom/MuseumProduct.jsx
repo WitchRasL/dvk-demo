@@ -1,6 +1,8 @@
+import { Link } from 'react-router';
 import { useState } from 'react';
 import { museumSectionRoute } from '../../core/catalog/index.js';
 import { catalogCrumbs, productScope } from '../../core/catalog/showroom.js';
+import { similarShowroomProducts } from '../../core/catalog/showroom-matching.js';
 import { getMuseumDetails } from '../../core/catalog/museum-details.js';
 import productDescriptions from '../../data/showroom-product-copy.json';
 import { Gallery } from '../../core/pages/parts/Gallery.jsx';
@@ -8,7 +10,7 @@ import { SpecTable } from '../../core/pages/parts/SpecTable.jsx';
 import { usePageTitle } from '../../core/pages/parts/usePageTitle.js';
 import { AddToKp } from '../../core/ui/AddToKp.jsx';
 import { formatPrice } from '../../core/ui/format.js';
-import { Crumbs } from './ui.jsx';
+import { Crumbs, ProductCard } from './ui.jsx';
 import './museum.css';
 
 export default function MuseumProduct({ product, sample = false }) {
@@ -17,6 +19,7 @@ export default function MuseumProduct({ product, sample = false }) {
   const crumbs = sample ? catalogCrumbs(productScope(product)) : [{ label: 'Главная', to: '/showroom' }, { label: 'Музейные витрины', to: museumSectionRoute }];
   const [expanded, setExpanded] = useState(false);
   const description = sample ? productDescriptions[product.bitrixId] : detail?.description;
+  const similar = similarShowroomProducts(product);
   const paragraphs = (description ?? '').split(/\n+/).map(line => line.trim()).filter(Boolean);
   return <main className="page sr-museum">
     <div className="sr-wrap">
@@ -42,6 +45,12 @@ export default function MuseumProduct({ product, sample = false }) {
             onClick={() => setExpanded(!expanded)}>{expanded ? 'Свернуть описание' : 'Показать полностью'}</button>}
         </section>}
       </article>
+      <section className="sr-related" aria-labelledby="related-products">
+        <h2 id="related-products">Похожие товары</h2>
+        {similar.length ? <ul className="sr-museum__grid">
+          {similar.map(item => <li key={item.bitrixId}><ProductCard product={item} /></li>)}
+        </ul> : <p>Нужна альтернатива этой модели? <Link to="/showroom#demo-request">Попросить менеджера подобрать аналог ↗</Link></p>}
+      </section>
     </div>
   </main>;
 }

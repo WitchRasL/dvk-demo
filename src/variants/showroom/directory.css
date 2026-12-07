@@ -23,3 +23,36 @@
 .sr-directory-search { display: flex; gap: .5rem; max-width: 45rem; margin-bottom: 1.5rem; }
 .sr-directory-search input { min-width: 0; flex: 1; background: var(--surface-2); border: 1px solid var(--line); padding: .7rem; }
 .sr-catalog-industry { margin-block: 1rem; } .sr-catalog-industry a { text-decoration: underline; }
+
+[data-variant='showroom'] .sr-editorial {
+  margin-block: 1.5rem 2.75rem;
+  max-width: 76ch;
+  font-size: clamp(1rem, .96rem + .2vw, 1.125rem);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.sr-editorial p, .sr-editorial li + li { margin-block: .65em; }
+.sr-editorial :is(h2,h3) { margin: 1.6em 0 .45em; line-height: 1.18; font-family: var(--font-display); text-wrap: pretty; }
+.sr-editorial h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); }
+.sr-editorial :is(ul,ol) { margin-block: 1em; padding-inline-start: 1.45em; }
+.sr-editorial ul { list-style-type: disc; }
+.sr-editorial ol { list-style-type: decimal; }
+.sr-editorial li::marker { color: var(--sr-brass-text); }
+.sr-editorial a { color: var(--sr-brass-hi); text-decoration: underline; text-underline-offset: .17em; }
+.sr-editorial a:hover { color: var(--fg); }
+.sr-editorial img { display: block; max-width: 100%; height: auto; margin: 1.6rem auto; border-radius: var(--radius-lg); }
+.sr-editorial blockquote { margin-block: 1.2em; padding: .3em 1.2em; border-inline-start: 2px solid var(--sr-brass); }
+.sr-article-table { max-width: 100%; overflow-x: auto; }
+.sr-article-table :is(th,td) { padding: .55rem .85rem; border: 1px solid var(--line); text-align: left; }
+
+.sr-directory__facts, .sr-directory__letters { max-width: 76ch; margin-block: 1.5rem 2.5rem; }
+.sr-directory__facts > div { display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; gap: .25rem 1rem; padding-block: .8rem; border-bottom: 1px solid var(--line); }
+.sr-directory__facts dt, .sr-directory__letters figcaption { color: var(--fg-muted); }
+.sr-directory__facts dd { overflow-wrap: anywhere; }
+.sr-directory__facts a { color: var(--sr-brass-text); text-decoration: underline; }
+.sr-directory__letters figure { padding-block: 1.25rem; border-top: 1px solid var(--line); }
+.sr-directory__letters blockquote { font: 400 clamp(1.2rem, 2.1vw, 1.5rem)/1.4 var(--font-display); }
+.sr-directory__letters figcaption { margin-top: .55rem; font-size: .9rem; }
+@media (max-width: 540px) {
+  .sr-directory__facts > div { grid-template-columns: 1fr; }
+}

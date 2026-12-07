@@ -82,7 +82,7 @@ function Magnet({ children }) {
   );
 }
 
-const heritageLogo = asset('images/brand/dvk-style-mark.png');
+const heritageLogo = asset('images/brand/dvk-style-heritage.svg');
 
 export function SectionMark() {
   return <span aria-hidden="true" className="sr-section-mark" style={{ '--heritage-mark': `url("${heritageLogo}")` }} />;

@@ -12,7 +12,7 @@ import { toTel } from '../../core/ui/format.js';
 import { asset } from '../../lib/base-url.js';
 import { CursorLight } from './CursorLight.jsx';
 
-export const consultantPortrait = asset('images/company/consultant.webp?v=2');
+export const consultantPortrait = asset('images/company/consultant.webp?v=3');
 
 const CallbackContext = createContext(null);
 export const useCallbackForm = () => useContext(CallbackContext);
@@ -108,10 +108,10 @@ export function CallbackPhone({ phone, officeCity, children, className, ...props
     onClick={event => openForm('phone', event.currentTarget, phone, officeCity)} {...props}>{children ?? phone}</button>;
 }
 
-export function Messengers() {
+export function Messengers({ city, compact = false }) {
   const contacts = getCompany().messengers;
-  return <div className="v2-messengers" role="group" aria-label="Мессенджеры">
-    <span className="v2-messenger-number">Телефон для мессенджеров <CallbackPhone phone={contacts.phone} /></span>
+  return <div className="v2-messengers" data-compact={compact || undefined} role="group" aria-label={compact && city ? "Мессенджеры · " + city : "Мессенджеры"}>
+    {!compact && <span className="v2-messenger-number">Телефон для мессенджеров <CallbackPhone phone={contacts.phone} officeCity={city} /></span>}
     <a href={contacts.telegram} target="_blank" rel="noreferrer"><Send size={17} aria-hidden="true" /> Telegram</a>
     <a href={contacts.whatsapp} target="_blank" rel="noreferrer"><Phone size={16} aria-hidden="true" /> WhatsApp</a>
     <a href={contacts.max} target="_blank" rel="noreferrer"><MessageCircle size={17} aria-hidden="true" /> MAX</a>
@@ -165,15 +165,15 @@ export function QuickRequestForm({ active = true, inline = false, quote = false,
     finally { busy.current = false; }
   }
   const done = state === 'sent' || state === 'demo';
-  return <div className="v2-quick-card">
+  return <div className={"v2-quick-card" + (inline ? " v3-quick-inline" : "")}>
     <div className="v2-quick-intro">
-      <img src={consultantPortrait} alt="" width="360" height="360" loading={inline ? 'lazy' : 'eager'} decoding="async" />
+      <img src={consultantPortrait} alt="" width="900" height="900" loading={inline ? 'lazy' : 'eager'} decoding="async" />
       <div className="v2-quick-label">
         {phoneOnly ? <Phone size={24} aria-hidden="true" /> : <MessageCircle size={24} strokeWidth={1.6} aria-hidden="true" />}
         {inline ? <span>Быстрая заявка</span> : <h2 id={id + '-title'}>{heading}</h2>}
       </div>
       {inline && <h2 id={id + '-title'}>Проще обсудить с менеджером?</h2>}
-      <p>{phoneOnly ? 'Оставьте свой номер, и менеджер вам перезвонит.' : withSelection ? 'Подготовим коммерческое предложение по товарам из вашей подборки.' : 'Оставьте имя и удобный контакт. Детали обсудим лично.'}</p>
+      {!inline && <p>{phoneOnly ? 'Оставьте свой номер, и менеджер вам перезвонит.' : withSelection ? 'Подготовим коммерческое предложение по товарам из вашей подборки.' : 'Оставьте имя и удобный контакт. Детали обсудим лично.'}</p>}
     </div>
     {done ? <div className="v2-thanks" role="status"><Check size={24} /><strong>{state === 'demo' ? 'Демонстрационная заявка заполнена' : 'Заявка отправлена'}</strong>
       <p>{state === 'demo' ? 'Это тестовая версия. Контакты остались в браузере.' : 'Менеджер свяжется с вами по указанному контакту.'}</p>

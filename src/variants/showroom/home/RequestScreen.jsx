@@ -74,7 +74,7 @@ export function RequestScreen() {
                     <a href={`mailto:${place.emails[0]}`}>{place.emails[0]}</a>
                   </p>
                 ) : null}
-                {selected && <Messengers />}
+                <Messengers city={place.label} />
                 {place.hours && <p className="sr-request__row sr-request__row--muted">
                   <Clock className="size-4" aria-hidden="true" />
                   <span>Режим работы {place.hours}</span>

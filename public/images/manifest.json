@@ -1,6 +1,6 @@
 {
   "source": "https://dvk-style.ru",
-  "generatedAt": "2026-12-06",
+  "generatedAt": "2026-12-08",
   "files": [
     {
       "base": "images/company/certificates/1",
@@ -1739,6 +1739,46 @@
         "width": 1000,
         "height": 589
       }
+    },
+    {
+      "base": "images/company/clients/vtb",
+      "n": "vtb",
+      "source": "https://dezigma.com/files/logos/vtb/s-nadpisyu.svg",
+      "credit": "https://dezigma.com/logos/vtb/",
+      "width": 307,
+      "height": 110
+    },
+    {
+      "base": "images/company/clients/spb-metro",
+      "n": "spb-metro",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/0/07/Spb_metro_logo.svg",
+      "credit": "https://commons.wikimedia.org/wiki/File:Spb_metro_logo.svg",
+      "width": 667,
+      "height": 533
+    },
+    {
+      "base": "images/company/clients/k-rauta",
+      "n": "k-rauta",
+      "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/K-Raudan_logo.png/250px-K-Raudan_logo.png",
+      "credit": "https://commons.wikimedia.org/wiki/File:K-Raudan_logo.png",
+      "width": 250,
+      "height": 57
+    },
+    {
+      "base": "images/company/clients/pit-product",
+      "n": "pit-product",
+      "source": "https://s.rbk.ru/v1_companies_s3/media/trademarks/d65b118b-e79f-41c4-804a-769656a659de.jpg",
+      "credit": "https://companies.rbc.ru/trademark/819562/",
+      "width": 366,
+      "height": 366
+    },
+    {
+      "base": "images/company/clients/goznak",
+      "n": "goznak",
+      "source": "https://itera.spb.ru/sites/default/files/users/153/client_logo/goznak.png",
+      "credit": "https://itera.spb.ru/o-kompanii/zakazchiki/goznak-ao",
+      "width": 85,
+      "height": 118
     }
   ]
 }

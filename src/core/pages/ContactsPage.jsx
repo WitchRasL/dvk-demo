@@ -46,6 +46,7 @@ function CityBlock({ cityId, contacts, selected, onSelect }) {
       <dl className="mt-3 divide-y divide-line">
         <Row icon={MapPin} label={contacts.note ? `Адрес · ${contacts.note.toLowerCase()}` : 'Адрес'}>
           {contacts.address}
+          {ui.Messengers && <ui.Messengers compact city={contacts.label} />}
           {contacts.mapUrl ? (
             <a href={contacts.mapUrl} target="_blank" rel="noopener noreferrer" className={cn(linkClass, 'mt-1 flex text-sm')}>
               Открыть в Яндекс Картах
@@ -57,6 +58,7 @@ function CityBlock({ cityId, contacts, selected, onSelect }) {
         {contacts.extraAddresses?.map((extra) => (
           <Row key={extra.address} icon={MapPin} label="Ещё адрес">
             {extra.address}
+            {ui.Messengers && <ui.Messengers compact city={contacts.label} />}
             {extra.phones?.length ? <span className="tabular block text-sm text-fg-muted">{extra.phones.join(', ')}</span> : null}
           </Row>
         ))}
@@ -100,7 +102,7 @@ const REQUISITE_FIELDS = [
   ['okpo', 'ОКПО'],
   ['okato', 'ОКАТО'],
   ['okopf', 'ОКОПФ'],
-  ['legalAddress', 'Юридический адрес'],
+  ['legalAddress', 'Адрес регистрации'],
   ['postalAddress', 'Почтовый адрес'],
   ['bank', 'Банк'],
   ['account', 'Расчётный счёт'],
@@ -116,7 +118,7 @@ function Requisites({ requisites }) {
         {rows.map(([key, label]) => (
           <div key={key} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 border-b border-line py-3">
             <dt className="text-sm text-fg-muted">{label}</dt>
-            <dd className="tabular min-w-0 text-base break-words text-fg">{requisites[key]}</dd>
+            <dd className="tabular min-w-0 text-base break-words text-fg">{key === 'legalAddress' ? requisites[key].replace(/[, ]+помещение\s+\S+$/i, '') : requisites[key]}</dd>
           </div>
         ))}
       </dl>

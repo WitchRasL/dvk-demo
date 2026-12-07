@@ -279,27 +279,57 @@
     },
     {
       "name": "ВТБ",
-      "logo": null,
+      "logo": {
+        "base": "images/company/clients/vtb",
+        "alt": "Логотип ВТБ",
+        "w": 307,
+        "h": 110,
+        "sourceUrl": "https://dezigma.com/logos/vtb/"
+      },
       "sourceUrl": "https://dvk-style.ru/company/"
     },
     {
       "name": "Санкт-Петербургский метрополитен",
-      "logo": null,
+      "logo": {
+        "base": "images/company/clients/spb-metro",
+        "alt": "Логотип Санкт-Петербургский метрополитен",
+        "w": 667,
+        "h": 533,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spb_metro_logo.svg"
+      },
       "sourceUrl": "https://dvk-style.ru/company/"
     },
     {
       "name": "К-Раута",
-      "logo": null,
+      "logo": {
+        "base": "images/company/clients/k-rauta",
+        "alt": "Логотип К-Раута",
+        "w": 250,
+        "h": 57,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:K-Raudan_logo.png"
+      },
       "sourceUrl": "https://dvk-style.ru/company/"
     },
     {
       "name": "ПИТ Продукт",
-      "logo": null,
+      "logo": {
+        "base": "images/company/clients/pit-product",
+        "alt": "Логотип ПИТ Продукт",
+        "w": 366,
+        "h": 366,
+        "sourceUrl": "https://companies.rbc.ru/trademark/819562/"
+      },
       "sourceUrl": "https://dvk-style.ru/company/"
     },
     {
       "name": "ФГУП «Гознак»",
-      "logo": null,
+      "logo": {
+        "base": "images/company/clients/goznak",
+        "alt": "Логотип ФГУП «Гознак»",
+        "w": 85,
+        "h": 118,
+        "sourceUrl": "https://itera.spb.ru/o-kompanii/zakazchiki/goznak-ao"
+      },
       "sourceUrl": "https://dvk-style.ru/company/"
     }
   ],
@@ -380,7 +410,7 @@
   "cities": {
     "spb": {
       "label": "Санкт-Петербург",
-      "address": "Санкт-Петербург, Колпино, бульвар Победы, дом 1, литера АЕ, помещение 1Н",
+      "address": "Санкт-Петербург, Колпино, бульвар Победы, дом 1, литера АЕ",
       "phones": [
         "+7 (812) 461-97-51",
         "+7 (812) 460-83-55",
@@ -390,7 +420,7 @@
         "dvkstyle@inbox.ru"
       ],
       "hours": null,
-      "mapUrl": "https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%9A%D0%BE%D0%BB%D0%BF%D0%B8%D0%BD%D0%BE%2C%20%D0%B1%D1%83%D0%BB%D1%8C%D0%B2%D0%B0%D1%80%20%D0%9F%D0%BE%D0%B1%D0%B5%D0%B4%D1%8B%2C%20%D0%B4%D0%BE%D0%BC%201%2C%20%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%20%D0%90%D0%95%2C%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%201%D0%9D",
+      "mapUrl": "https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%9A%D0%BE%D0%BB%D0%BF%D0%B8%D0%BD%D0%BE%2C%20%D0%B1%D1%83%D0%BB%D1%8C%D0%B2%D0%B0%D1%80%20%D0%9F%D0%BE%D0%B1%D0%B5%D0%B4%D1%8B%2C%20%D0%B4%D0%BE%D0%BC%201%2C%20%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%20%D0%90%D0%95",
       "note": "Производство",
       "extraAddresses": [
         {
@@ -405,7 +435,7 @@
     },
     "msk": {
       "label": "Москва",
-      "address": "Москва, пер. Вадковского, д. 12, помещение 1",
+      "address": "Москва, пер. Вадковского, д. 12",
       "phones": [
         "+7 (495) 268-15-21",
         "+7 (931) 236-70-23"
@@ -414,7 +444,7 @@
         "dvkstyle1@yandex.ru"
       ],
       "hours": null,
-      "mapUrl": "https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BF%D0%B5%D1%80.%20%D0%92%D0%B0%D0%B4%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%20%D0%B4.%2012%2C%20%D0%BF%D0%BE%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%201",
+      "mapUrl": "https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BF%D0%B5%D1%80.%20%D0%92%D0%B0%D0%B4%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%20%D0%B4.%2012",
       "site": "https://msk.dvk-style.ru/",
       "sourceUrl": "https://dvk-style.ru/company/contacts/"
     }
@@ -422,7 +452,7 @@
   "representativeOffices": [
     {
       "city": "Южно-Сахалинск",
-      "address": "Южно-Сахалинск, проспект Мира, дом 56, корпус 3, офис 308",
+      "address": "Южно-Сахалинск, проспект Мира, дом 56, корпус 3",
       "phones": [
         "+7 (931) 236-70-23"
       ],
@@ -433,7 +463,7 @@
     },
     {
       "city": "Краснодар",
-      "address": "Краснодар, ул. Севастопольская, 2, корп. 3, офис 31 (цоколь подъезда 3)",
+      "address": "Краснодар, ул. Севастопольская, 2, корп. 3",
       "phones": [
         "+7 (931) 236-70-23"
       ],

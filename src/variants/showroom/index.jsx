@@ -19,7 +19,7 @@ import './pages.css';
 import './v2.css';
 import './v3.css';
 import './directory.css';
-import { CallbackPhone, CallbackProvider } from './QuickRequest.jsx';
+import { CallbackPhone, CallbackProvider, Messengers } from './QuickRequest.jsx';
 import { QuoteForms } from './QuoteForms.jsx';
 import './tweaks/tweaks.css';
 import { Footer } from './Footer.jsx';
@@ -40,6 +40,6 @@ export default {
   InformationPage: lazy(() => import('./InformationPage.jsx')),
   SiteMap: lazy(() => import('./SiteMap.jsx')),
   SearchPage: lazy(() => import('./SearchPage.jsx')),
-  ui: { Button, PhoneLink: CallbackPhone, ProductCard, SectionHeading, PageHeader, Reveal },
+  ui: { Button, PhoneLink: CallbackPhone, Messengers, ProductCard, SectionHeading, PageHeader, Reveal },
   heroConfig,
 };

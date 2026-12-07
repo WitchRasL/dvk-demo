@@ -245,7 +245,12 @@ describe('фото', () => {
       const local = JSON.parse(readFileSync(resolve(ROOT, 'public', folder, 'manifest.json'), 'utf8'));
       const entry = local.files.find((file) => file.base === image.base);
       expect(entry, owner).toBeTruthy();
-      expect(entry.source, owner).toMatch(/^https:\/\/dvk-style\.ru\/upload\/(iblock|medialibrary)\//);
+      if (owner.startsWith('client ') && image.sourceUrl) {
+        expect(entry.credit, owner).toBe(image.sourceUrl);
+        expect(new URL(entry.source).protocol).toBe('https:');
+      } else {
+        expect(entry.source, owner).toMatch(/^https:\/\/dvk-style\.ru\/upload\/(iblock|medialibrary)\//);
+      }
       expect(summary.files.some((file) => file.base === image.base && file.source === entry.source), owner).toBe(true);
     }
   });
