@@ -1771,61 +1771,161 @@
         "file": "images/projects/store-design/1.webp",
         "caption": "Дизайн магазина электроники г. Санкт-Петербург",
         "w": 900,
-        "h": 529
+        "h": 529,
+        "preview": [
+          "images/editorial/gallery-01.webp",
+          1280,
+          751,
+          "Чёрный входной портал и белые демонстрационные столы Sony",
+          [
+            "images/editorial/gallery-01-720.webp",
+            720
+          ]
+        ]
       },
       {
         "file": "images/projects/store-design/2.webp",
         "caption": "Дизайн магазина женской одежды г. Тверь",
         "w": 1000,
-        "h": 588
+        "h": 588,
+        "preview": [
+          "images/editorial/gallery-02.webp",
+          1280,
+          753,
+          "Стеллажи для одежды с розовыми панелями, в центре два стола для выкладки",
+          [
+            "images/editorial/gallery-02-720.webp",
+            720
+          ]
+        ]
       },
       {
         "file": "images/projects/store-design/3.webp",
         "caption": "Дизайн магазина электроники Asus г. Москва",
         "w": 800,
-        "h": 470
+        "h": 470,
+        "preview": [
+          "images/editorial/gallery-03.webp",
+          1280,
+          751,
+          "Экраны, белые торговые стойки и синие элементы в интерьере ASUS",
+          [
+            "images/editorial/gallery-03-720.webp",
+            720
+          ]
+        ]
       },
       {
         "file": "images/projects/store-design/4.webp",
         "caption": "Дизайн магазина мужской одежды г. Казань",
         "w": 1000,
-        "h": 588
+        "h": 588,
+        "preview": [
+          "images/editorial/gallery-04.webp",
+          1280,
+          753,
+          "Вход в салон мужской одежды Fabio Cassel",
+          [
+            "images/editorial/gallery-04-720.webp",
+            720
+          ]
+        ]
       },
       {
         "file": "images/projects/store-design/5.webp",
         "caption": "Дизайн магазина нижнего белья г. Воронеж",
         "w": 441,
-        "h": 750
+        "h": 750,
+        "preview": [
+          "images/editorial/gallery-05.webp",
+          962,
+          1635,
+          "Светлая витрина и белые стеллажи с красными деталями",
+          [
+            "images/editorial/gallery-05-720.webp",
+            720
+          ]
+        ]
       },
       {
         "file": "images/projects/store-design/6.webp",
         "caption": "Дизайн магазина г. Н.Новгород",
         "w": 800,
-        "h": 470
+        "h": 470,
+        "preview": [
+          "images/editorial/gallery-06.webp",
+          1280,
+          751,
+          "Группа низких стеклянных прилавков и синие пристенные витрины",
+          [
+            "images/editorial/gallery-06-720.webp",
+            720
+          ]
+        ]
       },
       {
         "file": "images/projects/store-design/7.webp",
         "caption": "Дизайн магазина нижнего белья г. Волгоград",
         "w": 1024,
-        "h": 394
+        "h": 394,
+        "preview": [
+          "images/projects/store-design/7.webp",
+          1024,
+          394,
+          "Панорама зала с симметричными витринами и манекенами",
+          [
+            "images/editorial/gallery-07-720.webp",
+            720
+          ]
+        ]
       },
       {
         "file": "images/projects/store-design/8.webp",
         "caption": "Дизайн магазина Леново г. Тула",
         "w": 1000,
-        "h": 500
+        "h": 500,
+        "preview": [
+          "images/editorial/gallery-08.webp",
+          1280,
+          640,
+          "Чёрный входной портал Lenovo, демонстрационные столы и оранжевые акценты",
+          [
+            "images/editorial/gallery-08-720.webp",
+            720
+          ]
+        ]
       },
       {
         "file": "images/projects/store-design/9.webp",
         "caption": "Дизайн магазина мужской одежды г. Петрозаводск",
         "w": 442,
-        "h": 750
+        "h": 750,
+        "preview": [
+          "images/editorial/gallery-09.webp",
+          962,
+          1634,
+          "Стойки с рубашками под чёрным реечным потолком",
+          [
+            "images/editorial/gallery-09-720.webp",
+            720
+          ]
+        ]
       },
       {
         "file": "images/projects/store-design/10.webp",
         "caption": "Дизайн магазина сотовой связи г. Орел",
         "w": 759,
-        "h": 447
+        "h": 447,
+        "preview": [
+          "images/editorial/gallery-10.webp",
+          1280,
+          754,
+          "Низкие островные стойки и оранжевая демонстрационная панель Lenovo",
+          [
+            "images/editorial/gallery-10-720.webp",
+            720
+          ]
+        ]
       }
     ]
   },

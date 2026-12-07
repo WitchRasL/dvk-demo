@@ -717,7 +717,6 @@ button[aria-haspopup='dialog']:not([disabled]) { cursor: pointer; }
 [data-variant='showroom'] .v2-messengers[data-compact] > a { display: inline-flex; gap: .3rem; padding: .4rem .55rem; font-size: .84rem; min-height: 2.5rem; }
 [data-variant='showroom'] .sr-request__form .v3-quick-inline { padding: clamp(1rem, 1.6vw, 1.5rem); }
 .v3-quick-inline .v2-quick-intro { grid-template-columns: minmax(0, 1fr) clamp(6.5rem, 31vw, 10.5rem); }
-.v3-quick-inline .v2-quick-intro img { border-radius: var(--radius-lg); }
 .v3-quick-inline .v2-quick-intro > h2 { font-size: clamp(1.55rem, 2.5vw, 2.25rem); }
 .v3-quick-inline .v2-quick-intro > h2 { margin-top: .15rem; }
 .v3-quick-inline form { margin-top: .75rem; gap: .65rem .8rem; }

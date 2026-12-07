@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="336" viewBox="0 0 720 336" role="img" aria-labelledby="title desc">
+  <title id="title">Реквизиты банковской карты</title>
+  <desc id="desc">На лицевой стороне указаны номер, имя владельца и срок действия. На обороте расположен трёхзначный код безопасности.</desc>
+  <rect x="1" y="1" width="718" height="334" rx="14" fill="#332b23" stroke="#675543"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g transform="translate(30 45)">
+      <rect width="360" height="232" rx="18" fill="#eee4d4"/>
+      <rect x="26" y="27" width="47" height="34" rx="7" fill="#b79a65"/>
+      <path d="M27 44h45m-31-16v33m16-33v33" stroke="#e5d6b7" fill="none" stroke-width="2"/>
+      <text x="26" y="96" font-size="16" fill="#544739">Номер карты</text>
+      <text x="25" y="128" font-size="24" letter-spacing="2" fill="#33291e">••••  ••••  ••••  ••••</text>
+      <text x="26" y="178" font-size="16" fill="#544739">Владелец</text>
+      <text x="26" y="204" font-size="18" fill="#33291e">ИМЯ ФАМИЛИЯ</text>
+      <text x="220" y="178" font-size="16" fill="#544739">Срок действия</text>
+      <text x="220" y="204" font-size="18" fill="#33291e">ММ / ГГ</text>
+    </g>
+    <g transform="translate(417 72)">
+      <rect width="270" height="180" rx="15" fill="#cabea9"/>
+      <path d="M0 37h270" stroke="#51483e" stroke-width="29"/>
+      <rect x="18" y="72" width="233" height="32" fill="#f3eadc"/>
+      <text x="198" y="96" font-size="20" letter-spacing="2" fill="#33291e">•••</text>
+      <text x="18" y="140" font-size="17" fill="#33291e">Код безопасности</text>
+    </g>
+  </g>
+</svg>

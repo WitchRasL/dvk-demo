@@ -3,7 +3,7 @@ import { getCompany, getProjects } from '../../core/catalog/index.js';
 import { showroomPageAt, showroomPages, showroomPath, showroomRouteFor } from '../../core/catalog/showroom.js';
 import { imageSrc, srcSet } from '../../lib/images.js';
 import { asset } from '../../lib/base-url.js';
-import { EditorialBody } from './EditorialBody.jsx';
+import { EditorialBody, EditorialImage } from './EditorialBody.jsx';
 import articles from '../../data/showroom-editorial.json';
 import copy from '../../data/showroom-page-text.json';
 import { Directory, PageLinks } from './Directory.jsx';
@@ -20,10 +20,14 @@ function Certificates({ items }) {
 export default function InformationPage({ page }) {
   const crumbs = [];
   for (let parent = showroomPageAt(page.parent ?? ''); parent; parent = showroomPageAt(parent.parent ?? '')) {
-    crumbs.unshift({ label: parent.title, to: showroomRouteFor(parent.path) });
+    const nextTitle = crumbs[0]?.label ?? page.title;
+    if (parent.title.toLocaleLowerCase('ru') !== nextTitle.toLocaleLowerCase('ru')) {
+      crumbs.unshift({ label: parent.title, to: showroomRouteFor(parent.path) });
+    }
   }
   const company = getCompany();
-  const client = company.clients.find(c => c.sourceUrl && new URL(c.sourceUrl).pathname === page.path);
+  const client = page.parent === '/company/partners_and_clients/' &&
+    company.clients.find(c => c.sourceUrl && new URL(c.sourceUrl).pathname === page.path);
   const documents = page.path === '/company/licenses/';
   const partners = page.path === '/company/partners_and_clients/';
   const content = copy[page.path] ?? {};
@@ -32,10 +36,11 @@ export default function InformationPage({ page }) {
   const children = showroomPages.filter(p => p.parent === page.path && !p.alias).sort((a,b) => (b.date ?? '').localeCompare(a.date ?? ''));
   const relatives = (content.links ?? []).map(([title,path]) => ({ title, to: showroomRouteFor(path) })).filter(i => i.to && i.to !== showroomPath(page.path));
   const projects = page.path.startsWith('/projects/') && page.path !== '/projects/' ? getProjects().filter(p => p.sourceUrl && new URL(p.sourceUrl).pathname === page.path) : [];
-  return <Directory title={page.title} crumbs={crumbs}>
-    {page.date && <time dateTime={page.date}>{printedDate(page.date)}</time>}
+  return <Directory title={page.title} crumbs={crumbs} reading
+    dateLine={page.date && <time dateTime={page.date}>{printedDate(page.date)}</time>}
+    visual={article?.cover && <EditorialImage photo={article.cover} lead />}>
     {client?.logo && <img className="sr-directory__logo" src={imageSrc(client.logo.base, 800)} width={client.logo.w} height={client.logo.h} alt={client.name} />}
-    {article && <EditorialBody nodes={article} />}
+    {article?.body.length > 0 && <EditorialBody nodes={article.body} />}
     {paragraphs.length > 0 && <div className="sr-directory__copy">{paragraphs.map((line,i) => <p key={i}>{line}</p>)}</div>}
     {content.fields && <dl className="sr-directory__facts">{content.fields.map(([label, value]) =>
       <div key={label}><dt>{label}</dt><dd>{label === 'Электронная почта' ? <a href={'mailto:' + value}>{value}</a> : value}</dd></div>)}</dl>}
@@ -44,10 +49,14 @@ export default function InformationPage({ page }) {
         <blockquote>{letter.summary}</blockquote>
         <figcaption>{letter.from}{letter.date && ' · ' + letter.date}</figcaption>
       </figure>)}</div>}
-    {content.gallery?.length > 0 && <ul className="sr-directory__projects">{content.gallery.map(image =>
-      <li key={image.file}><a href={asset(image.file)} target="_blank" rel="noreferrer">
-        <img src={asset(image.file)} width={image.w} height={image.h} alt="" loading="lazy" />
-        {image.caption}<span className="sr-only"> (открыть фотографию)</span></a></li>)}</ul>}
+    {content.gallery?.length > 0 && <section className="sr-project-gallery" aria-label="Дизайн магазинов">
+      <p>Визуализации проектов. Нажмите на изображение, чтобы открыть оригинал.</p>
+      <ul className="sr-directory__projects">{content.gallery.map(image =>
+        <li key={image.file}><a href={asset(image.file)} target="_blank" rel="noreferrer">
+          {image.preview ? <EditorialImage photo={image.preview} /> :
+            <img src={asset(image.file)} width={image.w} height={image.h} alt="" loading="lazy" />}
+          {image.caption}<span className="sr-only"> (открыть оригинал проекта)</span></a></li>)}</ul>
+    </section>}
     {partners && <ul className="sr-directory__clients">{company.clients.map(c => {
       const local = c.sourceUrl && new URL(c.sourceUrl).pathname;
       const identity = c.logo ? <img src={imageSrc(c.logo.base, 800)} width={c.logo.w} height={c.logo.h} alt={c.name} loading="lazy" /> : c.name;
