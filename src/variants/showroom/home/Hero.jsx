@@ -1,6 +1,7 @@
 import { Fragment, useRef, useState } from 'react';
 import { ArrowDownRight, MessageCircle, Pause, Phone, Play } from 'lucide-react';
 import { getCompany } from '../../../core/catalog/index.js';
+import { isShowroomPreview } from '../../../core/demo/demo.js';
 import { useCity } from '../../../core/city/index.js';
 import { useMediaQuery, usePrefersReducedMotion } from '../../../core/hooks/media.js';
 import { phaseAt } from '../../../core/scroll-video/index.js';
@@ -104,7 +105,7 @@ function HeroScene({ photo, still, source, phonePortrait }) {
           <div className="v2-offer">
             <p className="v2-intro-copy">{subtitle}</p>
             <div className="v2-scene-actions">
-              <Button variant="secondary" to={'/' + id + '/request'}>Подобрать оборудование</Button>
+              <Button variant="secondary" to={'/' + id + '/request' + (isShowroomPreview() ? '?form=detailed' : '')}>Подобрать оборудование</Button>
               <Button aria-haspopup="dialog" onClick={event => openForm('callback', event.currentTarget)}>
                 <MessageCircle size={17} aria-hidden="true" /> Быстрая заявка
               </Button>

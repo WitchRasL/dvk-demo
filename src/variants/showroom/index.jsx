@@ -20,6 +20,7 @@ import './v2.css';
 import './v3.css';
 import './directory.css';
 import { CallbackPhone, CallbackProvider } from './QuickRequest.jsx';
+import { QuoteForms } from './QuoteForms.jsx';
 import './tweaks/tweaks.css';
 import { Footer } from './Footer.jsx';
 import { Header } from './Header.jsx';
@@ -30,6 +31,7 @@ import { Button, PageHeader, ProductCard, Reveal, SectionHeading } from './ui.js
 export default {
   id: 'showroom',
   ShellProvider: CallbackProvider,
+  QuoteForms,
   Header,
   Footer,
   Home,

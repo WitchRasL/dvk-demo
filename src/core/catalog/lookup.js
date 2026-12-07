@@ -124,6 +124,12 @@ export function getCompany() {
   return company;
 }
 
+export function getRepresentativeOffices() {
+  return (company.representativeOffices ?? [])
+    .map(office => ({ ...office, label: office.city }))
+    .sort((a, b) => a.label.localeCompare(b.label, 'ru'));
+}
+
 /** Текст факта о компании (`company.facts`) по id; факта нет — видимая заглушка «[уточнить]». */
 export function getFactText(id) {
   return company?.facts?.find((item) => item.id === id)?.text ?? UNKNOWN;

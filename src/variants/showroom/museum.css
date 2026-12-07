@@ -111,6 +111,9 @@
 .sr-museum__grid .sr-card {
   height: 100%;
 }
+@media (min-width: 100rem) {
+  .sr-museum__grid { grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); }
+}
 .sr-museum__more {
   justify-content: center;
   margin-top: 2rem;

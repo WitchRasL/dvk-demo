@@ -70,8 +70,8 @@ export function CallbackProvider({ children }) {
   function update(kind, change) {
     setDrafts(previous => ({ ...previous, [kind]: change(previous[kind]) }));
   }
-  function open(kind, opener = document.activeElement, officePhone) {
-    update(kind, draft => ({ ...draft, opener, officePhone }));
+  function open(kind, opener = document.activeElement, officePhone, officeCity) {
+    update(kind, draft => ({ ...draft, opener, officePhone, officeCity }));
   }
   return <CallbackContext.Provider value={open}>
     <CursorLight />
@@ -79,7 +79,7 @@ export function CallbackProvider({ children }) {
     {Object.entries(drafts).map(([kind, draft]) => draft && (
       <Dialog key={kind} opener={draft.opener} title={kind === 'phone' ? 'Обратный звонок' : 'Быстрая заявка'}
         onClose={() => update(kind, current => current.sent ? null : { ...current, opener: null })}>
-        <QuickRequestForm active={Boolean(draft.opener)} phoneOnly={kind === 'phone'} officePhone={draft.officePhone}
+        <QuickRequestForm active={Boolean(draft.opener)} phoneOnly={kind === 'phone'} officePhone={draft.officePhone} officeCity={draft.officeCity}
           onCompletedChange={sent => update(kind, current => current?.opener ? { ...current, sent } : null)} />
       </Dialog>
     ))}
@@ -98,14 +98,14 @@ function usePhoneDialer() {
   return compactTouch;
 }
 
-export function CallbackPhone({ phone, children, className, ...props }) {
+export function CallbackPhone({ phone, officeCity, children, className, ...props }) {
   const dial = usePhoneDialer();
   const openForm = useCallbackForm();
   if (dial || !openForm) {
     return <a className={className} href={'tel:' + toTel(phone)} aria-label={'Позвонить по номеру ' + phone} {...props}>{children ?? phone}</a>;
   }
   return <button type="button" className={className} aria-haspopup="dialog" aria-label={'Обратный звонок, ' + phone}
-    onClick={event => openForm('phone', event.currentTarget, phone)} {...props}>{children ?? phone}</button>;
+    onClick={event => openForm('phone', event.currentTarget, phone, officeCity)} {...props}>{children ?? phone}</button>;
 }
 
 export function Messengers() {
@@ -118,7 +118,7 @@ export function Messengers() {
   </div>;
 }
 
-export function QuickRequestForm({ active = true, inline = false, phoneOnly = false, officePhone, onCompletedChange }) {
+export function QuickRequestForm({ active = true, inline = false, quote = false, phoneOnly = false, officePhone, officeCity, onCompletedChange }) {
   const { city } = useCity();
   const kp = useKp();
   const id = useId();
@@ -129,6 +129,8 @@ export function QuickRequestForm({ active = true, inline = false, phoneOnly = fa
   const [invalid, setInvalid] = useState('');
   const [comment, setComment] = useState(false);
   const heading = phoneOnly ? 'Обратный звонок' : 'Быстрая заявка';
+  const withSelection = quote && kp.count > 0;
+  const submitLabel = phoneOnly ? 'Перезвоните мне' : quote ? (withSelection ? 'Отправить запрос КП' : 'Отправить заявку') : 'Свяжитесь со мной';
   const offices = getCompany().cities;
   const office = (officePhone && Object.values(offices).find(place => place.phones?.includes(officePhone))) || offices[city];
   async function submit(event) {
@@ -154,7 +156,7 @@ export function QuickRequestForm({ active = true, inline = false, phoneOnly = fa
     busy.current = true;
     setState('sending');
     try {
-      const result = await submitRequest({ variant: 'showroom', captchaToken: check.token, objectType: heading, spamTrap: fields.get(trapFieldName()), city: office?.label ?? city, officePhone, name,
+      const result = await submitRequest({ variant: 'showroom', captchaToken: check.token, objectType: heading, spamTrap: fields.get(trapFieldName()), city: officeCity ?? office?.label ?? city, officePhone, name,
         email: email ? contact : '', phone: phone ? formatPhone(contact) : '', comment: fields.get('comment')?.trim() ?? '', consent: fields.has('consent'),
         items: kpItemsToPayload(kp.items) });
       if (result.ok) { setState(result.demo ? 'demo' : 'sent'); onCompletedChange?.(true); }
@@ -171,7 +173,7 @@ export function QuickRequestForm({ active = true, inline = false, phoneOnly = fa
         {inline ? <span>Быстрая заявка</span> : <h2 id={id + '-title'}>{heading}</h2>}
       </div>
       {inline && <h2 id={id + '-title'}>Проще обсудить с менеджером?</h2>}
-      <p>{phoneOnly ? 'Оставьте свой номер, и менеджер вам перезвонит.' : 'Оставьте имя и удобный контакт. Детали обсудим лично.'}</p>
+      <p>{phoneOnly ? 'Оставьте свой номер, и менеджер вам перезвонит.' : withSelection ? 'Подготовим коммерческое предложение по товарам из вашей подборки.' : 'Оставьте имя и удобный контакт. Детали обсудим лично.'}</p>
     </div>
     {done ? <div className="v2-thanks" role="status"><Check size={24} /><strong>{state === 'demo' ? 'Демонстрационная заявка заполнена' : 'Заявка отправлена'}</strong>
       <p>{state === 'demo' ? 'Это тестовая версия. Контакты остались в браузере.' : 'Менеджер свяжется с вами по указанному контакту.'}</p>
@@ -191,7 +193,7 @@ export function QuickRequestForm({ active = true, inline = false, phoneOnly = fa
         {active && <RequestCaptcha verification={captcha} />}
         <label className="v2-consent"><input name="consent" type="checkbox" required /><span>Я соглашаюсь на <a href={PRIVACY_URL} target="_blank" rel="noreferrer">обработку персональных данных</a></span></label>
         {error && <p role="alert" id={id + '-error'} className="v2-form-error">{error}</p>}
-        <button type="submit" className="v2-send" disabled={state === 'sending'}>{state === 'sending' ? 'Отправляем…' : phoneOnly ? 'Перезвоните мне' : 'Свяжитесь со мной'} <ArrowUpRight size={16} /></button>
+        <button type="submit" className="v2-send" disabled={state === 'sending'}>{state === 'sending' ? 'Отправляем…' : submitLabel} <ArrowUpRight size={16} /></button>
       </form>}
   </div>;
 }

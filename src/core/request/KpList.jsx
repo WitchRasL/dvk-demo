@@ -21,8 +21,7 @@ export function goToQuiz() {
   quiz.focus({ preventScroll: true });
 }
 
-/** @param {{ className?: string }} props */
-export function KpList({ className, linkToSource = false }) {
+export function KpList({ className, linkToSource = false, onRequest }) {
   const { id: variantId, ui } = useVariant();
   const kp = useKp();
   const [confirmClear, setConfirmClear] = useState(false);
@@ -36,7 +35,7 @@ export function KpList({ className, linkToSource = false }) {
           actions={
             <>
               <ui.Button to={buildCatalogUrl(variantId, {})}>Выбрать в каталоге</ui.Button>
-              <ui.Button variant="secondary" onClick={goToQuiz}>
+              <ui.Button variant="secondary" onClick={onRequest ?? goToQuiz}>
                 Перейти к заявке
               </ui.Button>
             </>
@@ -62,6 +61,9 @@ export function KpList({ className, linkToSource = false }) {
         </p>
       </div>
 
+      {onRequest && <div className="mt-4 lg:hidden">
+        <ui.Button variant="secondary" size="sm" onClick={onRequest}>К оформлению заявки</ui.Button>
+      </div>}
       <ul className="mt-5 border-t border-line">
         {kp.items.map(({ id, qty, product }) => {
           const name = product?.name ?? `Товар ${id}`;

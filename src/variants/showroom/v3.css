@@ -1,3 +1,19 @@
+[data-variant='showroom'] {
+  --sr-gutter: clamp(1rem, 2.5vw, 4rem);
+  --v2-gutter: var(--sr-gutter);
+}
+[data-variant='showroom'] :is(.site-container, .sr-wrap, .sr-header__bar, .sr-mega__inner) {
+  max-width: none;
+  padding-inline: var(--sr-gutter);
+}
+@media (max-width: 767px) {
+  .page-projects .rail {
+    margin-inline: calc(-1 * var(--sr-gutter));
+    padding-inline: var(--sr-gutter);
+    scroll-padding-inline: var(--sr-gutter);
+  }
+}
+
 /* The emblem and the title share the section width, irrespective of how many lines the title needs. */
 .sr-heading { max-width: none; width: 100%; }
 .sr-heading__lead { max-width: 62ch; }
@@ -46,8 +62,7 @@
   container: showroom-stage / inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  width: min(100%, calc((100svh - var(--sr-header-h)) * 16 / 9));
-  margin-inline: auto;
+  width: 100%;
   padding-top: var(--sr-header-h);
   overflow: clip;
 }
@@ -56,12 +71,20 @@
   align-self: start;
   position: relative;
   z-index: -1;
-  width: 100%;
+  justify-self: end;
+  width: min(100%, calc((100svh - var(--sr-header-h)) * 16 / 9));
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--bg);
 }
 .v3-media img, .v3-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+@media (min-width: 960px) and (orientation: landscape) {
+  /* Blend the left edge only when the complete frame is narrower than the stage. */
+  .v3-media {
+    --v3-film-edge: clamp(0px, calc(100vw - (100svh - var(--sr-header-h)) * 16 / 9), 12rem);
+    mask-image: linear-gradient(to right, transparent, black var(--v3-film-edge));
+  }
+}
 .v3-media::before {
   content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: radial-gradient(ellipse 66% 81% at 17% 39%, #2c1c12d9 0%, #302017c7 32%, #31201587 57%, #33221635 78%, transparent 100%);
@@ -71,7 +94,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  width: min(var(--v2-page), 83rem);
+  width: calc(100% - 2 * var(--sr-gutter));
   margin-inline: auto;
   padding-block: clamp(1rem, min(4vw, 6.5svh), 5rem) clamp(.6rem, 1.6vw, 1.5rem);
 }
@@ -95,7 +118,7 @@
 .v3-console .v2-directions span { font-size: .88rem; color: #f0e2cd; }
 .v3-film-toggle {
   grid-area: 1 / 1; align-self: start; justify-self: end; position: relative; z-index: 3;
-  margin: .75rem max(var(--v2-gutter), (100% - 77rem) / 2) 0 0;
+  margin: .75rem var(--sr-gutter) 0 0;
   display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-width: 2.75rem; min-height: 2.75rem; padding: 0 .72rem;
   border: 1px solid #dfc28a99; border-radius: 2rem; background: #231b13c9; color: #ffe4ab;
   font: 600 .85rem/1.2 var(--font-body); cursor: pointer;
@@ -185,11 +208,15 @@
   }
 }
 @media (max-width: 359px) {
-  .sr-header__bar { gap: .3rem; padding-inline: .55rem; }
+  .sr-header__bar { gap: .3rem; }
   .sr-header__bar .sr-logo { gap: .28rem; }
   .sr-header__bar .sr-logo__mark { width: 1.15rem; }
   .sr-header__bar .sr-logo__word { font-size: .79rem; letter-spacing: .1em; }
 
+}
+@media (max-width: 339px) {
+  [data-variant='showroom'] { --sr-gutter: .75rem; }
+  .sr-header__tools { gap: .2rem; }
 }
 @media (max-height: 530px) and (orientation: landscape) {
   .v3-content { padding-block: .4rem; }
@@ -335,6 +362,31 @@
   box-shadow: none;
 }
 .sr-request__form .v2-quick-card { margin: 0; }
+.sr-quote-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .25rem;
+  padding: .25rem;
+  margin-bottom: .85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.sr-quote-modes label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding: .45rem;
+  border-radius: var(--radius);
+  color: var(--fg-muted);
+  font-size: .94rem;
+  text-align: center;
+  cursor: pointer;
+}
+.sr-quote-modes input { accent-color: #78501b; flex: none; }
+.sr-quote-modes label:has(:checked) { background: #e6c58e; color: #2e2317; font-weight: 600; }
+.sr-quote-modes label:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
 .sr-detailed, .sr-request__form .v2-kp-review { padding: clamp(1.3rem, 3vw, 2.6rem); border-radius: var(--radius-lg); }
 .sr-request__form .v2-kp-review { margin: 0; background: var(--surface); }
 .v2-quick-card {
@@ -461,11 +513,11 @@ button[aria-haspopup='dialog']:not([disabled]) { cursor: pointer; }
 
 @media (min-width: 1200px) {
   .sr-header__nav { flex: 0 1 auto; margin-inline-start: 0; }
-  .sr-header__bar { max-width: 108rem; padding-inline: clamp(1rem, 2vw, 3rem); gap: clamp(.55rem, .8vw, 1rem); }
-  .sr-header__search-area { min-width: 11.6rem; margin-inline: auto; }
+  .sr-header__bar { gap: clamp(.55rem, .8vw, 1rem); }
+  .sr-header__search-area { margin-inline: auto; }
 }
 @media (min-width: 1200px) and (max-width: 1399px) {
-  .sr-header__bar { padding-inline: 1.1rem; gap: .55rem; }
+  .sr-header__bar { gap: .55rem; }
   .sr-header__logo .sr-logo__word { font-size: .88rem; letter-spacing: .13em; }
   .sr-header__nav { margin-left: 0; }
   .sr-nav__item { padding-inline: .33rem; font-size: .94rem; }
@@ -474,12 +526,13 @@ button[aria-haspopup='dialog']:not([disabled]) { cursor: pointer; }
   .sr-header__cta { padding-inline: .7rem; }
 }
 @media (min-width: 1400px) and (max-width: 1599px) {
-  .sr-header__bar { gap: .55rem; padding-inline: 1.25rem; }
+  .sr-header__bar { gap: .4rem; }
+  .sr-header__tools { gap: .5rem; }
   .sr-nav__item { font-size: .96rem; padding-inline: .4rem; }
 }
 @media (min-width: 1200px) and (max-width: 1359px) {
   .sr-header__nav [data-nav='about'] { display: none; }
-  .sr-header__bar { gap: .4rem; padding-inline: .8rem; }
+  .sr-header__bar { gap: .4rem; }
   .sr-header__city .sr-city__btn { letter-spacing: .06em; padding-inline: .25rem; }
 }
 @media (min-width: 960px) and (max-width: 1199px) {
@@ -654,4 +707,7 @@ button[aria-haspopup='dialog']:not([disabled]) { cursor: pointer; }
 .sr-faq__item p {
   max-width: 75ch; padding: 0 clamp(1rem, 2.2vw, 2rem) 1.4rem; margin: 0;
   color: #ded0bb; font-size: 1rem; line-height: 1.6;
+}
+@media (min-width: 132rem) {
+  .sr-showcase__list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }

@@ -17,6 +17,7 @@ export {
   getProductById,
   getProject,
   getProjects,
+  getRepresentativeOffices,
   getSection,
   getSimilar,
 } from './lookup.js';

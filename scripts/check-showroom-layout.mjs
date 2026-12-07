@@ -7,7 +7,7 @@ const url = process.argv[2] ?? 'http://localhost:5173/dvk-demo/#/showroom';
 const browser = await puppeteer.launch(process.env.CHROME_PATH
   ? { executablePath: process.env.CHROME_PATH }
   : { channel: 'chrome' });
-const sizes = [[1440, 900], [2560, 1080], [1366, 768], [1024, 768], [1023, 768], [980, 1850], [768, 1024], [390, 844], [844, 390]];
+const sizes = [[1440, 900], [1920, 1080], [2560, 1080], [3440, 1440], [1366, 768], [1024, 768], [1023, 768], [980, 1850], [768, 1024], [390, 844], [320, 700], [844, 390]];
 
 try {
   const page = await browser.newPage();
@@ -26,12 +26,13 @@ try {
         ratio: video.videoWidth / video.videoHeight,
         fits: [video, poster].map(el => getComputedStyle(el).objectFit),
         frame: rect(video), poster: rect(poster), header: rect(get('.sr-header')),
+        logo: rect(get('.sr-header__logo')), tools: rect(get('.sr-header__tools')),
         heading: rect(get('#sr-trust-title')), logos: rect(get('#sr-client-list')),
         firstLogo: rect(get('#sr-client-list li')), controls: rect(get('.sr-client-controls')),
         marks: [...document.querySelectorAll('.sr-section-identity .sr-section-mark')].map(rect),
         industryMark: rect(get('#sr-industries-title .sr-section-mark')),
         projects: [...document.querySelectorAll('.sr-projects__grid .sr-proj__media')].map(rect),
-        viewport: document.documentElement.clientWidth, height: window.innerHeight,
+        viewport: document.body.clientWidth, pageWidth: document.scrollingElement.scrollWidth, height: window.innerHeight,
       };
     });
     const { frame, heading, logos } = data;
@@ -43,6 +44,11 @@ try {
     for (const edge of ['top', 'left', 'bottom', 'right']) close(data.poster[edge], frame[edge], 'постер ' + edge);
     assert.ok(frame.top >= data.header.bottom - 1 && frame.bottom <= data.height + 1, 'высота видимого кадра');
     assert.ok(frame.left >= -1 && frame.right <= data.viewport + 1, 'ширина видимого кадра');
+    close(data.pageWidth, data.viewport, 'ширина страницы');
+    close(heading.left, data.viewport - heading.right, 'равные боковые поля');
+    assert.ok(heading.left >= 12 && heading.left <= 65, 'рабочая область занимает ширину окна');
+    close(data.logo.left, heading.left, 'общая левая граница шапки и разделов');
+    close(data.tools.right, heading.right, 'общая правая граница шапки и разделов');
     for (const edge of ['left', 'right']) {
       close(logos[edge], heading[edge], 'граница галереи ' + edge);
       close(data.controls[edge], heading[edge], 'кнопки галереи ' + edge);

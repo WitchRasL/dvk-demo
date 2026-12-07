@@ -2,7 +2,7 @@
 import { cn } from '../../lib/utils.js';
 
 export function Container({ as: Tag = 'div', className, ...rest }) {
-  return <Tag className={cn('mx-auto w-full max-w-7xl px-4 md:px-6', className)} {...rest} />;
+  return <Tag className={cn('site-container mx-auto w-full max-w-7xl px-4 md:px-6', className)} {...rest} />;
 }
 
 /** Заголовок блока страницы (h2), единый по размеру; текст — через `ui.SectionHeading` там, где нужен lead. */

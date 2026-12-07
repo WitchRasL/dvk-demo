@@ -1,7 +1,8 @@
 // Контакты: обе площадки сразу, выбранный город первым; реквизиты; кнопка заявки.
 import './pages.css';
 import { Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
-import { getCompany } from '../catalog/index.js';
+import { getCompany, getRepresentativeOffices } from '../catalog/index.js';
+import { isShowroomPreview } from '../demo/demo.js';
 import { CITIES, useCity } from '../city/index.js';
 import { Container } from '../ui/layout.jsx';
 import { useVariant } from '../variants/VariantContext.jsx';
@@ -34,12 +35,12 @@ function CityBlock({ cityId, contacts, selected, onSelect }) {
         </h2>
         {selected ? (
           <span className="rounded-base border border-line px-2.5 py-1 text-sm text-fg-muted">Ваш город в шапке</span>
-        ) : (
+        ) : onSelect ? (
           <ui.Button variant="secondary" size="sm" onClick={onSelect}>
             Показывать в шапке
             <span className="sr-only">: {contacts.label}</span>
           </ui.Button>
-        )}
+        ) : null}
       </div>
 
       <dl className="mt-3 divide-y divide-line">
@@ -64,7 +65,7 @@ function CityBlock({ cityId, contacts, selected, onSelect }) {
             <ul className="flex flex-col">
               {contacts.phones.map((phone) => (
                 <li key={phone}>
-                  <ui.PhoneLink phone={phone} className={cn(linkClass, 'tabular')} />
+                  <ui.PhoneLink phone={phone} {...(isShowroomPreview() ? { officeCity: contacts.label } : {})} className={cn(linkClass, 'tabular')} />
                 </li>
               ))}
             </ul>
@@ -83,9 +84,9 @@ function CityBlock({ cityId, contacts, selected, onSelect }) {
             </ul>
           </Row>
         ) : null}
-        <Row icon={Clock} label="Режим работы">
+        {(contacts.hours || onSelect) && <Row icon={Clock} label="Режим работы">
           {contacts.hours ? contacts.hours : <span className="text-fg-muted">[уточнить]</span>}
-        </Row>
+        </Row>}
       </dl>
     </section>
   );
@@ -130,13 +131,14 @@ export default function ContactsPage() {
   usePageTitle('Контакты');
 
   const ordered = [city, ...CITIES.filter((id) => id !== city)].filter((id) => company.cities?.[id]);
+  const representatives = isShowroomPreview() ? getRepresentativeOffices() : [];
 
   return (
     <main className="page page-contacts">
       <Container className="pt-8 md:pt-12">
         <ui.PageHeader
           title="Контакты"
-          lead="Две площадки: Санкт-Петербург и Москва. Выбранный в шапке город — первым."
+          lead={representatives.length ? 'Адреса, телефоны и почта офисов и региональных представительств ДВК Стиль.' : 'Две площадки: Санкт-Петербург и Москва. Выбранный в шапке город — первым.'}
           breadcrumbs={[{ label: 'Главная', to: `/${variantId}` }, { label: 'Контакты' }]}
         >
           <ui.Button to={`/${variantId}/request`}>Заявка на подбор</ui.Button>
@@ -147,6 +149,11 @@ export default function ContactsPage() {
         {ordered.map((id) => (
           <ui.Reveal key={id} className="min-w-0">
             <CityBlock cityId={id} contacts={company.cities[id]} selected={id === city} onSelect={() => setCity(id)} />
+          </ui.Reveal>
+        ))}
+        {representatives.map(office => (
+          <ui.Reveal key={office.city} className="min-w-0">
+            <CityBlock cityId={office.city} contacts={office} />
           </ui.Reveal>
         ))}
       </Container>
