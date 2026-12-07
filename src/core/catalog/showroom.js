@@ -44,16 +44,21 @@ for (const direction of taxonomy.directions) {
   }
 }
 
+function galleryFor(record) {
+  const cover = productCovers[record.bitrixId];
+  if (!cover) return record.images;
+  const { scene, ...white } = cover;
+  const photos = scene ? [white, scene] : [white];
+  return photos.map(photo => ({ ...photo, w: 1280, h: 1024, widths: [1280], presentation: 'cover' }));
+}
+
 export const sampleProducts = selection.products.map(record => {
   const path = sourcePath(record.sourceUrl);
   const industries = taxonomy.industries.filter(i =>
     i.categoryIds?.some(id => record.groups.includes(categoryCodes.get(id))) ||
     (i.sourceUrl && record.groups.includes(sourcePath(i.sourceUrl).split('/')[2]))
   ).map(i => i.id);
-  const cover = productCovers[record.bitrixId];
-  const images = cover ? [
-    { ...cover, w: 1280, h: 1024, widths: [1280], presentation: 'cover' },
-  ] : record.images;
+  const images = galleryFor(record);
   const product = { ...record, id: record.slug, path, industries, images };
   productsByPath.set(path, product);
   return product;

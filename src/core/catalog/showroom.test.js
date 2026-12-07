@@ -17,16 +17,21 @@ describe('Публикация всех разделов V3 с ограниче�
     expect(productsForScope(catalogRoot)).toHaveLength(100);
   });
 
-  it('оставляет по одному предметному фото у первых трёх товаров в каждом разделе', () => {
+  it('показывает сначала белый фон, затем стилизованный кадр у первых трёх товаров каждого раздела', () => {
     const originals = new Map(selection.products.map(p => [p.bitrixId, p.images]));
     for (const section of catalogRoot.children.flatMap(d => d.children)) {
       const items = productsForScope(section);
       for (const product of items.slice(0, 3)) {
-        expect(product.images).toHaveLength(1);
-        const [cover] = product.images;
-        expect(cover.presentation).toBe('cover');
-        expect(cover.widths).toEqual([1280]);
-        expect(cover.alt.replace(/["«»]/g, '')).toContain(product.name.replace(/["«»]/g, ''));
+        expect(product.images).toHaveLength(2);
+        const [cover, scene] = product.images;
+        expect(cover.base).toBe('images/catalog-covers/' + product.slug);
+        expect(scene.base).toBe('images/catalog-scenes/' + product.slug);
+        expect(scene.alt).not.toBe(cover.alt);
+        for (const photo of product.images) {
+          expect(photo.presentation).toBe('cover');
+          expect(photo.widths).toEqual([1280]);
+          expect(photo.alt.replace(/["«»]/g, '')).toContain(product.name.replace(/["«»]/g, ''));
+        }
         expect(new URL(cover.source).origin).toBe(new URL(product.sourceUrl).origin);
       }
       for (const product of items.slice(3)) {

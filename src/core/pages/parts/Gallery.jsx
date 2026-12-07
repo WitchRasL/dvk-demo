@@ -1,6 +1,6 @@
 // Галерея фото: «витрина» (большое фото + миниатюры, товар) или «лента» (фото друг под другом, проект).
 // Первое фото грузится сразу (srcset), остальные — лениво. alt — из данных, иначе название.
-// У миниатюр alt — название и номер фото: это фото товара, а не украшение (кнопку по-прежнему называет aria-label).
+// Миниатюры подготовленных кадров описывают сцену. У архивных фото в подписи есть номер.
 import { useState } from 'react';
 import { cn } from '../../../lib/utils.js';
 import { imageSrc, srcSet } from '../../../lib/images.js';
@@ -74,6 +74,7 @@ export function Gallery({ images = [], name, layout = 'stage', className }) {
               <button
                 type="button"
                 aria-label={`Фото ${index + 1} из ${images.length}`}
+                aria-description={image.alt}
                 aria-pressed={index === active}
                 onClick={() => setActive(index)}
                 className={cn(
@@ -81,7 +82,15 @@ export function Gallery({ images = [], name, layout = 'stage', className }) {
                   index === active ? 'border-fg' : 'border-line opacity-70 hover:opacity-100',
                 )}
               >
-                <img src={imageSrc(image.base, image.widths?.[0] ?? 800)} alt={`${name}, фото ${index + 1}`} width={image.w} height={image.h} loading="lazy" decoding="async" className="size-full object-contain p-1" />
+                <img
+                  src={imageSrc(image.base, image.widths?.[0] ?? 800)}
+                  alt={image.presentation === 'cover' ? altOf(image, index) : `${name}, фото ${index + 1}`}
+                  width={image.w}
+                  height={image.h}
+                  loading="lazy"
+                  decoding="async"
+                  className="size-full object-contain p-1"
+                />
               </button>
             </li>
           ))}
