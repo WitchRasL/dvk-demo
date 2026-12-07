@@ -11,11 +11,7 @@ import { useTweaks } from '../tweaks/store.jsx';
 import { ProductCard, SectionHeading } from '../ui.jsx';
 import { catalogUrl, SiteLink } from '../navigation.jsx';
 
-/**
- * Порядок — по направлениям поочерёдно, чтобы ни одно не выглядело главным.
- * Благоустройство и металл сняты на белом — стоят в каменных нишах; товары ритейла на dvk-style.ru сняты
- * только в интерьере — показаны кадрами во всю рамку (см. media-kind.js).
- */
+// На главной направления чередуются, каждая модель показана в своей обстановке.
 const SHOWCASE = [
   'vitrina-dlya-chasov-vchyu-23',
   'igrovoy-kompleks-mgm-78-korablik',
@@ -55,11 +51,15 @@ export function Showcase() {
         <div ref={ref} className="sr-showcase__stage" data-lit={lit || undefined}>
           <span className="sr-showcase__sweep" aria-hidden="true" />
           <ul className="sr-showcase__list">
-            {products.map((product, index) => (
-              <li key={product.id} style={{ '--i': index }}>
-                <ProductCard product={product} onQuickView={onQuickView} photo={generated ? PRODUCT_PHOTOS[product.slug] : undefined} />
-              </li>
-            ))}
+            {products.map((product, index) => {
+              const scene = product.images?.find(image => image.presentation === 'photo');
+              const photo = scene ?? (generated ? PRODUCT_PHOTOS[product.slug] : undefined);
+              return (
+                <li key={product.id} style={{ '--i': index }}>
+                  <ProductCard product={product} onQuickView={onQuickView} photo={photo} />
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>

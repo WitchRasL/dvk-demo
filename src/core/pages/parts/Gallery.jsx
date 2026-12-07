@@ -55,16 +55,17 @@ export function Gallery({ images = [], name, layout = 'stage', className }) {
   }
 
   const current = images[active] ?? images[0];
+  const prepared = images[0].presentation === 'cover';
   return (
     <div className={cn('gallery flex flex-col gap-3', className)}>
-      <div className={cn('overflow-hidden rounded-lg border border-line', images[0].presentation === 'cover' ? 'aspect-[5/4] bg-white' : 'aspect-[4/3] bg-[color:var(--stage)]')}>
+      <div className={cn('overflow-hidden rounded-lg border border-line', prepared ? 'aspect-[5/4] bg-white' : 'aspect-[4/3] bg-[color:var(--stage)]')}>
         <Photo
           key={current.base}
           image={current}
           alt={altOf(current, active)}
           eager={active === 0}
           sizes="(min-width: 1024px) 55vw, 100vw"
-          className={cn('size-full object-contain', current.presentation !== 'cover' && 'p-4')}
+          className={cn('size-full object-contain', !prepared && 'p-4')}
         />
       </div>
       {images.length > 1 ? (
@@ -84,7 +85,7 @@ export function Gallery({ images = [], name, layout = 'stage', className }) {
               >
                 <img
                   src={imageSrc(image.base, image.widths?.[0] ?? 800)}
-                  alt={image.presentation === 'cover' ? altOf(image, index) : `${name}, фото ${index + 1}`}
+                  alt={prepared ? altOf(image, index) : `${name}, фото ${index + 1}`}
                   width={image.w}
                   height={image.h}
                   loading="lazy"

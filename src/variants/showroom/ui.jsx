@@ -149,8 +149,7 @@ export function PageHeader({ title, lead, breadcrumbs = [], children, className 
  */
 export function ProductCard({ product, onQuickView, className, photo }) {
   const { id: variantId, ui } = useVariant();
-  const primary = product.images?.[0];
-  const image = primary?.presentation === 'cover' ? primary : photo ?? primary;
+  const image = photo ?? product.images?.[0];
   const kind = image?.presentation ?? (photo ? 'photo' : photoKind(product));
   const to = `/${variantId}/product/${product.slug}`;
   const priced = typeof product.price === 'number';

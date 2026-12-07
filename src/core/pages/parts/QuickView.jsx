@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { imageSrc, srcSet } from '../../../lib/images.js';
+import { isShowroomPreview } from '../../demo/demo.js';
 import { AddToKp } from '../../ui/AddToKp.jsx';
 import { formatPrice } from '../../ui/format.js';
 import { useVariant } from '../../variants/VariantContext.jsx';
@@ -17,6 +18,7 @@ export function QuickView({ product, onClose }) {
   const titleId = useId();
   const image = product.images?.[0];
   const isCover = image?.presentation === 'cover';
+  const productUrl = isShowroomPreview() && product.path ? `/${variantId}${product.path}` : `/${variantId}/product/${product.slug}`;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -83,7 +85,7 @@ export function QuickView({ product, onClose }) {
           </div>
           <SpecTable product={product} limit={4} className="text-sm" />
           <AddToKp product={product} mode="full" />
-          <ui.Button variant="secondary" to={`/${variantId}/product/${product.slug}`} onClick={onClose}>
+          <ui.Button variant="secondary" to={productUrl} onClick={onClose}>
             Открыть страницу товара
           </ui.Button>
         </div>

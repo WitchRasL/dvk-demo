@@ -49,7 +49,9 @@ function galleryFor(record) {
   if (!cover) return record.images;
   const { scene, ...white } = cover;
   const photos = scene ? [white, scene] : [white];
-  return photos.map(photo => ({ ...photo, w: 1280, h: 1024, widths: [1280], presentation: 'cover' }));
+  return photos.map((photo, index) => ({
+    ...photo, w: 1280, h: 1024, widths: [1280], presentation: index === 0 ? 'cover' : 'photo',
+  }));
 }
 
 export const sampleProducts = selection.products.map(record => {

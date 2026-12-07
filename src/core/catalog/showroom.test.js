@@ -26,9 +26,10 @@ describe('Публикация всех разделов V3 с ограниче�
         const [cover, scene] = product.images;
         expect(cover.base).toBe('images/catalog-covers/' + product.slug);
         expect(scene.base).toBe('images/catalog-scenes/' + product.slug);
+        expect(cover.presentation).toBe('cover');
+        expect(scene.presentation).toBe('photo');
         expect(scene.alt).not.toBe(cover.alt);
         for (const photo of product.images) {
-          expect(photo.presentation).toBe('cover');
           expect(photo.widths).toEqual([1280]);
           expect(photo.alt.replace(/["«»]/g, '')).toContain(product.name.replace(/["«»]/g, ''));
         }
