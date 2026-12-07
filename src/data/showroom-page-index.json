@@ -980,5 +980,10 @@
     "path": "/company/partners_and_clients/euro-auto/",
     "title": "Euro Auto",
     "parent": "/company/partners_and_clients/"
+  },
+  {
+    "path": "/manufacturers/dikom/",
+    "title": "ДиКом",
+    "parent": "/manufacturers/"
   }
 ]

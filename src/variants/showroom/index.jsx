@@ -40,6 +40,7 @@ export default {
   InformationPage: lazy(() => import('./InformationPage.jsx')),
   SiteMap: lazy(() => import('./SiteMap.jsx')),
   SearchPage: lazy(() => import('./SearchPage.jsx')),
-  ui: { Button, PhoneLink: CallbackPhone, Messengers, ProductCard, SectionHeading, PageHeader, Reveal },
+  ui: { Button, PhoneLink: CallbackPhone, Messengers, ProductCard, SectionHeading, PageHeader, Reveal,
+    ProjectCollections: lazy(() => import('./PublicationCollections.jsx').then(m => ({ default: m.ProjectCollections }))) },
   heroConfig,
 };

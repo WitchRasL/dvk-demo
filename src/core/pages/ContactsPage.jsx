@@ -1,5 +1,6 @@
 // Контакты: обе площадки сразу, выбранный город первым; реквизиты; кнопка заявки.
 import './pages.css';
+import { useState } from 'react';
 import { Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import { getCompany, getRepresentativeOffices } from '../catalog/index.js';
 import { isShowroomPreview } from '../demo/demo.js';
@@ -7,6 +8,7 @@ import { CITIES, useCity } from '../city/index.js';
 import { Container } from '../ui/layout.jsx';
 import { useVariant } from '../variants/VariantContext.jsx';
 import { cn } from '../../lib/utils.js';
+import { asset } from '../../lib/base-url.js';
 import { RequestCta } from './parts/RequestCta.jsx';
 import { usePageTitle } from './parts/usePageTitle.js';
 
@@ -22,6 +24,20 @@ function Row({ icon: Icon, label, children }) {
       </div>
     </div>
   );
+}
+
+function AddressMap({ address }) {
+  const [open, setOpen] = useState(false);
+  if (!isShowroomPreview() || !address.mapEmbed) return null;
+  return <details className="sr-address-map" onToggle={event => setOpen(event.currentTarget.open)}>
+    <summary>{address.directions ? 'Карта и схема проезда на производство' : 'Показать на карте'}</summary>
+    {open && <>
+      {address.directions && <a href={asset(address.directions[0])} target="_blank" rel="noreferrer">
+        <img src={asset(address.directions[0])} width={address.directions[1]} height={address.directions[2]} alt={address.directions[3]} />
+      </a>}
+      <iframe src={address.mapEmbed} title={'Карта проезда · ' + address.address} loading="lazy" />
+    </>}
+  </details>;
 }
 
 function CityBlock({ cityId, contacts, selected, onSelect }) {
@@ -54,12 +70,14 @@ function CityBlock({ cityId, contacts, selected, onSelect }) {
               <span className="sr-only">(откроется в новой вкладке)</span>
             </a>
           ) : null}
+          <AddressMap address={contacts} />
         </Row>
         {contacts.extraAddresses?.map((extra) => (
           <Row key={extra.address} icon={MapPin} label="Ещё адрес">
             {extra.address}
             {ui.Messengers && <ui.Messengers compact city={contacts.label} />}
             {extra.phones?.length ? <span className="tabular block text-sm text-fg-muted">{extra.phones.join(', ')}</span> : null}
+            <AddressMap address={extra} />
           </Row>
         ))}
         {contacts.phones?.length ? (

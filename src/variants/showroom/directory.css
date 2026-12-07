@@ -101,3 +101,51 @@
 .sr-project-gallery li { break-inside: avoid; padding-block-end: 1.5rem; }
 .sr-project-gallery a { display: block; }
 .sr-project-gallery .sr-directory__projects img { width: 100%; height: auto; aspect-ratio: auto; }
+
+.sr-team, .sr-publications, .sr-company-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+  gap: 1.25rem;
+  margin-block: 1.5rem 2.5rem;
+  list-style: none;
+}
+.sr-team { grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+.sr-team li { display: flex; align-items: flex-start; gap: 1rem; padding: 1.25rem 0; border-top: 1px solid var(--line); }
+.sr-team img { width: clamp(4.5rem, 7vw, 6.25rem); height: auto; border-radius: 50%; }
+.sr-team h2 { margin: 0; font: 400 1.35rem/1.2 var(--font-display); }
+.sr-team p { margin: .35rem 0 .75rem; color: var(--fg-muted); }
+.sr-team a, .sr-team button { display: flex; align-items: center; gap: .45rem; min-height: 2rem; color: var(--sr-brass-text); overflow-wrap: anywhere; }
+.sr-team :is(a,button):hover, .sr-publications a:hover h3, .sr-company-actions a:hover { text-decoration: underline; text-underline-offset: .18em; }
+.sr-publications > li { min-width: 0; }
+.sr-publications a { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); }
+.sr-publication-photo { position: relative; aspect-ratio: 16 / 9; background: var(--surface-2); }
+.sr-publication-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.sr-publication-caption { padding: .9rem 1rem 1.2rem; }
+.sr-publication-caption h3 { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; margin: 0; font: 400 1.25rem/1.25 var(--font-display); }
+.sr-publication-caption svg { flex: none; color: var(--sr-brass-text); }
+.sr-publication-caption time, .sr-publication-caption p, .sr-directory__clients li > p { display: block; font-size: .9rem; line-height: 1.55; color: var(--fg-muted); }
+.sr-publication-caption p, .sr-directory__clients li > p { margin-top: .55rem; }
+.sr-reading-body .sr-editorial:has(+ .sr-team) { margin-bottom: 0; }
+.sr-publication-caption time { margin-bottom: .45rem; }
+.sr-project-albums .sr-publications { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.sr-project-albums .sr-publications > li { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); }
+.sr-project-albums .sr-publications a { flex: 1; height: auto; border: 0; border-radius: 0; }
+.sr-album-description { border-top: 1px solid var(--line); padding: .6rem 1rem; font-size: .9rem; }
+.sr-album-description summary { color: var(--sr-brass-text); cursor: pointer; }
+.sr-album-description p { margin-block: .6rem; }
+@media (max-width: 32rem) {
+  .sr-project-albums .sr-publications a { display: grid; grid-template-columns: 6rem minmax(0, 1fr); align-items: center; }
+}
+.sr-company-actions a { display: flex; align-items: center; gap: 1rem; border-block-start: 1px solid var(--line); padding-block: .8rem; }
+.sr-company-actions img { width: 3rem; height: 3rem; object-fit: contain; }
+.sr-publication-originals { margin-block: 1.5rem; border-block: 1px solid var(--line); }
+.sr-publication-originals summary { cursor: pointer; color: var(--sr-brass-text); padding-block: .85rem; }
+.sr-publication-originals > ul { display: flex; flex-wrap: wrap; gap: 1rem; padding-bottom: 1rem; }
+.sr-publication-originals > ul img { width: auto; max-width: 100%; height: 9rem; object-fit: contain; }
+.sr-fact-phone { margin-inline-end: 1rem; color: var(--sr-brass-text); }
+.sr-address-map summary { cursor: pointer; color: var(--sr-brass-text); padding-block: .6rem; }
+.sr-address-map img { display: block; max-width: 100%; height: auto; margin-block: .5rem; }
+.sr-address-map iframe { display: block; width: 100%; height: min(60vw, 19rem); border: 0; }
+.sr-project-gallery a:focus-visible, .sr-publications a:focus-visible, .sr-team :is(a,button):focus-visible {
+  outline: 2px solid var(--sr-brass-text); outline-offset: 3px;
+}

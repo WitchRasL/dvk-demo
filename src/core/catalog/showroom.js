@@ -68,7 +68,12 @@ export const sampleProducts = selection.products.map(record => {
 const pagesByPath = new Map(pages.map(page => [page.path, page]));
 const ownedHosts = new Set(['dvk-style.ru', 'www.dvk-style.ru', 'msk.dvk-style.ru']);
 const special = new Map([['/', ''], ['/projects/', '/projects'], ['/company/contacts/', '/contacts'],
-  ['/company/partners_and_clients/clients/', '/company/partners_and_clients/']]);
+  ['/company/partners_and_clients/clients/', '/company/partners_and_clients/'],
+  ['/company/partners_and_clients/partners/', '/company/partners_and_clients/'],
+  ['/services/transportnye-uslugi/dostavka-transportom-dvk-stil/', '/services/transportnye-uslugi/dostavka-transportom-dvk-elit/']]);
+for (const page of pages.filter(p => p.parent === '/company/partners_and_clients/')) {
+  special.set(page.path.replace('partners_and_clients/', 'partners_and_clients/clients/'), page.path);
+}
 
 export const catalogRoot = catalog;
 export const showroomPages = pages;

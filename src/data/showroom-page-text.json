@@ -33,6 +33,38 @@
         "сейфы сертифицированные",
         "/catalog/seyfy/"
       ]
+    ],
+    "actions": [
+      {
+        "title": "Закажите обратный звонок! 7 (495) 268-15-21",
+        "to": "/showroom#demo-request",
+        "photo": [
+          "images/company/service-icons/49a8dc57263125bb.webp",
+          75,
+          75,
+          ""
+        ]
+      },
+      {
+        "title": "Легкое оформление заказавсего в 1 клик!",
+        "to": "/showroom#demo-request",
+        "photo": [
+          "images/company/service-icons/4fe5a26544e14275.webp",
+          75,
+          75,
+          ""
+        ]
+      },
+      {
+        "title": "Контроль качества всех товаров в нашем магазине",
+        "to": "/showroom/company/licenses/",
+        "photo": [
+          "images/company/service-icons/11652a1fa3580b88.webp",
+          75,
+          75,
+          ""
+        ]
+      }
     ]
   },
   "/reviews/": {
@@ -97,31 +129,29 @@
     ]
   },
   "/company/requisites/": {
-    "links": [
-      [
-        "www.dvk-style.ru",
-        "/"
-      ]
-    ],
     "fields": [
       [
-        "Полное наименование",
+        "Сайт",
+        "www.dvk-style.ru"
+      ],
+      [
+        "E-mail",
+        "dvkstyle@inbox.ru"
+      ],
+      [
+        "Телефон",
+        "+7 (812) 460-83-55, 461-97-51"
+      ],
+      [
+        "Полное фирменное наименование",
         "Общество с ограниченной ответственностью ДВК Элит"
       ],
       [
-        "ИНН",
-        "7817113879"
+        "Сокращенное фирменное наименование",
+        "ООО ДВК Элит"
       ],
       [
-        "КПП",
-        "781701001"
-      ],
-      [
-        "ОГРН",
-        "1217800053900"
-      ],
-      [
-        "Адрес регистрации",
+        "Юридический адрес",
         "196650, г. Санкт-Петербург, вн.тер.г. город Колпино, территория Ижорский завод, д.92 строение 1"
       ],
       [
@@ -129,8 +159,44 @@
         "196650, г. Санкт-Петербург, Колпино, б-р Победы, д.1"
       ],
       [
-        "Электронная почта",
-        "dvkstyle@inbox.ru"
+        "Банк",
+        "ООО \" Банк Точка\""
+      ],
+      [
+        "Расчетный счет",
+        "407 028 108 015 000 89 114"
+      ],
+      [
+        "Кор. счет",
+        "301 018 107 45374525104"
+      ],
+      [
+        "БИК",
+        "044 525104"
+      ],
+      [
+        "КПП",
+        "781701001"
+      ],
+      [
+        "ИНН",
+        "7817113879"
+      ],
+      [
+        "ОКАТО",
+        "402 770 00000"
+      ],
+      [
+        "ОКПО",
+        "54854419"
+      ],
+      [
+        "ОКОПХ",
+        "12 300"
+      ],
+      [
+        "Свид. о регистрации",
+        "1217800053900"
       ]
     ]
   },
@@ -199,7 +265,18 @@
         "торгового острова на заказ",
         "/catalog/torgovye-ostrovki/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/61020c48e938f978.webp",
+        1000,
+        259,
+        "Дизайн-проект в подарок"
+      ]
+    ],
+    "card": {
+      "summary": "При заказе: торгового оборудования магазина \"Под ключ\" торговой мебели для строительного магазина торгового острова на заказ разработка дизайн-проекта всего оборудования выполняется бесплатно"
+    }
   },
   "/actions/besplatnaya-dostavka/": {
     "links": [
@@ -219,7 +296,18 @@
         "скамеек уличных и парковых",
         "/catalog/skameyki-ulichnye-parkovye/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/2b6599f8ef4d7f69.webp",
+        1000,
+        259,
+        "Бесплатная доставка"
+      ]
+    ],
+    "card": {
+      "summary": "Доставка заказов: металлической мебели металлических шкафов торгового оборудования для магазинов скамеек уличных и парковых на сумму более 100 000 рублей по Санкт-Петербургу (СПб) и Москве осуществляется бесплатно"
+    }
   },
   "/actions/10-izdelie/": {
     "links": [
@@ -247,7 +335,18 @@
         "складских стеллажей из металла",
         "/catalog/skladskie-stellazhi/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/daf5cfa1f08cb4e6.webp",
+        1000,
+        259,
+        "Дарим каждое 20-е изделие"
+      ]
+    ],
+    "card": {
+      "summary": "При единовременном заказе: витрин торговых скамеек для школ и магазинов металлических верстаков металлических шкафов для одежды торгового оборудования для аптек складских стеллажей из металла более 20 изделий, каждое 20-е наименование бесплатно (выбирается изделие с наименьшей стоимостью)"
+    }
   },
   "/actions/skidra-10/": {
     "links": [
@@ -267,7 +366,18 @@
         "металлической мебели",
         "/catalog/metallicheskaya-mebel/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/ba756d4b7a6d876f.webp",
+        1000,
+        259,
+        "Скидка 10%"
+      ]
+    ],
+    "card": {
+      "summary": "При заказе: торгового оборудования торговой мебели скамеек металлической мебели на сумму 200 000 рублей и более - скидка 10%"
+    }
   },
   "/services/transportnye-uslugi/dostavka-transportom-tk-samovyvoz/": {
     "links": [
@@ -275,7 +385,24 @@
         "осуществляем доставку автотранспортом \"ДВК Стиль\"",
         "/services/transportnye-uslugi/dostavka-transportom-dvk-stil/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/54656297c5e57630.webp",
+        1100,
+        750,
+        "Доставка транспортом ТК, самовывоз"
+      ],
+      [
+        "images/editorial/originals/0995787a05bb13f7.webp",
+        1000,
+        200,
+        "Доставка транспортом ТК, самовывоз"
+      ]
+    ],
+    "card": {
+      "summary": "Доставляем грузы лучшими транспортными компаниями России."
+    }
   },
   "/services/transportnye-uslugi/dostavka-transportom-dvk-elit/": {
     "links": [
@@ -283,7 +410,30 @@
         "поставки оборудования по всей территории России",
         "/services/transportnye-uslugi/dostavka-transportom-tk-samovyvoz/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/5b0b1df984626593.webp",
+        1357,
+        777,
+        "Доставка транспортом \"ДВК Элит\""
+      ],
+      [
+        "images/editorial/originals/5e0fe46e8f5e6e17.webp",
+        600,
+        365,
+        "Доставка транспортом \"ДВК Элит\""
+      ],
+      [
+        "images/editorial/originals/a4cba34f4d0aa233.webp",
+        600,
+        400,
+        "Доставка транспортом \"ДВК Элит\""
+      ]
+    ],
+    "card": {
+      "summary": "Доставляем быстро и бережно, а главное в срок. Доставка в любой уголок Российской Федерации."
+    }
   },
   "/services/dizayn-proekt/dizayn-magazina/": {
     "links": [
@@ -299,7 +449,36 @@
         "дизайн оборудования для аптек",
         "/projects/dizayn-oborudovaniya-dlya-aptek/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/ee45a776e58bcedd.webp",
+        701,
+        466,
+        "ДИЗАЙН - ПРОЕКТ"
+      ],
+      [
+        "images/editorial/originals/15dd4d01142f1e7b.webp",
+        720,
+        480,
+        "дизайн-проект"
+      ],
+      [
+        "images/editorial/originals/0baaf1a6cf0eee98.webp",
+        400,
+        350,
+        "дизайн-проект"
+      ],
+      [
+        "images/editorial/originals/857e33b359c108d0.webp",
+        759,
+        550,
+        "дизайн-проект"
+      ]
+    ],
+    "card": {
+      "summary": "Услуги по разработке дизайн-проекта любой сложности и направленности."
+    }
   },
   "/services/goszakazy-tendery/podgotovka-tekhzadaniya/": {
     "links": [
@@ -335,7 +514,36 @@
         "малых архитектурных форм",
         "/catalog/malye-arkhitekturnye-formy/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/28dfbfa154fb5756.webp",
+        834,
+        555,
+        "ГОСЗАКАЗЫ, ТЕНДЕРЫ"
+      ],
+      [
+        "images/editorial/originals/0fecb7f50f12f698.webp",
+        1200,
+        352,
+        "ГОСЗАКАЗЫ, ТЕНДЕРЫ"
+      ],
+      [
+        "images/editorial/originals/ed215601baab865d.webp",
+        650,
+        433,
+        "ГОСЗАКАЗЫ, ТЕНДЕРЫ"
+      ],
+      [
+        "images/editorial/originals/969f8c5af200bd38.webp",
+        500,
+        333,
+        "ГОСЗАКАЗЫ, ТЕНДЕРЫ"
+      ]
+    ],
+    "card": {
+      "summary": "Подготовка технического задания к тендерам, аукционам по заявкам государственных предприятий с учётом их интересов"
+    }
   },
   "/news/torgovoe-oborudovanie-v-sankt-peterburge/": {
     "links": [
@@ -347,7 +555,18 @@
         "металлические стеллажи",
         "/catalog/skladskie-stellazhi/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/f3753f9b1ba32fce.webp",
+        1000,
+        750,
+        "Торговое оборудование в Санкт-Петербурге"
+      ]
+    ],
+    "card": {
+      "summary": "Торговое оборудование для магазинов-гипермаркетов К-РАУТА, МЕГА"
+    }
   },
   "/news/torgovoe-oborudovanie-dizayna-2025-goda/": {
     "links": [
@@ -367,7 +586,18 @@
         "Витрины",
         "/catalog/vitriny/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/388506d1894e9105.webp",
+        1000,
+        750,
+        "Торговое оборудование дизайна 2025 года"
+      ]
+    ],
+    "card": {
+      "summary": "Наши специалисты неустанно разрабатывают новые решения в сфере дизайна магазина одежды."
+    }
   },
   "/news/prilavki-i-vitriny-dlya-vas/": {
     "links": [
@@ -379,7 +609,18 @@
         "прилавков",
         "/catalog/prilavki/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/8731ea3136bc23a1.webp",
+        1000,
+        750,
+        "Прилавки и витрины для Вас!"
+      ]
+    ],
+    "card": {
+      "summary": "Витрины и прилавки – одни из наиболее важных элементов в дизайне абсолютно любого магазина."
+    }
   },
   "/news/metallicheskaya-mebel-dlya-proizvodstva/": {
     "links": [
@@ -403,7 +644,18 @@
         "изделия имеют необходимые сертификаты",
         "/company/licenses/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/298d6f8fc846fee1.webp",
+        1000,
+        750,
+        "Металлическая мебель для производства"
+      ]
+    ],
+    "card": {
+      "summary": "В нашем каталоге металлической мебели крупное обновление! Ознакомьтесь с полнейшим каталогом производственной и офисной мебели"
+    }
   },
   "/news/mnogofunktsionalnye-detskie-ploshchadki/": {
     "links": [
@@ -435,7 +687,18 @@
         "качели",
         "/catalog/kacheli/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/003a976a829b32b1.webp",
+        800,
+        480,
+        "Многофункциональные детские площадки"
+      ]
+    ],
+    "card": {
+      "summary": "Наша компания занимается детскими площадками и оборудованием с 2005 года."
+    }
   },
   "/news/kompaniya-dvk-stil-zaklyuchaet-novyy-krupnyy-dogovor/": {
     "links": [
@@ -447,7 +710,18 @@
         "примеры недавних работ",
         "/projects/dizayn-torgovogo-oborudovaniya/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/a0ac100d2a715747.webp",
+        1000,
+        750,
+        "Компания ДВК Стиль заключает новый крупный договор"
+      ]
+    ],
+    "card": {
+      "summary": "Непревзойденное качество и низкие цены за счет собственного независимого производства позволяют компании ДВК Стиль заключать новые крупные договоры."
+    }
   },
   "/news/blagopriyatnye-usloviya-dlya-otkrytiya-biznesa/": {
     "links": [
@@ -479,7 +753,18 @@
         "картотеки",
         "/catalog/shkafy-kartotechnye/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/754985eec4f7f5fd.webp",
+        1000,
+        750,
+        "Благоприятные условия для открытия бизнеса"
+      ]
+    ],
+    "card": {
+      "summary": "Если Ваше решение - начать торговый бизнес, компания ДВК Стиль готова предоставить Вам торговое оборудование."
+    }
   },
   "/news/obustroystvo-novykh-zhilykh-kompleksov-detskimi-ploshchadkami/": {
     "links": [
@@ -491,7 +776,18 @@
         "детские городки",
         "/catalog/detskie-gorodki/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/1f23a65d01739b42.webp",
+        1280,
+        768,
+        "Обустройство новых жилых комплексов детскими площадками"
+      ]
+    ],
+    "card": {
+      "summary": "Наши детские площадки отличаются высококачественными материалами и тематичностью дизайнерских решений."
+    }
   },
   "/news/detskie-ploshchadki-pomogayut-detyam-zavodit-novykh-druzey/": {
     "links": [
@@ -519,7 +815,18 @@
         "площадки, стилизованные под целые замки",
         "/catalog/detskie-gorodki/detskaya-ploshchadka-g-53/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/de9f1b1b33e6c495.webp",
+        604,
+        450,
+        "Детские площадки помогают детям заводить новых друзей"
+      ]
+    ],
+    "card": {
+      "summary": "Наши площадки оборудованы многими элементами. Например, горки и спирали, а также лестницы для рук и шведские стенки."
+    }
   },
   "/news/avgust-goryachaya-pora-otpuskov-samoe-podkhodyashchee-vremya-dlya-obustroystva-ploshchadok/": {
     "links": [
@@ -543,7 +850,18 @@
         "торговое оборудование",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/dd2d2257547fa6dc.webp",
+        646,
+        450,
+        "Август - горячая пора отпусков. Самое подходящее время для обустройства площадок."
+      ]
+    ],
+    "card": {
+      "summary": "Компания ДВК Стиль предлагает компаниям-застройщикам и просто жильцам с активной жизненной позицией приобрести детские площадки."
+    }
   },
   "/news/bespretsedentnye-skidki-do-30-ot-kompanii-dvk-stil/": {
     "links": [
@@ -555,7 +873,18 @@
         "Сроки действия акции и скидок ограничены",
         "/actions/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/e8e2d7f3f687052c.webp",
+        1000,
+        750,
+        "Беспрецедентные скидки до 30% от компании ДВК Стиль"
+      ]
+    ],
+    "card": {
+      "summary": "Компания ДВК Стиль открывает летний сезон и в честь этого снижает цены на свою продукцию на 30%."
+    }
   },
   "/news/gde-deti-proveli-mayskie-prazdniki/": {
     "links": [
@@ -571,7 +900,18 @@
         "качели",
         "/catalog/kacheli/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/2b2523aaf34c4f8a.webp",
+        599,
+        450,
+        "Где дети провели майские праздники"
+      ]
+    ],
+    "card": {
+      "summary": "Наступает отличное время для организаторов досуга. Например, можно открыть небольшую детскую площадку с каруселями."
+    }
   },
   "/news/kompaniya-dvk-stil-predstavlyaet-vam-detskie-gorki/": {
     "links": [
@@ -579,7 +919,18 @@
         "Популярность детских горок",
         "/catalog/gorki-detskie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/4e0fa792d46e525a.webp",
+        881,
+        669,
+        "Компания ДВК Стиль представляет Вам детские горки"
+      ]
+    ],
+    "card": {
+      "summary": "Популярность детских горок от компании ДВК Стиль достигла новых вершин. Поэтому было принято решение создать отдельное направление производственной деятельности для детских горок"
+    }
   },
   "/news/novye-resheniya-v-sfere-dizayna-magazina-odezhdy/": {
     "links": [
@@ -591,7 +942,18 @@
         "торговое оборудование для нижнего белья",
         "/catalog/dlya-magazinov-nizhnego-belya/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/750890828caa8b60.webp",
+        608,
+        456,
+        "Новые решения в сфере дизайна магазина одежды"
+      ]
+    ],
+    "card": {
+      "summary": "Витрины и прилавки, а также стилизованные стеллажи от компании ДВК Стиль помогут Вашему бизнесу успешно стартовать или заиграть новыми красками."
+    }
   },
   "/news/torgovye-stoyki-vazhnaya-detal-torgovogo-biznesa/": {
     "links": [
@@ -615,7 +977,18 @@
         "торговые модули - острова",
         "/catalog/torgovye-ostrovki/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/b2e014945783b3db.webp",
+        800,
+        600,
+        "Торговые стойки - важная деталь торгового бизнеса"
+      ]
+    ],
+    "card": {
+      "summary": "В условиях жесткой конкуренции выделиться из общей массы Вам поможет торговое оборудование."
+    }
   },
   "/news/kak-povysit-svoyu-samootsenku-i-prezentabelnost-dvora-za-schet-malykh-arkhitekturnykh-form/": {
     "links": [
@@ -647,7 +1020,18 @@
         "двор с качелями",
         "/catalog/kacheli/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/269da117126f0bcd.webp",
+        1000,
+        750,
+        "Как повысить свою самооценку и презентабельность двора за счет малых архитектурных форм"
+      ]
+    ],
+    "card": {
+      "summary": "Возвращаться в обустроенный двор гораздо приятнее."
+    }
   },
   "/news/otkrytie-sezona-malykh-arkhitekturnykh-form/": {
     "links": [
@@ -663,7 +1047,18 @@
         "Песочницы для детей",
         "/catalog/pesochnitsy-detskie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/a295da15cd520a66.webp",
+        612,
+        450,
+        "Открытие сезона малых архитектурных форм"
+      ]
+    ],
+    "card": {
+      "summary": "Акция -10% со всех цен на малые архитектурные формы."
+    }
   },
   "/news/novye-karuseli-pod-novyy-zakaz/": {
     "links": [
@@ -671,7 +1066,18 @@
         "Карусели",
         "/catalog/karuseli-detskie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/ef1ff1b6296bcaa6.webp",
+        1000,
+        600,
+        "Новые карусели под новый заказ"
+      ]
+    ],
+    "card": {
+      "summary": "Компания ДВК Стиль готовит новый проект каруселей под новый заказ."
+    }
   },
   "/news/kupit-oborudovanie-dlya-magazina/": {
     "links": [
@@ -691,7 +1097,18 @@
         "торгового модуля - острова",
         "/catalog/torgovye-ostrovki/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/b9d0f589786e7d34.webp",
+        1000,
+        750,
+        "Купить оборудование для магазина"
+      ]
+    ],
+    "card": {
+      "summary": "Вы обратились к Нам с вопросом \"Можно купить оборудование для магазина? А можно что-то переделать?\". Конечно можно."
+    }
   },
   "/news/novye-muzeynye-vitriny/": {
     "links": [
@@ -699,7 +1116,18 @@
         "по изготовлению музейных витрин",
         "/catalog/muzeynoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/f36ca7553233248a.webp",
+        1000,
+        750,
+        "Новые музейные витрины"
+      ]
+    ],
+    "card": {
+      "summary": "Комапния ДВК Стиль выполнила новый заказ по изготовлению музейных витрин."
+    }
   },
   "/news/importozameshchenie-detskikh-ploshchadok/": {
     "links": [
@@ -711,7 +1139,18 @@
         "Закажите детские городки",
         "/catalog/detskie-gorodki/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/050ccc6d5884591c.webp",
+        556,
+        450,
+        "Импортозамещение детских площадок"
+      ]
+    ],
+    "card": {
+      "summary": "Наши детские игровые комплексы отличаются надежностью конструкций и прочностью материалов."
+    }
   },
   "/news/aktsiya-10-na-vse/": {
     "links": [
@@ -719,7 +1158,18 @@
         "акции ограничены",
         "/actions/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/e8e2d7f3f687052c.webp",
+        1000,
+        750,
+        "Акция -10% на все"
+      ]
+    ],
+    "card": {
+      "summary": "Компания ДВК Стиль проводит акцию. Скидка 10% на всю продукцию."
+    }
   },
   "/news/torgovoe-oborudovanie-iz-alyuminievogo-profilya/": {
     "links": [
@@ -727,7 +1177,18 @@
         "Торговое оборудование для магазинов",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/26bdabe75d90dc9f.webp",
+        940,
+        705,
+        "Торговое оборудование из алюминиевого профиля"
+      ]
+    ],
+    "card": {
+      "summary": "Торговое оборудование из алюминиевого профиля от компании ДВК Стиль всегда отличалось качеством и надежностью."
+    }
   },
   "/news/novye-tekhnologii-proizvodstva-verstakov/": {
     "links": [
@@ -743,7 +1204,18 @@
         "системы хранения инструмента",
         "/catalog/sistema-khraneniya-instrumenta/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/db1d9e0774a1f202.webp",
+        600,
+        450,
+        "Новые технологии производства верстаков"
+      ]
+    ],
+    "card": {
+      "summary": "Производство верстаков — наша гордость. На протяжении более 10 лет Мы занимаемся производством и продажей верстаков."
+    }
   },
   "/news/apteka-poruchenie-sozdat-gos-apteki/": {
     "links": [
@@ -759,7 +1231,18 @@
         "компания осуществляет доставку",
         "/services/transportnye-uslugi/dostavka-transportom-dvk-stil/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/351c8b95f6b4a179.webp",
+        1000,
+        750,
+        "Аптека: поручение создать гос аптеки"
+      ]
+    ],
+    "card": {
+      "summary": "Компания ДВК Стиль готова принять участие в выполнении поручения правительства о создании сети государственных аптек."
+    }
   },
   "/news/popolnenie-kollektsii-yuvelirnogo-oborudovaniya/": {
     "links": [
@@ -767,7 +1250,18 @@
         "торговому оборудованию для ювелирного магазина.",
         "/catalog/yuvelirnoe-torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/123ff7b55e760597.webp",
+        760,
+        608,
+        "Пополнение коллекции ювелирного оборудования"
+      ]
+    ],
+    "card": {
+      "summary": "Компания ДВК Стиль рада сообщить Вам, что успешно выполнила очередной заказ ювелирного оборудования."
+    }
   },
   "/news/torgovoe-oborudovanie-dlya-magazina-ot-kompanii-dvk-stil/": {
     "links": [
@@ -775,7 +1269,18 @@
         "Торговое оборудование для магазинов",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/55e9c17e1246aa4f.webp",
+        800,
+        600,
+        "Торговое оборудование для магазина от компании ДВК Стиль"
+      ]
+    ],
+    "card": {
+      "summary": "Новые образцы торгового оборудования для магазинов разрабатываются и производятся компанией ДВК Стиль."
+    }
   },
   "/news/kompaniya-dvk-stil-gotova-razrabotat-vystavochnuyu-programmu-dlya-muzeya-blokady/": {
     "links": [
@@ -783,7 +1288,18 @@
         "музейного оборудования",
         "/catalog/muzeynoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/03e1c10b2c6ad3a1.webp",
+        1000,
+        750,
+        "Компания ДВК Стиль готова разработать выставочную программу для музея Блокады"
+      ]
+    ],
+    "card": {
+      "summary": "Компания ДВК Стиль много лет занимается проетированием, изготовлением и монтажом музейного оборудования, витрин и выставочных комплексов."
+    }
   },
   "/news/dizayn-torgovogo-oborudovaniya/": {
     "links": [
@@ -795,7 +1311,18 @@
         "торгового оборудования",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/7ffe2725e4ffa5fb.webp",
+        1280,
+        960,
+        "Дизайн торгового оборудования от ДВК Стиль"
+      ]
+    ],
+    "card": {
+      "summary": "Мы понимаем, что дизайн торгового оборудования развивается, появляются новые течения."
+    }
   },
   "/news/popolnenie-assortimenta-torgovykh-moduley/": {
     "links": [
@@ -803,7 +1330,18 @@
         "торговых модулей",
         "/catalog/torgovye-ostrovki/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/7d9e146c89bc15f6.webp",
+        760,
+        570,
+        "Пополнение ассортимента торговых модулей"
+      ]
+    ],
+    "card": {
+      "summary": "Компания ДВК Стиль рада сообщить Вам, что в линейке Торговых модулей появились новые модели"
+    }
   },
   "/news/novye-obraztsy-muzeynogo-oborudovaniya/": {
     "links": [
@@ -811,7 +1349,18 @@
         "музейного оборудования.",
         "/catalog/muzeynoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/ce1a5679a5469705.webp",
+        1200,
+        900,
+        "Новые образцы музейного оборудования"
+      ]
+    ],
+    "card": {
+      "summary": "Компания ДВК Стиль рада сообщить Вам о появлении новых видов музейного оборудования."
+    }
   },
   "/news/skidki-na-torgovye-moduli-i-skameyki-ot-dvk-stil/": {
     "links": [
@@ -831,7 +1380,18 @@
         "торговое оборудование",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/5e51b9522fee7f24.webp",
+        1000,
+        750,
+        "Скидки на торговые модули и скамейки от ДВК Стиль"
+      ]
+    ],
+    "card": {
+      "summary": "Компания ДВК Стиль проводит сезонную акцию: цены на скамейки и торговые модули снижены более чем на 10%."
+    }
   },
   "/news/parki-razvlecheniy-zakroyutsya/": {
     "links": [
@@ -843,7 +1403,18 @@
         "детского уличного городка",
         "/catalog/detskie-gorodki/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/bd4ca092aba128bd.webp",
+        1000,
+        750,
+        "Парки развлечений закроются"
+      ]
+    ],
+    "card": {
+      "summary": "Не навсегда конечно, а только на зиму. У компании ДВК Стиль есть множество вариантов."
+    }
   },
   "/news/vitriny-kak-sposob-privlecheniya-pokupateley/": {
     "links": [
@@ -859,7 +1430,18 @@
         "торговые островки",
         "/catalog/torgovye-ostrovki/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/3d7cddc1f916ea33.webp",
+        680,
+        669,
+        "Витрины как способ привлечения покупателей"
+      ]
+    ],
+    "card": {
+      "summary": "Преимущество компании ДВК Стиль в том, что когда Вы заказываете витрины у нас, Вас ничего не ограничивает"
+    }
   },
   "/news/reklamu-aptek-na-ulitse-obeshchayut-ubrat/": {
     "links": [
@@ -871,7 +1453,18 @@
         "Витрины для аптек",
         "/catalog/vitriny-dlya-aptek/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/97246314e1f4e4a1.webp",
+        1600,
+        1200,
+        "Рекламу аптек на улице обещают убрать"
+      ]
+    ],
+    "card": {
+      "summary": "Наше оборудование для аптек порадует Ваших клиентов изящным респектабельным видом"
+    }
   },
   "/news/kak-karuseli-deystvuyut-na-detey/": {
     "links": [
@@ -879,7 +1472,18 @@
         "детская площадка и карусели",
         "/catalog/detskie-ploshchadki/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/a963fd250b2fe1b3.webp",
+        1280,
+        768,
+        "Как карусели действуют на детей"
+      ]
+    ],
+    "card": {
+      "summary": "Большинство каруселей рассчитано на группу детей, а не одного, хотя кататься можно и одному."
+    }
   },
   "/news/chto-pomozhet-pravilno-organizovat-rabochiy-protsess-v-ofise-magazine-na-sklade/": {
     "links": [
@@ -895,7 +1499,18 @@
         "среднегрузовые стеллажи",
         "/catalog/stellazhi-srednegruzovye/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/635ec4fd7057da11.webp",
+        394,
+        300,
+        "Что поможет правильно организовать рабочий процесс в офисе, магазине, на складе"
+      ]
+    ],
+    "card": {
+      "summary": "Одним из критериев достижения такой цели является порядок на рабочем месте. Будь то склад, магазин или офис – везде необходим порядок. И тут очень удобно использовать стеллажи."
+    }
   },
   "/news/kak-oformit-litsenziyu-na-travmaticheskoe-oruzhie/": {
     "links": [
@@ -907,7 +1522,10 @@
         "услуги по такелажу и подъёму сейфов",
         "/services/montazh-takelazh/montazh/"
       ]
-    ]
+    ],
+    "card": {
+      "summary": "Казалось бы, сейфы последний пункт, к тому же необязательный, но он может стать причиной отказа."
+    }
   },
   "/news/obnovlenie-katalogov-metallicheskoy-mebeli-i-torgovogo-oborudovaniya/": {
     "links": [
@@ -919,7 +1537,18 @@
         "гардеробные шкафы",
         "/catalog/shkafy-dlya-odezhdy/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/44196a70b9a3b730.webp",
+        400,
+        300,
+        "Обновление каталогов металлической мебели и торгового оборудования"
+      ]
+    ],
+    "card": {
+      "summary": "Обновлены старые модели, добавлены новые."
+    }
   },
   "/news/novye-resheniya-dlya-dizayna-magazina-odezhdy/": {
     "links": [
@@ -935,7 +1564,18 @@
         "о манекене",
         "/catalog/dlya-magazinov-nizhnego-belya/maneken-i-podium-mip-1-zolotoy/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/877f20a6b9d85961.webp",
+        400,
+        300,
+        "Новые решения для дизайна магазина одежды"
+      ]
+    ],
+    "card": {
+      "summary": "Компания «ДВК Стиль» готова предложить новинки в разделе дизайн магазина белья, а также дизайн магазина одежды."
+    }
   },
   "/news/detskie-igrovye-ploshchadki/": {
     "links": [
@@ -951,7 +1591,18 @@
         "заказывайте детские игровые площадки",
         "/catalog/detskie-ploshchadki/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/a3549d0631e8a62b.webp",
+        578,
+        450,
+        "Детские игровые площадки от компании «ДВК Стиль»"
+      ]
+    ],
+    "card": {
+      "summary": "Детские игровые площадки от компании «ДВК Стиль» приятно удивят Вас своим ассортиментом"
+    }
   },
   "/news/torgovoe-oborudovanie-novinki/": {
     "links": [
@@ -971,7 +1622,18 @@
         "мебель для всевозможных магазинов",
         "/catalog/torgovaya-mebel/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/44196a70b9a3b730.webp",
+        400,
+        300,
+        "Торговое оборудование - новинки"
+      ]
+    ],
+    "card": {
+      "summary": "«ДВК Стиль» всегда следит за современными тенденциями в мире торговли и своевременно разрабатывает решения в области торгового оборудования"
+    }
   },
   "/news/sovremennoe-torgovoe-oborudovanie-ot-dvk-stil/": {
     "links": [
@@ -987,7 +1649,18 @@
         "предусмотрены скидки и акции.",
         "/actions/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/0084ef781da8305d.webp",
+        1600,
+        1200,
+        "Современное торговое оборудование от \"ДВК Стиль\""
+      ]
+    ],
+    "card": {
+      "summary": "В настоящее время витрины набирают все большую популярность среди компаний, работающих в сфере торговли."
+    }
   },
   "/news/metallicheskie-palletnye-stellazhi/": {
     "links": [
@@ -999,7 +1672,18 @@
         "заказать доставку по всей России.",
         "/services/transportnye-uslugi/dostavka-transportom-tk-samovyvoz/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/c18ac9005d601eb7.webp",
+        600,
+        580,
+        "Металлические паллетные стеллажи"
+      ]
+    ],
+    "card": {
+      "summary": "Металлические паллетные стеллажи от предприятия \"ДВК Стиль\" помогут оптимально и наиболее полно использовать всю рабочую площадь"
+    }
   },
   "/news/prilavok-vitrina-ot-dvk-stil/": {
     "links": [
@@ -1015,7 +1699,18 @@
         "торговым оборудованием в магазине",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/791dd02173fdbf8a.webp",
+        760,
+        570,
+        "Прилавок витрина от ДВК Стиль."
+      ]
+    ],
+    "card": {
+      "summary": "Прилавок витрина - неотъемлимая часть почти любого выставочного зала или магазина."
+    }
   },
   "/news/otkryta-set-magazinov-detskoy-odezhdy-salyut/": {
     "links": [
@@ -1023,7 +1718,18 @@
         "оборудования для магазина одежды",
         "/catalog/oborudovanie-dlya-odezhdy/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/eb79a0a74819805b.webp",
+        326,
+        244,
+        "Открыта сеть магазинов детской одежды \"Салют\""
+      ]
+    ],
+    "card": {
+      "summary": "Открыта сеть магазинов детской одежды \"Салют\" благодаря усилиям дизайнеров, конструкторов, производства и сборочного подразделения ООО \"ДВК Стиль\"."
+    }
   },
   "/news/novinki-torgovykh-metallicheskikh-stellazhey/": {
     "links": [
@@ -1031,7 +1737,18 @@
         "скидочные акции",
         "/actions/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/9dff38b7b41a9fec.webp",
+        1600,
+        1200,
+        "Новинки торговых металлических стеллажей"
+      ]
+    ],
+    "card": {
+      "summary": "Вашему вниманию предлагаются надеждые стеллажи сетии ССМ для непродовольственных товаров."
+    }
   },
   "/news/spetsialnoe-predlozhenie-po-muzeynomu-oborudovaniyu/": {
     "links": [
@@ -1043,7 +1760,18 @@
         "эконом-варианты музейных витрин серии ВТ",
         "/catalog/vitriny/muzeynoe-oborudovanie-vt-11/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/c6593775a85d0562.webp",
+        1000,
+        750,
+        "Специальное предложение по музейному оборудованию"
+      ]
+    ],
+    "card": {
+      "summary": "\"ДВК Стиль\" предлагает особые условия поставок музейного оборудования для муниципальных музеев."
+    }
   },
   "/news/otgruzhena-bolshaya-partiya-skameek-dlya-torgovykh-tsentrov/": {
     "links": [
@@ -1059,7 +1787,18 @@
         "объемные скамейки серий СО",
         "/catalog/skameyki-dlya-magazinov/skameyka-obemnaya-stilnaya-so/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/fadd46fcbcbc6e7e.webp",
+        1000,
+        750,
+        "Отгружена большая партия скамеек для торговых центров"
+      ]
+    ],
+    "card": {
+      "summary": "Особенной популярностью в нынешнем сезоне пользуются скамейки из нержавеющей стали серии НЕС и универсальные скамейки серии СУ"
+    }
   },
   "/news/novoe-torgovoe-oborudovanie/": {
     "links": [
@@ -1071,7 +1810,18 @@
         "полукруглые прилавки",
         "/catalog/oborudovanie-dlya-odezhdy/prilavok-polukruglyy-pp-1/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/e032c08f8e21eb77.webp",
+        1600,
+        1200,
+        "Новое торговое оборудование"
+      ]
+    ],
+    "card": {
+      "summary": "\"ДВК Стиль\" разработал новую серию торгового оборудования для магазинов одежды."
+    }
   },
   "/news/novinki-torgovogo-oborudovaniya-dlya-magazinov-optiki/": {
     "links": [
@@ -1079,7 +1829,18 @@
         "витрины и прилавки для оптики",
         "/catalog/oborudovanie-dlya-optiki-i-ochkov/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/d8bc0ad6a85bbfb9.webp",
+        1600,
+        1200,
+        "Новинки торгового оборудования для магазинов оптики"
+      ]
+    ],
+    "card": {
+      "summary": "\"ДВК Стиль\" предлагает новые витрины и прилавки для оптики."
+    }
   },
   "/news/torgovoe-oborudovanie-dlya-magazinov-odezhdy/": {
     "links": [
@@ -1091,7 +1852,18 @@
         "Дизайнерские решения",
         "/projects/dizayn-torgovogo-oborudovaniya/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/d7bb761600b70536.webp",
+        580,
+        436,
+        "Оснащение торговым оборудованием магазинов одежды сети \"Империя моды\"."
+      ]
+    ],
+    "card": {
+      "summary": "\"ДВК Стиль\" закончил оснащение торговым оборудованием магазинов одежды сети \"Империя моды\"."
+    }
   },
   "/news/dvk-stil-razrabotalo-seriyu-torgovogo-oborudovaniya-dlya-seti-nizhnego-belya-victoria-dreams/": {
     "links": [
@@ -1103,7 +1875,18 @@
         "автотранспортная доставка",
         "/services/transportnye-uslugi/dostavka-transportom-tk-samovyvoz/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/39469f8cabce1a12.webp",
+        512,
+        385,
+        "ДВК Стиль разработало серию торгового оборудования для сети нижнего белья \"Victoria dreams\""
+      ]
+    ],
+    "card": {
+      "summary": "Мы полностью оснастили торговые точки в Екатеринбурге и Адлере, в работе находятся несколько магазинов в Южном федеральном округе."
+    }
   },
   "/news/novinki-skameek-dlya-magazinov/": {
     "links": [
@@ -1115,7 +1898,18 @@
         "Скамейки NES со светлым брусом",
         "/catalog/skameyki-dlya-magazinov/skameyka-nes-1c/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/6feafa3d22d3f80b.webp",
+        1000,
+        750,
+        "Новинки скамеек для магазинов"
+      ]
+    ],
+    "card": {
+      "summary": "Каталог скамеек для торговых центров пополнился новыми моделями"
+    }
   },
   "/news/novye-torgovye-vitriny-dlya-optiki/": {
     "links": [
@@ -1127,7 +1921,18 @@
         "дизайнерскими разработками нашего предприятия",
         "/projects/dizayn-torgovogo-oborudovaniya/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/2ec50663a9f2779a.webp",
+        1600,
+        1200,
+        "Новые торговые витрины для оптики"
+      ]
+    ],
+    "card": {
+      "summary": "Дизайнеры нашей компании разработали новую линейку витрин для оптики."
+    }
   },
   "/news/novinki-torgovykh-moduley/": {
     "links": [
@@ -1143,7 +1948,18 @@
         "для мужских портфелей, сумок, визитниц и иной кожгалантереи",
         "/catalog/bizhuteriya/torgovyy-modul-tmd-19/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/44196a70b9a3b730.webp",
+        400,
+        300,
+        "Новинки торговых модулей"
+      ]
+    ],
+    "card": {
+      "summary": "\"ДВК Стиль\" разработало новые модели торговых модулей. Для всех торговых модулей вы можете заказать дополнительные опции"
+    }
   },
   "/news/novye-resheniya-v-dizayne-torgovogo-oborudovaniya/": {
     "links": [
@@ -1159,7 +1975,18 @@
         "торговое оборудование для ювелирных изделий",
         "/catalog/yuvelirnoe-torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/8b99319753f10863.webp",
+        760,
+        570,
+        "Новые решения в дизайне торгового оборудования"
+      ]
+    ],
+    "card": {
+      "summary": "«ДВК Стиль» предлагает новейшие решения в дизайне торгового оборудования"
+    }
   },
   "/news/rasshirenie-geografii-prodazh-torgovogo-oborudovaniya/": {
     "links": [
@@ -1175,7 +2002,18 @@
         "торговые острова",
         "/catalog/torgovye-ostrovki/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/f839067fc684bcb8.webp",
+        1600,
+        1200,
+        "Расширение географии продаж торгового оборудования."
+      ]
+    ],
+    "card": {
+      "summary": "Открыт новый филиал в г. Южно-Сахалинске"
+    }
   },
   "/news/podvodim-itogi-2012-goda/": {
     "links": [
@@ -1187,7 +2025,16 @@
         "дизайн торгового оборудования",
         "/projects/dizayn-torgovogo-oborudovaniya/"
       ]
-    ]
+    ],
+    "card": {
+      "summary": "\"ДВК Стиль\" подводит итоги 2012 года",
+      "photo": [
+        "images/editorial/source/ddbc1d408f18c1cc.webp",
+        230,
+        66,
+        "Подводим итоги 2012 года"
+      ]
+    }
   },
   "/news/novinki-torgovogo-oborudovaniya/": {
     "links": [
@@ -1203,7 +2050,18 @@
         "серии ювелирного торгового оборудования",
         "/catalog/yuvelirnoe-torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/fc3da06a67c8b30e.webp",
+        760,
+        570,
+        "новые торговые модули для различных видов товаров"
+      ]
+    ],
+    "card": {
+      "summary": "В канун праздников \"ДВК Стиль\" представляет новинки торгового оборудования и дизайна магазинов"
+    }
   },
   "/news/obnovleniya-v-razdele-torgovoe-oborudovanie/": {
     "links": [
@@ -1215,7 +2073,18 @@
         "Купить торговые модули",
         "/catalog/torgovye-ostrovki/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/9880d5ac12d474d9.webp",
+        1600,
+        1200,
+        "Обновления в разделе \"Торговое оборудование\""
+      ]
+    ],
+    "card": {
+      "summary": "Обновлен раздел \"Торговое оборудование\" нашего сайта."
+    }
   },
   "/news/novye-skameyki-v-kataloge/": {
     "links": [
@@ -1227,7 +2096,18 @@
         "Скамейки для магазинов",
         "/catalog/skameyki-dlya-magazinov/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/127750c3526d1b69.webp",
+        1000,
+        750,
+        "Новые скамейки в каталоге"
+      ]
+    ],
+    "card": {
+      "summary": "Обновлена категория \"Скамейки\" раздела \"Малые архитектурные формы\"."
+    }
   },
   "/news/novinki-torgovogo-oborudovaniya-2012/": {
     "links": [
@@ -1243,7 +2123,18 @@
         "торговые модули для детских товаров",
         "/catalog/detskie-tovary/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/eab653a543c45d64.webp",
+        760,
+        570,
+        "Новинки торговых модулей ДВК Стиль"
+      ]
+    ],
+    "card": {
+      "summary": "Обновлен каталог торговых модулей. Добавлено новое торговое оборудование: модули для сотовой связи"
+    }
   },
   "/news/novinki-v-razdele-kataloga-aptechnaya-mebel/": {
     "links": [
@@ -1255,7 +2146,18 @@
         "Первая помощь",
         "/catalog/seriya-pervaya-pomoshch/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/df1f9fcd014fca66.webp",
+        1000,
+        750,
+        "Новинки в разделе каталога \"Аптечная мебель\""
+      ]
+    ],
+    "card": {
+      "summary": "Теперь в нашем каталоге представлены образцы торгового оборудования для аптечной сети эконом-класса «Первая помощь»."
+    }
   },
   "/news/oborudovanie-pod-zakaz/": {
     "links": [
@@ -1267,7 +2169,18 @@
         "мебели для торговли",
         "/catalog/torgovaya-mebel/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/4536281a11a10e42.webp",
+        1000,
+        750,
+        "Оборудование под заказ"
+      ]
+    ],
+    "card": {
+      "summary": "Мы занимаемся разработкой и изготовлением торгового оборудования, прилавков, витрин, шкафов и другой мебели для торговли под заказ."
+    }
   },
   "/news/vitriny-dlya-magazinov-vitriny-torgovye-i-vystavochnye/": {
     "links": [
@@ -1283,7 +2196,18 @@
         "Витрины для магазинов",
         "/catalog/vitriny/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/73b341b5672f9db0.webp",
+        1000,
+        750,
+        "Витрины для магазинов, витрины торговые и выставочные"
+      ]
+    ],
+    "card": {
+      "summary": "Витрины и прилавки – важнейший элемент дизайна любого магазина, без которого невозможно представить ни одно торговое помещение."
+    }
   },
   "/news/novinki-metallicheskoy-mebeli/": {
     "links": [
@@ -1295,7 +2219,18 @@
         "металлические шкафы различного назначения",
         "/catalog/metallicheskie-shkafy/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/cfa8a734fbfbad3c.webp",
+        394,
+        300,
+        "Новинки металлической мебели"
+      ]
+    ],
+    "card": {
+      "summary": "Пополнение в каталоге металлической мебели ДВК."
+    }
   },
   "/news/dvk-stil-predstavlyaet-torgovye-moduli/": {
     "links": [
@@ -1311,7 +2246,18 @@
         "модули для торговли сотовыми телефонами",
         "/catalog/mobilnaya-svyaz/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/439a60fcc762d53f.webp",
+        1000,
+        750,
+        "ДВК Стиль представляет торговые модули"
+      ]
+    ],
+    "card": {
+      "summary": "Торговые модули – это в действительности мини-магазины, устанавливаемые в торговых или торгово-развлекательных центрах."
+    }
   },
   "/news/metallicheskoe-oborudovanie/": {
     "links": [
@@ -1323,7 +2269,18 @@
         "шкафы гардеробные",
         "/catalog/shkafy-dlya-odezhdy/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/16e4b09baed3b53a.webp",
+        400,
+        304,
+        "Металлическое оборудование"
+      ]
+    ],
+    "card": {
+      "summary": "Компания «ДВК Стиль» представляет Вам качественное оборудование из металла"
+    }
   },
   "/news/torgovoe-oborudovanie-dvk-stil/": {
     "links": [
@@ -1339,7 +2296,18 @@
         "торговое оборудование",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/c547803fdba35242.webp",
+        1600,
+        1200,
+        "Торговое оборудование ДВК Стиль"
+      ]
+    ],
+    "card": {
+      "summary": "«ДВК Стиль» проектирует и изготавливает торговое оборудование для магазинов"
+    }
   },
   "/news/vybirayte-nadyezhnuyu-kompaniyu/": {
     "links": [
@@ -1351,7 +2319,18 @@
         "торговое и выставочное оборудование",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/7ec0d3651017463d.webp",
+        600,
+        450,
+        "Выбирайте надёжную компанию"
+      ]
+    ],
+    "card": {
+      "summary": "Не смотря на череду праздничных дней, мы отгружаем продукцию точно в срок, в т.ч. металлические стеллажи и сейфы."
+    }
   },
   "/news/novinki-torgovogo-oborudovaniya-2011/": {
     "links": [
@@ -1359,7 +2338,18 @@
         "торгового оборудования",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/44196a70b9a3b730.webp",
+        400,
+        300,
+        "Глобальное обновление нашего каталога"
+      ]
+    ],
+    "card": {
+      "summary": "Теперь ещё больше готовых моделей торгового оборудования для Вас."
+    }
   },
   "/news/vitriny-i-prilavki/": {
     "links": [
@@ -1375,7 +2365,18 @@
         "витрины для бытовой техники и электротоваров",
         "/catalog/dlya-magazinov-bytovoy-tekhniki/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/da590536807b5032.webp",
+        760,
+        570,
+        "Витрины и прилавки"
+      ]
+    ],
+    "card": {
+      "summary": "Витрины и прилавки – одни из важнейших элементов дизайна магазина."
+    }
   },
   "/news/novinki-torgovogo-oborudovaniya-2011-1/": {
     "links": [
@@ -1387,7 +2388,18 @@
         "стеллажи для магазинов сотовой связи",
         "/catalog/dlya-magazinov-bytovoy-tekhniki/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/cc2520587d7014be.webp",
+        1600,
+        1200,
+        "Новинки торгового оборудования для магазинов"
+      ]
+    ],
+    "card": {
+      "summary": "Мы рады представить Вам новую продукцию для Ваших магазинов."
+    }
   },
   "/news/shkafy-metallicheskie/": {
     "links": [
@@ -1399,7 +2411,18 @@
         "металлические шкафы",
         "/catalog/metallicheskie-shkafy/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/7f381d4d6065b47c.webp",
+        394,
+        300,
+        "Шкафы металлические от ДВК Стиль"
+      ]
+    ],
+    "card": {
+      "summary": "Компания \"ДВК Стиль\" имеет возможность продемонстрировать огромное количество металлической мебели для любых нужд!"
+    }
   },
   "/news/modernizatsiya-proizvodstva/": {
     "links": [
@@ -1407,7 +2430,18 @@
         "т",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/0f5d7caad85d56be.webp",
+        866,
+        578,
+        "Модернизация производства"
+      ]
+    ],
+    "card": {
+      "summary": "Компания \"ДВК Стиль\" постоянно производит повышение качества производства."
+    }
   },
   "/news/detskie-ploshchadki-next/": {
     "links": [
@@ -1423,7 +2457,18 @@
         "песочницы",
         "/catalog/pesochnitsy-detskie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/a2925001bd4e7807.webp",
+        1000,
+        700,
+        "Детские площадки NEXT"
+      ]
+    ],
+    "card": {
+      "summary": "Компания \"ДВК Стиль\" обновила ассортимент детских площадок."
+    }
   },
   "/news/metallicheskaya-mebel/": {
     "links": [
@@ -1435,7 +2480,18 @@
         "слесарные верстаки",
         "/catalog/verstaki/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/635ec4fd7057da11.webp",
+        394,
+        300,
+        "Новости металлической мебели"
+      ]
+    ],
+    "card": {
+      "summary": "Обновление в каталоге металлической мебели ДВК."
+    }
   },
   "/articles/metallicheskaya-mebel/metallicheskie-palletnye-stellazhi-ot-dvk-stil/": {
     "links": [
@@ -1443,7 +2499,18 @@
         "металлические паллетные стеллажи",
         "/catalog/metallicheskaya-mebel/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/2f19c8502567d27d.webp",
+        857,
+        300,
+        "Металлические паллетные стеллажи от \"ДВК Стиль\""
+      ]
+    ],
+    "card": {
+      "summary": "Паллетные стеллажи \"ДВК стиль\" могут использоваться в любых помещениях и иметь любую длину..."
+    }
   },
   "/articles/metallicheskaya-mebel/ctellazhi-metallicheskie-razbornye/": {
     "links": [
@@ -1451,7 +2518,18 @@
         "Металлические разборные стеллажи",
         "/catalog/skladskie-stellazhi/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/8ea0572361b80e31.webp",
+        857,
+        300,
+        "Cтеллажи металлические разборные"
+      ]
+    ],
+    "card": {
+      "summary": "Металлические разборные стеллажи - отличный вариант для небольшого склада или магазина..."
+    }
   },
   "/articles/torgovoe-oborudovanie/torgovye-stellazhi/": {
     "links": [
@@ -1463,7 +2541,18 @@
         "Торговые стеллажи",
         "/catalog/skladskie-stellazhi/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/91c25325b0753010.webp",
+        857,
+        300,
+        "Торговые стеллажи"
+      ]
+    ],
+    "card": {
+      "summary": "Для организации торгового зала большинства магазинов с широкой аудиторией лучше всего подходят торговые стеллажи из металла или ДСП."
+    }
   },
   "/articles/metallicheskaya-mebel/metallicheskie-stellazhi/": {
     "links": [
@@ -1471,7 +2560,18 @@
         "Металлические стеллажи",
         "/catalog/skladskie-stellazhi/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/982559b19159d451.webp",
+        857,
+        300,
+        "Металлические стеллажи"
+      ]
+    ],
+    "card": {
+      "summary": "Металлические стеллажи делятся на несколько категорий, это офисные стеллажи, торговые и складские стеллажи. Все они изготавливаются из металла высокого качества..."
+    }
   },
   "/articles/torgovoe-oborudovanie/seyfy/": {
     "links": [
@@ -1479,7 +2579,18 @@
         "сейф",
         "/catalog/seyfy/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/2d8709c71a75f1d5.webp",
+        857,
+        300,
+        "Сейфы"
+      ]
+    ],
+    "card": {
+      "summary": "Сейфы – это изделия из металла, которые призваны защитить ценности, которые расположены внутри них."
+    }
   },
   "/articles/torgovoe-oborudovanie/vitriny-iz-dsp/": {
     "links": [
@@ -1487,7 +2598,18 @@
         "витрины из ДСП",
         "/catalog/vitriny/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/a1ece84e7f625f30.webp",
+        857,
+        300,
+        "Витрины из ДСП"
+      ]
+    ],
+    "card": {
+      "summary": "Витрины из ДСП, это классический пример торгового оборудование, производство которого ведется на нашем предприятии с самого открытия."
+    }
   },
   "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-na-zakaz/": {
     "links": [
@@ -1495,7 +2617,18 @@
         "торговая мебель на заказ",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/0d5bbf9fab36be15.webp",
+        857,
+        300,
+        "Торговое оборудование на заказ"
+      ]
+    ],
+    "card": {
+      "summary": "Торговое оборудование на заказ может выполняться по эскизу или чертежу, или при непосредственной работе дизайнера с заказчиком."
+    }
   },
   "/articles/torgovoe-oborudovanie/stellazhi-pristennye/": {
     "links": [
@@ -1503,7 +2636,18 @@
         "Пристенные стеллажи",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/a550a4d1a0867cf7.webp",
+        857,
+        300,
+        "Стеллажи пристенные"
+      ]
+    ],
+    "card": {
+      "summary": "Стеллажи пристенные и островные, прилавки и кассовые модули, относится к торговой мебели, и чаще всего используются в магазинах шаговой доступности."
+    }
   },
   "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-dlya-magazinov-odezhdy/": {
     "links": [
@@ -1511,7 +2655,18 @@
         "торговое оборудование для магазинов одежды.",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/9ebffcc1b71f441d.webp",
+        857,
+        300,
+        "Торговое оборудование для магазинов одежды"
+      ]
+    ],
+    "card": {
+      "summary": "ООО «ДВК Стиль» производит торговое оборудование для магазинов одежды более десяти лет. За это время мы были свидетелями появления новых технологий и изменений в модных течениях."
+    }
   },
   "/articles/torgovoe-oborudovanie/steklyannye-vitriny/": {
     "links": [
@@ -1519,7 +2674,18 @@
         "Стеклянные витрины",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/7707a66228fe3945.webp",
+        857,
+        300,
+        "Стеклянные витрины"
+      ]
+    ],
+    "card": {
+      "summary": "Витрины производятся из различных материалов, одним из которых является стекло. Этот материал является очень красивым и практичным..."
+    }
   },
   "/articles/torgovoe-oborudovanie/dizayn-vitrin-magazinov/": {
     "links": [
@@ -1527,7 +2693,18 @@
         "Дизайн витрин магазинов",
         "/catalog/vitriny/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/251c2929689f2e3c.webp",
+        857,
+        300,
+        "Дизайн витрин магазинов"
+      ]
+    ],
+    "card": {
+      "summary": "Дизайн магазинов относится к производству торгового оборудования. Под ним понимается создание внешнего вида торговых витрин."
+    }
   },
   "/articles/torgovoe-oborudovanie/postavki-torgovogo-oborudovaniya/": {
     "links": [
@@ -1535,7 +2712,18 @@
         "поставки оборудования",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/dacf80089fd09f8b.webp",
+        857,
+        300,
+        "Поставки торгового оборудования"
+      ]
+    ],
+    "card": {
+      "summary": "Поставки торгового оборудования имеют свою специфику. В принципе, оборудование для магазинов в Петербурге на рынок может поставлять любая компания – посредник или производство, но производство находится в более выигрышном положении."
+    }
   },
   "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-dlya-magazinov/": {
     "links": [
@@ -1543,7 +2731,18 @@
         "хорошее оборудование для магазина",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/b45152020a1e3e02.webp",
+        857,
+        300,
+        "Торговое оборудование для магазинов"
+      ]
+    ],
+    "card": {
+      "summary": "На торговое оборудование для магазинов можно смотреть с разных точек зрения, каждая из которых имеет право на существование."
+    }
   },
   "/articles/torgovoe-oborudovanie/kontseptsiya-torgovogo-oborudovaniya/": {
     "links": [
@@ -1551,7 +2750,18 @@
         "торговое оборудование",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/b0b978301584c653.webp",
+        857,
+        300,
+        "Концепция торгового оборудования"
+      ]
+    ],
+    "card": {
+      "summary": "Когда речь идет об открытии нового магазина, аптеки, бутика – любой торговой точки, в первую очередь стоит позаботиться о таком факторе как торговое оборудование."
+    }
   },
   "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-dlya-supermarketov/": {
     "links": [
@@ -1559,7 +2769,18 @@
         "торговое оборудование в СПб",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/a9227768127d5b39.webp",
+        857,
+        300,
+        "Торговое оборудование для супермаркетов"
+      ]
+    ],
+    "card": {
+      "summary": "Есть и такое торговое оборудование, как покупательские тележки для крупных магазинов и супермаркетов..."
+    }
   },
   "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-cd-i-dvd/": {
     "links": [
@@ -1567,7 +2788,18 @@
         "оборудование",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/5e343a7d42cce1ac.webp",
+        857,
+        300,
+        "Торговое оборудование CD и DVD"
+      ]
+    ],
+    "card": {
+      "summary": "У нас вы найдёте торговое оборудование, для любой отрасли торговли: витрины и прилавки, стеллажи и стенды, всё оборудование торгового зала изготавливается под заказ."
+    }
   },
   "/articles/metallicheskaya-mebel/mebel-na-zakaz/": {
     "links": [
@@ -1575,7 +2807,18 @@
         "мебель для торгового зала",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/64360169cbc0415a.webp",
+        857,
+        300,
+        "Мебель на заказ"
+      ]
+    ],
+    "card": {
+      "summary": "Стандартная мебель для торгового зала скучна и обыденна. Для придания Вашему магазину уникального и неповторимого стиля мы предлагаем изготовить мебель на заказ..."
+    }
   },
   "/articles/metallicheskaya-mebel/mebel-dlya-magazina/": {
     "links": [
@@ -1583,7 +2826,18 @@
         "оборудование для магазина",
         "/catalog/vitriny/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/785fe5ba3a802989.webp",
+        857,
+        300,
+        "Мебель для магазина"
+      ]
+    ],
+    "card": {
+      "summary": "Оборудование для магазина – вся мебель, которая есть в магазине. Она создает некую целостную атмосферу в помещении..."
+    }
   },
   "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-dlya-yuvelirnykh-magazinov/": {
     "links": [
@@ -1591,7 +2845,18 @@
         "Мебель для ювелирных магазинов от «ДВК Стиль»",
         "/catalog/yuvelirnoe-torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/7939f67baed7f2c8.webp",
+        857,
+        300,
+        "Торговое оборудование для ювелирных"
+      ]
+    ],
+    "card": {
+      "summary": "Торговое оборудование для ювелирных магазинов значительно отличается от обычного торгового оборудования. Это обусловлено в первую очередь соображениями безопасности..."
+    }
   },
   "/articles/torgovoe-oborudovanie/izgotovlenie-torgovogo-oborudovaniya/": {
     "links": [
@@ -1599,7 +2864,18 @@
         "изготовление оборудования",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/60a59725983bc10a.webp",
+        857,
+        300,
+        "Изготовление торгового оборудования"
+      ]
+    ],
+    "card": {
+      "summary": "Изготовление торгового оборудования – это довольно специфическая услуга, связанная с несколькими факторами, такими как уникальность помещения, в котором оно будет располагаться, уникальный дизайн оборудования, пожелания заказчика и пр., не менее важные факторы."
+    }
   },
   "/articles/torgovoe-oborudovanie/prodazha-torgovogo-oborudovaniya/": {
     "links": [
@@ -1607,7 +2883,18 @@
         "Торговое оборудование",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/5d1826cfedddb9c9.webp",
+        857,
+        300,
+        "Продажа торгового оборудования"
+      ]
+    ],
+    "card": {
+      "summary": "Продажа торгового оборудования, наряду с его проектированием и производством, является важным аспектом деятельности нашего предприятия"
+    }
   },
   "/articles/torgovoe-oborudovanie/prilavki-i-vitriny/": {
     "links": [
@@ -1619,7 +2906,18 @@
         "прилавки и витрины",
         "/catalog/vitriny/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/48d044f819aedb58.webp",
+        857,
+        300,
+        "Прилавки и витрины"
+      ]
+    ],
+    "card": {
+      "summary": "Торговое оборудование, прилавки, витрины очень широко используются в магазинах, аптеках, салонах и т.д."
+    }
   },
   "/articles/torgovoe-oborudovanie/zakazat-oborudovanie-u-proizvoditelya/": {
     "links": [
@@ -1627,7 +2925,18 @@
         "оборудование для торговли по индивидуальным размерам",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/1f9440aa4d05e0fb.webp",
+        857,
+        300,
+        "Заказать оборудование у производителя"
+      ]
+    ],
+    "card": {
+      "summary": "Торговое оборудование – это неотъемлемая часть любого магазина. У каждого предпринимателя, который хочет открыть новый магазин, неизбежно возникает вопрос, где приобрести торговое оборудование в Петербурге..."
+    }
   },
   "/articles/torgovoe-oborudovanie/oborudovanie-dlya-torgovli/": {
     "links": [
@@ -1643,7 +2952,18 @@
         "грузовые и паллетные стеллажи",
         "/catalog/metallicheskaya-mebel/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/adbcac46c1bd02b3.webp",
+        857,
+        300,
+        "Оборудование для торговли"
+      ]
+    ],
+    "card": {
+      "summary": "Различное торговое оборудование в Санкт-Петербурге можно наблюдать, практически в любом магазине, от продовольственного или обувного магазина, до бутиков одежды и гипермаркетов."
+    }
   },
   "/articles/metallicheskaya-mebel/sovety-po-vyboru-ofisnykh-shkafov/": {
     "links": [
@@ -1651,7 +2971,18 @@
         "Идеальный шкаф для офиса",
         "/catalog/metallicheskie-shkafy/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/3ef385f66083fb61.webp",
+        857,
+        300,
+        "Советы по выбору офисных шкафов"
+      ]
+    ],
+    "card": {
+      "summary": "С каждым годом растет число фирм, открывающих все новые и новые офисы. Выбор мебели для офиса – столь же ответственное занятие, как и выбор мебели для собственного дома..."
+    }
   },
   "/articles/torgovoe-oborudovanie/kak-vygodno-nachat-svoy-torgovyy-biznes/": {
     "links": [
@@ -1659,7 +2990,18 @@
         "торговое оборудование для Вашего бизнеса",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/5c9822da528d107c.webp",
+        857,
+        300,
+        "Как выгодно начать свой торговый бизнес"
+      ]
+    ],
+    "card": {
+      "summary": "Открыть свое дело и работать на себя — давняя мечта каждого из нас. Не нужно работать на кого-то, считать дни до зарплаты. К тому же вся прибыль после налогов и отчислений Твоя, а порой может получиться очень даже хорошо."
+    }
   },
   "/articles/torgovoe-oborudovanie/sposoby-privlech-pokupateley-nashi-vitriny-vam-pomogut/": {
     "links": [
@@ -1667,7 +3009,18 @@
         "оригинальная интересная витрина",
         "/catalog/vitriny/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/c79111498331c49c.webp",
+        857,
+        300,
+        "Способы привлечь покупателей: наши витрины Вам помогут"
+      ]
+    ],
+    "card": {
+      "summary": "При старте торгового бизнеса, открытии магазина, несомненно нужно задуматься о том, как магазин будет привлекать покупателей."
+    }
   },
   "/news/rasshirenie-modelnogo-ryada-detskikh-ulichnykh-gorodkov/": {
     "links": [
@@ -1683,7 +3036,42 @@
         "апгрейд и модификацию «Трактора»",
         "/catalog/detskie-gorodki-mashinki/igrovoy-kompleks-industrial-gn-2307-2-traktor/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/0edc0843e52c3d3e.webp",
+        821,
+        800,
+        "Расширение модельного ряда детских уличных городков"
+      ],
+      [
+        "images/editorial/originals/3698e3cd575bb7dd.webp",
+        632,
+        518,
+        "Серия ДИКС"
+      ],
+      [
+        "images/editorial/originals/08af406f93d71238.webp",
+        785,
+        505,
+        "Серия ИКС, модель 1.11"
+      ],
+      [
+        "images/editorial/originals/e7dd589878dcef82.webp",
+        946,
+        570,
+        "Серия Industrial, «Трактор»"
+      ],
+      [
+        "images/editorial/originals/faa12fea61c499f5.webp",
+        821,
+        800,
+        "Серия ЭКО"
+      ]
+    ],
+    "card": {
+      "summary": "Представляем новые модели детских городков! Эксклюзивные разработки наших конструкторов пополнили серии ИКС, ДИКС, городков-машин и комплексы ЭКО и «День Победы»."
+    }
   },
   "/articles/detskie-ploshchadki/opasnoe-sosedstvo-s-parazitami/": {
     "links": [
@@ -1691,7 +3079,30 @@
         "детская песочница с крышкой",
         "/catalog/detskie-pesochnitsy-s-kryshkoy/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/470442d46269aa3b.webp",
+        984,
+        586,
+        "Песочный дворик с горкой «Старый город»"
+      ],
+      [
+        "images/editorial/originals/0e936053e85f3cd2.webp",
+        1280,
+        768,
+        "Песочница"
+      ],
+      [
+        "images/editorial/originals/63ef98964939c297.webp",
+        979,
+        600,
+        "Песочный дворик «Русич-Сказка»"
+      ]
+    ],
+    "card": {
+      "summary": "В санитарно-эпидемиологических нормах СанПиН 2.4.1.3049-13 одним из требований к устройству песочницы в детском саду является наличие крышки..."
+    }
   },
   "/articles/detskie-ploshchadki/pravila-obustroystva-detskoy-ploshchadki/": {
     "links": [
@@ -1707,7 +3118,18 @@
         "производстве и установке игровых комплексов",
         "/catalog/detskie-igrovye-kompleksy/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/b78af5e0425d5d55.webp",
+        1600,
+        640,
+        "Игровой комплекс бетономешалка"
+      ]
+    ],
+    "card": {
+      "summary": "Яркие и красочные детские площадки устанавливаются в парках, скверах, жилых комплексах..."
+    }
   },
   "/articles/detskie-ploshchadki/kakie-skameyki-vybirat-dlya-obshchestvennykh-mest/": {
     "links": [
@@ -1727,7 +3149,24 @@
         "купить скамейку",
         "/catalog/skameyki/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/8b0d90bbc6f5cf2f.webp",
+        600,
+        462,
+        "Бетонная скамейка"
+      ],
+      [
+        "images/editorial/originals/886ef954f5e11535.webp",
+        600,
+        385,
+        "скамейка от «ДВК Стиль»"
+      ]
+    ],
+    "card": {
+      "summary": "Скамейки — неотъемлемая часть городского пейзажа. Они делают пространство более дружелюбным..."
+    }
   },
   "/articles/torgovoe-oborudovanie/kak-privlech-i-uderzhat-klientov-v-magazine-ochkov/": {
     "links": [
@@ -1743,7 +3182,24 @@
         "торговое оборудование",
         "/catalog/torgovoe-oborudovanie/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/9e6b3fccee18d878.webp",
+        600,
+        520,
+        "Витрина для оптики"
+      ],
+      [
+        "images/editorial/originals/5900a94a14bcf4cc.webp",
+        600,
+        526,
+        "Витрина для ювелирных украшений"
+      ]
+    ],
+    "card": {
+      "summary": "Оптика и ювелирные украшения, несмотря на то, что это разные товары, имеют и сходства в контексте продаж и продвижения..."
+    }
   },
   "/articles/torgovoe-oborudovanie/marketing-dlya-torgovykh-ostrovkov-kak-privlech-klientov/": {
     "links": [
@@ -1751,7 +3207,24 @@
         "изготовлении торговых островков",
         "/catalog/torgovye-ostrovki/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/75979c35879d69df.webp",
+        795,
+        556,
+        "Торговый модуль ТМД-600"
+      ],
+      [
+        "images/editorial/originals/148ea177699e5888.webp",
+        676,
+        550,
+        "Торговый модуль ТМД-340"
+      ]
+    ],
+    "card": {
+      "summary": "Одним из надежных вариантов для старта является установка небольшого торгового островка в ТРЦ..."
+    }
   },
   "/articles/torgovoe-oborudovanie/kak-sozdat-unikalnuyu-vitrinu-dlya-eksponatov/": {
     "links": [
@@ -1759,7 +3232,24 @@
         "заказать музейные витрины",
         "/catalog/vitriny-dlya-muzeya/"
       ]
-    ]
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/302f3ddbd17e151c.webp",
+        997,
+        800,
+        "Витрина обзорная пристенная Вт-8-2"
+      ],
+      [
+        "images/editorial/originals/028fd5efcd48cce9.webp",
+        712,
+        550,
+        "Витрина полнообзорная ВТ-32"
+      ]
+    ],
+    "card": {
+      "summary": "В государственных и частных музеях, на выставках предприятий и в домашних коллекциях экспонаты размещают исходя из определенной концепции представления материала."
+    }
   },
   "/projects/dizayn_magazinov/": {
     "paragraphs": [
@@ -1927,30 +3417,3013 @@
           ]
         ]
       }
-    ]
+    ],
+    "card": {
+      "summary": "Одно из важных направлений деятельности компании ДВК Стиль — дизайн магазинов. Наша компания занимается разработкой дизайна магазинов более 10 лет. Мы широко применяем такие методы, как составление чертежей по Вашим предпочтениям, 3D-моделирование и выезд дизайнера на место. Вы можете ознакомиться с нашими работами в сфере дизайна магазинов на этой странице. При заказе оборудования для магазинов у нас, дизайн-проект магазина предоставляется бесплатно. К вашим услугам профессиональные дизайнеры и конструкторы с многолетним опытом работы.",
+      "photo": [
+        "images/editorial/source/ebed3423527cf555.webp",
+        270,
+        147,
+        "Дизайн магазинов"
+      ]
+    }
   },
   "/projects/metallicheskaya-mebel/": {
     "paragraphs": [
       "Мебель из металла не слишком подходит для квартир, но она совершенно незаменима в других областях. Среди производимой нами металлической мебели можно выделить: производственную металлическую мебель, мебель для складских помещений."
-    ]
+    ],
+    "gallery": [
+      {
+        "file": "images/projects/metallicheskaya-mebel/01.jpg",
+        "w": 1000,
+        "h": 589,
+        "caption": "Паллетные стеллажи",
+        "preview": [
+          "images/projects/metallicheskaya-mebel/01-preview.webp",
+          560,
+          330,
+          "Паллетные стеллажи"
+        ]
+      },
+      {
+        "file": "images/projects/metallicheskaya-mebel/02.jpg",
+        "w": 1024,
+        "h": 393,
+        "caption": "Полочные стеллажи",
+        "preview": [
+          "images/projects/metallicheskaya-mebel/02-preview.webp",
+          560,
+          215,
+          "Полочные стеллажи"
+        ]
+      },
+      {
+        "file": "images/projects/metallicheskaya-mebel/03.jpg",
+        "w": 588,
+        "h": 1000,
+        "caption": "Стеллажи из нержавейки",
+        "preview": [
+          "images/projects/metallicheskaya-mebel/03-preview.webp",
+          329,
+          560,
+          "Стеллажи из нержавейки"
+        ]
+      },
+      {
+        "file": "images/projects/metallicheskaya-mebel/04.jpg",
+        "w": 1000,
+        "h": 588,
+        "caption": "Стеллажи полочные для библиотеки",
+        "preview": [
+          "images/projects/metallicheskaya-mebel/04-preview.webp",
+          560,
+          329,
+          "Стеллажи полочные для библиотеки"
+        ]
+      },
+      {
+        "file": "images/projects/metallicheskaya-mebel/05.jpg",
+        "w": 1000,
+        "h": 588,
+        "caption": "Стеллажи консольные",
+        "preview": [
+          "images/projects/metallicheskaya-mebel/05-preview.webp",
+          560,
+          329,
+          "Стеллажи консольные"
+        ]
+      },
+      {
+        "file": "images/projects/metallicheskaya-mebel/06.jpg",
+        "w": 442,
+        "h": 750,
+        "caption": "Стеллажи для автошин",
+        "preview": [
+          "images/projects/metallicheskaya-mebel/06-preview.webp",
+          330,
+          560,
+          "Стеллажи для автошин"
+        ]
+      },
+      {
+        "file": "images/projects/metallicheskaya-mebel/07.jpg",
+        "w": 1000,
+        "h": 588,
+        "caption": "Шкафы гардеробные металлические",
+        "preview": [
+          "images/projects/metallicheskaya-mebel/07-preview.webp",
+          560,
+          329,
+          "Шкафы гардеробные металлические"
+        ]
+      },
+      {
+        "file": "images/projects/metallicheskaya-mebel/08.jpg",
+        "w": 1000,
+        "h": 588,
+        "caption": "Стеллажи полочные складские",
+        "preview": [
+          "images/projects/metallicheskaya-mebel/08-preview.webp",
+          560,
+          329,
+          "Стеллажи полочные складские"
+        ]
+      },
+      {
+        "file": "images/projects/metallicheskaya-mebel/09.jpg",
+        "w": 1000,
+        "h": 589,
+        "caption": "Металлическая мебель для мастерской",
+        "preview": [
+          "images/projects/metallicheskaya-mebel/09-preview.webp",
+          560,
+          330,
+          "Металлическая мебель для мастерской"
+        ]
+      },
+      {
+        "file": "images/projects/metallicheskaya-mebel/10.jpg",
+        "w": 1000,
+        "h": 588,
+        "caption": "Стеллажи паллетные",
+        "preview": [
+          "images/projects/metallicheskaya-mebel/10-preview.webp",
+          560,
+          329,
+          "Стеллажи паллетные"
+        ]
+      },
+      {
+        "file": "images/projects/metallicheskaya-mebel/11.jpg",
+        "w": 441,
+        "h": 750,
+        "caption": "Стеллажи полочные",
+        "preview": [
+          "images/projects/metallicheskaya-mebel/11-preview.webp",
+          329,
+          560,
+          "Стеллажи полочные"
+        ]
+      }
+    ],
+    "card": {
+      "summary": "Мебель из металла не слишком подходит для квартир, но она совершенно незаменима в других областях. Среди производимой нами металлической мебели можно выделить: производственную металлическую мебель, мебель для складских помещений.",
+      "photo": [
+        "images/editorial/source/ab4f5128151b80d0.webp",
+        270,
+        147,
+        "Проекты металлической мебели"
+      ]
+    }
   },
   "/projects/detskie-igrovye-ploshchadki/": {
     "paragraphs": [
       "Детские площадки, производимые в ООО \"ДВК Стиль\" очень разнообразно и включает в себя множество компонентов. Сюда можно отнести качели, карусели, спортивные площадки и прочее детское оборудование."
-    ]
+    ],
+    "gallery": [
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/01.jpg",
+        "w": 976,
+        "h": 550,
+        "caption": "Горка на детской площадке установлена в городе Пермь",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/01-preview.webp",
+          560,
+          316,
+          "Горка на детской площадке установлена в городе Пермь"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/02.jpg",
+        "w": 824,
+        "h": 550,
+        "caption": "Детская горка установлена в городе Санкт-Петербург",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/02-preview.webp",
+          560,
+          374,
+          "Детская горка установлена в городе Санкт-Петербург"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/03.jpg",
+        "w": 825,
+        "h": 550,
+        "caption": "Детская горка установлена в городе Санкт-Петербург",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/03-preview.webp",
+          560,
+          373,
+          "Детская горка установлена в городе Санкт-Петербург"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/04.jpg",
+        "w": 411,
+        "h": 700,
+        "caption": "Детская площадка в Екатеринбурге",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/04-preview.webp",
+          329,
+          560,
+          "Детская площадка в Екатеринбурге"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/05.jpg",
+        "w": 1000,
+        "h": 589,
+        "caption": "Детская площадка в Казане",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/05-preview.webp",
+          560,
+          330,
+          "Детская площадка в Казане"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/06.jpg",
+        "w": 1000,
+        "h": 589,
+        "caption": "Детская площадка в Москве",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/06-preview.webp",
+          560,
+          330,
+          "Детская площадка в Москве"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/07.jpg",
+        "w": 1024,
+        "h": 394,
+        "caption": "Детская площадка в Нижнем Новгороде",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/07-preview.webp",
+          560,
+          215,
+          "Детская площадка в Нижнем Новгороде"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/08.jpg",
+        "w": 1000,
+        "h": 588,
+        "caption": "Детская площадка в Новосибирске",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/08-preview.webp",
+          560,
+          329,
+          "Детская площадка в Новосибирске"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/09.jpg",
+        "w": 1000,
+        "h": 588,
+        "caption": "Детская площадка в Омске",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/09-preview.webp",
+          560,
+          329,
+          "Детская площадка в Омске"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/10.jpg",
+        "w": 1024,
+        "h": 394,
+        "caption": "Детская площадка в Ростове-на-Дону",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/10-preview.webp",
+          560,
+          215,
+          "Детская площадка в Ростове-на-Дону"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/11.jpg",
+        "w": 1000,
+        "h": 467,
+        "caption": "Детская площадка в Самаре",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/11-preview.webp",
+          560,
+          262,
+          "Детская площадка в Самаре"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/12.jpg",
+        "w": 1000,
+        "h": 588,
+        "caption": "Детская площадка в Санкт-Петербурге",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/12-preview.webp",
+          560,
+          329,
+          "Детская площадка в Санкт-Петербурге"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/13.jpg",
+        "w": 1188,
+        "h": 550,
+        "caption": "Детская площадка в городе Воронеж",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/13-preview.webp",
+          560,
+          259,
+          "Детская площадка в городе Воронеж"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/14.jpg",
+        "w": 830,
+        "h": 550,
+        "caption": "Детская площадка в городе Воронеж",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/14-preview.webp",
+          560,
+          371,
+          "Детская площадка в городе Воронеж"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/15.jpg",
+        "w": 830,
+        "h": 550,
+        "caption": "Детская площадка в городе Воронеж",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/15-preview.webp",
+          560,
+          371,
+          "Детская площадка в городе Воронеж"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/16.jpg",
+        "w": 830,
+        "h": 550,
+        "caption": "Детская площадка в городе Воронеж",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/16-preview.webp",
+          560,
+          371,
+          "Детская площадка в городе Воронеж"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/17.jpg",
+        "w": 825,
+        "h": 550,
+        "caption": "Детская площадка в городе Москва",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/17-preview.webp",
+          560,
+          373,
+          "Детская площадка в городе Москва"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/18.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Детская площадка в городе Москва",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/18-preview.webp",
+          560,
+          315,
+          "Детская площадка в городе Москва"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/19.jpg",
+        "w": 366,
+        "h": 550,
+        "caption": "Детская площадка установлена в городе Воронеж",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/19-preview.webp",
+          366,
+          550,
+          "Детская площадка установлена в городе Воронеж"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/20.jpg",
+        "w": 824,
+        "h": 550,
+        "caption": "Детская площадка установлена в городе Екатеринбург",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/20-preview.webp",
+          560,
+          374,
+          "Детская площадка установлена в городе Екатеринбург"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/21.jpg",
+        "w": 366,
+        "h": 550,
+        "caption": "Детская площадка установлена в городе Екатеринбург",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/21-preview.webp",
+          366,
+          550,
+          "Детская площадка установлена в городе Екатеринбург"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/22.jpg",
+        "w": 366,
+        "h": 550,
+        "caption": "Детская площадка установлена в городе Екатеринбург",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/22-preview.webp",
+          366,
+          550,
+          "Детская площадка установлена в городе Екатеринбург"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/23.jpg",
+        "w": 366,
+        "h": 550,
+        "caption": "Детская площадка установлена в городе Екатеринбург",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/23-preview.webp",
+          366,
+          550,
+          "Детская площадка установлена в городе Екатеринбург"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/24.jpg",
+        "w": 824,
+        "h": 550,
+        "caption": "Детская площадка установлена в городе Екатеринбург",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/24-preview.webp",
+          560,
+          374,
+          "Детская площадка установлена в городе Екатеринбург"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/25.jpg",
+        "w": 824,
+        "h": 550,
+        "caption": "Детская площадка установлена в городе Казань",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/25-preview.webp",
+          560,
+          374,
+          "Детская площадка установлена в городе Казань"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/26.jpg",
+        "w": 821,
+        "h": 550,
+        "caption": "Детская площадка установлена в городе Красноярск",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/26-preview.webp",
+          560,
+          375,
+          "Детская площадка установлена в городе Красноярск"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/27.jpg",
+        "w": 825,
+        "h": 550,
+        "caption": "Детская площадка установлена в городе Нижний Новгород",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/27-preview.webp",
+          560,
+          373,
+          "Детская площадка установлена в городе Нижний Новгород"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/28.jpg",
+        "w": 824,
+        "h": 550,
+        "caption": "Детская площадка установлена в городе Ростов-на-Дону",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/28-preview.webp",
+          560,
+          374,
+          "Детская площадка установлена в городе Ростов-на-Дону"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/29.jpg",
+        "w": 824,
+        "h": 550,
+        "caption": "Детская площадка установлена в городе Ростов-на-Дону",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/29-preview.webp",
+          560,
+          374,
+          "Детская площадка установлена в городе Ростов-на-Дону"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/30.jpg",
+        "w": 366,
+        "h": 550,
+        "caption": "Детская площадка установлена в городе Самара",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/30-preview.webp",
+          366,
+          550,
+          "Детская площадка установлена в городе Самара"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/31.jpg",
+        "w": 824,
+        "h": 550,
+        "caption": "Детская площадка установлена в городе Санкт-Петербург",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/31-preview.webp",
+          560,
+          374,
+          "Детская площадка установлена в городе Санкт-Петербург"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/32.jpg",
+        "w": 824,
+        "h": 550,
+        "caption": "Детская площадка установлена в городе Санкт-Петербург",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/32-preview.webp",
+          560,
+          374,
+          "Детская площадка установлена в городе Санкт-Петербург"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/33.jpg",
+        "w": 824,
+        "h": 550,
+        "caption": "Детский городок установлен в городе Волгоград",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/33-preview.webp",
+          560,
+          374,
+          "Детский городок установлен в городе Волгоград"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/34.jpg",
+        "w": 824,
+        "h": 550,
+        "caption": "Детский городок установлен в городе Москва",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/34-preview.webp",
+          560,
+          374,
+          "Детский городок установлен в городе Москва"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/35.jpg",
+        "w": 366,
+        "h": 550,
+        "caption": "Детский городок установлен в городе Пермь",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/35-preview.webp",
+          366,
+          550,
+          "Детский городок установлен в городе Пермь"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/36.jpg",
+        "w": 824,
+        "h": 550,
+        "caption": "Детский городок установлен в городе Санкт-Петербург",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/36-preview.webp",
+          560,
+          374,
+          "Детский городок установлен в городе Санкт-Петербург"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/37.jpg",
+        "w": 366,
+        "h": 550,
+        "caption": "Карусель установлена в городе Волгоград",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/37-preview.webp",
+          366,
+          550,
+          "Карусель установлена в городе Волгоград"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/38.jpg",
+        "w": 824,
+        "h": 550,
+        "caption": "Карусель установлена в городе Уфа",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/38-preview.webp",
+          560,
+          374,
+          "Карусель установлена в городе Уфа"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/39.jpg",
+        "w": 825,
+        "h": 550,
+        "caption": "Качалка установлена в городе Воронеж",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/39-preview.webp",
+          560,
+          373,
+          "Качалка установлена в городе Воронеж"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/40.jpg",
+        "w": 825,
+        "h": 550,
+        "caption": "Качалка установлена в городе Воронеж",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/40-preview.webp",
+          560,
+          373,
+          "Качалка установлена в городе Воронеж"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/41.jpg",
+        "w": 825,
+        "h": 550,
+        "caption": "Качалка установлена в городе Воронеж",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/41-preview.webp",
+          560,
+          373,
+          "Качалка установлена в городе Воронеж"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/42.jpg",
+        "w": 825,
+        "h": 550,
+        "caption": "Качалка установлена в городе Воронеж",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/42-preview.webp",
+          560,
+          373,
+          "Качалка установлена в городе Воронеж"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/43.jpg",
+        "w": 821,
+        "h": 550,
+        "caption": "Качалка установлена в городе Омск",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/43-preview.webp",
+          560,
+          375,
+          "Качалка установлена в городе Омск"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/44.jpg",
+        "w": 821,
+        "h": 550,
+        "caption": "Качалка установлена в городе Омск",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/44-preview.webp",
+          560,
+          375,
+          "Качалка установлена в городе Омск"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/45.jpg",
+        "w": 850,
+        "h": 550,
+        "caption": "Качалка установлена в городе Омск",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/45-preview.webp",
+          560,
+          362,
+          "Качалка установлена в городе Омск"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/46.jpg",
+        "w": 926,
+        "h": 550,
+        "caption": "Качалка установлена в городе Омск",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/46-preview.webp",
+          560,
+          333,
+          "Качалка установлена в городе Омск"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/47.jpg",
+        "w": 887,
+        "h": 550,
+        "caption": "Качалка установлена в городе Омск",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/47-preview.webp",
+          560,
+          347,
+          "Качалка установлена в городе Омск"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/48.jpg",
+        "w": 412,
+        "h": 550,
+        "caption": "Качалка установлена в городе Омск",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/48-preview.webp",
+          412,
+          550,
+          "Качалка установлена в городе Омск"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/49.jpg",
+        "w": 1006,
+        "h": 550,
+        "caption": "Качалка установлена в городе Омск",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/49-preview.webp",
+          560,
+          306,
+          "Качалка установлена в городе Омск"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/50.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Качалка установлена в городе Омск",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/50-preview.webp",
+          560,
+          315,
+          "Качалка установлена в городе Омск"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/51.jpg",
+        "w": 824,
+        "h": 550,
+        "caption": "Качели на детской площадке установлены в городе Казань",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/51-preview.webp",
+          560,
+          374,
+          "Качели на детской площадке установлены в городе Казань"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/52.jpg",
+        "w": 824,
+        "h": 550,
+        "caption": "Качели установлены в городе Воронеж",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/52-preview.webp",
+          560,
+          374,
+          "Качели установлены в городе Воронеж"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/53.jpg",
+        "w": 824,
+        "h": 550,
+        "caption": "Качели установлены в городе Казань",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/53-preview.webp",
+          560,
+          374,
+          "Качели установлены в городе Казань"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/54.jpg",
+        "w": 800,
+        "h": 533,
+        "caption": "Качель - Балансир установлен в городе Санкт-Петербург",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/54-preview.webp",
+          560,
+          373,
+          "Качель - Балансир установлен в городе Санкт-Петербург"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/55.jpg",
+        "w": 800,
+        "h": 533,
+        "caption": "Машинка на детской площадки установлена в городе Москва",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/55-preview.webp",
+          560,
+          373,
+          "Машинка на детской площадки установлена в городе Москва"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/56.jpg",
+        "w": 825,
+        "h": 550,
+        "caption": "Мотоцикл установлен на детской площадке в городе Москва",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/56-preview.webp",
+          560,
+          373,
+          "Мотоцикл установлен на детской площадке в городе Москва"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/57.jpg",
+        "w": 825,
+        "h": 550,
+        "caption": "Мотоцикл установлен на детской площадке в городе Москва",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/57-preview.webp",
+          560,
+          373,
+          "Мотоцикл установлен на детской площадке в городе Москва"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/58.jpg",
+        "w": 1000,
+        "h": 588,
+        "caption": "Навес - Беседка в Челябинске",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/58-preview.webp",
+          560,
+          329,
+          "Навес - Беседка в Челябинске"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/59.jpg",
+        "w": 978,
+        "h": 550,
+        "caption": "Теневой навес установлен в городе Уфа",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/59-preview.webp",
+          560,
+          315,
+          "Теневой навес установлен в городе Уфа"
+        ]
+      },
+      {
+        "file": "images/projects/detskie-igrovye-ploshchadki/60.jpg",
+        "w": 366,
+        "h": 550,
+        "caption": "Теннисный стол установлен в городе Челябинск",
+        "preview": [
+          "images/projects/detskie-igrovye-ploshchadki/60-preview.webp",
+          366,
+          550,
+          "Теннисный стол установлен в городе Челябинск"
+        ]
+      }
+    ],
+    "card": {
+      "summary": "Детские площадки, производимые в ООО \"ДВК Стиль\" очень разнообразно и включает в себя множество компонентов. Сюда можно отнести качели, карусели, спортивные площадки и прочее детское оборудование.",
+      "photo": [
+        "images/editorial/source/2cde9e0517319339.webp",
+        270,
+        147,
+        "Проекты детских площадок"
+      ]
+    }
   },
   "/projects/dizayn-oborudovaniya-dlya-aptek/": {
     "paragraphs": [
       "Интерьер аптеки создает первое впечатление у посетителей. Правильно подобранное оборудование выполняет 2 важные функции: представление ассортимента и рациональное хранение. Изготавливаем продукцию в цветах бренда.",
       "Оборудование для аптек должно сохранять презентабельный внешний вид при длительной эксплуатации. Простая, но удобная мебель поможет персоналу в обслуживании клиентов и увеличит количество продаж.",
       "Компания «ДВК Стиль» производит торговое оборудование разных видов. Организуем оперативную и бережную доставку по территории России. Заказать товар можно на сайте или по телефону: +7 (812) 461-97-51."
-    ]
+    ],
+    "gallery": [
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/01.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Краснодар",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/01-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Краснодар"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/02.jpg",
+        "w": 1071,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Ижевск",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/02-preview.webp",
+          560,
+          288,
+          "Дизайн оборудования для аптек в городе Ижевск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/03.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Ижевск",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/03-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Ижевск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/04.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Барнаул",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/04-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Барнаул"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/05.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Ульяновск",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/05-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Ульяновск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/06.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Ульяновск",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/06-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Ульяновск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/07.jpg",
+        "w": 366,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Ульяновск",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/07-preview.webp",
+          366,
+          550,
+          "Дизайн оборудования для аптек в городе Ульяновск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/08.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Иркутск",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/08-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Иркутск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/09.jpg",
+        "w": 824,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Иркутск",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/09-preview.webp",
+          560,
+          374,
+          "Дизайн оборудования для аптек в городе Иркутск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/10.jpg",
+        "w": 800,
+        "h": 440,
+        "caption": "Дизайн оборудования для аптек в городе Хабаровск",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/10-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Хабаровск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/11.jpg",
+        "w": 733,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Ярославль",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/11-preview.webp",
+          560,
+          420,
+          "Дизайн оборудования для аптек в городе Ярославль"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/12.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Краснодар",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/12-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Краснодар"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/13.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Владивосток",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/13-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Владивосток"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/14.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Владивосток",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/14-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Владивосток"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/15.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Владивосток",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/15-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Владивосток"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/16.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Махачкала",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/16-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Махачкала"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/17.jpg",
+        "w": 824,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Махачкала",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/17-preview.webp",
+          560,
+          374,
+          "Дизайн оборудования для аптек в городе Махачкала"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/18.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Махачкала",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/18-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Махачкала"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/19.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Махачкала",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/19-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Махачкала"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/20.jpg",
+        "w": 999,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Томск",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/20-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Томск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/21.jpg",
+        "w": 934,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Томск",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/21-preview.webp",
+          560,
+          330,
+          "Дизайн оборудования для аптек в городе Томск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/22.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Оренбург",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/22-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Оренбург"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/23.jpg",
+        "w": 733,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Саратов",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/23-preview.webp",
+          560,
+          420,
+          "Дизайн оборудования для аптек в городе Саратов"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/24.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Оренбург",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/24-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Оренбург"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/25.jpg",
+        "w": 824,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Кемерово",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/25-preview.webp",
+          560,
+          374,
+          "Дизайн оборудования для аптек в городе Кемерово"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/26.jpg",
+        "w": 824,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Кемерово",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/26-preview.webp",
+          560,
+          374,
+          "Дизайн оборудования для аптек в городе Кемерово"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/27.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Новокузнецк",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/27-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Новокузнецк"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/28.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Новокузнецк",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/28-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Новокузнецк"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/29.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Рязань",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/29-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Рязань"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/30.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Рязань",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/30-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Рязань"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/31.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Рязань",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/31-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Рязань"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/32.jpg",
+        "w": 935,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Астрахань",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/32-preview.webp",
+          560,
+          329,
+          "Дизайн оборудования для аптек в городе Астрахань"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/33.jpg",
+        "w": 935,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Астрахань",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/33-preview.webp",
+          560,
+          329,
+          "Дизайн оборудования для аптек в городе Астрахань"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/34.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Саратов",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/34-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Саратов"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/35.jpg",
+        "w": 999,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Астрахань",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/35-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Астрахань"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/36.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Набережные Челны",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/36-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Набережные Челны"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/37.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Пенза",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/37-preview.webp",
+          560,
+          315,
+          "Дизайн оборудования для аптек в городе Пенза"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/38.jpg",
+        "w": 999,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Липецк",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/38-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Липецк"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/39.jpg",
+        "w": 999,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Липецк",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/39-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Липецк"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/40.jpg",
+        "w": 999,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Липецк",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/40-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Липецк"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/41.jpg",
+        "w": 999,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Липецк",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/41-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Липецк"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/42.jpg",
+        "w": 999,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Саратов",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/42-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Саратов"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/43.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Тюмень",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/43-preview.webp",
+          560,
+          315,
+          "Дизайн оборудования для аптек в городе Тюмень"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/44.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Тюмень",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/44-preview.webp",
+          560,
+          315,
+          "Дизайн оборудования для аптек в городе Тюмень"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/45.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Тюмень",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/45-preview.webp",
+          560,
+          315,
+          "Дизайн оборудования для аптек в городе Тюмень"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-oborudovaniya-dlya-aptek/46.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн оборудования для аптек в городе Тольятти",
+        "preview": [
+          "images/projects/dizayn-oborudovaniya-dlya-aptek/46-preview.webp",
+          560,
+          308,
+          "Дизайн оборудования для аптек в городе Тольятти"
+        ]
+      }
+    ],
+    "card": {
+      "summary": "Интерьер аптеки создает первое впечатление у посетителей. Правильно подобранное оборудование выполняет 2 важные функции: представление ассортимента и рациональное хранение. Изготавливаем продукцию в цветах бренда. Оборудование для аптек должно сохранять презентабельный внешний вид при длительной эксплуатации. Простая, но удобная мебель поможет персоналу в обслуживании клиентов и увеличит количество продаж. Компания «ДВК Стиль» производит торговое оборудование разных видов. Организуем оперативную и бережную доставку по территории России. Заказать товар можно на сайте или по телефону: +7 (812) 461-97-51.",
+      "photo": [
+        "images/editorial/source/c26c72ead8884a37.webp",
+        270,
+        147,
+        "Дизайн оборудования для аптек"
+      ]
+    }
   },
   "/projects/dizayn-torgovogo-oborudovaniya/": {
     "paragraphs": [
       "Дизайн торгового оборудования — это визитная карточка магазина. Покупатели в первую очередь оценивают вид торговой точки, а уже потом товары. Оборудование должно подчеркивать привлекательность и качество товаров, поэтому ему необходимо уделить особое внимание. Желательно выполнить дизайн в цветах бренда.",
       "Заказать услугу вы можете в нашей компании. Мы занимаемся дизайном магазинов и их обустройством уже 10 лет. Наши клиенты: магазины парфюмерии, одежды, косметики, электроники, обуви и книг. Ознакомиться с нашими работами можно в разделе «Проекты». Работаем в Москве, Санкт-Петербурге и других городах России.",
       "Заказать торговое оборудование можно на сайте или по телефонам: +7 (812) 461-97-51, +7 (495) 268-15-21."
+    ],
+    "gallery": [
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/01.jpg",
+        "w": 998,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для парфюмерии в г. Якутск",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/01-preview.webp",
+          560,
+          309,
+          "Дизайн торгового оборудования для парфюмерии в г. Якутск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/02.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для ювелирных товаров в г. Омск",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/02-preview.webp",
+          560,
+          315,
+          "Дизайн торгового оборудования для ювелирных товаров в г. Омск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/03.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для обуви в г. Самара",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/03-preview.webp",
+          560,
+          315,
+          "Дизайн торгового оборудования для обуви в г. Самара"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/04.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для ювелирных товаров в г. Ростов-на-Дону",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/04-preview.webp",
+          560,
+          315,
+          "Дизайн торгового оборудования для ювелирных товаров в г. Ростов-на-Дону"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/05.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для часов в г. Уфа",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/05-preview.webp",
+          560,
+          315,
+          "Дизайн торгового оборудования для часов в г. Уфа"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/06.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для часов в г. Красноярск",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/06-preview.webp",
+          560,
+          315,
+          "Дизайн торгового оборудования для часов в г. Красноярск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/07.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для обуви в г. Пермь",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/07-preview.webp",
+          560,
+          315,
+          "Дизайн торгового оборудования для обуви в г. Пермь"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/08.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для обуви в г. Пермь",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/08-preview.webp",
+          560,
+          315,
+          "Дизайн торгового оборудования для обуви в г. Пермь"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/09.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для обуви в г. Пермь",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/09-preview.webp",
+          560,
+          315,
+          "Дизайн торгового оборудования для обуви в г. Пермь"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/10.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для часов в г. Воронеж",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/10-preview.webp",
+          560,
+          315,
+          "Дизайн торгового оборудования для часов в г. Воронеж"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/11.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для обуви в г. Волгоград",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/11-preview.webp",
+          560,
+          315,
+          "Дизайн торгового оборудования для обуви в г. Волгоград"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/12.jpg",
+        "w": 800,
+        "h": 440,
+        "caption": "2. Дизайн торгового оборудования для музеев в г. Брянск",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/12-preview.webp",
+          560,
+          308,
+          "2. Дизайн торгового оборудования для музеев в г. Брянск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/13.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для часов в г. Чебоксары",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/13-preview.webp",
+          560,
+          315,
+          "Дизайн торгового оборудования для часов в г. Чебоксары"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/14.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для часов в г. Тула",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/14-preview.webp",
+          560,
+          315,
+          "Дизайн торгового оборудования для часов в г. Тула"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/15.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для бытовой техники в г. Калининград",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/15-preview.webp",
+          560,
+          315,
+          "Дизайн торгового оборудования для бытовой техники в г. Калининград"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/16.jpg",
+        "w": 1100,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для бытовой техники в г. Калининград",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/16-preview.webp",
+          560,
+          280,
+          "Дизайн торгового оборудования для бытовой техники в г. Калининград"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/17.jpg",
+        "w": 1000,
+        "h": 500,
+        "caption": "Дизайн торгового оборудования для ювелирных товаров в г. Ставрополь",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/17-preview.webp",
+          560,
+          280,
+          "Дизайн торгового оборудования для ювелирных товаров в г. Ставрополь"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/18.jpg",
+        "w": 733,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для ювелирных товаров в г. Улан-Удэ",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/18-preview.webp",
+          560,
+          420,
+          "Дизайн торгового оборудования для ювелирных товаров в г. Улан-Удэ"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/19.jpg",
+        "w": 1100,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для ювелирных товаров в г. Севастополь",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/19-preview.webp",
+          560,
+          280,
+          "Дизайн торгового оборудования для ювелирных товаров в г. Севастополь"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/20.jpg",
+        "w": 1100,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для обуви в г. Тверь",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/20-preview.webp",
+          560,
+          280,
+          "Дизайн торгового оборудования для обуви в г. Тверь"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/21.jpg",
+        "w": 1100,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для обуви в г. Магнитогорск",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/21-preview.webp",
+          560,
+          280,
+          "Дизайн торгового оборудования для обуви в г. Магнитогорск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/22.jpg",
+        "w": 1100,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для ювелирных товаров в г. Сочи",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/22-preview.webp",
+          560,
+          280,
+          "Дизайн торгового оборудования для ювелирных товаров в г. Сочи"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/23.jpg",
+        "w": 1100,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для музеев в г. Брянск",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/23-preview.webp",
+          560,
+          280,
+          "Дизайн торгового оборудования для музеев в г. Брянск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/24.jpg",
+        "w": 1100,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для обуви в г. Иваново",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/24-preview.webp",
+          560,
+          280,
+          "Дизайн торгового оборудования для обуви в г. Иваново"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/25.jpg",
+        "w": 1100,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для магазинов «ДЮТИ ФРИ» в г. Санкт-Петербург",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/25-preview.webp",
+          560,
+          280,
+          "Дизайн торгового оборудования для магазинов «ДЮТИ ФРИ» в г. Санкт-Петербург"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/26.jpg",
+        "w": 1100,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для магазинов «ДЮТИ ФРИ» в г. Санкт-Петербург",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/26-preview.webp",
+          560,
+          280,
+          "Дизайн торгового оборудования для магазинов «ДЮТИ ФРИ» в г. Санкт-Петербург"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/27.jpg",
+        "w": 1100,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для магазинов «ДЮТИ ФРИ» в г. Санкт-Петербург",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/27-preview.webp",
+          560,
+          280,
+          "Дизайн торгового оборудования для магазинов «ДЮТИ ФРИ» в г. Санкт-Петербург"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/28.jpg",
+        "w": 1100,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для магазинов «ДЮТИ ФРИ» в г. Санкт-Петербург",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/28-preview.webp",
+          560,
+          280,
+          "Дизайн торгового оборудования для магазинов «ДЮТИ ФРИ» в г. Санкт-Петербург"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/29.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для одежды в г. Белгород",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/29-preview.webp",
+          560,
+          308,
+          "Дизайн торгового оборудования для одежды в г. Белгород"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/30.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для одежды в г. Белгород",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/30-preview.webp",
+          560,
+          308,
+          "Дизайн торгового оборудования для одежды в г. Белгород"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/31.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для одежды в г. Белгород",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/31-preview.webp",
+          560,
+          308,
+          "Дизайн торгового оборудования для одежды в г. Белгород"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/32.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для косметики в г. Сургут",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/32-preview.webp",
+          560,
+          308,
+          "Дизайн торгового оборудования для косметики в г. Сургут"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/33.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для кафе в г. Москва",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/33-preview.webp",
+          560,
+          315,
+          "Дизайн торгового оборудования для кафе в г. Москва"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/34.jpg",
+        "w": 1466,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для музеев в г. Брянск",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/34-preview.webp",
+          560,
+          210,
+          "Дизайн торгового оборудования для музеев в г. Брянск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/35.jpg",
+        "w": 999,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для одежды в г. Владимир",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/35-preview.webp",
+          560,
+          308,
+          "Дизайн торгового оборудования для одежды в г. Владимир"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/36.jpg",
+        "w": 999,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для одежды в г. Владимир",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/36-preview.webp",
+          560,
+          308,
+          "Дизайн торгового оборудования для одежды в г. Владимир"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/37.jpg",
+        "w": 973,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для парфюмерии в г. Архангельск",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/37-preview.webp",
+          560,
+          317,
+          "Дизайн торгового оборудования для парфюмерии в г. Архангельск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/38.jpg",
+        "w": 1013,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для парфюмерии в г. Архангельск",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/38-preview.webp",
+          560,
+          304,
+          "Дизайн торгового оборудования для парфюмерии в г. Архангельск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/39.jpg",
+        "w": 976,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для часов в г. Чита",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/39-preview.webp",
+          560,
+          316,
+          "Дизайн торгового оборудования для часов в г. Чита"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/40.jpg",
+        "w": 998,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для книг в г. Калуга",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/40-preview.webp",
+          560,
+          309,
+          "Дизайн торгового оборудования для книг в г. Калуга"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/41.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для книг в г. Смоленск",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/41-preview.webp",
+          560,
+          308,
+          "Дизайн торгового оборудования для книг в г. Смоленск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/42.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для книг в г. Волжский",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/42-preview.webp",
+          560,
+          308,
+          "Дизайн торгового оборудования для книг в г. Волжский"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/43.jpg",
+        "w": 940,
+        "h": 517,
+        "caption": "Дизайн торгового оборудования для книг в г. Волжский",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/43-preview.webp",
+          560,
+          308,
+          "Дизайн торгового оборудования для книг в г. Волжский"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/44.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для музея в г. Орёл",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/44-preview.webp",
+          560,
+          308,
+          "Дизайн торгового оборудования для музея в г. Орёл"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/45.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для парфюмерии в г. Новосибирск",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/45-preview.webp",
+          560,
+          308,
+          "Дизайн торгового оборудования для парфюмерии в г. Новосибирск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/46.jpg",
+        "w": 1000,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для музея в г. Орёл",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/46-preview.webp",
+          560,
+          308,
+          "Дизайн торгового оборудования для музея в г. Орёл"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/47.jpg",
+        "w": 1586,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для парфюмерии в г. Балашиха",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/47-preview.webp",
+          560,
+          194,
+          "Дизайн торгового оборудования для парфюмерии в г. Балашиха"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/48.jpg",
+        "w": 1314,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для аксессуаров в г. Курск",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/48-preview.webp",
+          560,
+          234,
+          "Дизайн торгового оборудования для аксессуаров в г. Курск"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/49.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для парфюмерии в г. Балашиха",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/49-preview.webp",
+          560,
+          315,
+          "Дизайн торгового оборудования для парфюмерии в г. Балашиха"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/50.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для бытовой техники в г. Екатеринбург",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/50-preview.webp",
+          560,
+          315,
+          "Дизайн торгового оборудования для бытовой техники в г. Екатеринбург"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/51.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для часов в г. Нижний Новгород",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/51-preview.webp",
+          560,
+          315,
+          "Дизайн торгового оборудования для часов в г. Нижний Новгород"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/52.jpg",
+        "w": 977,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для часов в г. Казань",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/52-preview.webp",
+          560,
+          315,
+          "Дизайн торгового оборудования для часов в г. Казань"
+        ]
+      },
+      {
+        "file": "images/projects/dizayn-torgovogo-oborudovaniya/53.jpg",
+        "w": 999,
+        "h": 550,
+        "caption": "Дизайн торгового оборудования для обуви в г. Челябинск",
+        "preview": [
+          "images/projects/dizayn-torgovogo-oborudovaniya/53-preview.webp",
+          560,
+          308,
+          "Дизайн торгового оборудования для обуви в г. Челябинск"
+        ]
+      }
+    ],
+    "card": {
+      "summary": "Дизайн торгового оборудования — это визитная карточка магазина. Покупатели в первую очередь оценивают вид торговой точки, а уже потом товары. Оборудование должно подчеркивать привлекательность и качество товаров, поэтому ему необходимо уделить особое внимание. Желательно выполнить дизайн в цветах бренда. Заказать услугу вы можете в нашей компании. Мы занимаемся дизайном магазинов и их обустройством уже 10 лет. Наши клиенты: магазины парфюмерии, одежды, косметики, электроники, обуви и книг. Ознакомиться с нашими работами можно в разделе «Проекты». Работаем в Москве, Санкт-Петербурге и других городах России. Заказать торговое оборудование можно на сайте или по телефонам: +7 (812) 461-97-51, +7 (495) 268-15-21.",
+      "photo": [
+        "images/editorial/source/9ccf94e8e10a20b0.webp",
+        270,
+        147,
+        "Дизайн торгового оборудования"
+      ]
+    }
+  },
+  "/company/employees/": {
+    "team": [
+      {
+        "name": "Вероника Андреева",
+        "role": "Генеральный конструктор",
+        "phone": "+7 (812) 461-97-51",
+        "email": "dvkstyle@inbox.ru",
+        "photo": [
+          "images/company/employees/28ced7db56f62a49.webp",
+          140,
+          140,
+          "Вероника Андреева"
+        ]
+      },
+      {
+        "name": "Петр Любимов",
+        "role": "Начальник службы безопасности",
+        "phone": "+7 (812) 460-83-55",
+        "email": "dvkstyle@inbox.ru",
+        "photo": [
+          "images/company/employees/5353c303ca82afab.webp",
+          140,
+          140,
+          "Петр Любимов"
+        ]
+      },
+      {
+        "name": "Людмила Героева",
+        "role": "Начальник снабжения",
+        "phone": "+7 (812) 460-83-55",
+        "email": "dvkstyle@inbox.ru",
+        "photo": [
+          "images/company/employees/c855752ada1e9876.webp",
+          140,
+          140,
+          "Людмила Героева"
+        ]
+      },
+      {
+        "name": "Вера Плинкова",
+        "role": "Начальник отдела продаж",
+        "phone": "+7 (812) 460-83-55",
+        "email": "dvkstyle@inbox.ru",
+        "photo": [
+          "images/company/employees/1dfece5091edf23e.webp",
+          140,
+          140,
+          "Вера Плинкова"
+        ]
+      },
+      {
+        "name": "Георгий Ильин",
+        "role": "Конструктор",
+        "phone": "+7 (812) 460-83-55",
+        "email": "dvkstyle@inbox.ru",
+        "photo": [
+          "images/company/employees/a705ad76181d80a7.webp",
+          140,
+          140,
+          "Георгий Ильин"
+        ]
+      },
+      {
+        "name": "Евгений Вонг",
+        "role": "Программист",
+        "phone": "+7 (812) 461-97-51",
+        "email": "dvkstyle@inbox.ru",
+        "photo": [
+          "images/company/employees/45814bf85ef7edf2.webp",
+          140,
+          140,
+          "Евгений Вонг"
+        ]
+      },
+      {
+        "name": "Светлана Зарецкая",
+        "role": "Начальник отдела продаж торгового оборудования",
+        "phone": "+7 (812) 460-83-55",
+        "email": "dvkstyle@inbox.ru",
+        "photo": [
+          "images/company/employees/f9b84760e0468b50.webp",
+          140,
+          140,
+          "Светлана Зарецкая"
+        ]
+      },
+      {
+        "name": "Дмитрий Селянин",
+        "role": "Начальник отдела продаж металлической мебели",
+        "phone": "+7 (812) 460-83-55",
+        "email": "dvkstyle@inbox.ru",
+        "photo": [
+          "images/company/employees/e96c3aad8d91cae1.webp",
+          140,
+          140,
+          "Дмитрий Селянин"
+        ]
+      },
+      {
+        "name": "Татьяна Антипенко",
+        "role": "Начальник отдела продаж детского оборудования",
+        "phone": "+7 (812) 460-83-55",
+        "email": "dvkstyle@inbox.ru",
+        "photo": [
+          "images/company/employees/e5182998d49095d8.webp",
+          140,
+          140,
+          "Татьяна Антипенко"
+        ]
+      },
+      {
+        "name": "Ксения Живова",
+        "role": "Ведущий дизайнер торгового оборудования",
+        "phone": "+7 (812) 460-83-55",
+        "email": "dvkstyle@inbox.ru",
+        "photo": [
+          "images/company/employees/cff9698a79713e90.webp",
+          140,
+          140,
+          "Ксения Живова"
+        ]
+      }
+    ]
+  },
+  "/projects/": {
+    "gallery": [
+      {
+        "file": "images/projects/good-mood/01.jpg",
+        "w": 1820,
+        "h": 1024,
+        "caption": "Горный пейзаж",
+        "preview": [
+          "images/projects/good-mood/01-preview.webp",
+          560,
+          315,
+          "Горный пейзаж"
+        ]
+      },
+      {
+        "file": "images/projects/good-mood/02.jpg",
+        "w": 1820,
+        "h": 1024,
+        "caption": "Скамья у озера",
+        "preview": [
+          "images/projects/good-mood/02-preview.webp",
+          560,
+          315,
+          "Скамья у озера"
+        ]
+      },
+      {
+        "file": "images/projects/good-mood/03.jpg",
+        "w": 1820,
+        "h": 1024,
+        "caption": "Дерево на закате",
+        "preview": [
+          "images/projects/good-mood/03-preview.webp",
+          560,
+          315,
+          "Дерево на закате"
+        ]
+      },
+      {
+        "file": "images/projects/good-mood/04.jpg",
+        "w": 1820,
+        "h": 1024,
+        "caption": "Зимняя долина",
+        "preview": [
+          "images/projects/good-mood/04-preview.webp",
+          560,
+          315,
+          "Зимняя долина"
+        ]
+      },
+      {
+        "file": "images/projects/good-mood/05.jpg",
+        "w": 1820,
+        "h": 1024,
+        "caption": "Хамелеон",
+        "preview": [
+          "images/projects/good-mood/05-preview.webp",
+          560,
+          315,
+          "Хамелеон"
+        ]
+      },
+      {
+        "file": "images/projects/good-mood/06.jpg",
+        "w": 576,
+        "h": 1024,
+        "caption": "Город на закате",
+        "preview": [
+          "images/projects/good-mood/06-preview.webp",
+          315,
+          560,
+          "Город на закате"
+        ]
+      },
+      {
+        "file": "images/projects/good-mood/07.jpg",
+        "w": 1820,
+        "h": 1024,
+        "caption": "Облака",
+        "preview": [
+          "images/projects/good-mood/07-preview.webp",
+          560,
+          315,
+          "Облака"
+        ]
+      },
+      {
+        "file": "images/projects/good-mood/08.jpg",
+        "w": 1820,
+        "h": 1024,
+        "caption": "Лесной водопад",
+        "preview": [
+          "images/projects/good-mood/08-preview.webp",
+          560,
+          315,
+          "Лесной водопад"
+        ]
+      },
+      {
+        "file": "images/projects/good-mood/09.jpg",
+        "w": 1820,
+        "h": 1024,
+        "caption": "Снежная вершина",
+        "preview": [
+          "images/projects/good-mood/09-preview.webp",
+          560,
+          315,
+          "Снежная вершина"
+        ]
+      },
+      {
+        "file": "images/projects/good-mood/10.jpg",
+        "w": 1820,
+        "h": 1024,
+        "caption": "Воздушные шары в горах",
+        "preview": [
+          "images/projects/good-mood/10-preview.webp",
+          560,
+          315,
+          "Воздушные шары в горах"
+        ]
+      },
+      {
+        "file": "images/projects/good-mood/11.jpg",
+        "w": 576,
+        "h": 1024,
+        "caption": "Ночная башня",
+        "preview": [
+          "images/projects/good-mood/11-preview.webp",
+          315,
+          560,
+          "Ночная башня"
+        ]
+      },
+      {
+        "file": "images/projects/good-mood/12.jpg",
+        "w": 1820,
+        "h": 1024,
+        "caption": "Тигр в снегу",
+        "preview": [
+          "images/projects/good-mood/12-preview.webp",
+          560,
+          315,
+          "Тигр в снегу"
+        ]
+      }
+    ],
+    "entries": [
+      "/projects/dizayn_magazinov/",
+      "/projects/dizayn-torgovogo-oborudovaniya/",
+      "/projects/dizayn-oborudovaniya-dlya-aptek/",
+      "/projects/detskie-igrovye-ploshchadki/",
+      "/projects/metallicheskaya-mebel/"
+    ]
+  },
+  "/services/": {
+    "entries": [
+      "/services/transportnye-uslugi/dostavka-transportom-dvk-elit/",
+      "/services/transportnye-uslugi/dostavka-transportom-tk-samovyvoz/",
+      "/services/montazh-takelazh/montazh/",
+      "/services/zamer/zamer-i-planirovka/",
+      "/services/dizayn-proekt/dizayn-magazina/",
+      "/services/oplata/oplata-torgovogo-oborudovaniya-metallicheskoy-mebeli-detskogo-oborudovaniya/",
+      "/services/goszakazy-tendery/podgotovka-tekhzadaniya/"
+    ]
+  },
+  "/news/": {
+    "entries": [
+      "/news/rasshirenie-modelnogo-ryada-detskikh-ulichnykh-gorodkov/",
+      "/news/popolnenie-kollektsii-yuvelirnogo-oborudovaniya/",
+      "/news/torgovoe-oborudovanie-dizayna-2025-goda/",
+      "/news/mnogofunktsionalnye-detskie-ploshchadki/",
+      "/news/prilavki-i-vitriny-dlya-vas/",
+      "/news/metallicheskaya-mebel-dlya-proizvodstva/",
+      "/news/kompaniya-dvk-stil-zaklyuchaet-novyy-krupnyy-dogovor/",
+      "/news/blagopriyatnye-usloviya-dlya-otkrytiya-biznesa/",
+      "/news/obustroystvo-novykh-zhilykh-kompleksov-detskimi-ploshchadkami/",
+      "/news/detskie-ploshchadki-pomogayut-detyam-zavodit-novykh-druzey/",
+      "/news/avgust-goryachaya-pora-otpuskov-samoe-podkhodyashchee-vremya-dlya-obustroystva-ploshchadok/",
+      "/news/bespretsedentnye-skidki-do-30-ot-kompanii-dvk-stil/",
+      "/news/gde-deti-proveli-mayskie-prazdniki/",
+      "/news/kompaniya-dvk-stil-predstavlyaet-vam-detskie-gorki/",
+      "/news/otkrytie-sezona-malykh-arkhitekturnykh-form/",
+      "/news/torgovye-stoyki-vazhnaya-detal-torgovogo-biznesa/",
+      "/news/novye-resheniya-v-sfere-dizayna-magazina-odezhdy/",
+      "/news/kak-povysit-svoyu-samootsenku-i-prezentabelnost-dvora-za-schet-malykh-arkhitekturnykh-form/",
+      "/news/novye-karuseli-pod-novyy-zakaz/",
+      "/news/kupit-oborudovanie-dlya-magazina/",
+      "/news/novye-muzeynye-vitriny/",
+      "/news/importozameshchenie-detskikh-ploshchadok/",
+      "/news/aktsiya-10-na-vse/",
+      "/news/torgovoe-oborudovanie-iz-alyuminievogo-profilya/",
+      "/news/novye-tekhnologii-proizvodstva-verstakov/",
+      "/news/apteka-poruchenie-sozdat-gos-apteki/",
+      "/news/torgovoe-oborudovanie-dlya-magazina-ot-kompanii-dvk-stil/",
+      "/news/kompaniya-dvk-stil-gotova-razrabotat-vystavochnuyu-programmu-dlya-muzeya-blokady/",
+      "/news/popolnenie-assortimenta-torgovykh-moduley/",
+      "/news/dizayn-torgovogo-oborudovaniya/",
+      "/news/novye-obraztsy-muzeynogo-oborudovaniya/",
+      "/news/skidki-na-torgovye-moduli-i-skameyki-ot-dvk-stil/",
+      "/news/vitriny-kak-sposob-privlecheniya-pokupateley/",
+      "/news/chto-pomozhet-pravilno-organizovat-rabochiy-protsess-v-ofise-magazine-na-sklade/",
+      "/news/kak-oformit-litsenziyu-na-travmaticheskoe-oruzhie/",
+      "/news/obnovlenie-katalogov-metallicheskoy-mebeli-i-torgovogo-oborudovaniya/",
+      "/news/novye-resheniya-dlya-dizayna-magazina-odezhdy/",
+      "/news/detskie-igrovye-ploshchadki/",
+      "/news/torgovoe-oborudovanie-novinki/",
+      "/news/sovremennoe-torgovoe-oborudovanie-ot-dvk-stil/",
+      "/news/reklamu-aptek-na-ulitse-obeshchayut-ubrat/",
+      "/news/parki-razvlecheniy-zakroyutsya/",
+      "/news/kak-karuseli-deystvuyut-na-detey/",
+      "/news/metallicheskie-palletnye-stellazhi/",
+      "/news/prilavok-vitrina-ot-dvk-stil/",
+      "/news/otkryta-set-magazinov-detskoy-odezhdy-salyut/",
+      "/news/novinki-torgovykh-metallicheskikh-stellazhey/",
+      "/news/spetsialnoe-predlozhenie-po-muzeynomu-oborudovaniyu/",
+      "/news/otgruzhena-bolshaya-partiya-skameek-dlya-torgovykh-tsentrov/",
+      "/news/novinki-torgovogo-oborudovaniya-dlya-magazinov-optiki/",
+      "/news/torgovoe-oborudovanie-dlya-magazinov-odezhdy/",
+      "/news/dvk-stil-razrabotalo-seriyu-torgovogo-oborudovaniya-dlya-seti-nizhnego-belya-victoria-dreams/",
+      "/news/novinki-skameek-dlya-magazinov/",
+      "/news/novye-torgovye-vitriny-dlya-optiki/",
+      "/news/novinki-torgovykh-moduley/",
+      "/news/novye-resheniya-v-dizayne-torgovogo-oborudovaniya/",
+      "/news/novoe-torgovoe-oborudovanie/",
+      "/news/rasshirenie-geografii-prodazh-torgovogo-oborudovaniya/",
+      "/news/podvodim-itogi-2012-goda/",
+      "/news/novinki-torgovogo-oborudovaniya/",
+      "/news/obnovleniya-v-razdele-torgovoe-oborudovanie/",
+      "/news/novye-skameyki-v-kataloge/",
+      "/news/novinki-torgovogo-oborudovaniya-2012/",
+      "/news/novinki-v-razdele-kataloga-aptechnaya-mebel/",
+      "/news/oborudovanie-pod-zakaz/",
+      "/news/vitriny-dlya-magazinov-vitriny-torgovye-i-vystavochnye/",
+      "/news/dvk-stil-predstavlyaet-torgovye-moduli/",
+      "/news/metallicheskoe-oborudovanie/",
+      "/news/novinki-metallicheskoy-mebeli/",
+      "/news/torgovoe-oborudovanie-dvk-stil/",
+      "/news/vybirayte-nadyezhnuyu-kompaniyu/",
+      "/news/novinki-torgovogo-oborudovaniya-2011/",
+      "/news/vitriny-i-prilavki/",
+      "/news/novinki-torgovogo-oborudovaniya-2011-1/",
+      "/news/shkafy-metallicheskie/",
+      "/news/modernizatsiya-proizvodstva/",
+      "/news/detskie-ploshchadki-next/",
+      "/news/metallicheskaya-mebel/",
+      "/news/torgovoe-oborudovanie-v-sankt-peterburge/"
+    ],
+    "after": [
+      [
+        "p",
+        " Хорошая новость - на вес золота! Она и приободрит, и подтвердит, что запланированные действия приведут к результату. Но и сложные, не самые приятные новости нужны - такие которые помогают сделать правильный выбор ",
+        [
+          "a",
+          "https://dvk-style.ru/catalog/torgovoe-oborudovanie/",
+          "торгового оборудования"
+        ],
+        ", вовремя сконцентрироваться на главном и сориентироваться в мировых тенденциях современных ",
+        [
+          "a",
+          "https://dvk-style.ru/catalog/skameyki/",
+          "скамеек"
+        ],
+        " и ",
+        [
+          "a",
+          "https://dvk-style.ru/catalog/metallicheskaya-mebel/",
+          "металлической мебели"
+        ],
+        ". "
+      ],
+      [
+        "p",
+        " Так и получается, что многие люди остро нуждаются в новостях любого вида - способных настроить на лучшее, порадовать или наоборот, заставить собраться и лишний раз продумать свои планы, перепроверить расчеты о покупке например ",
+        [
+          "a",
+          "https://dvk-style.ru/catalog/shkafy-dlya-odezhdy/",
+          "металлических шкафов для одежды"
+        ],
+        " или ",
+        [
+          "a",
+          "https://dvk-style.ru/catalog/verstaki/",
+          "слесарных верстаков"
+        ],
+        ". "
+      ],
+      [
+        "p",
+        " Именно такие, актуальные и полезные новости публикует новостной портал \" ДВК Стиль\". Здесь для Вас работают наши сотрудники, которые стремятся сделать каждое сообщение полезным, не пропустить важное событие за сегодня или за успешный период работы нашего предприятия. И даже если поводом для обсуждения станут внедрения новых, современных изделий в производственную линейку выпускаемой продукции, команда портала \"ДВК Стиль\" покажет себя с наилучшей стороны. "
+      ],
+      [
+        "p",
+        " Есть три основных причины довериться нашей новостной ленте. Это, в первую очередь, качество информации. Данные берутся не просто \"из открытых источников\", а с производственной площадки нашего предприятия. Во-вторых, люди читают новости ради фактов, для приобретения нужной им продукции, а не ради красного словца. Вместо домыслов представляем четкие, понятные, ясные комментарии и описания например ",
+        [
+          "a",
+          "https://dvk-style.ru/catalog/skladskie-stellazhi/",
+          "складских стеллажей"
+        ],
+        "! "
+      ],
+      [
+        "p",
+        " И конечно, третьим поводом для изучения новостей становится качество самого ресурса. Простая и понятная рубрикация, масса тематических тегов, которые помогают интересоваться событиями глубже, узнавать продукцию \" ДВК Стиль\", позволяют посетителям приобрести например ",
+        [
+          "a",
+          "https://dvk-style.ru/catalog/torgovye-ostrovki/",
+          "торговые модули"
+        ],
+        " с полным представлением о качестве продукции. "
+      ],
+      [
+        "p",
+        " В итоге вы сможете как бегло осмотреть новостные колонки о ",
+        [
+          "a",
+          "https://dvk-style.ru/catalog/oborudovanie-dlya-aptek/",
+          "оборудовании для аптек"
+        ],
+        ", так и прочитать каждый материал по определенной теме, зайдя в разделы каталога, как потратить на ознакомление пару минут, так и углубленно вникнуть в тематику или предысторию создания новых образцов выпускаемой продукции. Удобство чтения, доверие к информации, которая вам объективно нужна, а также достоверность и грамотность освещения уже сделали для многих новостной портал \"ДВК Стиль\" любимым местом в Сети. "
+      ]
+    ]
+  },
+  "/articles/": {
+    "entries": [
+      "/articles/torgovoe-oborudovanie/kak-sozdat-unikalnuyu-vitrinu-dlya-eksponatov/",
+      "/articles/torgovoe-oborudovanie/marketing-dlya-torgovykh-ostrovkov-kak-privlech-klientov/",
+      "/articles/torgovoe-oborudovanie/kak-privlech-i-uderzhat-klientov-v-magazine-ochkov/",
+      "/articles/detskie-ploshchadki/kakie-skameyki-vybirat-dlya-obshchestvennykh-mest/",
+      "/articles/detskie-ploshchadki/pravila-obustroystva-detskoy-ploshchadki/",
+      "/articles/detskie-ploshchadki/opasnoe-sosedstvo-s-parazitami/",
+      "/articles/metallicheskaya-mebel/ctellazhi-metallicheskie-razbornye/",
+      "/articles/metallicheskaya-mebel/metallicheskie-stellazhi/",
+      "/articles/metallicheskaya-mebel/mebel-na-zakaz/",
+      "/articles/metallicheskaya-mebel/metallicheskie-dveri/",
+      "/articles/metallicheskaya-mebel/vkhodnaya-dver-dostavka-i-ustanovka/",
+      "/articles/metallicheskaya-mebel/sovety-po-vyboru-ofisnykh-shkafov/",
+      "/articles/metallicheskaya-mebel/mebel-dlya-magazina/",
+      "/articles/metallicheskaya-mebel/metallicheskie-palletnye-stellazhi-ot-dvk-stil/",
+      "/articles/torgovoe-oborudovanie/sposoby-privlech-pokupateley-nashi-vitriny-vam-pomogut/",
+      "/articles/torgovoe-oborudovanie/zakazat-oborudovanie-u-proizvoditelya/",
+      "/articles/torgovoe-oborudovanie/steklyannye-vitriny/",
+      "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-dlya-yuvelirnykh-magazinov/",
+      "/articles/torgovoe-oborudovanie/kak-vygodno-nachat-svoy-torgovyy-biznes/",
+      "/articles/torgovoe-oborudovanie/oborudovanie-dlya-torgovli/",
+      "/articles/torgovoe-oborudovanie/prilavki-i-vitriny/",
+      "/articles/torgovoe-oborudovanie/prodazha-torgovogo-oborudovaniya/",
+      "/articles/torgovoe-oborudovanie/izgotovlenie-torgovogo-oborudovaniya/",
+      "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-cd-i-dvd/",
+      "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-dlya-supermarketov/",
+      "/articles/torgovoe-oborudovanie/kontseptsiya-torgovogo-oborudovaniya/",
+      "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-dlya-magazinov/",
+      "/articles/torgovoe-oborudovanie/postavki-torgovogo-oborudovaniya/",
+      "/articles/torgovoe-oborudovanie/torgovye-stellazhi/",
+      "/articles/torgovoe-oborudovanie/seyfy/",
+      "/articles/torgovoe-oborudovanie/vitriny-iz-dsp/",
+      "/articles/torgovoe-oborudovanie/stellazhi-pristennye/",
+      "/articles/torgovoe-oborudovanie/dizayn-vitrin-magazinov/",
+      "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-dlya-magazinov-odezhdy/",
+      "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-na-zakaz/"
+    ]
+  },
+  "/actions/": {
+    "entries": [
+      "/actions/skidra-10/",
+      "/actions/dizayn-puoekt-v-podarok/",
+      "/actions/10-izdelie/",
+      "/actions/besplatnaya-dostavka/"
+    ]
+  },
+  "/company/vacancies/": {
+    "entries": [
+      "/company/vacancies/ekonomist-menedzher-po-raschetu-sebestoimosti/",
+      "/company/vacancies/master-mebelnogo-proizvodstva/",
+      "/company/vacancies/seo-optimizator-vebmaster/",
+      "/company/vacancies/menedzher-po-prodazham/",
+      "/company/vacancies/konstruktor-torgovogo-oborudovaniya/",
+      "/company/vacancies/dizayner-torgovogo-oborudovaniya/"
+    ],
+    "originals": [
+      [
+        "images/editorial/originals/7c4ce404d9102e38.webp",
+        860,
+        364,
+        "Иллюстрация к вакансиям ДВК Стиль"
+      ]
+    ]
+  },
+  "/articles/torgovoe-oborudovanie/": {
+    "entries": [
+      "/articles/torgovoe-oborudovanie/kak-sozdat-unikalnuyu-vitrinu-dlya-eksponatov/",
+      "/articles/torgovoe-oborudovanie/marketing-dlya-torgovykh-ostrovkov-kak-privlech-klientov/",
+      "/articles/torgovoe-oborudovanie/kak-privlech-i-uderzhat-klientov-v-magazine-ochkov/",
+      "/articles/torgovoe-oborudovanie/sposoby-privlech-pokupateley-nashi-vitriny-vam-pomogut/",
+      "/articles/torgovoe-oborudovanie/zakazat-oborudovanie-u-proizvoditelya/",
+      "/articles/torgovoe-oborudovanie/steklyannye-vitriny/",
+      "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-dlya-yuvelirnykh-magazinov/",
+      "/articles/torgovoe-oborudovanie/kak-vygodno-nachat-svoy-torgovyy-biznes/",
+      "/articles/torgovoe-oborudovanie/oborudovanie-dlya-torgovli/",
+      "/articles/torgovoe-oborudovanie/prilavki-i-vitriny/",
+      "/articles/torgovoe-oborudovanie/prodazha-torgovogo-oborudovaniya/",
+      "/articles/torgovoe-oborudovanie/izgotovlenie-torgovogo-oborudovaniya/",
+      "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-cd-i-dvd/",
+      "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-dlya-supermarketov/",
+      "/articles/torgovoe-oborudovanie/kontseptsiya-torgovogo-oborudovaniya/",
+      "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-dlya-magazinov/",
+      "/articles/torgovoe-oborudovanie/postavki-torgovogo-oborudovaniya/",
+      "/articles/torgovoe-oborudovanie/torgovye-stellazhi/",
+      "/articles/torgovoe-oborudovanie/seyfy/",
+      "/articles/torgovoe-oborudovanie/vitriny-iz-dsp/",
+      "/articles/torgovoe-oborudovanie/stellazhi-pristennye/",
+      "/articles/torgovoe-oborudovanie/dizayn-vitrin-magazinov/",
+      "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-dlya-magazinov-odezhdy/",
+      "/articles/torgovoe-oborudovanie/torgovoe-oborudovanie-na-zakaz/"
+    ]
+  },
+  "/articles/metallicheskaya-mebel/": {
+    "entries": [
+      "/articles/metallicheskaya-mebel/ctellazhi-metallicheskie-razbornye/",
+      "/articles/metallicheskaya-mebel/metallicheskie-stellazhi/",
+      "/articles/metallicheskaya-mebel/mebel-na-zakaz/",
+      "/articles/metallicheskaya-mebel/metallicheskie-dveri/",
+      "/articles/metallicheskaya-mebel/vkhodnaya-dver-dostavka-i-ustanovka/",
+      "/articles/metallicheskaya-mebel/sovety-po-vyboru-ofisnykh-shkafov/",
+      "/articles/metallicheskaya-mebel/mebel-dlya-magazina/",
+      "/articles/metallicheskaya-mebel/metallicheskie-palletnye-stellazhi-ot-dvk-stil/"
+    ]
+  },
+  "/articles/detskie-ploshchadki/": {
+    "entries": [
+      "/articles/detskie-ploshchadki/kakie-skameyki-vybirat-dlya-obshchestvennykh-mest/",
+      "/articles/detskie-ploshchadki/pravila-obustroystva-detskoy-ploshchadki/",
+      "/articles/detskie-ploshchadki/opasnoe-sosedstvo-s-parazitami/"
+    ]
+  },
+  "/company/vacancies/menedzher-po-prodazham/": {
+    "card": {
+      "summary": "Наша компания активно развивается и в настоящее время мы ищем перспективных сотрудников на роль ведущего специалистов по продажам."
+    },
+    "originals": [
+      [
+        "images/editorial/originals/7c4ce404d9102e38.webp",
+        860,
+        364,
+        "Иллюстрация к вакансиям ДВК Стиль"
+      ]
+    ]
+  },
+  "/company/vacancies/konstruktor-torgovogo-oborudovaniya/": {
+    "card": {
+      "summary": "Нам очень нужен талантливый Конструктор торгового оборудования."
+    },
+    "originals": [
+      [
+        "images/editorial/originals/7c4ce404d9102e38.webp",
+        860,
+        364,
+        "Иллюстрация к вакансиям ДВК Стиль"
+      ]
+    ]
+  },
+  "/company/vacancies/master-mebelnogo-proizvodstva/": {
+    "card": {
+      "summary": "В связи с расширением в нашу команду требуются специалисты в производственный цех. Мы знаем цену хорошим специалистам и знаем, что быть хорошим специалистом с достойной заработной платой гораздо интереснее!"
+    },
+    "originals": [
+      [
+        "images/editorial/originals/7c4ce404d9102e38.webp",
+        860,
+        364,
+        "Иллюстрация к вакансиям ДВК Стиль"
+      ]
+    ]
+  },
+  "/company/vacancies/seo-optimizator-vebmaster/": {
+    "card": {
+      "summary": "Мы заинтересованы в хорошем web-программисте с понимаем SEO отрасли В связи с расширением в нашу команду требуются веб-программист и специалист SEO."
+    },
+    "originals": [
+      [
+        "images/editorial/originals/7c4ce404d9102e38.webp",
+        860,
+        364,
+        "Иллюстрация к вакансиям ДВК Стиль"
+      ]
+    ]
+  },
+  "/company/vacancies/ekonomist-menedzher-po-raschetu-sebestoimosti/": {
+    "card": {
+      "summary": "Требуется специалист по расчету себестоимости готовой продукции"
+    },
+    "originals": [
+      [
+        "images/editorial/originals/7c4ce404d9102e38.webp",
+        860,
+        364,
+        "Иллюстрация к вакансиям ДВК Стиль"
+      ]
+    ]
+  },
+  "/company/vacancies/dizayner-torgovogo-oborudovaniya/": {
+    "card": {
+      "summary": "Если вы начинаете карьеру дизайнера"
+    },
+    "originals": [
+      [
+        "images/editorial/originals/7c4ce404d9102e38.webp",
+        860,
+        364,
+        "Иллюстрация к вакансиям ДВК Стиль"
+      ]
+    ]
+  },
+  "/services/montazh-takelazh/montazh/": {
+    "originals": [
+      [
+        "images/editorial/originals/a91036918bc2fa9b.webp",
+        1000,
+        616,
+        "МОНТАЖ, ТАКЕЛАЖ"
+      ],
+      [
+        "images/editorial/originals/67bf36245de92d14.webp",
+        300,
+        297,
+        "МОНТАЖ, ТАКЕЛАЖ"
+      ],
+      [
+        "images/editorial/originals/bf5257c9dc32e925.webp",
+        701,
+        467,
+        "МОНТАЖ, ТАКЕЛАЖ"
+      ],
+      [
+        "images/editorial/originals/98fe80441f97c03b.webp",
+        800,
+        635,
+        "МОНТАЖ, ТАКЕЛАЖ"
+      ],
+      [
+        "images/editorial/originals/eb70b11a43c0f3c9.webp",
+        256,
+        210,
+        "ашина скорой помощи"
+      ]
+    ],
+    "card": {
+      "summary": "Все виды работ выполняют только специалисты с высокой квалификацией. Наши работники выполняют монтаж качественно, независимо от времени суток."
+    }
+  },
+  "/articles/metallicheskaya-mebel/vkhodnaya-dver-dostavka-i-ustanovka/": {
+    "originals": [
+      [
+        "images/editorial/originals/c4f557cec71294aa.webp",
+        857,
+        300,
+        "Входная дверь - доставка и установка"
+      ]
+    ],
+    "card": {
+      "summary": "Правильная установка - важнейшее условие надёжности входной двери. Поэтому, при выборе входной двери важно убедиться, что компания поставщик занимается так же доставкой и установкой дверей..."
+    }
+  },
+  "/articles/metallicheskaya-mebel/metallicheskie-dveri/": {
+    "originals": [
+      [
+        "images/editorial/originals/3c73bb0b98c76af7.webp",
+        857,
+        300,
+        "Металлические двери"
+      ]
+    ],
+    "card": {
+      "summary": "Металлические двери обладают рядом характеристик, которые обуславливает их популярность. Прочная конструкция двери выполняется из стальных элементов путём сварки..."
+    }
+  },
+  "/services/oplata/oplata-torgovogo-oborudovaniya-metallicheskoy-mebeli-detskogo-oborudovaniya/": {
+    "originals": [
+      [
+        "images/editorial/originals/cd1da239c8951889.webp",
+        1024,
+        561,
+        "ОПЛАТА"
+      ],
+      [
+        "images/editorial/originals/0508e7ecc60b63a4.webp",
+        142,
+        96,
+        "ОПЛАТА"
+      ],
+      [
+        "images/editorial/originals/3c7c094cd4beed91.webp",
+        139,
+        106,
+        "ОПЛАТА"
+      ],
+      [
+        "images/editorial/originals/0699772e3c0c0e17.webp",
+        119,
+        119,
+        "ОПЛАТА"
+      ],
+      [
+        "images/editorial/originals/37b5080574422dc8.webp",
+        433,
+        286,
+        "ОПЛАТА"
+      ]
+    ],
+    "card": {
+      "summary": "Никаких препятствий потенциальному Заказчику: приветствуются любые формы оплаты наших услуг."
+    }
+  },
+  "/services/zamer/zamer-i-planirovka/": {
+    "originals": [
+      [
+        "images/editorial/originals/d9d2f18477beef32.webp",
+        730,
+        493,
+        "ЗАМЕР И ПЛАНИРОВКА"
+      ],
+      [
+        "images/editorial/originals/e66df15ae9a2b1ad.webp",
+        1104,
+        788,
+        "ЗАМЕР И ПЛАНИРОВКА"
+      ],
+      [
+        "images/editorial/originals/859c6948504238e9.webp",
+        323,
+        210,
+        "ЗАМЕР И ПЛАНИРОВКА"
+      ],
+      [
+        "images/editorial/originals/14dd51bbee2d94c7.webp",
+        550,
+        220,
+        "ЗАМЕР И ПЛАНИРОВКА"
+      ]
+    ],
+    "card": {
+      "summary": "Выезд специалиста на замер в этот - же день, выезд на место монтажа для ознакомления с помещением - бесплатно*."
+    }
+  },
+  "/manufacturers/": {
+    "entries": [
+      "/manufacturers/dikom/",
+      "/manufacturers/kmew/"
+    ]
+  },
+  "/company/partners_and_clients/sberbank/": {
+    "card": {
+      "summary": "Главный банк нашей страны - Сбербанк, используется специально разработанные под свои нужды наши стенды и витрины в своих отделениях по всей стране."
+    }
+  },
+  "/company/partners_and_clients/ermitazh/": {
+    "card": {
+      "summary": "Один из самых известных мировых музеев - Эрмитаж, успешно использует наше витринное оборудование."
+    }
+  },
+  "/company/partners_and_clients/natur-produkt/": {
+    "card": {
+      "summary": "Мы предоставляем фармацевтической фирме Natur Produkt качественные и эргономичные аптечные прилавки и витрины."
+    }
+  },
+  "/company/partners_and_clients/makita/": {
+    "card": {
+      "summary": "Популярный производитель электроинструментов Makita успешно пользуется нашими торговыми модулями уже 7 лет."
+    }
+  },
+  "/company/partners_and_clients/knauf/": {
+    "card": {
+      "summary": "Наша фирма занимается поставками торгового оборудования и торговых модулей для известного производителя стройматериалов Knauf."
+    }
+  },
+  "/company/partners_and_clients/gazprom/": {
+    "card": {
+      "summary": "Компания Газпром - мировой лидер по поставке природного газа и других энергоносителей, успешно сотрудничает с нами с 2014 года."
+    }
+  },
+  "/company/partners_and_clients/ford/": {
+    "card": {
+      "summary": "Автомобильная компания Ford является одним из наших постоянных клиентов, и мы плодотворно сотрудничаем на протяжении многих лет."
+    }
+  },
+  "/company/partners_and_clients/teatr-lensovet/": {
+    "card": {
+      "summary": "Наша компания устанавливала музейные витрины для экспозиции реквизита театра."
+    }
+  },
+  "/company/partners_and_clients/klimov/": {
+    "card": {
+      "summary": "На заводе Климова мы оснащали новую производственную площадку металлической мебелью: стеллажи, шкафы, верстаки, инструментальные тумбы"
+    }
+  },
+  "/company/partners_and_clients/apteka-doktor/": {
+    "card": {
+      "summary": "Производство и установка мебели для двух аптечных пунктов."
+    }
+  },
+  "/company/partners_and_clients/garmin/": {
+    "card": {
+      "summary": "Установлены нами магазины по продаже продукции для навигации: эхолоты, видеорегистраторы, спортивные часы"
+    }
+  },
+  "/manufacturers/kmew/": {
+    "card": {
+      "photo": [
+        "images/editorial/ee0fc70f99a67beb.webp",
+        268,
+        146,
+        "Логотип KMEW"
+      ]
+    }
+  },
+  "/manufacturers/dikom/": {
+    "card": {
+      "photo": [
+        "images/company/manufacturers/c6e2d0eba9f6c91d.webp",
+        268,
+        146,
+        "Логотип ДиКом"
+      ]
+    }
+  },
+  "/services/montazh-takelazh/": {
+    "entries": [
+      "/services/montazh-takelazh/montazh/"
+    ]
+  },
+  "/services/zamer/": {
+    "entries": [
+      "/services/zamer/zamer-i-planirovka/"
+    ]
+  },
+  "/services/dizayn-proekt/": {
+    "entries": [
+      "/services/dizayn-proekt/dizayn-magazina/"
+    ]
+  },
+  "/services/transportnye-uslugi/": {
+    "entries": [
+      "/services/transportnye-uslugi/dostavka-transportom-tk-samovyvoz/",
+      "/services/transportnye-uslugi/dostavka-transportom-dvk-elit/"
+    ]
+  },
+  "/services/goszakazy-tendery/": {
+    "entries": [
+      "/services/goszakazy-tendery/podgotovka-tekhzadaniya/"
+    ]
+  },
+  "/services/oplata/": {
+    "entries": [
+      "/services/oplata/oplata-torgovogo-oborudovaniya-metallicheskoy-mebeli-detskogo-oborudovaniya/"
+    ]
+  },
+  "/company/nashe-proizvodstvo/": {
+    "originals": [
+      [
+        "images/editorial/originals/8a23c5dfec82f966.webp",
+        1000,
+        212,
+        "Производство"
+      ]
     ]
   }
 }

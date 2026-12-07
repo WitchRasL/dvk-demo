@@ -428,10 +428,18 @@
           "phones": [
             "+7 (931) 236-70-23"
           ],
-          "note": null
+          "note": null,
+          "mapEmbed": "https://yandex.ru/map-widget/v1/?um=constructor%3Aff12dc0441dd15e924f747058640a5526d0063bc813b3ac03d310d25501ff838&source=constructor"
         }
       ],
-      "sourceUrl": "https://dvk-style.ru/company/contacts/"
+      "sourceUrl": "https://dvk-style.ru/company/contacts/",
+      "directions": [
+        "images/company/directions/b27476a6604eb2aa.webp",
+        1280,
+        906,
+        "Схема проезда на производство ДВК Стиль в Колпино"
+      ],
+      "mapEmbed": "https://yandex.ru/map-widget/v1/?um=constructor%3A6b753b5585f1b6275ec8ffdae1424fe13b7b0689900d9453fddd159106ff4617&source=constructor"
     },
     "msk": {
       "label": "Москва",
@@ -446,7 +454,8 @@
       "hours": null,
       "mapUrl": "https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BF%D0%B5%D1%80.%20%D0%92%D0%B0%D0%B4%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%20%D0%B4.%2012",
       "site": "https://msk.dvk-style.ru/",
-      "sourceUrl": "https://dvk-style.ru/company/contacts/"
+      "sourceUrl": "https://dvk-style.ru/company/contacts/",
+      "mapEmbed": "https://yandex.ru/map-widget/v1/?um=constructor%3Add3a5c1a73af67785cd7ebb03da4f79edf8a4e4c9e6260acd2082a49b0d504ee&source=constructor"
     }
   },
   "representativeOffices": [
@@ -459,7 +468,8 @@
       "emails": [
         "dvkstyle@inbox.ru"
       ],
-      "sourceUrl": "https://dvk-style.ru/company/contacts/"
+      "sourceUrl": "https://dvk-style.ru/company/contacts/",
+      "mapEmbed": "https://yandex.ru/map-widget/v1/-/CBqSZ8X8HA"
     },
     {
       "city": "Краснодар",
@@ -470,7 +480,8 @@
       "emails": [
         "dvkstyle1@yandex.ru"
       ],
-      "sourceUrl": "https://dvk-style.ru/company/contacts/"
+      "sourceUrl": "https://dvk-style.ru/company/contacts/",
+      "mapEmbed": "https://yandex.ru/map-widget/v1/-/CBqSZHe22B"
     }
   ],
   "requisites": {

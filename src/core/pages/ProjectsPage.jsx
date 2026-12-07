@@ -2,7 +2,6 @@
 import './pages.css';
 import { Link, useSearchParams } from 'react-router';
 import { getDirection, getDirections, getProjects } from '../catalog/index.js';
-import { showroomPages, showroomPath } from '../catalog/showroom.js';
 import { isShowroomPreview } from '../demo/demo.js';
 import { imageSrc, srcSet } from '../../lib/images.js';
 import { cn } from '../../lib/utils.js';
@@ -79,6 +78,7 @@ export default function ProjectsPage() {
           lead="Торговое оборудование, детские площадки и металлическая мебель на объектах наших заказчиков."
           breadcrumbs={[{ label: 'Главная', to: `/${variantId}` }, { label: 'Проекты' }]}
         />
+        {isShowroomPreview() && ui.ProjectCollections && <ui.ProjectCollections />}
         <nav aria-label="Направления проектов" className="mt-6">
           <ul className="rail relative -mx-4 flex snap-x gap-2 overflow-x-auto scroll-pl-4 px-4 pb-2 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
             {filterLinks.map((link) => {
@@ -102,12 +102,6 @@ export default function ProjectsPage() {
           </ul>
         </nav>
       </Container>
-
-      {isShowroomPreview() && <Container className="mt-4">
-        <nav className="sr-catalog-children" aria-label="Виды проектов">{showroomPages.filter(p => p.parent === '/projects/').map(p =>
-          <Link key={p.path} to={showroomPath(p.path)}>{p.title}<span aria-hidden="true">↗</span></Link>
-        )}</nav>
-      </Container>}
 
       <Container className="py-8 md:py-10">
         <h2 className="sr-only">Список проектов</h2>
@@ -135,6 +129,10 @@ export default function ProjectsPage() {
           />
         )}
       </Container>
+
+      {isShowroomPreview() && ui.ProjectCollections && <Container className="pb-8">
+        <ui.ProjectCollections gallery />
+      </Container>}
 
       <RequestCta title="Нужен такой же результат на вашем объекте?" />
     </main>
