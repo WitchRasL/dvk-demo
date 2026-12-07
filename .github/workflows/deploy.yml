@@ -47,7 +47,7 @@ jobs:
       - name: Checkout V3
         uses: actions/checkout@v4
         with:
-          ref: 88948ce7c7250781402b7686cd6f88a041a84c2a
+          ref: 6a8221ec7748d18c5f3a6a527ae16c4ee4517465
           path: version-three
           persist-credentials: false
       - run: npm ci
