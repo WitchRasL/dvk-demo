@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Search } from 'lucide-react';
+import { ArrowDownUp, Search, Tag } from 'lucide-react';
 import { Link, useNavigationType, useSearchParams } from 'react-router';
 import { getIndustry, museumProducts, museumSectionRoute, normalizeSearchKey } from '../../core/catalog/index.js';
 import { catalogCrumbs, productsForScope, showroomPath } from '../../core/catalog/showroom.js';
@@ -9,12 +9,23 @@ import { wordFor } from '../../core/ui/format.js';
 import { imageSrc, srcSet } from '../../lib/images.js';
 import { Crumbs, ProductCard } from './ui.jsx';
 import { TILE_PHOTOS } from './tweaks/photos.js';
+import CatalogSelect from './CatalogSelect.jsx';
 import './museum.css';
 
 const sectionName = 'Музейные витрины';
 const home = { label: 'Главная', to: '/showroom' };
 const section = { label: sectionName, to: museumSectionRoute };
 const pageSize = 12;
+const priceOptions = [
+  { value: '', label: 'Любая' },
+  { value: 'priced', label: 'С указанной ценой' },
+  { value: 'request', label: 'По запросу' },
+];
+const sortOptions = [
+  { value: '', label: 'По каталогу' },
+  { value: 'asc', label: 'Сначала дешевле' },
+  { value: 'desc', label: 'Сначала дороже' },
+];
 
 export default function MuseumCatalog({ scope }) {
   const title = scope?.name ?? sectionName;
@@ -81,12 +92,8 @@ export default function MuseumCatalog({ scope }) {
             <input type="search" placeholder="Название или модель" value={query} onChange={event => change('q', event.target.value)} />
           </span>
         </label>
-        <label><span>Цена</span><select value={price} onChange={event => change('price', event.target.value)}>
-          <option value="">Любая</option><option value="priced">С указанной ценой</option><option value="request">По запросу</option>
-        </select></label>
-        <label><span>Сортировка</span><select value={order} onChange={event => change('sort', event.target.value)}>
-          <option value="">По каталогу</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option>
-        </select></label>
+        <CatalogSelect label="Цена" icon={Tag} options={priceOptions} value={price} onChange={value => change('price', value)} />
+        <CatalogSelect label="Сортировка" icon={ArrowDownUp} options={sortOptions} value={order} onChange={value => change('sort', value)} alignEnd />
         <div className="sr-dimensions">
           {dimensionAxes.map(({ key, label }) => <fieldset key={key}>
             <legend>{label}, мм</legend>
