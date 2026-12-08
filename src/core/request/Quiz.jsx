@@ -30,32 +30,41 @@ const STEP_TITLES = {
 };
 
 /** Радио-плитки: выбранная подсвечена рамкой и фоном, фокус виден. */
-function ChoiceGroup({ legendRef, legend, hint, name, options, value, onChange, error }) {
+function ChoiceGroup({ legendRef, legend, hint, name, options, value, onChange, error, compactList = false }) {
   const errorId = useId();
+  const legendId = useId();
   return (
     <fieldset className="min-w-0" data-invalid={error ? 'true' : undefined} aria-describedby={error ? errorId : undefined}>
-      <legend ref={legendRef} tabIndex={-1} className="font-display text-xl leading-snug text-balance outline-offset-4 md:text-2xl">
+      <legend id={legendId} ref={legendRef} tabIndex={-1} className="font-display text-xl leading-snug text-balance outline-offset-4 md:text-2xl">
         {legend}
       </legend>
       {hint ? <p className="mt-2 text-sm text-fg-muted">{hint}</p> : null}
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        {options.map((option) => (
-          <label
-            key={option.value}
-            className={cn(
-              'quiz-option flex cursor-pointer items-start gap-3 rounded-lg border bg-surface p-4 transition-[opacity] duration-fast ease-out',
-              'hover:bg-surface-2 has-checked:border-fg has-checked:bg-surface-2 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus',
-              error ? 'border-[color:var(--danger)]' : 'border-line',
-            )}
-          >
-            <input type="radio" name={name} value={option.value} checked={value === option.value} onChange={() => onChange(option.value)} className="mt-1 size-4 shrink-0" />
-            <span className="min-w-0">
-              <span className="block text-base font-medium text-pretty text-fg">{option.label}</span>
-              {option.text ? <span className="mt-1 block text-sm text-pretty text-fg-muted">{option.text}</span> : null}
-            </span>
-          </label>
-        ))}
-      </div>
+      {compactList ? (
+        <select name={name} value={value} onChange={event => onChange(event.target.value)} aria-labelledby={legendId}
+          aria-invalid={error ? true : undefined} aria-describedby={error ? errorId : undefined} className={cn(fieldClass, 'mt-2')}>
+          <option value="" disabled>Выберите тип объекта</option>
+          {options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+        </select>
+      ) : (
+        <div className="quiz-options mt-4 grid gap-3 sm:grid-cols-2">
+          {options.map((option) => (
+            <label
+              key={option.value}
+              className={cn(
+                'quiz-option flex cursor-pointer items-start gap-3 rounded-lg border bg-surface p-4 transition-[opacity] duration-fast ease-out',
+                'hover:bg-surface-2 has-checked:border-fg has-checked:bg-surface-2 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus',
+                error ? 'border-[color:var(--danger)]' : 'border-line',
+              )}
+            >
+              <input type="radio" name={name} value={option.value} checked={value === option.value} onChange={() => onChange(option.value)} className="mt-1 size-4 shrink-0" />
+              <span className="min-w-0">
+                <span className="block text-base font-medium text-pretty text-fg">{option.label}</span>
+                {option.text ? <span className="mt-1 block text-sm text-pretty text-fg-muted">{option.text}</span> : null}
+              </span>
+            </label>
+          ))}
+        </div>
+      )}
       <FieldError id={errorId} className="mt-3">
         {error}
       </FieldError>
@@ -96,8 +105,16 @@ function PhoneLine({ contacts, className, phoneLink: PhoneLink }) {
   );
 }
 
+function OptionalProjectFields({ compact, fileError, children }) {
+  if (!compact) return children;
+  return <details className="quiz-extras" open={fileError ? true : undefined}>
+    <summary>Комментарий и план помещения</summary>
+    <div className="quiz-extras__fields">{children}</div>
+  </details>;
+}
+
 /** A containing section may supply its heading and contact links when embedding the quiz. */
-export function Quiz({ className, labelledBy, privacyUrl, catalogHref, contactPortrait }) {
+export function Quiz({ className, labelledBy, privacyUrl, catalogHref, contactPortrait, compact = false }) {
   const { id: variantId, ui } = useVariant();
   const quiz = useQuiz();
   const kp = useKp();
@@ -126,6 +143,8 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref, contactPo
   useEffect(() => {
     if (!submitAttempt) return;
     const target = formRef.current?.querySelector('[data-invalid="true"] input, [aria-invalid="true"]');
+    const details = target?.closest('details');
+    if (details) details.open = true;
     target?.focus({ preventScroll: false });
   }, [submitAttempt]);
 
@@ -157,6 +176,9 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref, contactPo
   const selectedDirection = directions.find((direction) => direction.name === values.direction);
   const industries = getIndustries().filter((industry) => !selectedDirection || industry.directions?.includes(selectedDirection.id));
   const cityOptions = [...CITIES.map((id) => company.cities?.[id]?.label).filter(Boolean), OTHER_CITY];
+  const consentField = <div className="quiz-consent" data-invalid={errors.consent ? 'true' : undefined}>
+    <ConsentField privacyUrl={privacyUrl} checked={values.consent} error={errors.consent} onChange={(checked) => quiz.set('consent', checked)} variantId={variantId} />
+  </div>;
 
   if (status === 'success') {
     return (
@@ -187,13 +209,14 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref, contactPo
       {!labelledBy && <h2 id="quiz-title" className="font-display text-2xl leading-tight text-balance md:text-3xl">
         Бесплатный подбор
       </h2>}
+      {compact && contactPortrait && stepId === 'contacts' && <img className="quiz-header-portrait" src={contactPortrait} alt="" width="360" height="360" decoding="async" />}
       <p className="mt-2 max-w-[56ch] text-base text-pretty text-fg-muted">{company.promise}.</p>
 
       <form ref={formRef} onSubmit={onSubmit} noValidate className="mt-7 flex flex-col gap-7">
         <SpamTrap />
         <StepProgress steps={quiz.steps} step={step} />
 
-        <ui.Reveal key={stepId}>
+        <ui.Reveal key={stepId} className={compact ? 'quiz-step' : undefined}>
           {stepId === 'direction' ? (
             <ChoiceGroup
               legendRef={legendRef}
@@ -210,11 +233,12 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref, contactPo
           ) : null}
 
           {stepId === 'object' ? (
-            <div className="flex flex-col gap-6">
+            <div className="quiz-object flex flex-col gap-6">
               <ChoiceGroup
                 legendRef={legendRef}
                 legend={STEP_TITLES.object}
                 name="quiz-object"
+                compactList={compact && industries.length > 5}
                 value={values.objectType}
                 error={errors.objectType}
                 onChange={(value) => quiz.set('objectType', value)}
@@ -248,12 +272,12 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref, contactPo
           ) : null}
 
           {stepId === 'contacts' ? (
-            <fieldset className="flex min-w-0 flex-col gap-5">
+            <fieldset className="quiz-contacts flex min-w-0 flex-col gap-5">
               <legend ref={legendRef} tabIndex={-1} className="mb-1 font-display text-xl leading-snug text-balance outline-offset-4 md:text-2xl">
                 {STEP_TITLES.contacts}
-                {contactPortrait && <img className="quiz-contact-portrait" src={contactPortrait} alt="" width="360" height="360" decoding="async" />}
+                {!compact && contactPortrait && <img className="quiz-contact-portrait" src={contactPortrait} alt="" width="360" height="360" decoding="async" />}
               </legend>
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="quiz-contact-fields grid gap-5 sm:grid-cols-2">
                 <Field label="Имя" error={errors.name}>
                   {(props) => <input {...props} type="text" autoComplete="name" value={values.name} onChange={(event) => quiz.set('name', event.target.value)} className={fieldClass} />}
                 </Field>
@@ -292,52 +316,54 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref, contactPo
                     onChange={event => quiz.set('otherCity', event.target.value)} className={fieldClass} />}
                 </Field>}
               </div>
-              <Field label="Комментарий" optional>
-                {(props) => (
-                  <textarea {...props} rows={3} maxLength={2000} value={values.comment} onChange={(event) => quiz.set('comment', event.target.value)} className={cn(fieldClass, 'resize-y')} />
-                )}
-              </Field>
-              <Field label="План помещения" optional hint="PDF, JPG, PNG или DWG, до 10 МБ." error={fileError}>
-                {(props) => (
-                  <div className="flex flex-wrap items-center gap-3">
-                    <input
-                      key={fileKey}
-                      {...props}
-                      type="file"
-                      accept={FILE_ACCEPT}
-                      onChange={(event) => quiz.set('file', event.target.files?.[0] ?? null)}
-                      className={cn(
-                        fieldClass,
-                        'min-w-0 flex-1 cursor-pointer p-1.5 text-sm text-fg-muted',
-                        'file:mr-3 file:min-h-8 file:cursor-pointer file:rounded-base file:border-0 file:bg-surface-2 file:px-3.5 file:py-1.5 file:text-sm file:font-medium file:text-fg',
-                      )}
-                    />
-                    {values.file ? (
-                      <ui.Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => {
-                          quiz.set('file', null);
-                          setFileKey((key) => key + 1);
-                        }}
-                      >
-                        Убрать файл
-                      </ui.Button>
-                    ) : null}
-                  </div>
-                )}
-              </Field>
+              <div className="quiz-contact-options contents">
+                <OptionalProjectFields compact={compact} fileError={fileError}>
+                  <Field label="Комментарий" optional={!compact}>
+                    {(props) => (
+                      <textarea {...props} rows={3} maxLength={2000} value={values.comment} onChange={(event) => quiz.set('comment', event.target.value)} className={cn(fieldClass, 'resize-y')} />
+                    )}
+                  </Field>
+                  <Field label="План помещения" optional={!compact} hint="PDF, JPG, PNG или DWG, до 10 МБ." error={fileError}>
+                    {(props) => (
+                      <div className="flex flex-wrap items-center gap-3">
+                        <input
+                          key={fileKey}
+                          {...props}
+                          type="file"
+                          accept={FILE_ACCEPT}
+                          onChange={(event) => quiz.set('file', event.target.files?.[0] ?? null)}
+                          className={cn(
+                            fieldClass,
+                            'min-w-0 flex-1 cursor-pointer p-1.5 text-sm text-fg-muted',
+                            'file:mr-3 file:min-h-8 file:cursor-pointer file:rounded-base file:border-0 file:bg-surface-2 file:px-3.5 file:py-1.5 file:text-sm file:font-medium file:text-fg',
+                          )}
+                        />
+                        {values.file ? (
+                          <ui.Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => {
+                              quiz.set('file', null);
+                              setFileKey((key) => key + 1);
+                            }}
+                          >
+                            Убрать файл
+                          </ui.Button>
+                        ) : null}
+                      </div>
+                    )}
+                  </Field>
+                </OptionalProjectFields>
 
-              {variantId === 'showroom' && <RequestCaptcha verification={captcha} />}
-              <div data-invalid={errors.consent ? 'true' : undefined}>
-                <ConsentField privacyUrl={privacyUrl} checked={values.consent} error={errors.consent} onChange={(checked) => quiz.set('consent', checked)} variantId={variantId} />
+                {variantId === 'showroom' && <RequestCaptcha verification={captcha} />}
+                {!compact && consentField}
+
+                {(!compact || kp.count > 0) && <p className="text-sm text-fg-muted">
+                  {kp.count
+                    ? `К заявке приложим вашу подборку: ${kp.count} из запроса КП.`
+                    : 'Подборки товаров нет — это нормально: подберём оборудование сами.'}
+                </p>}
               </div>
-
-              <p className="text-sm text-fg-muted">
-                {kp.count
-                  ? `К заявке приложим вашу подборку: ${kp.count} из запроса КП.`
-                  : 'Подборки товаров нет — это нормально: подберём оборудование сами.'}
-              </p>
             </fieldset>
           ) : null}
         </ui.Reveal>
@@ -353,7 +379,8 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref, contactPo
           </div>
         ) : null}
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="quiz-actions flex flex-wrap items-center gap-3">
+          {compact && quiz.isLast && consentField}
           {!quiz.isFirst ? (
             <ui.Button variant="ghost" onClick={() => quiz.back()} disabled={submitting}>
               <ArrowLeft className="size-4" aria-hidden="true" />
@@ -365,7 +392,7 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref, contactPo
             {!submitting && !quiz.isLast ? <ArrowRight className="size-4" aria-hidden="true" /> : null}
           </ui.Button>
         </div>
-        {quiz.isLast && status !== 'error' ? <PhoneLine phoneLink={ui.PhoneLink} contacts={contacts} /> : null}
+        {quiz.isLast && !compact && status !== 'error' ? <PhoneLine phoneLink={ui.PhoneLink} contacts={contacts} /> : null}
       </form>
     </section>
   );

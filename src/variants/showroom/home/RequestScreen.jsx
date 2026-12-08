@@ -40,16 +40,16 @@ export function RequestScreen() {
           <div id={DEMO_REQUEST_ID} tabIndex={-1} aria-label="Быстрая заявка" role="region">
             <QuickRequestForm inline />
           </div>
-          {count > 0 && <div id="sr-kp-review" className="v2-kp-review" tabIndex={-1}>
-            <KpList linkToSource={isHomeOnlyDemo()} />
-            <button type="button" className="sr-btn sr-btn--primary sr-btn--md" aria-haspopup="dialog"
-              onClick={event => openForm('callback', event.currentTarget)}>Запросить КП по подборке</button>
-          </div>}
           <div className="sr-detailed">
             <h3 id="sr-detailed-title">Подробный подбор</h3>
-            <Quiz contactPortrait={consultantPortrait} labelledBy="sr-detailed-title" privacyUrl={isShowroomPreview() ? '/showroom/company/konfid.php' : PRIVACY_URL} catalogHref={isHomeOnlyDemo() ? catalogUrl : undefined} />
+            <Quiz compact contactPortrait={consultantPortrait} labelledBy="sr-detailed-title" privacyUrl={isShowroomPreview() ? '/showroom/company/konfid.php' : PRIVACY_URL} catalogHref={isHomeOnlyDemo() ? catalogUrl : undefined} />
           </div>
         </div>
+        {count > 0 && <div id="sr-kp-review" className="v2-kp-review" tabIndex={-1}>
+          <KpList linkToSource={isHomeOnlyDemo()} />
+          <button type="button" className="sr-btn sr-btn--primary sr-btn--md" aria-haspopup="dialog"
+            onClick={event => openForm('callback', event.currentTarget)}>Запросить КП по подборке</button>
+        </div>}
         <ul id="sr-offices" className="sr-request__places" aria-label="Контакты офисов">
           {places.map(place => {
             const selected = place === company.cities[city];

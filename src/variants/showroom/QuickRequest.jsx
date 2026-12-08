@@ -11,6 +11,7 @@ import { trapFieldName } from '../../core/request/submit.js';
 import { toTel } from '../../core/ui/format.js';
 import { asset } from '../../lib/base-url.js';
 import { CursorLight } from './CursorLight.jsx';
+import { SectionLink } from './navigation.jsx';
 
 export const consultantPortrait = asset('images/company/consultant.webp?v=3');
 
@@ -171,6 +172,9 @@ export function QuickRequestForm({ active = true, inline = false, quote = false,
       <div className="v2-quick-label">
         {phoneOnly ? <Phone size={24} aria-hidden="true" /> : <MessageCircle size={24} strokeWidth={1.6} aria-hidden="true" />}
         {inline ? <span>Быстрая заявка</span> : <h2 id={id + '-title'}>{heading}</h2>}
+        {inline && kp.count > 0 && <SectionLink className="v3-quick-selection" to="/showroom#sr-kp-review" targetId="sr-kp-review">
+          В заявку войдут товары ({kp.count})
+        </SectionLink>}
       </div>
       {inline && <h2 id={id + '-title'}>Проще обсудить с менеджером?</h2>}
       {!inline && <p>{phoneOnly ? 'Оставьте свой номер, и менеджер вам перезвонит.' : withSelection ? 'Подготовим коммерческое предложение по товарам из вашей подборки.' : 'Оставьте имя и удобный контакт. Детали обсудим лично.'}</p>}
@@ -180,15 +184,18 @@ export function QuickRequestForm({ active = true, inline = false, quote = false,
       <button type="button" onClick={() => { setState('idle'); setComment(false); onCompletedChange?.(false); }}>Заполнить ещё раз</button></div>
       : <form onSubmit={submit} aria-labelledby={id + '-title'}>
         <SpamTrap />
-        {kp.count > 0 && <details className="v2-quick-items"><summary>В заявку войдут товары ({kp.count})</summary>
-          <ul>{kp.items.map(item => <li key={item.id}>{item.product?.name ?? item.id} × {item.qty}</li>)}</ul></details>}
-        <label>Ваше имя<input className="v2-quick-input" placeholder="Как к вам обращаться" name="name" autoComplete="given-name" maxLength="100" required
-          aria-invalid={invalid === 'name' || undefined} aria-describedby={invalid === 'name' ? id + '-error' : undefined} /></label>
-        <label>{phoneOnly ? 'Ваш телефон' : 'Телефон или почта'}<input className="v2-quick-input"
-          type={phoneOnly ? 'tel' : 'text'} placeholder={phoneOnly ? '+7 (___) ___-__-__' : 'Номер или адрес почты'}
-          name="contact" autoComplete={phoneOnly ? 'tel' : 'off'} maxLength={phoneOnly ? 32 : 254} required
-          aria-invalid={invalid === 'contact' || undefined} aria-describedby={invalid === 'contact' ? id + '-error' : undefined} /></label>
-        {comment ? <label className="v2-full">Комментарий <span>(по желанию)</span><textarea className="v2-quick-input" name="comment" rows="2" maxLength="3000" /></label>
+        {!inline && kp.count > 0 && <details className="v2-quick-items"><summary>В заявку войдут товары ({kp.count})</summary>
+          <ul>{kp.items.map(item => <li key={item.id}>{item.product?.name ?? item.id} × {item.qty}</li>)}</ul>
+        </details>}
+        <div className="v2-quick-fields">
+          <label>Ваше имя<input className="v2-quick-input" placeholder="Как к вам обращаться" name="name" autoComplete="given-name" maxLength="100" required
+            aria-invalid={invalid === 'name' || undefined} aria-describedby={invalid === 'name' ? id + '-error' : undefined} /></label>
+          <label>{phoneOnly ? 'Ваш телефон' : 'Телефон или почта'}<input className="v2-quick-input"
+            type={phoneOnly ? 'tel' : 'text'} placeholder={phoneOnly ? '+7 (___) ___-__-__' : 'Номер или адрес почты'}
+            name="contact" autoComplete={phoneOnly ? 'tel' : 'off'} maxLength={phoneOnly ? 32 : 254} required
+            aria-invalid={invalid === 'contact' || undefined} aria-describedby={invalid === 'contact' ? id + '-error' : undefined} /></label>
+        </div>
+        {comment ? <label className="v2-full"><span>Комментарий (по желанию)</span><textarea className="v2-quick-input" name="comment" rows="2" maxLength="3000" /></label>
           : <button className="v2-add-note" type="button" onClick={() => setComment(true)}>+ Добавить комментарий</button>}
         {active && <RequestCaptcha verification={captcha} />}
         <label className="v2-consent"><input name="consent" type="checkbox" required /><span>Я соглашаюсь на <a href={PRIVACY_URL} target="_blank" rel="noreferrer">обработку персональных данных</a></span></label>
