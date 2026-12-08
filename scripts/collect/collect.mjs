@@ -256,7 +256,7 @@ async function buildCategories() {
           if (match) entry.equipmentTypes.push({ name: match[1], text: match[2] });
         }
       });
-      entry.series = await buildSeries(seriesSite, html);
+      entry.series = buildSeries(seriesSite);
     }
     industries.push(entry);
   }
@@ -273,8 +273,10 @@ async function buildCategories() {
   };
 }
 
-async function buildSeries(seriesSite, pharmacyHtml) {
-  const $ = cheerio.load(pharmacyHtml);
+function buildSeries(seriesSite) {
+  // В карточках разделов Битрикса стоит аптечный знак. Обложки с оборудованием отобраны по сериям.
+  const manifest = JSON.parse(readFileSync(join(ROOT, 'public/images/company/pharmacy-series/manifest.json'), 'utf8'));
+  const covers = new Map(manifest.files.map(cover => [cover.n, cover]));
   const result = [];
   for (const site of seriesSite) {
     const code = codeOf(site.url);
@@ -285,13 +287,12 @@ async function buildSeries(seriesSite, pharmacyHtml) {
     const raw = site.name.replace(/^Серия аптек\s*/i, '').replace(/["«»]/g, '').trim();
     const name = /[a-z]/i.test(raw) && !/[а-яё]/i.test(raw) ? capitalize(raw.toLowerCase()) : titleCase(raw);
     const slug = code.replace(/^(seriya-aptek-|seriya-|set-aptek-)/, '');
-    const thumb = $(`a[href="/catalog/${code}/"] img`).first().attr('src');
-    const original = originalImageUrl(thumb);
+    const cover = covers.get(slug);
     result.push({
       name,
       slug,
       count: site.count,
-      image: original ? image(`company/pharmacy-series`, slug, original, `Серия аптек «${name}»`) : null,
+      image: cover ? { base: cover.base, alt: cover.alt, w: cover.width, h: cover.height } : null,
       sourceUrl: site.url,
     });
   }

@@ -785,10 +785,10 @@
           "slug": "orange",
           "count": 16,
           "image": {
-            "base": "images/company/pharmacy-series/orange",
-            "alt": "Серия аптек «Orange»",
-            "w": 1000,
-            "h": 1000
+            "base": "images/company/pharmacy-series/orange-1375",
+            "alt": "Витрина 2-3 Orange с оранжевой отделкой и кассовой зоной",
+            "w": 1280,
+            "h": 1024
           },
           "sourceUrl": "https://dvk-style.ru/catalog/seriya-aptek-orange/"
         },
@@ -797,10 +797,10 @@
           "slug": "ampir",
           "count": 18,
           "image": {
-            "base": "images/company/pharmacy-series/ampir",
-            "alt": "Серия аптек «Ампир»",
-            "w": 1000,
-            "h": 1000
+            "base": "images/company/pharmacy-series/ampir-interior",
+            "alt": "Ряд аптечных витрин с золотистыми колоннами серии «Ампир»",
+            "w": 1024,
+            "h": 768
           },
           "sourceUrl": "https://dvk-style.ru/catalog/seriya-aptek-ampir/"
         },
@@ -809,10 +809,10 @@
           "slug": "doktor",
           "count": 22,
           "image": {
-            "base": "images/company/pharmacy-series/doktor",
-            "alt": "Серия аптек «Доктор»",
-            "w": 1000,
-            "h": 1000
+            "base": "images/company/pharmacy-series/doktor-1417",
+            "alt": "Радиусная выставочная витрина с красной отделкой серии «Доктор»",
+            "w": 1280,
+            "h": 1024
           },
           "sourceUrl": "https://dvk-style.ru/catalog/seriya-aptek-doktor/"
         },
@@ -821,10 +821,10 @@
           "slug": "interfarm",
           "count": 15,
           "image": {
-            "base": "images/company/pharmacy-series/interfarm",
-            "alt": "Серия аптек «Интерфарм»",
-            "w": 1000,
-            "h": 1000
+            "base": "images/company/pharmacy-series/interfarm-1438",
+            "alt": "Зелёный стеллаж СИ-3 с выдвижными ящиками серии «Интерфарм»",
+            "w": 1280,
+            "h": 1024
           },
           "sourceUrl": "https://dvk-style.ru/catalog/set-aptek-interfarm/"
         },
@@ -833,10 +833,10 @@
           "slug": "modern",
           "count": 13,
           "image": {
-            "base": "images/company/pharmacy-series/modern",
-            "alt": "Серия аптек «Модерн»",
-            "w": 1000,
-            "h": 1000
+            "base": "images/company/pharmacy-series/modern-1402",
+            "alt": "Шкаф ШФП-2 с рядами фиолетовых ячеек серии «Модерн»",
+            "w": 1280,
+            "h": 1024
           },
           "sourceUrl": "https://dvk-style.ru/catalog/seriya-aptek-modern/"
         },
@@ -845,10 +845,10 @@
           "slug": "naturel",
           "count": 3,
           "image": {
-            "base": "images/company/pharmacy-series/naturel",
-            "alt": "Серия аптек «Натурель»",
-            "w": 1000,
-            "h": 1000
+            "base": "images/company/pharmacy-series/naturel-interior",
+            "alt": "Зелёные прилавки и островной стеллаж в аптеке серии «Натурель»",
+            "w": 890,
+            "h": 667
           },
           "sourceUrl": "https://dvk-style.ru/catalog/seriya-aptek-naturel/"
         },
@@ -857,10 +857,10 @@
           "slug": "ozerki",
           "count": 14,
           "image": {
-            "base": "images/company/pharmacy-series/ozerki",
-            "alt": "Серия аптек «Озерки»",
-            "w": 1000,
-            "h": 1000
+            "base": "images/company/pharmacy-series/ozerki-interior",
+            "alt": "Белые витрины и красные пристенные полки в аптеке «Озерки»",
+            "w": 1536,
+            "h": 1024
           },
           "sourceUrl": "https://dvk-style.ru/catalog/seriya-aptek-ozerki/"
         },
@@ -869,10 +869,10 @@
           "slug": "orteka",
           "count": 8,
           "image": {
-            "base": "images/company/pharmacy-series/orteka",
-            "alt": "Серия аптек «Ортека»",
-            "w": 1000,
-            "h": 1000
+            "base": "images/company/pharmacy-series/orteka-1476",
+            "alt": "Островной стеллажный комплекс ОСК-1 в ортопедическом салоне «Ортека»",
+            "w": 1280,
+            "h": 1024
           },
           "sourceUrl": "https://dvk-style.ru/catalog/seriya-aptek-orteka/"
         },
@@ -881,10 +881,10 @@
           "slug": "pervaya-pomoshch",
           "count": 10,
           "image": {
-            "base": "images/company/pharmacy-series/pervaya-pomoshch",
-            "alt": "Серия аптек «Первая помощь»",
-            "w": 1000,
-            "h": 1000
+            "base": "images/company/pharmacy-series/pervaya-pomoshch-1466",
+            "alt": "Островной стеллаж СПД-1 серии «Первая помощь»",
+            "w": 1280,
+            "h": 1024
           },
           "sourceUrl": "https://dvk-style.ru/catalog/seriya-pervaya-pomoshch/"
         },
@@ -893,10 +893,10 @@
           "slug": "rodnik-zdorovya",
           "count": 26,
           "image": {
-            "base": "images/company/pharmacy-series/rodnik-zdorovya",
-            "alt": "Серия аптек «Родник здоровья»",
-            "w": 1000,
-            "h": 1000
+            "base": "images/company/pharmacy-series/rodnik-zdorovya-interior",
+            "alt": "Круглая витрина и зелёные пристенные шкафы серии «Родник здоровья»",
+            "w": 800,
+            "h": 600
           },
           "sourceUrl": "https://dvk-style.ru/catalog/seriya-rodnik-zdorovya/"
         },
@@ -905,10 +905,10 @@
           "slug": "fialka",
           "count": 5,
           "image": {
-            "base": "images/company/pharmacy-series/fialka",
-            "alt": "Серия аптек «Фиалка»",
+            "base": "images/company/pharmacy-series/fialka-interior",
+            "alt": "Аптечные витрины и прилавки с фиолетовой отделкой серии «Фиалка»",
             "w": 1000,
-            "h": 1000
+            "h": 728
           },
           "sourceUrl": "https://dvk-style.ru/catalog/seriya-aptek-fialka/"
         }

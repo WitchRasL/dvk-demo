@@ -90,6 +90,22 @@ describe('categories.json', () => {
     expect(categories.meta.source).toBe('https://dvk-style.ru');
     expect(categories.meta.collectedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
+
+  it('обложка каждой аптечной серии привязана к её галерее или конкретной модели', () => {
+    const series = categories.industries.find(industry => industry.id === 'pharmacy').series;
+    const { files } = JSON.parse(readFileSync(resolve(ROOT, 'public/images/company/pharmacy-series/manifest.json'), 'utf8'));
+    expect(new Set(files.map(cover => cover.source)).size).toBe(series.length);
+    for (const item of series) {
+      const cover = files.find(entry => entry.n === item.slug);
+      expect(item.image).toEqual({ base: cover.base, alt: cover.alt, w: cover.width, h: cover.height });
+      if (cover.kind === 'project') expect(cover.credit).toBe(item.sourceUrl);
+      else {
+        expect(cover.kind).toBe('visualization');
+        expect(cover.bitrixId).toBeGreaterThan(0);
+        expect(new URL(cover.credit).pathname).toMatch(/^\/catalog\/[^/]+\/[^/]+\/$/);
+      }
+    }
+  });
 });
 
 describe('products.json', () => {

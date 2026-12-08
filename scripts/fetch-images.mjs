@@ -108,14 +108,15 @@ export async function fetchImages({ jobs, publicDir = join(ROOT, 'public'), clie
     files.push(entry);
   }
 
-  // Логотипы из брендовых источников также входят в общий реестр при повторной сборке.
-  const clientFolder = 'images/company/clients';
-  const clientManifest = folderManifests.get(clientFolder);
-  const previousClients = clientManifest?.previous ?? readJson(join(publicDir, clientFolder, 'manifest.json'), {}).files ?? [];
-  for (const entry of previousClients) {
-    if (entry.credit && !clientManifest?.files.some(file => file.base === entry.base)) {
-      clientManifest?.files.push(entry);
-      files.push(entry);
+  // Редакторские обложки серий и логотипы также входят в общий реестр при повторной сборке.
+  for (const folder of ['images/company/clients', 'images/company/pharmacy-series']) {
+    const manifest = folderManifests.get(folder);
+    const previous = manifest?.previous ?? readJson(join(publicDir, folder, 'manifest.json'), {}).files ?? [];
+    for (const entry of previous) {
+      if (entry.credit && !manifest?.files.some(file => file.base === entry.base)) {
+        manifest?.files.push(entry);
+        files.push(entry);
+      }
     }
   }
 

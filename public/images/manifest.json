@@ -432,124 +432,163 @@
       }
     },
     {
-      "base": "images/company/pharmacy-series/ampir",
+      "base": "images/company/pharmacy-series/ampir-interior",
       "n": "ampir",
-      "source": "https://dvk-style.ru/upload/iblock/0d4/0d45def5ab526a85b09f07397e2762f0.png",
-      "width": 1000,
-      "height": 1000,
+      "alt": "Ряд аптечных витрин с золотистыми колоннами серии «Ампир»",
+      "source": "https://dvk-style.ru/upload/medialibrary/c23/c23be9c787f0b75b7fb474fed63d1e3b.jpg",
+      "credit": "https://dvk-style.ru/catalog/seriya-aptek-ampir/",
+      "kind": "project",
+      "width": 1024,
+      "height": 768,
       "original": {
-        "width": 1000,
-        "height": 1000
+        "width": 1024,
+        "height": 768
       }
     },
     {
-      "base": "images/company/pharmacy-series/doktor",
+      "base": "images/company/pharmacy-series/doktor-1417",
       "n": "doktor",
-      "source": "https://dvk-style.ru/upload/iblock/119/119b90231ae24dde74f2d408dda5ac05.png",
-      "width": 1000,
-      "height": 1000,
+      "alt": "Радиусная выставочная витрина с красной отделкой серии «Доктор»",
+      "source": "https://dvk-style.ru/upload/iblock/c10/c100f20f94729e325eb27e6c62704a69.jpg",
+      "credit": "https://dvk-style.ru/catalog/vitriny-dlya-aptek/vitrina-vystavochnaya-radiusnaya/",
+      "kind": "visualization",
+      "bitrixId": 1417,
+      "width": 1280,
+      "height": 1024,
       "original": {
-        "width": 1000,
-        "height": 1000
+        "width": 1024,
+        "height": 768
       }
     },
     {
-      "base": "images/company/pharmacy-series/fialka",
+      "base": "images/company/pharmacy-series/fialka-interior",
       "n": "fialka",
-      "source": "https://dvk-style.ru/upload/iblock/808/8086b8032c5474535c327f7b9ad8df04.png",
+      "alt": "Аптечные витрины и прилавки с фиолетовой отделкой серии «Фиалка»",
+      "source": "https://dvk-style.ru/upload/medialibrary/928/9284b5c2d158dbc67076fa42741d48a9.jpg",
+      "credit": "https://dvk-style.ru/catalog/seriya-aptek-fialka/",
+      "kind": "project",
       "width": 1000,
-      "height": 1000,
+      "height": 728,
       "original": {
         "width": 1000,
-        "height": 1000
+        "height": 728
       }
     },
     {
-      "base": "images/company/pharmacy-series/interfarm",
+      "base": "images/company/pharmacy-series/interfarm-1438",
       "n": "interfarm",
-      "source": "https://dvk-style.ru/upload/iblock/7f7/7f7f4c109d596d8eca53c974c959c869.png",
-      "width": 1000,
-      "height": 1000,
+      "alt": "Зелёный стеллаж СИ-3 с выдвижными ящиками серии «Интерфарм»",
+      "source": "https://dvk-style.ru/upload/iblock/8ee/8eea34bb272efd9c15ec56e403352cdd.jpg",
+      "credit": "https://dvk-style.ru/catalog/stellazhi-dlya-aptek/stellazh-interfarm-si-3/",
+      "kind": "visualization",
+      "bitrixId": 1438,
+      "width": 1280,
+      "height": 1024,
       "original": {
-        "width": 1000,
-        "height": 1000
+        "width": 1024,
+        "height": 768
       }
     },
     {
-      "base": "images/company/pharmacy-series/modern",
+      "base": "images/company/pharmacy-series/modern-1402",
       "n": "modern",
-      "source": "https://dvk-style.ru/upload/iblock/b72/b72ae3c458dc6048641005aca3540b5c.png",
-      "width": 1000,
-      "height": 1000,
+      "alt": "Шкаф ШФП-2 с рядами фиолетовых ячеек серии «Модерн»",
+      "source": "https://dvk-style.ru/upload/iblock/391/391628bfc017c71d21f364d88a100014.jpg",
+      "credit": "https://dvk-style.ru/catalog/vitriny-dlya-aptek/shkaf-shfp-2/",
+      "kind": "visualization",
+      "bitrixId": 1402,
+      "width": 1280,
+      "height": 1024,
       "original": {
-        "width": 1000,
-        "height": 1000
+        "width": 1024,
+        "height": 768
       }
     },
     {
-      "base": "images/company/pharmacy-series/naturel",
+      "base": "images/company/pharmacy-series/naturel-interior",
       "n": "naturel",
-      "source": "https://dvk-style.ru/upload/iblock/2fd/2fdda3591d7c4c95cc5f7fb79a9ff4bb.png",
-      "width": 1000,
-      "height": 1000,
+      "alt": "Зелёные прилавки и островной стеллаж в аптеке серии «Натурель»",
+      "source": "https://dvk-style.ru/upload/medialibrary/7ad/7ad508597a2248028c1e70f5df8da8ae.jpg",
+      "credit": "https://dvk-style.ru/catalog/seriya-aptek-naturel/",
+      "kind": "project",
+      "width": 890,
+      "height": 667,
       "original": {
-        "width": 1000,
-        "height": 1000
+        "width": 890,
+        "height": 667
       }
     },
     {
-      "base": "images/company/pharmacy-series/orange",
+      "base": "images/company/pharmacy-series/orange-1375",
       "n": "orange",
-      "source": "https://dvk-style.ru/upload/iblock/af3/af3cc9a89b970042149c3554764d729d.png",
-      "width": 1000,
-      "height": 1000,
+      "alt": "Витрина 2-3 Orange с оранжевой отделкой и кассовой зоной",
+      "source": "https://dvk-style.ru/upload/iblock/ea5/ea5edae0951b72e0d7bf27b1404d7a2c.jpg",
+      "credit": "https://dvk-style.ru/catalog/vitriny-dlya-aptek/vitrina-2-3-orange/",
+      "kind": "visualization",
+      "bitrixId": 1375,
+      "width": 1280,
+      "height": 1024,
       "original": {
-        "width": 1000,
-        "height": 1000
+        "width": 1024,
+        "height": 768
       }
     },
     {
-      "base": "images/company/pharmacy-series/orteka",
+      "base": "images/company/pharmacy-series/orteka-1476",
       "n": "orteka",
-      "source": "https://dvk-style.ru/upload/iblock/60d/60d20c45d97ab117df75c0bb47d9ae1a.png",
-      "width": 1000,
-      "height": 1000,
+      "alt": "Островной стеллажный комплекс ОСК-1 в ортопедическом салоне «Ортека»",
+      "source": "https://dvk-style.ru/upload/iblock/714/714632334793fe1b491b6868616f58a1.jpg",
+      "credit": "https://dvk-style.ru/catalog/stellazhi-dlya-aptek/ostrovnoy-stellazhnyy-kompleks-osk-1/",
+      "kind": "visualization",
+      "bitrixId": 1476,
+      "width": 1280,
+      "height": 1024,
       "original": {
-        "width": 1000,
-        "height": 1000
+        "width": 1024,
+        "height": 767
       }
     },
     {
-      "base": "images/company/pharmacy-series/ozerki",
+      "base": "images/company/pharmacy-series/ozerki-interior",
       "n": "ozerki",
-      "source": "https://dvk-style.ru/upload/iblock/160/1606630d2efe4c4b636fde3ca324ef77.png",
-      "width": 1000,
-      "height": 1000,
+      "alt": "Белые витрины и красные пристенные полки в аптеке «Озерки»",
+      "source": "https://dvk-style.ru/upload/medialibrary/97a/97a16746bcc5f961f39810b183117f95.jpg",
+      "credit": "https://dvk-style.ru/catalog/seriya-aptek-ozerki/",
+      "kind": "project",
+      "width": 1536,
+      "height": 1024,
       "original": {
-        "width": 1000,
-        "height": 1000
+        "width": 1536,
+        "height": 1024
       }
     },
     {
-      "base": "images/company/pharmacy-series/pervaya-pomoshch",
+      "base": "images/company/pharmacy-series/pervaya-pomoshch-1466",
       "n": "pervaya-pomoshch",
-      "source": "https://dvk-style.ru/upload/iblock/f8d/f8d806ac3c707764be9cc13f16b94bbd.png",
-      "width": 1000,
-      "height": 1000,
+      "alt": "Островной стеллаж СПД-1 серии «Первая помощь»",
+      "source": "https://dvk-style.ru/upload/iblock/d72/d72e971e3548eb9b601934a3b796d72e.jpg",
+      "credit": "https://dvk-style.ru/catalog/stellazhi-dlya-aptek/ostrovnoy-stellazh-spd-1/",
+      "kind": "visualization",
+      "bitrixId": 1466,
+      "width": 1280,
+      "height": 1024,
       "original": {
-        "width": 1000,
-        "height": 1000
+        "width": 1024,
+        "height": 768
       }
     },
     {
-      "base": "images/company/pharmacy-series/rodnik-zdorovya",
+      "base": "images/company/pharmacy-series/rodnik-zdorovya-interior",
       "n": "rodnik-zdorovya",
-      "source": "https://dvk-style.ru/upload/iblock/750/75090ee46e5a1d3b23bde2c060b218e3.png",
-      "width": 1000,
-      "height": 1000,
+      "alt": "Круглая витрина и зелёные пристенные шкафы серии «Родник здоровья»",
+      "source": "https://dvk-style.ru/upload/medialibrary/f35/f357da7e30ab77f484f3b961e494ab71.jpg",
+      "credit": "https://dvk-style.ru/catalog/seriya-rodnik-zdorovya/",
+      "kind": "project",
+      "width": 800,
+      "height": 600,
       "original": {
-        "width": 1000,
-        "height": 1000
+        "width": 800,
+        "height": 600
       }
     },
     {

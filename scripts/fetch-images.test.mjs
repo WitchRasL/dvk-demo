@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
@@ -67,5 +67,17 @@ describe('fetchImages', () => {
     const { client, dataFile, publicDir } = await setup();
     const jobs = [{ base: 'images/products/a/1', source: 'https://dvk-style.ru/upload/resize_cache/iblock/1/2/270_150_1/a.jpg' }];
     await expect(fetchImages({ jobs, publicDir, client, dataFiles: [dataFile] })).rejects.toThrow(/оригинал/);
+  });
+
+  it('сохраняет редакторскую обложку аптечной серии при обновлении сводного реестра', async () => {
+    const { calls, client, publicDir } = await setup();
+    const folder = 'images/company/pharmacy-series';
+    const cover = { base: folder + '/ampir-interior', n: 'ampir', credit: 'https://dvk-style.ru/catalog/seriya-aptek-ampir/' };
+    mkdirSync(join(publicDir, folder), { recursive: true });
+    writeFileSync(join(publicDir, folder, 'manifest.json'), JSON.stringify({ files: [cover] }));
+    await fetchImages({ jobs: [], client, publicDir });
+    const summary = JSON.parse(readFileSync(join(publicDir, 'images/manifest.json'), 'utf8'));
+    expect(summary.files).toEqual([cover]);
+    expect(calls).toHaveLength(0);
   });
 });

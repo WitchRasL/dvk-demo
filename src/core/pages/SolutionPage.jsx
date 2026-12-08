@@ -4,7 +4,7 @@ import './pages.css';
 import { Link, useParams } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { buildCatalogUrl, getCategory, getIndustries, getIndustry, getProjects, queryProducts } from '../catalog/index.js';
-import { imageSrc, srcSet } from '../../lib/images.js';
+import { imageSrc } from '../../lib/images.js';
 import { cn } from '../../lib/utils.js';
 import { plural } from '../ui/format.js';
 import { Container } from '../ui/layout.jsx';
@@ -48,31 +48,28 @@ function IndustryNav({ current, variantId }) {
   );
 }
 
-/** Серии оборудования с сайта: фото, название, число позиций; ссылка ведёт на страницу серии на dvk-style.ru. */
+function SeriesPhoto({ image }) {
+  const src = imageSrc(image.base);
+  // Старший файл содержит исходное разрешение снимка, если оно меньше 1600 пикселей.
+  const largest = Math.min(image.w, 1600);
+  return <span className="block aspect-[5/4] overflow-hidden bg-surface-2">
+    <img src={src} srcSet={largest > 800 ? `${src} 800w, ${imageSrc(image.base, 1600)} ${largest}w` : undefined}
+      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 72vw"
+      width={image.w} height={image.h} alt={image.alt} loading="lazy" decoding="async" className="size-full object-cover" />
+  </span>;
+}
+
+/** У каждой серии обложка с её оборудованием и ссылка в соответствующий раздел каталога. */
 function SeriesList({ series }) {
   return (
-    <ul className="rail relative -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-pl-4 px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+    <ul aria-label="Серии оборудования" className="rail relative -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-pl-4 px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
       {series.map((item) => (
         <li key={item.slug} className="w-[72%] min-w-0 shrink-0 snap-start sm:w-auto">
           <SourceLink
             sourceUrl={item.sourceUrl}
-            className="group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface transition-[opacity] duration-fast ease-out hover:bg-surface-2"
+            className="flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface transition-[opacity] duration-fast ease-out hover:bg-surface-2"
           >
-            <span className="block aspect-square overflow-hidden bg-surface-2">
-              {item.image ? (
-                <img
-                  src={imageSrc(item.image.base)}
-                  srcSet={srcSet(item.image.base)}
-                  sizes="(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 72vw"
-                  width={item.image.w}
-                  height={item.image.h}
-                  alt={item.image.alt || `Серия «${item.name}»`}
-                  loading="lazy"
-                  decoding="async"
-                  className="size-full object-cover transition-transform duration-slow ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                />
-              ) : null}
-            </span>
+            {item.image && <SeriesPhoto image={item.image} />}
             <span className="flex flex-1 flex-col gap-1 p-4">
               <span className="inline-flex items-center gap-1.5 font-display text-lg leading-snug">
                 {item.name}

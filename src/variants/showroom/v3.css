@@ -217,6 +217,11 @@
 @media (max-width: 339px) {
   [data-variant='showroom'] { --sr-gutter: .75rem; }
   .sr-header__tools { gap: .2rem; }
+  .page-solution .rail {
+    margin-inline: calc(-1 * var(--sr-gutter));
+    padding-inline: var(--sr-gutter);
+    scroll-padding-inline: var(--sr-gutter);
+  }
 }
 @media (max-height: 530px) and (orientation: landscape) {
   .v3-content { padding-block: .4rem; }
