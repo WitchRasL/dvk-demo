@@ -1321,7 +1321,8 @@
     overflow: hidden;
     padding-top: clamp(4rem, 3rem + 4vw, 6.5rem);
     /* Плавающий переключатель вариантов в левом нижнем углу — снизу не меньше 72px свободно. */
-    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+    --sr-footer-bottom-space: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: var(--sr-footer-bottom-space);
     background: rgb(var(--sr-ink));
     border-top: 1px solid var(--line);
   }

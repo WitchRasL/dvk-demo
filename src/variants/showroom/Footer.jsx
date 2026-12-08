@@ -22,23 +22,27 @@ function BackToTop({ privacy }) {
   const button = useRef(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
-    const update = () => {
-      setVisible(window.scrollY > 24);
-      const link = privacy.current;
-      if (!link || !button.current) return;
+    const control = button.current;
+    const link = privacy.current;
+    const footer = link.closest('footer');
+    const updateVisibility = () => setVisible(window.scrollY > 0);
+    const alignToPrivacy = () => {
+      // Отступ от конца страницы до середины ссылки одинаков в любой точке прокрутки.
       const rect = link.getBoundingClientRect();
-      const bottom = window.innerHeight - rect.top - rect.height / 2 - button.current.offsetHeight / 2;
-      button.current.style.setProperty('--privacy-offset', Math.max(0, bottom) + 'px');
+      const centerFromBottom = footer.getBoundingClientRect().bottom - rect.bottom + rect.height / 2;
+      const inset = centerFromBottom - control.getBoundingClientRect().height / 2;
+      control.style.setProperty('--sr-back-to-top-inset', inset + 'px');
     };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    const resize = typeof ResizeObserver !== 'undefined' && new ResizeObserver(update);
-    if (privacy.current) resize?.observe?.(privacy.current.parentElement);
+    alignToPrivacy();
+    updateVisibility();
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    window.addEventListener('resize', alignToPrivacy);
+    const resize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(alignToPrivacy) : null;
+    for (const element of [footer, link, control]) resize?.observe(element, { box: 'border-box' });
     return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-      resize?.disconnect?.();
+      window.removeEventListener('scroll', updateVisibility);
+      window.removeEventListener('resize', alignToPrivacy);
+      resize?.disconnect();
     };
   }, [privacy]);
 

@@ -487,16 +487,16 @@ button[aria-haspopup='dialog']:not([disabled]) { cursor: pointer; }
   position: fixed;
   z-index: 20;
   right: max(.85rem, env(safe-area-inset-right));
-  bottom: max(1rem, env(safe-area-inset-bottom), var(--privacy-offset, 0px));
+  bottom: var(--sr-back-to-top-inset, var(--sr-footer-bottom-space));
   display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
   min-height: 2.85rem; padding: .6rem .9rem;
   border: 1px solid #a68a60; border-radius: var(--radius);
   background: #31281f; color: #ffe1a3; box-shadow: 0 .3rem 1rem #170e0a55;
   font-size: .9rem; font-weight: 500; cursor: pointer;
-  opacity: 0; visibility: hidden; transform: translateY(.6rem);
-  transition: opacity .2s ease-out, transform .2s ease-out;
+  opacity: 0; visibility: hidden;
+  transition: opacity .2s ease-out;
 }
-.sr-back-to-top[data-visible] { visibility: visible; opacity: 1; transform: none; }
+.sr-back-to-top[data-visible] { visibility: visible; opacity: 1; }
 .sr-back-to-top:hover { color: #fff3da; border-color: #eac57c; }
 @media (max-width: 767px) {
   .sr-back-to-top { width: 2.85rem; padding: 0; border-radius: 50%; }

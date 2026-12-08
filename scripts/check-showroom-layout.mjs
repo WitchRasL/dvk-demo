@@ -9,6 +9,24 @@ const browser = await puppeteer.launch(process.env.CHROME_PATH
   : { channel: 'chrome' });
 const sizes = [[1440, 900], [1920, 1080], [2560, 1080], [3440, 1440], [1366, 768], [1024, 768], [1023, 768], [980, 1850], [768, 1024], [390, 844], [320, 700], [844, 390]];
 
+async function backToTopAt(page, fraction) {
+  return page.evaluate(async (fraction) => {
+    const root = document.scrollingElement;
+    window.scrollTo({ top: (root.scrollHeight - root.clientHeight) * fraction, behavior: 'instant' });
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const control = document.querySelector('.sr-back-to-top');
+    const privacy = document.querySelector('.sr-footer__base a[target="_blank"]');
+    const center = element => {
+      const { top, height } = element.getBoundingClientRect();
+      return top + height / 2;
+    };
+    return {
+      button: center(control), privacy: center(privacy),
+      visible: !control.disabled && getComputedStyle(control).visibility === 'visible',
+    };
+  }, fraction);
+}
+
 try {
   const page = await browser.newPage();
   for (const [width, height] of sizes) {
@@ -70,7 +88,16 @@ try {
         close(project.bottom, museum.bottom, 'низ фотографии в ленте');
       }
     }
-    console.log(width + '×' + height + ' — кадр 16:9, поля логотипов и выравнивание фотографий проектов проверены');
+    const middle = await backToTopAt(page, .5);
+    const footer = await backToTopAt(page, 1);
+    const upward = await backToTopAt(page, .25);
+    assert.ok(middle.visible && footer.visible && upward.visible, 'кнопка видна при прокрутке в обе стороны');
+    close(middle.button, footer.privacy, 'уровень кнопки в середине страницы');
+    close(footer.button, footer.privacy, 'уровень кнопки напротив ссылки на политику');
+    close(upward.button, footer.privacy, 'уровень кнопки при прокрутке вверх');
+    await page.click('.sr-back-to-top');
+    await page.waitForFunction(() => window.scrollY === 0 && document.activeElement?.id === 'sr-page-start');
+    console.log(width + '×' + height + ' — проверены кадр 16:9, поля, фотографии проектов и положение кнопки «Наверх»');
   }
 } finally {
   await browser.close();
