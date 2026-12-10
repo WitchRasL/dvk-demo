@@ -3,6 +3,7 @@
 import { categories, clientGeography, company, products, featuredProducts, projects } from './data.js';
 import { museumProducts } from './museum.js';
 import { sampleProducts } from './showroom.js';
+import { showroomGallery } from './showroom-gallery.js';
 import { isShowroomPreview } from '../demo/demo.js';
 import { UNKNOWN } from './labels.js';
 
@@ -70,9 +71,16 @@ export function getIndustry(slug) {
   return findByIdOrSlug(industries, slug);
 }
 
-const productList = isShowroomPreview() ? sampleProducts : (products ?? []);
+const showroom = isShowroomPreview();
+const productList = showroom ? sampleProducts : (products ?? []);
 // Карточки главной доступны по прямой ссылке и в запросе КП. Выборка демонстрационного каталога задаётся отдельно.
-const detailProducts = [...museumProducts, ...(products ?? []), ...featuredProducts, ...(isShowroomPreview() ? sampleProducts : [])];
+const legacyProducts = [...(products ?? []), ...featuredProducts];
+// Старые адреса /product/ и сохранённые подборки КП используют то же фото, что и каталог V3.
+const showroomImages = new Map([...museumProducts, ...sampleProducts].map(p => [p.slug, p.images]));
+const legacyDetails = showroom ? legacyProducts.map(p => ({
+  ...p, images: showroomImages.get(p.slug) ?? showroomGallery(p),
+})) : legacyProducts;
+const detailProducts = [...museumProducts, ...legacyDetails, ...(showroom ? sampleProducts : [])];
 const productBySlug = new Map(detailProducts.map((product) => [product.slug, product]));
 const productById = new Map(detailProducts.map((product) => [String(product.id), product]));
 

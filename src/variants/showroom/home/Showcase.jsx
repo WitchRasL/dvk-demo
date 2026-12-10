@@ -16,10 +16,11 @@ export function Showcase() {
   const { id } = useVariant();
   const { openQuickView, quickView } = useQuickView();
   const [ref, lit] = useLitOnView({ threshold: 0.3 });
-  const slugs = isShowroomPreview() ? showroomFeatured : showroomFeatured.slice(0, 6);
+  const preview = isShowroomPreview();
+  const slugs = preview ? showroomFeatured : showroomFeatured.slice(0, 6);
   const products = slugs.map((slug) => getProduct(slug)).filter(Boolean);
-  // Твик «Каталог-витрина»: визуализации вместо фото с сайта; карточка, цена и быстрый просмотр — из данных товара.
-  const generated = useTweaks().values.catalog === GENERATED;
+  const catalogStyle = useTweaks().values.catalog;
+  const useScene = !preview && catalogStyle === GENERATED;
   // Режим показа: только главная — быстрого просмотра товара в нём нет.
   const onQuickView = isHomeOnlyDemo() ? undefined : openQuickView;
   return (
@@ -43,15 +44,12 @@ export function Showcase() {
         <div ref={ref} className="sr-showcase__stage" data-lit={lit || undefined}>
           <span className="sr-showcase__sweep" aria-hidden="true" />
           <ul className="sr-showcase__list">
-            {products.map((product, index) => {
-              const scene = product.images?.find(image => image.presentation === 'photo');
-              const photo = scene ?? (generated ? PRODUCT_PHOTOS[product.slug] : undefined);
-              return (
-                <li key={product.id} style={{ '--i': index }}>
-                  <ProductCard product={product} onQuickView={onQuickView} photo={photo} />
-                </li>
-              );
-            })}
+            {products.map((product, index) => (
+              <li key={product.id} style={{ '--i': index }}>
+                <ProductCard product={product} onQuickView={onQuickView}
+                  photo={useScene ? PRODUCT_PHOTOS[product.slug] : undefined} />
+              </li>
+            ))}
           </ul>
         </div>
       </div>

@@ -2,271 +2,151 @@
   "187": {
     "base": "images/catalog-covers/shkaf-dlya-odezhdy-praktik-ls-21",
     "alt": "Шкаф для одежды Практик LS-21 — открытый светло-серый шкаф с двумя отделениями",
-    "source": "https://dvk-style.ru/upload/iblock/be5/be5f452ad5bfbeda36a2f064831f5a91.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/shkaf-dlya-odezhdy-praktik-ls-21",
-      "alt": "Шкаф для одежды Практик LS-21 в раздевалке мастерской"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/be5/be5f452ad5bfbeda36a2f064831f5a91.jpg"
   },
   "400": {
     "base": "images/catalog-covers/verstak-vl-200-05-s-ekranom-vl-200-e4",
     "alt": "Верстак слесарный ВЛ-200-05 с экраном ВЛ-200-Э4 — верстак с перфорированным экраном, тремя ящиками и боковой тумбой",
-    "source": "https://dvk-style.ru/upload/iblock/392/3925c06c050b96ebccb48545ce8cff16.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/verstak-vl-200-05-s-ekranom-vl-200-e4",
-      "alt": "Верстак слесарный ВЛ-200-05 с экраном ВЛ-200-Э4 в слесарной мастерской"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/392/3925c06c050b96ebccb48545ce8cff16.jpg"
   },
   "414": {
     "base": "images/catalog-covers/stellazh-polochnyy-st-012-s-naklonnymi-polkami",
     "alt": "Стеллаж полочный СТ-012 с наклонными полками — металлический стеллаж с наклонными полками и красными лотками",
-    "source": "https://dvk-style.ru/upload/iblock/b35/b3538a4c7192e58a52241a321f0afbad.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/stellazh-polochnyy-st-012-s-naklonnymi-polkami",
-      "alt": "Стеллаж полочный СТ-012 с наклонными полками в проходе мастерской"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/b35/b3538a4c7192e58a52241a321f0afbad.jpg"
   },
   "444": {
     "base": "images/catalog-covers/seyf-ofisnyy-ls-052f",
     "alt": "Сейф офисный LS-052F — серый сейф с двумя дверцами и отдельными замками",
-    "source": "https://dvk-style.ru/upload/iblock/f7f/f7f6bfd9b93e36696494b16fce367bae.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/seyf-ofisnyy-ls-052f",
-      "alt": "Сейф офисный LS-052F в кабинете с архивными полками"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/f7f/f7f6bfd9b93e36696494b16fce367bae.jpg"
   },
   "649": {
     "base": "images/catalog-covers/vazon-nes-5-k-skameykam-nes",
     "alt": "Вазон NES-5 к скамейкам NES — квадратный коричневый вазон с горизонтальными планками",
-    "source": "https://dvk-style.ru/upload/iblock/de1/de1e29806d6f73e0b43c5dc0bd6edffe.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/vazon-nes-5-k-skameykam-nes",
-      "alt": "Вазон NES-5 к скамейкам NES в мощёном дворе"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/de1/de1e29806d6f73e0b43c5dc0bd6edffe.jpg"
   },
   "686": {
     "base": "images/catalog-covers/skameyka-universalnaya-su-1",
     "alt": "Скамейка универсальная СУ-1 — скамейка на двух опорах с деревянным сиденьем и спинкой",
-    "source": "https://dvk-style.ru/upload/iblock/344/cfifv2b25l7sd9n69yvtuqkozybicdar/skameyka-universalnaya-su-1.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/skameyka-universalnaya-su-1",
-      "alt": "Скамейка универсальная СУ-1 в саду рядом с дорожкой"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/344/cfifv2b25l7sd9n69yvtuqkozybicdar/skameyka-universalnaya-su-1.jpg"
   },
   "1129": {
     "base": "images/catalog-covers/shkaf-instrumentalnyy-hard-2000-062000",
     "alt": "Шкаф инструментальный HARD 2000-062000 — шкаф с двумя синими распашными дверями и перфорированной панелью",
-    "source": "https://dvk-style.ru/upload/iblock/794/794a3e776fa4ec997bdedb221776887c.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/shkaf-instrumentalnyy-hard-2000-062000",
-      "alt": "Шкаф инструментальный HARD 2000-062000 у стены мастерской"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/794/794a3e776fa4ec997bdedb221776887c.jpg"
   },
   "1137": {
     "base": "images/catalog-covers/torgovyy-ostrovok-tmd-565",
     "alt": "Торговый островок ТМД-565 — торговый островок с красным основанием и пустыми стеклянными полками",
-    "source": "https://dvk-style.ru/upload/iblock/835/83513e43a77906f4d0b448ab34ac444f.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/torgovyy-ostrovok-tmd-565",
-      "alt": "Торговый островок ТМД-565 в галерее торгового центра"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/835/83513e43a77906f4d0b448ab34ac444f.jpg"
   },
   "1186": {
     "base": "images/catalog-covers/torgovyy-modul-tmd-570",
     "alt": "Торговый островок ТМД-570 — чёрный кофейный островок с белой столешницей",
-    "source": "https://dvk-style.ru/upload/iblock/b63/b63b703b9b13b81e09e29cd1e62ffe5c.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/torgovyy-modul-tmd-570",
-      "alt": "Торговый островок ТМД-570 в атриуме торгового центра"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/b63/b63b703b9b13b81e09e29cd1e62ffe5c.jpg"
   },
   "1204": {
     "base": "images/catalog-covers/torgovyy-modul-tmd-3210",
     "alt": "Торговый островок ТМД-3210 — островок из белых стеклянных прилавков с бордовыми вставками",
-    "source": "https://dvk-style.ru/upload/iblock/dd6/dd66a831084093fe2d75d1ebccad8bc1.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/torgovyy-modul-tmd-3210",
-      "alt": "Торговый островок ТМД-3210 в торговом центре"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/dd6/dd66a831084093fe2d75d1ebccad8bc1.jpg"
   },
   "1254": {
     "base": "images/catalog-covers/stellazh-ostrovnoy-sn-1",
     "alt": "Стеллаж островной СН-1 — зелёный островной стеллаж с оранжевым основанием",
-    "source": "https://dvk-style.ru/upload/iblock/cbd/cbd99371a2ec9eeb877bed17bb686d85.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/stellazh-ostrovnoy-sn-1",
-      "alt": "Стеллаж островной СН-1 в проходе аптеки"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/cbd/cbd99371a2ec9eeb877bed17bb686d85.jpg"
   },
   "1524": {
     "base": "images/catalog-covers/ostrovnoy-stellazh-osf-22",
     "alt": "Островной стеллаж ОСФ-22 — двусторонний стеллаж со стеклянными полками на деревянном основании",
-    "source": "https://dvk-style.ru/upload/iblock/e02/e02cedcb7fab70280e4ea1266ba93879.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/ostrovnoy-stellazh-osf-22",
-      "alt": "Островной стеллаж ОСФ-22 в торговом зале аптеки"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/e02/e02cedcb7fab70280e4ea1266ba93879.jpg"
   },
   "1690": {
     "base": "images/catalog-covers/prilavok-polukruglyy-pp-1",
     "alt": "Прилавок полукруглый ПП-1 — красно-белый полукруглый прилавок",
-    "source": "https://dvk-style.ru/upload/iblock/586/58647608ca80a0b555ba243e1a49b639.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/prilavok-polukruglyy-pp-1",
-      "alt": "Прилавок полукруглый ПП-1 в торговом зале"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/586/58647608ca80a0b555ba243e1a49b639.jpg"
   },
   "1934": {
     "base": "images/catalog-covers/vitrina-pristennaya-s-nakopitelem-vod-24",
     "alt": "Витрина пристенная с накопителем ВОД-24 — пристенные секции для очков с нижними ящиками",
-    "source": "https://dvk-style.ru/upload/iblock/610/610f3191a5f47696d38403ce9b195d28.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/vitrina-pristennaya-s-nakopitelem-vod-24",
-      "alt": "Витрина пристенная с накопителем ВОД-24 в салоне оптики"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/610/610f3191a5f47696d38403ce9b195d28.jpg"
   },
   "1954": {
     "base": "images/catalog-covers/kassovyy-prilavok-bolshoy",
     "alt": "Кассовый прилавок большой КПБ-40 — белый аптечный прилавок на два кассовых места",
-    "source": "https://dvk-style.ru/upload/iblock/bff/bff80aa2668dd1c1f6a4d79daf4edff5.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/kassovyy-prilavok-bolshoy",
-      "alt": "Кассовый прилавок большой КПБ-40 в кассовой зоне аптеки"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/bff/bff80aa2668dd1c1f6a4d79daf4edff5.jpg"
   },
   "2025": {
     "base": "images/catalog-covers/trk-1-1-trenazhernaya-besedka-iz-10-trenazherov-na-rame",
     "alt": "Тренажерная беседка ТРК-1.1 из 10 тренажеров на раме — уличные тренажёры под арочным навесом на синей раме",
-    "source": "https://dvk-style.ru/upload/iblock/27e/27e377a94eb09bb67144b5481a5b5be0.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/trk-1-1-trenazhernaya-besedka-iz-10-trenazherov-na-rame",
-      "alt": "Тренажерная беседка ТРК-1.1 из 10 тренажеров на раме на открытой спортивной площадке"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/27e/27e377a94eb09bb67144b5481a5b5be0.jpg"
   },
   "2097": {
     "base": "images/catalog-covers/vorkaut-w-07-008",
     "alt": "Воркаут площадка W-07-008 — синие стойки турников и две наклонные скамьи",
-    "source": "https://dvk-style.ru/upload/iblock/d64/d6412e023020c5aa6dcfe5d1ed558dde.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/vorkaut-w-07-008",
-      "alt": "Воркаут площадка W-07-008 в спортивной зоне парка"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/d64/d6412e023020c5aa6dcfe5d1ed558dde.jpg"
   },
   "2140": {
     "base": "images/catalog-covers/vitrina-dlya-modeley-i-sumok",
     "alt": "Витрина для моделей и сумок ВДС-31 — угловая красная витрина с подсвеченными нишами для сумок",
-    "source": "https://dvk-style.ru/upload/iblock/3e7/3e7290051c19b37a10a501bd402368d8.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/vitrina-dlya-modeley-i-sumok",
-      "alt": "Витрина для моделей и сумок ВДС-31 в магазине кожгалантереи"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/3e7/3e7290051c19b37a10a501bd402368d8.jpg"
   },
   "2182": {
     "base": "images/catalog-covers/vitrina-dlya-chasov-vchyu-23",
     "alt": "Витрина для часов ВЧЮ-23 — стеклянная витрина для часов на серебристом основании",
-    "source": "https://dvk-style.ru/upload/iblock/a0c/a0c1641c560269dda923c90f43332346.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/vitrina-dlya-chasov-vchyu-23",
-      "alt": "Витрина для часов ВЧЮ-23 в часовом бутике"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/a0c/a0c1641c560269dda923c90f43332346.jpg"
   },
   "2648": {
     "base": "images/catalog-covers/stellazh-dlya-bytovykh-tovarov-sdp-215",
     "alt": "Стеллаж для бытовых товаров СДП-215 — двухсекционный серый стеллаж с наклонными полками",
-    "source": "https://dvk-style.ru/upload/iblock/a9d/a9df86c7e54cbdf4c9af9eba5e33546a.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/stellazh-dlya-bytovykh-tovarov-sdp-215",
-      "alt": "Стеллаж для бытовых товаров СДП-215 в магазине товаров для дома"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/a9d/a9df86c7e54cbdf4c9af9eba5e33546a.jpg"
   },
   "2813": {
     "base": "images/catalog-covers/skamya-parkovaya-s-75-v-arkhitekturnoy-kroshke-1",
     "alt": "Скамейка бетонная парковая С-75 в архитектурной крошке №1 — угловая скамейка с двумя деревянными сиденьями и бетонными опорами",
-    "source": "https://dvk-style.ru/upload/iblock/7dc/7dcccd4bd7363448844174ec920026d8.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/skamya-parkovaya-s-75-v-arkhitekturnoy-kroshke-1",
-      "alt": "Скамейка бетонная парковая С-75 в архитектурной крошке №1 во дворе на мощёной площадке"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/7dc/7dcccd4bd7363448844174ec920026d8.jpg"
   },
   "3520": {
     "base": "images/catalog-covers/stellazh-arkhivnyy-stf-1034-2-5",
     "alt": "Стеллаж архивный СТФ 1034-2.5 — открытый архивный стеллаж с четырьмя стойками",
-    "source": "https://dvk-style.ru/upload/iblock/fd1/fd10a2dae2d1b222b0b1ec6f8a3c82a1.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/stellazh-arkhivnyy-stf-1034-2-5",
-      "alt": "Стеллаж архивный СТФ 1034-2.5 в архивном помещении"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/fd1/fd10a2dae2d1b222b0b1ec6f8a3c82a1.jpg"
   },
   "3540": {
     "base": "images/catalog-covers/stellazh-metallicheskiy-ms-pro-2500-1010x800-4",
     "alt": "Стеллаж металлический MS Pro 2500/1010x800/4 — пустой оцинкованный стеллаж с четырьмя полками и диагональными раскосами",
-    "source": "https://dvk-style.ru/upload/iblock/3a0/3a0d5ca69d1613296cdef6ce765ddf42.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/stellazh-metallicheskiy-ms-pro-2500-1010x800-4",
-      "alt": "Стеллаж металлический MS Pro 2500/1010x800/4 на складе"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/3a0/3a0d5ca69d1613296cdef6ce765ddf42.jpg"
   },
   "3820": {
     "base": "images/catalog-covers/kachalka-na-pruzhine-eko-mk-1102-mashinka",
     "alt": "Качалка на пружине ЭКО МК-1102 Машинка — деревянная машинка на чёрной пружине",
-    "source": "https://dvk-style.ru/upload/iblock/438/hkjhm1inhcwa8145eaoukogufuymi4xu/%D0%9A%D0%B0%D1%87%D0%B0%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BF%D1%80%D1%83%D0%B6%D0%B8%D0%BD%D0%B5%20%D0%AD%D0%9A%D0%9E%20%D0%9C%D0%9A-1102%20%D0%9C%D0%B0%D1%88%D0%B8%D0%BD%D0%BA%D0%B0.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/kachalka-na-pruzhine-eko-mk-1102-mashinka",
-      "alt": "Качалка на пружине ЭКО МК-1102 Машинка на детской площадке"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/438/hkjhm1inhcwa8145eaoukogufuymi4xu/%D0%9A%D0%B0%D1%87%D0%B0%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BF%D1%80%D1%83%D0%B6%D0%B8%D0%BD%D0%B5%20%D0%AD%D0%9A%D0%9E%20%D0%9C%D0%9A-1102%20%D0%9C%D0%B0%D1%88%D0%B8%D0%BD%D0%BA%D0%B0.jpg"
   },
   "4136": {
     "base": "images/catalog-covers/igrovoy-kompleks-mgm-78-korablik",
     "alt": "Игровой комплекс МГМ-78 \"Кораблик\" — игровой корабль с бирюзовым парусом и иллюминаторами",
-    "source": "https://dvk-style.ru/upload/iblock/224/78yhrlkw8xxr4o01s1an9gy6ccmr6eek/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%20%D0%9C%D0%93%D0%9C-78%20%D0%9A%D0%BE%D1%80%D0%B0%D0%B1%D0%BB%D0%B8%D0%BA.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/igrovoy-kompleks-mgm-78-korablik",
-      "alt": "Игровой комплекс МГМ-78 \"Кораблик\" на игровой площадке жилого двора"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/224/78yhrlkw8xxr4o01s1an9gy6ccmr6eek/%D0%98%D0%B3%D1%80%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%20%D0%9C%D0%93%D0%9C-78%20%D0%9A%D0%BE%D1%80%D0%B0%D0%B1%D0%BB%D0%B8%D0%BA.jpg"
   },
   "4452": {
     "base": "images/catalog-covers/detskaya-gorka-g-713-srednevekove",
     "alt": "Детская горка Г-713 Средневековье — деревянная башня с горкой, лестницей и флюгером",
-    "source": "https://dvk-style.ru/upload/iblock/c74/vjcvc6t5nl7zisridqrevch7hgl4vd67/%D0%94%D0%B5%D1%82%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B3%D0%BE%D1%80%D0%BA%D0%B0%20%D0%93-713%20%D0%A1%D1%80%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%B5%D0%BA%D0%BE%D0%B2%D1%8C%D0%B5.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/detskaya-gorka-g-713-srednevekove",
-      "alt": "Детская горка Г-713 Средневековье на детской площадке во дворе"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/c74/vjcvc6t5nl7zisridqrevch7hgl4vd67/%D0%94%D0%B5%D1%82%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B3%D0%BE%D1%80%D0%BA%D0%B0%20%D0%93-713%20%D0%A1%D1%80%D0%B5%D0%B4%D0%BD%D0%B5%D0%B2%D0%B5%D0%BA%D0%BE%D0%B2%D1%8C%D0%B5.jpg"
   },
   "4768": {
     "base": "images/catalog-covers/kartoteka-praktik-afc-02",
     "alt": "Картотека ПРАКТИК AFC-02 — металлическая картотека с выдвинутым нижним ящиком",
-    "source": "https://dvk-style.ru/upload/iblock/86e/eknutf8dibc4p4e0tai583ibxvkb0lhw/%D0%9A%D0%90%D0%A0%D0%A2%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20%D0%9F%D0%A0%D0%90%D0%9A%D0%A2%D0%98%D0%9A%20AFC-02.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/kartoteka-praktik-afc-02",
-      "alt": "Картотека ПРАКТИК AFC-02 в офисном архиве"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/86e/eknutf8dibc4p4e0tai583ibxvkb0lhw/%D0%9A%D0%90%D0%A0%D0%A2%D0%9E%D0%A2%D0%95%D0%9A%D0%90%20%D0%9F%D0%A0%D0%90%D0%9A%D0%A2%D0%98%D0%9A%20AFC-02.jpg"
   },
   "4869": {
     "base": "images/catalog-covers/shkaf-abonentskiy-na-podstavke-9-yacheek-s-okoshkami",
     "alt": "Шкаф абонентский на подставке (9 ячеек) с окошками — девять ячеек с окошками на высокой подставке",
-    "source": "https://dvk-style.ru/upload/iblock/e7f/cpknwdh432ym0mt7fb4w846uvn2m73kl/%D0%A8%D0%BA%D0%B0%D1%84%20%D0%B0%D0%B1%D0%BE%D0%BD%D0%B5%D0%BD%D1%82%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BD%D0%B0%20%D0%BF%D0%BE%D0%B4%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B5%20(9%20%D1%8F%D1%87%D0%B5%D0%B5%D0%BA)%20%D1%81%20%D0%BE%D0%BA%D0%BE%D1%88%D0%BA%D0%B0%D0%BC%D0%B8.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/shkaf-abonentskiy-na-podstavke-9-yacheek-s-okoshkami",
-      "alt": "Шкаф абонентский на подставке (9 ячеек) с окошками в приёмной"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/e7f/cpknwdh432ym0mt7fb4w846uvn2m73kl/%D0%A8%D0%BA%D0%B0%D1%84%20%D0%B0%D0%B1%D0%BE%D0%BD%D0%B5%D0%BD%D1%82%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BD%D0%B0%20%D0%BF%D0%BE%D0%B4%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B5%20(9%20%D1%8F%D1%87%D0%B5%D0%B5%D0%BA)%20%D1%81%20%D0%BE%D0%BA%D0%BE%D1%88%D0%BA%D0%B0%D0%BC%D0%B8.jpg"
   },
   "5181": {
     "base": "images/catalog-covers/skameyka-stalnaya-gorod",
     "alt": "Скамейка стальная «Город» — скамейка с деревянными планками на сером стальном каркасе",
-    "source": "https://dvk-style.ru/upload/iblock/aee/aqm6hxgjurdo5xjnezsugxjhhvidk52x/%D0%A1%D0%BA%D0%B0%D0%BC%D0%B5%D0%B9%D0%BA%D0%B0%20%D1%81%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%C2%AB%D0%93%D0%BE%D1%80%D0%BE%D0%B4%C2%BB.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/skameyka-stalnaya-gorod",
-      "alt": "Скамейка стальная «Город» у парковой дорожки"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/aee/aqm6hxgjurdo5xjnezsugxjhhvidk52x/%D0%A1%D0%BA%D0%B0%D0%BC%D0%B5%D0%B9%D0%BA%D0%B0%20%D1%81%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%C2%AB%D0%93%D0%BE%D1%80%D0%BE%D0%B4%C2%BB.jpg"
   },
   "5515": {
     "base": "images/catalog-covers/muzeynaya-vitrina-mvp-12",
     "alt": "Музейная витрина МВП-12 — подвесная стеклянная витрина с зелёными панелями и одной внутренней полкой",
-    "source": "https://dvk-style.ru/upload/iblock/13e/u9480eiv165f2qx80xwccet73j2mhrv7/%D0%9C%D1%83%D0%B7%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F%20%D0%B2%D0%B8%D1%82%D1%80%D0%B8%D0%BD%D0%B0%20%D0%9C%D0%92%D0%9F-12.jpg",
-    "scene": {
-      "base": "images/catalog-scenes/muzeynaya-vitrina-mvp-12",
-      "alt": "Музейная витрина МВП-12 в музейном зале"
-    }
+    "source": "https://dvk-style.ru/upload/iblock/13e/u9480eiv165f2qx80xwccet73j2mhrv7/%D0%9C%D1%83%D0%B7%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F%20%D0%B2%D0%B8%D1%82%D1%80%D0%B8%D0%BD%D0%B0%20%D0%9C%D0%92%D0%9F-12.jpg"
   }
 }

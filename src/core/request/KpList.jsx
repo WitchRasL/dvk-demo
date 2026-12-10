@@ -72,7 +72,8 @@ export function KpList({ className, linkToSource = false, onRequest }) {
           const external = !museumPath && linkToSource && product?.sourceUrl;
           return (
             <li key={id} className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 gap-y-3 border-b border-line py-4 sm:grid-cols-[5.5rem_minmax(0,1fr)_auto]">
-              <div className="row-span-2 aspect-square self-start overflow-hidden rounded-base border border-line bg-[color:var(--stage)] sm:row-span-1">
+              <div className={cn('row-span-2 aspect-square self-start overflow-hidden rounded-base border border-line sm:row-span-1',
+                image?.presentation === 'cover' ? 'bg-white' : 'bg-[color:var(--stage)]')}>
                 {image ? (
                   <img src={imageSrc(image.base, image.widths?.[0] ?? 800)} width={image.w} height={image.h} alt={image.alt || name} loading="lazy" decoding="async" className="size-full object-contain p-1.5" />
                 ) : null}

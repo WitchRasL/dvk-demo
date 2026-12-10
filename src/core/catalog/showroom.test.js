@@ -1,9 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import taxonomy from '../../data/categories.json';
-import selection from '../../data/showroom-catalog.json';
+import { products, featuredProducts } from './data.js';
+import { museumProducts } from './museum.js';
+import { getProduct, getProductById } from './lookup.js';
 import { searchSite, showroomSearchEntries } from './site-search.js';
 import { catalogCrumbs, catalogRoot, productScope, productsForScope, sampleProducts,
   showroomCatalogAt, showroomPageAt, showroomPages, showroomProductAt, showroomRouteFor } from './showroom.js';
+
+vi.hoisted(() => { vi.stubEnv('VITE_DEMO', 'showroom'); });
+afterAll(() => vi.unstubAllEnvs());
 
 describe('Публикация всех разделов V3 с ограниченной выборкой', () => {
   it('находит условия заказа по части слова «оферта» и разным падежам', () => {
@@ -24,28 +31,31 @@ describe('Публикация всех разделов V3 с ограниче�
     expect(productsForScope(catalogRoot)).toHaveLength(100);
   });
 
-  it('показывает сначала белый фон, затем стилизованный кадр у первых трёх товаров каждого раздела', () => {
-    const originals = new Map(selection.products.map(p => [p.bitrixId, p.images]));
+  it('у каждого товара выборки и музейного архива одна фотография на белом фоне', () => {
     for (const section of catalogRoot.children.flatMap(d => d.children)) {
       const items = productsForScope(section);
-      for (const product of items.slice(0, 3)) {
-        expect(product.images).toHaveLength(2);
-        const [cover, scene] = product.images;
-        expect(cover.base).toBe('images/catalog-covers/' + product.slug);
-        expect(scene.base).toBe('images/catalog-scenes/' + product.slug);
-        expect(cover.presentation).toBe('cover');
-        expect(scene.presentation).toBe('photo');
-        expect(scene.alt).not.toBe(cover.alt);
-        for (const photo of product.images) {
-          expect(photo.widths).toEqual([1280]);
-          expect(photo.alt.replace(/["«»]/g, '')).toContain(product.name.replace(/["«»]/g, ''));
-        }
-        expect(new URL(cover.source).origin).toBe(new URL(product.sourceUrl).origin);
+      for (const [index, product] of items.entries()) {
+        expect(product.images).toHaveLength(1);
+        const [cover] = product.images;
+        const base = index < 3 ? 'images/catalog-covers/' + product.slug : 'images/white-products/' + product.bitrixId;
+        expect(cover).toMatchObject({ base, presentation: 'cover', w: 1280, h: 1024, widths: [1280] });
+        expect(cover.alt.replace(/["«»]/g, '')).toContain(product.name.replace(/["«»]/g, ''));
+        if (index < 3) expect(new URL(cover.source).origin).toBe(new URL(product.sourceUrl).origin);
       }
-      for (const product of items.slice(3)) {
-        expect(product.images[0]).toMatchObject({ base: 'images/white-products/' + product.bitrixId, presentation: 'cover' });
-        expect(product.images.slice(1)).toEqual(originals.get(product.bitrixId).slice(1));
-      }
+    }
+    for (const product of museumProducts) {
+      expect(product.images).toHaveLength(1);
+      expect(product.images[0].presentation).toBe('cover');
+    }
+  });
+
+  it('прежние прямые ссылки и сохранённые позиции КП получают существующую белую обложку', () => {
+    for (const legacy of [...products, ...featuredProducts]) {
+      const { images } = getProduct(legacy.slug);
+      expect(getProductById(legacy.id).images).toEqual(images);
+      expect(images).toHaveLength(1);
+      expect(images[0].presentation).toBe('cover');
+      expect(existsSync(resolve('public', images[0].base + '-1280.webp'))).toBe(true);
     }
   });
 

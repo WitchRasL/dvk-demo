@@ -9,7 +9,7 @@ installBrowserStubs();
 afterEach(cleanup);
 afterAll(() => vi.unstubAllEnvs());
 
-it('в V3 главная показывает по три товара каждого направления в обстановке, а быстрый просмотр открывается с белого фона', async () => {
+it('в V3 плитка на главной, быстрый просмотр и карточка используют единственное белое фото товара', async () => {
   await renderApp('/showroom');
   const heading = await screen.findByRole('heading', { name: /Каталог под подсветкой/ });
   const cards = within(heading.closest('section')).getAllByRole('article');
@@ -19,22 +19,21 @@ it('в V3 главная показывает по три товара кажд�
     const name = within(card).getByRole('heading').textContent;
     const product = sampleProducts.find(item => displayName(item.name) === name);
     directions.push(product.direction);
-    expect(card.querySelector('img').src).toContain(product.images[1].base + '-1280.webp');
+    expect(card.querySelector('img').src).toContain(product.images[0].base + '-1280.webp');
+    expect(card.querySelector('.sr-card__niche').dataset.kind).toBe('cover');
   }
 
   for (const direction of ['retail', 'landscape', 'metal']) expect(directions.filter(d => d === direction)).toHaveLength(3);
   const card = cards[0];
   const name = within(card).getByRole('heading').textContent;
-  const scene = card.querySelector('img').src;
+  const white = card.querySelector('img').src;
   fireEvent.click(within(card).getByRole('button', { name: /Быстрый просмотр/ }));
   const dialog = await screen.findByRole('dialog');
-  const current = () => dialog.querySelector('.gallery > div > img').src;
-  const white = current();
-  expect(white).toContain('/images/catalog-covers/');
-  fireEvent.click(within(dialog).getByRole('button', { name: 'Фото 2 из 2' }));
-  expect(current()).toBe(scene);
+  expect(dialog.querySelectorAll('.gallery img')).toHaveLength(1);
+  expect(dialog.querySelector('.gallery img').src).toBe(white);
 
   await act(async () => { fireEvent.click(within(dialog).getByRole('link', { name: 'Открыть страницу товара' })); });
-  await screen.findByRole('heading', { level: 1, name });
+  await screen.findByRole('heading', { level: 1, name }, { timeout: 5000 });
+  expect(document.querySelectorAll('main .gallery img')).toHaveLength(1);
   expect(document.querySelector('main .gallery > div > img').src).toBe(white);
 });
