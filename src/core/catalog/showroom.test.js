@@ -12,23 +12,25 @@ import { catalogCrumbs, catalogRoot, productScope, productsForScope, sampleProdu
 vi.hoisted(() => { vi.stubEnv('VITE_DEMO', 'showroom'); });
 afterAll(() => vi.unstubAllEnvs());
 
-describe('Публикация всех разделов V3 с ограниченной выборкой', () => {
+describe('Публикация каталога V3', () => {
   it('находит условия заказа по части слова «оферта» и разным падежам', () => {
     for (const query of ['оферт', 'публичная оферта', 'оферты', 'об оферте', 'условия заказа', 'информация о сайте']) {
       expect(searchSite(query, showroomSearchEntries)[0]?.path).toBe('/company/informatsiya-o-sayte/');
     }
   });
 
-  it('показывает по десять уникальных карточек во всех основных разделах', () => {
+  it('сохраняет начальную подборку каждого раздела и показывает все добавленные карточки', () => {
     const sections = catalogRoot.children.flatMap(d => d.children);
     expect(sections).toHaveLength(10);
     const products = sections.flatMap(node => {
       const items = productsForScope(node);
-      expect(items).toHaveLength(10);
+      expect(items.length).toBeGreaterThanOrEqual(10);
       return items;
     });
-    expect(new Set(products.map(p => p.bitrixId)).size).toBe(100);
-    expect(productsForScope(catalogRoot)).toHaveLength(100);
+    const publishedIds = sampleProducts.map(p => p.bitrixId);
+    expect(new Set(publishedIds).size).toBe(publishedIds.length);
+    expect(new Set(products.map(p => p.bitrixId))).toEqual(new Set(publishedIds));
+    expect(productsForScope(catalogRoot)).toEqual(sampleProducts);
   });
 
   it('у каждого товара выборки и музейного архива одна фотография на белом фоне', () => {
@@ -39,6 +41,7 @@ describe('Публикация всех разделов V3 с ограниче�
         const [cover] = product.images;
         const base = index < 3 ? 'images/catalog-covers/' + product.slug : 'images/white-products/' + product.bitrixId;
         expect(cover).toMatchObject({ base, presentation: 'cover', w: 1280, h: 1024, widths: [1280] });
+        expect(existsSync(resolve('public', cover.base + '-1280.webp'))).toBe(true);
         expect(cover.alt.replace(/["«»]/g, '')).toContain(product.name.replace(/["«»]/g, ''));
         if (index < 3) expect(new URL(cover.source).origin).toBe(new URL(product.sourceUrl).origin);
       }
