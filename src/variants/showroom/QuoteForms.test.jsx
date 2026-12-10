@@ -19,10 +19,16 @@ it('передаёт в быструю заявку текущую подбор�
   await renderApp('/showroom/request');
   const quick = await screen.findByRole('radio', { name: 'Быстрая заявка' });
   expect(quick.checked).toBe(true);
+  fireEvent.click(screen.getByLabelText('Сборка'));
+  fireEvent.click(screen.getByLabelText('Доставка'));
+  fireEvent.click(screen.getByLabelText('Физлицо'));
+  fireEvent.click(screen.getByLabelText('Юрлицо'));
+  expect(screen.getByLabelText('Физлицо').checked).toBe(false);
   const name = screen.getByLabelText('Ваше имя');
   fireEvent.change(name, { target: { value: 'Проверка' } });
   await act(async () => { fireEvent.click(screen.getByRole('radio', { name: 'Подробный подбор' })); });
   expect(screen.getByText('Какое направление вас интересует?').closest('[hidden]')).toBeNull();
+  for (const label of ['Сборка', 'Доставка', 'Юрлицо']) expect(screen.getByLabelText(label).checked).toBe(true);
   fireEvent.click(screen.getByRole('button', { name: 'Убрать из запроса: ' + removed.name }));
   const quantity = screen.getByRole('group', { name: 'Количество: ' + first.name });
   fireEvent.click(within(quantity).getByRole('button', { name: 'Увеличить количество' }));
@@ -36,6 +42,7 @@ it('передаёт в быструю заявку текущую подбор�
   expect(submitRequest).toHaveBeenCalledOnce();
   expect(submitRequest).toHaveBeenCalledWith(expect.objectContaining({
     email: 'test@example.invalid',
+    quoteOptions: { assembly: true, delivery: true, customerType: 'company' },
     items: [first, second].map(product => ({ id: product.id, name: product.name, qty: 2, sourceUrl: product.sourceUrl })),
   }));
 });

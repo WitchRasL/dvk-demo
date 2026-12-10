@@ -36,7 +36,8 @@ describe('Публикация всех разделов V3 с ограниче�
         expect(new URL(cover.source).origin).toBe(new URL(product.sourceUrl).origin);
       }
       for (const product of items.slice(3)) {
-        expect(product.images).toEqual(originals.get(product.bitrixId));
+        expect(product.images[0]).toMatchObject({ base: 'images/white-products/' + product.bitrixId, presentation: 'cover' });
+        expect(product.images.slice(1)).toEqual(originals.get(product.bitrixId).slice(1));
       }
     }
   });

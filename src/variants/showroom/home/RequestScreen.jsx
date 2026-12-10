@@ -41,8 +41,7 @@ export function RequestScreen() {
             <QuickRequestForm inline />
           </div>
           <div className="sr-detailed">
-            <h3 id="sr-detailed-title">Подробный подбор</h3>
-            <Quiz compact contactPortrait={consultantPortrait} labelledBy="sr-detailed-title" privacyUrl={isShowroomPreview() ? '/showroom/company/konfid.php' : PRIVACY_URL} catalogHref={isHomeOnlyDemo() ? catalogUrl : undefined} />
+            <Quiz compact title="Подробный подбор" labelledBy="sr-detailed-title" contactPortrait={consultantPortrait} privacyUrl={isShowroomPreview() ? '/showroom/company/konfid.php' : PRIVACY_URL} catalogHref={isHomeOnlyDemo() ? catalogUrl : undefined} />
           </div>
         </div>
         {count > 0 && <div id="sr-kp-review" className="v2-kp-review" tabIndex={-1}>

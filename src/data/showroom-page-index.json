@@ -149,7 +149,7 @@
   },
   {
     "path": "/manufacturers/kmew/",
-    "title": "KMEW",
+    "title": "Kmew",
     "parent": "/manufacturers/"
   },
   {
@@ -214,17 +214,17 @@
   },
   {
     "path": "/services/montazh-takelazh/montazh/",
-    "title": "МОНТАЖ, ТАКЕЛАЖ",
+    "title": "Монтаж, такелаж",
     "parent": "/services/montazh-takelazh/"
   },
   {
     "path": "/services/dizayn-proekt/dizayn-magazina/",
-    "title": "ДИЗАЙН - ПРОЕКТ",
+    "title": "Дизайн-проект",
     "parent": "/services/dizayn-proekt/"
   },
   {
     "path": "/services/goszakazy-tendery/podgotovka-tekhzadaniya/",
-    "title": "ГОСЗАКАЗЫ, ТЕНДЕРЫ",
+    "title": "Госзаказы, тендеры",
     "parent": "/services/goszakazy-tendery/"
   },
   {
@@ -842,12 +842,12 @@
   },
   {
     "path": "/services/oplata/oplata-torgovogo-oborudovaniya-metallicheskoy-mebeli-detskogo-oborudovaniya/",
-    "title": "ОПЛАТА",
+    "title": "Оплата",
     "parent": "/services/oplata/"
   },
   {
     "path": "/services/zamer/zamer-i-planirovka/",
-    "title": "ЗАМЕР И ПЛАНИРОВКА",
+    "title": "Замер и планировка",
     "parent": "/services/zamer/"
   },
   {
@@ -985,5 +985,10 @@
     "path": "/manufacturers/dikom/",
     "title": "ДиКом",
     "parent": "/manufacturers/"
+  },
+  {
+    "path": "/company/informatsiya-o-sayte/",
+    "title": "Информация о сайте",
+    "parent": "/company/"
   }
 ]

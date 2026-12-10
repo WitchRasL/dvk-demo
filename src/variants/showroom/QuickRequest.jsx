@@ -8,6 +8,8 @@ import { formatPhone, isPhoneComplete, submitRequest } from '../../core/request/
 import { RequestCaptcha } from '../../core/request/RequestCaptcha.jsx';
 import { SpamTrap } from '../../core/request/SpamTrap.jsx';
 import { trapFieldName } from '../../core/request/submit.js';
+import { quoteOptions } from '../../core/request/quote-options.js';
+import { OfferNotice } from '../../core/ui/OfferNotice.jsx';
 import { toTel } from '../../core/ui/format.js';
 import { asset } from '../../lib/base-url.js';
 import { CursorLight } from './CursorLight.jsx';
@@ -159,6 +161,7 @@ export function QuickRequestForm({ active = true, inline = false, quote = false,
     try {
       const result = await submitRequest({ variant: 'showroom', captchaToken: check.token, objectType: heading, spamTrap: fields.get(trapFieldName()), city: officeCity ?? office?.label ?? city, officePhone, name,
         email: email ? contact : '', phone: phone ? formatPhone(contact) : '', comment: fields.get('comment')?.trim() ?? '', consent: fields.has('consent'),
+        quoteOptions: quote || kp.count > 0 ? quoteOptions.getSnapshot() : undefined,
         items: kpItemsToPayload(kp.items) });
       if (result.ok) { setState(result.demo ? 'demo' : 'sent'); onCompletedChange?.(true); }
       else { captcha.current?.reset(); setError(result.error); setState('idle'); }
@@ -198,7 +201,10 @@ export function QuickRequestForm({ active = true, inline = false, quote = false,
         {comment ? <label className="v2-full"><span>Комментарий (по желанию)</span><textarea className="v2-quick-input" name="comment" rows="2" maxLength="3000" /></label>
           : <button className="v2-add-note" type="button" onClick={() => setComment(true)}>+ Добавить комментарий</button>}
         {active && <RequestCaptcha verification={captcha} />}
-        <label className="v2-consent"><input name="consent" type="checkbox" required /><span>Я соглашаюсь на <a href={PRIVACY_URL} target="_blank" rel="noreferrer">обработку персональных данных</a></span></label>
+        <div className="v2-consent-wrap">
+          <label className="v2-consent"><input name="consent" type="checkbox" required /><span>Я соглашаюсь на <a href={PRIVACY_URL} target="_blank" rel="noreferrer">обработку персональных данных</a></span></label>
+          <OfferNotice kind="form" />
+        </div>
         {error && <p role="alert" id={id + '-error'} className="v2-form-error">{error}</p>}
         <button type="submit" className="v2-send" disabled={state === 'sending'}>{state === 'sending' ? 'Отправляем…' : submitLabel} <ArrowUpRight size={16} /></button>
       </form>}

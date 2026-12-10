@@ -1,4 +1,6 @@
 import records from '../../data/museum-catalog.json';
+import { showroomGallery } from './showroom-gallery.js';
+import { isShowroomPreview } from '../demo/demo.js';
 
 const origin = 'https://dvk-style.ru';
 export const museumSectionPath = '/catalog/vitriny-dlya-muzeya/';
@@ -8,7 +10,7 @@ export const museumSectionRoute = '/showroom' + museumSectionPath;
 export const museumProducts = records.map(record => {
   const path = new URL(record.sourceUrl).pathname;
   const slug = path.split('/').filter(Boolean).at(-1);
-  return { ...record, id: slug, slug, path, direction: 'retail', sectionId: 'trade-equipment',
+  return { ...record, images: isShowroomPreview() ? showroomGallery(record) : record.images, id: slug, slug, path, direction: 'retail', sectionId: 'trade-equipment',
     categoryId: 'museum-equipment', industries: ['museums'], kind: 'showcase' };
 });
 

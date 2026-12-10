@@ -374,7 +374,7 @@
     text-wrap: pretty;
   }
 
-  /* Крошки: мелкий капс через слэш, как «ПРОЕКТИРОВАНИЕ / ПРОИЗВОДСТВО / МОНТАЖ» в референсе. */
+  /* Названия разделов и моделей сохраняют тот же регистр, что и в каталоге. */
   .sr-crumbs ol {
     display: flex;
     flex-wrap: wrap;
@@ -383,8 +383,7 @@
     font-size: 0.7rem;
     font-weight: 500;
     line-height: 1.4;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0.055em;
     color: var(--fg-muted);
   }
 

@@ -5,7 +5,7 @@ import { useLocation } from 'react-router';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { getCompany, getIndustry } from '../../core/catalog/index.js';
 import { CITIES, useCity } from '../../core/city/index.js';
-import { DEMO_REQUEST_ID, isDemoHome } from '../../core/demo/demo.js';
+import { DEMO_REQUEST_ID, isDemoHome, isShowroomPreview } from '../../core/demo/demo.js';
 import { prefersReducedMotion } from '../../core/hooks/media.js';
 import { useKp } from '../../core/kp/index.js';
 import { useNav } from '../../core/layout/nav.js';
@@ -14,7 +14,7 @@ import { useVariant } from '../../core/variants/VariantContext.jsx';
 import { ClientGeography } from './home/ClientGeography.jsx';
 import { Button } from './ui.jsx';
 import { catalogUrl, homeSections, SectionLink, SiteLink } from './navigation.jsx';
-import { isShowroomPreview } from '../../core/demo/demo.js';
+import { OfferNotice, siteTermsPath } from '../../core/ui/OfferNotice.jsx';
 
 const FOOTER_INDUSTRIES = ['pharmacy', 'jewelry', 'museums', 'mall-islands', 'yards-schools', 'warehouses'];
 
@@ -162,7 +162,9 @@ export function Footer() {
       </div>
 
       <div className="sr-wrap sr-footer__base">
+        <OfferNotice kind="footer" />
         {isShowroomPreview() && <SiteLink to="/showroom/site-map">Все разделы сайта</SiteLink>}
+        {isShowroomPreview() && <SiteLink to={'/showroom' + siteTermsPath}>Информация о сайте</SiteLink>}
         <a ref={privacy} href={PRIVACY_URL} target="_blank" rel="noreferrer">Политика обработки персональных данных</a>
         <BackToTop privacy={privacy} />
         {import.meta.env.BASE_URL.endsWith('/v2/') && <a href="../">Сравнить с V1 ↗</a>}

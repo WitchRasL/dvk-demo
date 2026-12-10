@@ -57,6 +57,16 @@
   mix-blend-mode: multiply;
 }
 
+/* У предметных снимков и миниатюр единый белый фон, включая быстрый просмотр и подборку КП. */
+[data-variant='showroom'] :is(.gallery, .page-request, .v2-kp-review) [class*='--stage'] {
+  background: #fff;
+  box-shadow: none;
+  opacity: 1;
+}
+[data-variant='showroom'] :is(.gallery, .page-request, .v2-kp-review) [class*='--stage'] img {
+  mix-blend-mode: normal;
+}
+
 /* Поля: тёплая подложка, латунная рамка при фокусе. */
 [data-variant='showroom'] .page :is(input:not([type='radio'], [type='checkbox'], [type='file']), select, textarea) {
   background-color: rgb(255 240 210 / 0.035);

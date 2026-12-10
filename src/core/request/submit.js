@@ -44,6 +44,13 @@ function buildFormData(payload, endpoint) {
   if (payload.captchaToken) form.append('cf-turnstile-response', payload.captchaToken);
   form.append('consent', payload.consent ? 'yes' : 'no');
   if (payload.items?.length) form.append('items', formatItems(payload.items));
+  if (payload.quoteOptions) {
+    const { assembly, delivery, customerType } = payload.quoteOptions;
+    form.append('assembly', assembly ? 'Да' : 'Нет');
+    form.append('delivery', delivery ? 'Да' : 'Нет');
+    if (customerType === 'individual') form.append('customerType', 'Физическое лицо');
+    if (customerType === 'company') form.append('customerType', 'Юридическое лицо');
+  }
   if (payload.file) form.append('attachment', payload.file, payload.file.name);
   // Web3Forms ждёт публичный ключ доступа в теле формы; храним его вместе с адресом в одной переменной.
   try {

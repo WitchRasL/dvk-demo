@@ -8,6 +8,7 @@ import { buildCatalogUrl, getCompany, getDirections, getIndustries } from '../ca
 import { CITIES, useCity } from '../city/index.js';
 import { useKp } from '../kp/index.js';
 import { Field, FieldError, fieldClass } from '../ui/form.jsx';
+import { OfferNotice } from '../ui/OfferNotice.jsx';
 import { useVariant } from '../variants/VariantContext.jsx';
 import { RequestCaptcha } from './RequestCaptcha.jsx';
 import { SpamTrap } from './SpamTrap.jsx';
@@ -114,7 +115,7 @@ function OptionalProjectFields({ compact, fileError, children }) {
 }
 
 /** A containing section may supply its heading and contact links when embedding the quiz. */
-export function Quiz({ className, labelledBy, privacyUrl, catalogHref, contactPortrait, compact = false }) {
+export function Quiz({ className, labelledBy, title, privacyUrl, catalogHref, contactPortrait, compact = false, quote = false }) {
   const { id: variantId, ui } = useVariant();
   const quiz = useQuiz();
   const kp = useKp();
@@ -122,6 +123,7 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref, contactPo
   const company = getCompany();
   const formRef = useRef(null);
   const captcha = useRef(null);
+  const stepNavRef = useRef(null);
   const legendRef = useRef(null);
   const successRef = useRef(null);
   const shownStep = useRef(null);
@@ -136,7 +138,10 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref, contactPo
   useEffect(() => {
     const previous = shownStep.current;
     shownStep.current = step;
-    if (previous !== null && previous !== step) legendRef.current?.focus({ preventScroll: true });
+    if (previous !== null && previous !== step) {
+      legendRef.current?.focus({ preventScroll: true });
+      stepNavRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'instant' });
+    }
   }, [step]);
 
   // Нажали «Далее» без ответа — фокус на первое проблемное поле.
@@ -168,7 +173,7 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref, contactPo
       if (!check) return;
       captchaToken = check.token;
     }
-    const result = await quiz.submit({ variant: variantId, spamTrap: readSpamTrap(event.currentTarget), captchaToken });
+    const result = await quiz.submit({ variant: variantId, spamTrap: readSpamTrap(event.currentTarget), captchaToken, quote });
     if (result && !result.ok) captcha.current?.reset();
   }
 
@@ -178,11 +183,14 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref, contactPo
   const cityOptions = [...CITIES.map((id) => company.cities?.[id]?.label).filter(Boolean), OTHER_CITY];
   const consentField = <div className="quiz-consent" data-invalid={errors.consent ? 'true' : undefined}>
     <ConsentField privacyUrl={privacyUrl} checked={values.consent} error={errors.consent} onChange={(checked) => quiz.set('consent', checked)} variantId={variantId} />
+    {variantId === 'showroom' && <OfferNotice kind="form" />}
   </div>;
+  const embeddedTitle = title && <h3 id={labelledBy}>{title}</h3>;
 
   if (status === 'success') {
     return (
       <section id="quiz" tabIndex={-1} className={cn('quiz outline-none', className)} aria-labelledby="quiz-done">
+        {embeddedTitle}
         <div className="max-w-xl border-y border-line py-10" role="status">
           <h2 id="quiz-done" ref={successRef} tabIndex={-1} className="font-display text-2xl leading-tight text-balance outline-offset-4 md:text-3xl">
             {quiz.demo ? 'Демо: заявка не отправлена' : 'Заявка отправлена'}
@@ -204,13 +212,32 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref, contactPo
     );
   }
 
+  const backButton = !quiz.isFirst && (
+    <ui.Button type="button" variant="ghost" onClick={quiz.back} disabled={submitting}>
+      <ArrowLeft className="size-4" aria-hidden="true" />
+      Назад
+    </ui.Button>
+  );
+  const backAtTop = compact || Boolean(contactPortrait);
+  const besideContactLegend = !compact && quiz.isLast && Boolean(contactPortrait);
+  const stepNav = backAtTop && backButton && (
+    <span ref={stepNavRef} className="quiz-step-nav">
+      {backButton}
+      {quiz.isLast && contactPortrait && <img className={compact ? 'quiz-header-portrait' : 'quiz-contact-portrait'}
+        src={contactPortrait} alt="" width="360" height="360" decoding="async" />}
+    </span>
+  );
+
   return (
     <section id="quiz" tabIndex={-1} className={cn('quiz outline-none', className)} aria-label={labelledBy ? 'Анкета подбора оборудования' : undefined} aria-labelledby={labelledBy ? undefined : 'quiz-title'}>
-      {!labelledBy && <h2 id="quiz-title" className="font-display text-2xl leading-tight text-balance md:text-3xl">
-        Бесплатный подбор
-      </h2>}
-      {compact && contactPortrait && stepId === 'contacts' && <img className="quiz-header-portrait" src={contactPortrait} alt="" width="360" height="360" decoding="async" />}
-      <p className="mt-2 max-w-[56ch] text-base text-pretty text-fg-muted">{company.promise}.</p>
+      <header className="quiz-heading">
+        {embeddedTitle}
+        {!labelledBy && <h2 id="quiz-title" className="font-display text-2xl leading-tight text-balance md:text-3xl">
+          Бесплатный подбор
+        </h2>}
+        {!besideContactLegend && stepNav}
+        <p className="mt-2 max-w-[56ch] text-base text-pretty text-fg-muted">{company.promise}.</p>
+      </header>
 
       <form ref={formRef} onSubmit={onSubmit} noValidate className="mt-7 flex flex-col gap-7">
         <SpamTrap />
@@ -272,10 +299,10 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref, contactPo
           ) : null}
 
           {stepId === 'contacts' ? (
-            <fieldset className="quiz-contacts flex min-w-0 flex-col gap-5">
+            <fieldset className="quiz-contacts flex min-w-0 flex-col gap-5" aria-label={STEP_TITLES.contacts}>
               <legend ref={legendRef} tabIndex={-1} className="mb-1 font-display text-xl leading-snug text-balance outline-offset-4 md:text-2xl">
                 {STEP_TITLES.contacts}
-                {!compact && contactPortrait && <img className="quiz-contact-portrait" src={contactPortrait} alt="" width="360" height="360" decoding="async" />}
+                {besideContactLegend && stepNav}
               </legend>
               <div className="quiz-contact-fields grid gap-5 sm:grid-cols-2">
                 <Field label="Имя" error={errors.name}>
@@ -381,12 +408,7 @@ export function Quiz({ className, labelledBy, privacyUrl, catalogHref, contactPo
 
         <div className="quiz-actions flex flex-wrap items-center gap-3">
           {compact && quiz.isLast && consentField}
-          {!quiz.isFirst ? (
-            <ui.Button variant="ghost" onClick={() => quiz.back()} disabled={submitting}>
-              <ArrowLeft className="size-4" aria-hidden="true" />
-              Назад
-            </ui.Button>
-          ) : null}
+          {!backAtTop && backButton}
           <ui.Button type="submit" loading={submitting} className="min-w-44">
             {submitting ? 'Отправляем…' : quiz.isLast ? (status === 'error' ? 'Отправить ещё раз' : 'Отправить заявку') : 'Далее'}
             {!submitting && !quiz.isLast ? <ArrowRight className="size-4" aria-hidden="true" /> : null}

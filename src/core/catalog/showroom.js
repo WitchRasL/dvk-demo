@@ -1,8 +1,9 @@
 import taxonomy from '../../data/categories.json';
 import selection from '../../data/showroom-catalog.json';
-import productCovers from '../../data/showroom-product-covers.json';
+import { showroomGallery } from './showroom-gallery.js';
 import pages from '../../data/showroom-page-index.json';
 import projects from '../../data/projects.json';
+import { showroomFeatured } from './showroom-featured.js';
 
 const root = '/showroom';
 const base = 'https://dvk-style.ru';
@@ -44,23 +45,13 @@ for (const direction of taxonomy.directions) {
   }
 }
 
-function galleryFor(record) {
-  const cover = productCovers[record.bitrixId];
-  if (!cover) return record.images;
-  const { scene, ...white } = cover;
-  const photos = scene ? [white, scene] : [white];
-  return photos.map((photo, index) => ({
-    ...photo, w: 1280, h: 1024, widths: [1280], presentation: index === 0 ? 'cover' : 'photo',
-  }));
-}
-
 export const sampleProducts = selection.products.map(record => {
   const path = sourcePath(record.sourceUrl);
   const industries = taxonomy.industries.filter(i =>
     i.categoryIds?.some(id => record.groups.includes(categoryCodes.get(id))) ||
     (i.sourceUrl && record.groups.includes(sourcePath(i.sourceUrl).split('/')[2]))
   ).map(i => i.id);
-  const images = galleryFor(record);
+  const images = showroomGallery(record);
   const product = { ...record, id: record.slug, path, industries, images };
   productsByPath.set(path, product);
   return product;
@@ -96,7 +87,10 @@ export function showroomRouteFor(source) {
 }
 export function productsForScope(scope) {
   if (!scope || scope === catalog) return sampleProducts;
-  return sampleProducts.filter(p => scope.direction ? p.direction === scope.direction : p.groups.includes(scope.code));
+  if (!scope.direction) return sampleProducts.filter(p => p.groups.includes(scope.code));
+  const items = sampleProducts.filter(p => p.direction === scope.direction);
+  const featured = showroomFeatured.map(slug => items.find(p => p.slug === slug)).filter(Boolean);
+  return [...featured, ...items.filter(p => !featured.includes(p))];
 }
 export function catalogCrumbs(scope) {
   const crumbs = [];

@@ -73,6 +73,19 @@ async function checkForms(page, width) {
   await click(page, detailed + ' input[name="quiz-timing"]');
   await click(page, detailed + ' button[type="submit"]');
   await page.waitForSelector(detailed + ' input[type="tel"]');
+  const back = detailed + ' .quiz-step-nav button';
+  const placement = await page.$eval(back, button => {
+    const r = button.getBoundingClientRect(), photo = button.nextElementSibling.getBoundingClientRect();
+    const center = el => (el.top + el.bottom) / 2;
+    return { beforePhoto: r.right <= photo.left + 1, sameRow: Math.abs(center(r) - center(photo)) < 3,
+      visible: document.elementFromPoint((r.left + r.right) / 2, center(r))?.closest('button') === button };
+  });
+  assert.deepEqual(placement, { beforePhoto: true, sameRow: true, visible: true }, width + ' px — кнопка «Назад» рядом с фото и видна после перехода');
+  await page.focus(back);
+  await page.keyboard.press('Enter');
+  await page.waitForSelector(detailed + ' input[name="quiz-timing"]:checked');
+  await click(page, detailed + ' button[type="submit"]');
+  await page.waitForSelector(detailed + ' input[type="tel"]');
   await measure(page, width, 'Контакты');
 
   await click(page, quick + ' .v2-add-note');

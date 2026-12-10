@@ -9,17 +9,20 @@ installBrowserStubs();
 afterEach(cleanup);
 afterAll(() => vi.unstubAllEnvs());
 
-it('в V3 главная показывает шесть товаров в обстановке, а быстрый просмотр открывается с белого фона', async () => {
+it('в V3 главная показывает по три товара каждого направления в обстановке, а быстрый просмотр открывается с белого фона', async () => {
   await renderApp('/showroom');
   const heading = await screen.findByRole('heading', { name: /Каталог под подсветкой/ });
   const cards = within(heading.closest('section')).getAllByRole('article');
-  expect(cards).toHaveLength(6);
+  expect(cards).toHaveLength(9);
+  const directions = [];
   for (const card of cards) {
     const name = within(card).getByRole('heading').textContent;
     const product = sampleProducts.find(item => displayName(item.name) === name);
+    directions.push(product.direction);
     expect(card.querySelector('img').src).toContain(product.images[1].base + '-1280.webp');
   }
 
+  for (const direction of ['retail', 'landscape', 'metal']) expect(directions.filter(d => d === direction)).toHaveLength(3);
   const card = cards[0];
   const name = within(card).getByRole('heading').textContent;
   const scene = card.querySelector('img').src;

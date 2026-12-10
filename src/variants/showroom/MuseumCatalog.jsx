@@ -11,6 +11,7 @@ import { Crumbs, ProductCard } from './ui.jsx';
 import { TILE_PHOTOS } from './tweaks/photos.js';
 import CatalogSelect from './CatalogSelect.jsx';
 import './museum.css';
+import { OfferNotice } from '../../core/ui/OfferNotice.jsx';
 
 const sectionName = 'Музейные витрины';
 const home = { label: 'Главная', to: '/showroom' };
@@ -74,7 +75,7 @@ export default function MuseumCatalog({ scope }) {
     else next.delete(key);
     apply(next);
   }
-  return <main className="page sr-museum">
+  return <main className="page sr-museum sr-catalog">
     <div className="sr-wrap">
       <Crumbs items={scope ? catalogCrumbs(scope) : [home, section]} className="sr-museum__crumbs" />
       <header className="sr-museum__hero">
@@ -128,6 +129,7 @@ export default function MuseumCatalog({ scope }) {
         <button type="button" className="sr-btn sr-btn--secondary sr-btn--md" onClick={() => change('page', String(page + 1))}>Показать ещё</button>
         <span>{visible.length} из {results.length}</span>
       </div>}
+      <OfferNotice kind="catalog" />
     </div>
   </main>;
 }

@@ -1,5 +1,8 @@
 import { Link } from 'react-router';
 import { useState } from 'react';
+import { ArrowUpRight, CreditCard, Tag, Truck } from 'lucide-react';
+import { OfferNotice } from '../../core/ui/OfferNotice.jsx';
+import { isShowroomPreview } from '../../core/demo/demo.js';
 import { museumSectionRoute } from '../../core/catalog/index.js';
 import { catalogCrumbs, productScope } from '../../core/catalog/showroom.js';
 import { similarShowroomProducts } from '../../core/catalog/showroom-matching.js';
@@ -12,6 +15,12 @@ import { AddToKp } from '../../core/ui/AddToKp.jsx';
 import { formatPrice } from '../../core/ui/format.js';
 import { Crumbs, ProductCard } from './ui.jsx';
 import './museum.css';
+
+const buyingInformation = [
+  ['Акции', '/showroom/actions/', Tag],
+  ['Доставка', '/showroom/services/transportnye-uslugi/dostavka-transportom-dvk-elit/', Truck],
+  ['Оплата', '/showroom/services/oplata/oplata-torgovogo-oborudovaniya-metallicheskoy-mebeli-detskogo-oborudovaniya/', CreditCard],
+];
 
 export default function MuseumProduct({ product, sample = false }) {
   usePageTitle(product.name);
@@ -32,7 +41,12 @@ export default function MuseumProduct({ product, sample = false }) {
             <p className="sr-museum__price">{formatPrice(product)}
               {detail?.oldPrice && <del aria-label="Прежняя цена">{formatPrice({ price: detail.oldPrice })}</del>}
             </p>
-            <AddToKp product={product} mode="full" requestTo={sample ? '/showroom/request' : '/showroom#sr-kp-review'} />
+            <AddToKp product={product} mode="full" requestTo={sample || isShowroomPreview() ? '/showroom/request' : '/showroom#sr-kp-review'} />
+            {isShowroomPreview() && <nav className="sr-buy-links" aria-label="Информация для покупателя">
+              {buyingInformation.map(([label, path, Icon]) => <Link key={path} to={path}>
+                <Icon size={17} aria-hidden="true" />{label}<ArrowUpRight size={14} aria-hidden="true" />
+              </Link>)}
+            </nav>}
             {detail?.specs.length > 0 && <section className="sr-museum__specs" aria-labelledby="museum-specs">
               <h2 id="museum-specs">Характеристики</h2><SpecTable product={{ ...product, specs: detail.specs }} />
             </section>}
@@ -45,6 +59,7 @@ export default function MuseumProduct({ product, sample = false }) {
             onClick={() => setExpanded(!expanded)}>{expanded ? 'Свернуть описание' : 'Показать полностью'}</button>}
         </section>}
       </article>
+      <OfferNotice kind="catalog" />
       <section className="sr-related" aria-labelledby="related-products">
         <h2 id="related-products">Похожие товары</h2>
         {similar.length ? <ul className="sr-museum__grid">

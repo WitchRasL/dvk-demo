@@ -8,6 +8,7 @@ import { CallbackPhone } from './QuickRequest.jsx';
 import articles from '../../data/showroom-editorial.json';
 import copy from '../../data/showroom-page-text.json';
 import { Directory, PageLinks } from './Directory.jsx';
+import { OfferNotice } from '../../core/ui/OfferNotice.jsx';
 
 const printedDate = iso => new Intl.DateTimeFormat('ru-RU', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'));
 
@@ -76,6 +77,7 @@ export default function InformationPage({ page }) {
     {!partners && <PageLinks label="Страницы раздела" items={children.map(p => ({ title: p.title, to: showroomRouteFor(p.path), caption: p.date && printedDate(p.date) }))} />}
     {entries.length > 0 && <PublicationCards paths={entries} label={page.title} />}
     {content.after && <EditorialBody nodes={content.after} />}
+    {page.path.startsWith('/actions/') && <OfferNotice kind="promotion" />}
     {relatives.length > 0 && <PageLinks label="По теме" items={relatives.filter((r,i) => relatives.findIndex(x => x.to === r.to) === i)} />}
     {!children.length && !entries.length && !projects.length && !relatives.length && !documents && !partners &&
       <Link className="sr-link-arrow" to={page.path.startsWith('/projects/') ? '/showroom/projects' : '/showroom#demo-request'}>{page.path.startsWith('/projects/') ? 'Все проекты' : 'Обсудить с менеджером'} ↗</Link>}

@@ -56,6 +56,13 @@ describe('submitRequest: демо-режим', () => {
 });
 
 describe('submitRequest: отправка', () => {
+  it('передаёт услуги и тип заказчика вместе с подборкой', async () => {
+    const fetchImpl = vi.fn(async () => okResponse());
+    await submitRequest({ ...payload, quoteOptions: { assembly: false, delivery: true, customerType: 'individual' } }, { endpoint: ENDPOINT, fetchImpl });
+    const data = fetchImpl.mock.calls[0][1].body;
+    expect([data.get('assembly'), data.get('delivery'), data.get('customerType')]).toEqual(['Нет', 'Да', 'Физическое лицо']);
+    expect(data.get('items')).toContain(payload.items[0].name);
+  });
   it('POST multipart/form-data с Accept: application/json; заголовок Content-Type ставит браузер', async () => {
     const fetchImpl = vi.fn(async () => okResponse());
     const result = await submitRequest(payload, { endpoint: ENDPOINT, fetchImpl });

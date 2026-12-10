@@ -1,8 +1,9 @@
-// «Каталог-витрина» — шесть характерных товаров трёх направлений в карточках-«витринах».
+// В подборке чередуются товары трёх направлений.
 // Появляются группой: вдоль ряда проходит полоса света, и светильники над нишами зажигаются по ходу её движения.
 import { ArrowUpRight } from 'lucide-react';
 import { getProduct } from '../../../core/catalog/index.js';
-import { isHomeOnlyDemo } from '../../../core/demo/demo.js';
+import { showroomFeatured } from '../../../core/catalog/showroom-featured.js';
+import { isHomeOnlyDemo, isShowroomPreview } from '../../../core/demo/demo.js';
 import { useQuickView } from '../../../core/pages/parts/QuickView.jsx';
 import { useVariant } from '../../../core/variants/VariantContext.jsx';
 import { useLitOnView } from '../light.js';
@@ -11,21 +12,12 @@ import { useTweaks } from '../tweaks/store.jsx';
 import { ProductCard, SectionHeading } from '../ui.jsx';
 import { catalogUrl, SiteLink } from '../navigation.jsx';
 
-// На главной направления чередуются, каждая модель показана в своей обстановке.
-const SHOWCASE = [
-  'vitrina-dlya-chasov-vchyu-23',
-  'igrovoy-kompleks-mgm-78-korablik',
-  'shkaf-instrumentalnyy-hard-2000-062000',
-  'torgovyy-modul-tmd-3210',
-  'detskaya-gorka-g-713-srednevekove',
-  'verstak-vl-200-05-s-ekranom-vl-200-e4',
-];
-
 export function Showcase() {
   const { id } = useVariant();
   const { openQuickView, quickView } = useQuickView();
   const [ref, lit] = useLitOnView({ threshold: 0.3 });
-  const products = SHOWCASE.map((slug) => getProduct(slug)).filter(Boolean);
+  const slugs = isShowroomPreview() ? showroomFeatured : showroomFeatured.slice(0, 6);
+  const products = slugs.map((slug) => getProduct(slug)).filter(Boolean);
   // Твик «Каталог-витрина»: визуализации вместо фото с сайта; карточка, цена и быстрый просмотр — из данных товара.
   const generated = useTweaks().values.catalog === GENERATED;
   // Режим показа: только главная — быстрого просмотра товара в нём нет.

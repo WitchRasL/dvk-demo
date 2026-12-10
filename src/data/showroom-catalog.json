@@ -182,7 +182,7 @@
     },
     {
       "code": "tsvetochnitsy-metallicheskie",
-      "name": "ЦВЕТОЧНИЦЫ МЕТАЛЛИЧЕСКИЕ",
+      "name": "Цветочницы металлические",
       "parent": "vazony-tsvetochnitsy",
       "sectionId": "small-architectural-forms"
     },
@@ -236,7 +236,7 @@
     },
     {
       "code": "verstaki-metallicheskie-serii-vs-do-3000-kg",
-      "name": "ВЕРСТАКИ металлические серии ВС до 3000 кг",
+      "name": "Верстаки металлические серии ВС до 3000 кг",
       "parent": "verstaki",
       "sectionId": "metal-furniture"
     },
@@ -248,19 +248,19 @@
     },
     {
       "code": "kacheli-balansiry",
-      "name": "КАЧЕЛИ - БАЛАНСИРЫ",
+      "name": "Качели-балансиры",
       "parent": "kacheli",
       "sectionId": "playgrounds"
     },
     {
       "code": "kachalki-na-pruzhine",
-      "name": "КАЧАЛКИ НА ПРУЖИНЕ",
+      "name": "Качалки на пружине",
       "parent": "kacheli",
       "sectionId": "playgrounds"
     },
     {
       "code": "mayatnikovye-kacheli",
-      "name": "МАЯТНИКОВЫЕ КАЧЕЛИ",
+      "name": "Маятниковые качели",
       "parent": "kacheli",
       "sectionId": "playgrounds"
     },
@@ -284,7 +284,7 @@
     },
     {
       "code": "stellazhi-frontalnye",
-      "name": "СТЕЛЛАЖИ ФРОНТАЛЬНЫЕ",
+      "name": "Стеллажи фронтальные",
       "parent": "metallicheskie-stellazhi",
       "sectionId": "metal-racks"
     },
@@ -404,7 +404,7 @@
     },
     {
       "code": "mebel-dlya-fitnesa",
-      "name": "МЕБЕЛЬ ДЛЯ ФИТНЕСА",
+      "name": "Мебель для фитнеса",
       "parent": "metallicheskie-shkafy",
       "sectionId": "metal-cabinets"
     },
@@ -584,25 +584,25 @@
     },
     {
       "code": "seriya-aptek-naturel",
-      "name": "Серия аптек \"НАТУРЕЛЬ\"",
+      "name": "Серия аптек «Натурель»",
       "parent": "oborudovanie-dlya-aptek",
       "sectionId": "pharmacy-equipment"
     },
     {
       "code": "seriya-aptek-ampir",
-      "name": "Серия аптек \"АМПИР\"",
+      "name": "Серия аптек «Ампир»",
       "parent": "oborudovanie-dlya-aptek",
       "sectionId": "pharmacy-equipment"
     },
     {
       "code": "seriya-aptek-orange",
-      "name": "Серия аптек \"ORANGE\"",
+      "name": "Серия аптек «Orange»",
       "parent": "oborudovanie-dlya-aptek",
       "sectionId": "pharmacy-equipment"
     },
     {
       "code": "seriya-aptek-modern",
-      "name": "Серия аптек \"МОДЕРН\"",
+      "name": "Серия аптек «Модерн»",
       "parent": "oborudovanie-dlya-aptek",
       "sectionId": "pharmacy-equipment"
     },
@@ -620,49 +620,49 @@
     },
     {
       "code": "seriya-aptek-grin",
-      "name": "Серия аптек \"ГРИН\"",
+      "name": "Серия аптек «Грин»",
       "parent": "oborudovanie-dlya-aptek",
       "sectionId": "pharmacy-equipment"
     },
     {
       "code": "seriya-pervaya-pomoshch",
-      "name": "Серия аптек \"ПЕРВАЯ ПОМОЩЬ\"",
+      "name": "Серия аптек «Первая помощь»",
       "parent": "oborudovanie-dlya-aptek",
       "sectionId": "pharmacy-equipment"
     },
     {
       "code": "seriya-aptek-doktor",
-      "name": "Серия аптек \"ДОКТОР\"",
+      "name": "Серия аптек «Доктор»",
       "parent": "oborudovanie-dlya-aptek",
       "sectionId": "pharmacy-equipment"
     },
     {
       "code": "seriya-rodnik-zdorovya",
-      "name": "Серия аптек \"РОДНИК ЗДОРОВЬЯ\"",
+      "name": "Серия аптек «Родник здоровья»",
       "parent": "oborudovanie-dlya-aptek",
       "sectionId": "pharmacy-equipment"
     },
     {
       "code": "seriya-aptek-ozerki",
-      "name": "Серия аптек \"ОЗЕРКИ\"",
+      "name": "Серия аптек «Озерки»",
       "parent": "oborudovanie-dlya-aptek",
       "sectionId": "pharmacy-equipment"
     },
     {
       "code": "set-aptek-interfarm",
-      "name": "Серия аптек \"ИНТЕРФАРМ\"",
+      "name": "Серия аптек «Интерфарм»",
       "parent": "oborudovanie-dlya-aptek",
       "sectionId": "pharmacy-equipment"
     },
     {
       "code": "seriya-aptek-orteka",
-      "name": "Серия аптек \"ОРТЕКА\"",
+      "name": "Серия аптек «Ортека»",
       "parent": "oborudovanie-dlya-aptek",
       "sectionId": "pharmacy-equipment"
     },
     {
       "code": "seriya-aptek-fialka",
-      "name": "Серия аптек \"ФИАЛКА\"",
+      "name": "Серия аптек «Фиалка»",
       "parent": "oborudovanie-dlya-aptek",
       "sectionId": "pharmacy-equipment"
     },
@@ -722,13 +722,13 @@
     },
     {
       "code": "vazony-betonnye",
-      "name": "ВАЗОНЫ БЕТОННЫЕ",
+      "name": "Вазоны бетонные",
       "parent": "vazony-tsvetochnitsy",
       "sectionId": "small-architectural-forms"
     },
     {
       "code": "vazony-plastikovye",
-      "name": "ВАЗОНЫ ПЛАСТИКОВЫЕ",
+      "name": "Вазоны пластиковые",
       "parent": "vazony-tsvetochnitsy",
       "sectionId": "small-architectural-forms"
     },
@@ -746,13 +746,13 @@
     },
     {
       "code": "stoyki-dlya-smesiteley",
-      "name": "СТОЙКИ ДЛЯ СМЕСИТЕЛЕЙ",
+      "name": "Стойки для смесителей",
       "parent": "oborudovanie-dlya-stroitelnykh-magazinov",
       "sectionId": "trade-furniture"
     },
     {
       "code": "stellazhi-dlya-khoztovarov",
-      "name": "СТЕЛЛАЖИ ДЛЯ ХОЗТОВАРОВ",
+      "name": "Стеллажи для хозтоваров",
       "parent": "oborudovanie-dlya-stroitelnykh-magazinov",
       "sectionId": "trade-furniture"
     },
@@ -782,7 +782,7 @@
     },
     {
       "code": "vitriny-steklyannye",
-      "name": "ВИТРИНЫ СТЕКЛЯННЫЕ",
+      "name": "Витрины стеклянные",
       "parent": "vitriny",
       "sectionId": "trade-equipment"
     },
@@ -800,7 +800,7 @@
     },
     {
       "code": "vitriny-dlya-muzeya",
-      "name": "ВИТРИНЫ ДЛЯ МУЗЕЯ",
+      "name": "Витрины для музея",
       "parent": "vitriny",
       "sectionId": "trade-equipment"
     },
@@ -812,25 +812,25 @@
     },
     {
       "code": "ulichnye-silovye-trenazhyery",
-      "name": "УЛИЧНЫЕ СИЛОВЫЕ ТРЕНАЖЁРЫ",
+      "name": "Уличные силовые тренажёры",
       "parent": "ulichnye-trenazhery",
       "sectionId": "small-architectural-forms"
     },
     {
       "code": "prilavki-vitriny",
-      "name": "ПРИЛАВКИ - ВИТРИНЫ",
+      "name": "Прилавки-витрины",
       "parent": "prilavki",
       "sectionId": "trade-equipment"
     },
     {
       "code": "vitriny-otkrytye",
-      "name": "ВИТРИНЫ ОТКРЫТЫЕ",
+      "name": "Витрины открытые",
       "parent": "vitriny",
       "sectionId": "trade-equipment"
     },
     {
       "code": "vitriny-s-podsvetkoy",
-      "name": "ВИТРИНЫ С ПОДСВЕТКОЙ",
+      "name": "Витрины с подсветкой",
       "parent": "vitriny",
       "sectionId": "trade-equipment"
     },
@@ -860,31 +860,31 @@
     },
     {
       "code": "pesochnitsa-dlya-detskogo-sada",
-      "name": "ПЕСОЧНИЦА ДЛЯ ДЕТСКОГО САДА",
+      "name": "Песочница для детского сада",
       "parent": "pesochnitsy-detskie",
       "sectionId": "playgrounds"
     },
     {
       "code": "pesochnitsa-detskaya-derevyannaya",
-      "name": "ПЕСОЧНИЦА ДЕТСКАЯ ДЕРЕВЯННАЯ",
+      "name": "Песочница детская деревянная",
       "parent": "pesochnitsy-detskie",
       "sectionId": "playgrounds"
     },
     {
       "code": "gorki-dlya-detskoy-ploshchadki",
-      "name": "ГОРКИ ДЛЯ ДЕТСКОЙ ПЛОЩАДКИ",
+      "name": "Горки для детской площадки",
       "parent": "gorki-detskie",
       "sectionId": "playgrounds"
     },
     {
       "code": "detskie-gorki-dlya-ulitsy",
-      "name": "ДЕТСКИЕ ГОРКИ ДЛЯ УЛИЦЫ",
+      "name": "Детские горки для улицы",
       "parent": "gorki-detskie",
       "sectionId": "playgrounds"
     },
     {
       "code": "promyshlennaya-mebel",
-      "name": "ПРОМЫШЛЕННАЯ МЕБЕЛЬ",
+      "name": "Промышленная мебель",
       "parent": "metallicheskaya-mebel",
       "sectionId": "metal-furniture"
     },
@@ -1076,151 +1076,151 @@
     },
     {
       "code": "detskie-gorodki-mashinki",
-      "name": "ДЕТСКИЕ ГОРОДКИ-МАШИНКИ",
+      "name": "Детские городки-машинки",
       "parent": "detskie-gorodki",
       "sectionId": "playgrounds"
     },
     {
       "code": "gorodki-dlya-dachi",
-      "name": "ГОРОДКИ ДЛЯ ДАЧИ",
+      "name": "Городки для дачи",
       "parent": "detskie-gorodki",
       "sectionId": "playgrounds"
     },
     {
       "code": "ulichnye-gorodki-s-gorkoy",
-      "name": "УЛИЧНЫЕ ГОРОДКИ С ГОРКОЙ",
+      "name": "Уличные городки с горкой",
       "parent": "detskie-gorodki",
       "sectionId": "playgrounds"
     },
     {
       "code": "detskie-gorodki-s-kachelyami",
-      "name": "ДЕТСКИЕ ГОРОДКИ С КАЧЕЛЯМИ",
+      "name": "Детские городки с качелями",
       "parent": "detskie-gorodki",
       "sectionId": "playgrounds"
     },
     {
       "code": "kompleksy-s-basketbolnym-shchitom",
-      "name": "КОМПЛЕКСЫ С БАСКЕТБОЛЬНЫМ ЩИТОМ",
+      "name": "Комплексы с баскетбольным щитом",
       "parent": "detskie-igrovye-kompleksy",
       "sectionId": "playgrounds"
     },
     {
       "code": "kompleksy-so-sportivnymi-elementami",
-      "name": "КОМПЛЕКСЫ СО СПОРТИВНЫМИ ЭЛЕМЕНТАМИ",
+      "name": "Комплексы со спортивными элементами",
       "parent": "detskie-igrovye-kompleksy",
       "sectionId": "playgrounds"
     },
     {
       "code": "detskie-kompleksy-korabliki",
-      "name": "ДЕТСКИЕ КОМПЛЕКСЫ - КОРАБЛИКИ",
+      "name": "Детские комплексы-кораблики",
       "parent": "detskie-igrovye-kompleksy",
       "sectionId": "playgrounds"
     },
     {
       "code": "dvoynye-kacheli",
-      "name": "ДВОЙНЫЕ КАЧЕЛИ",
+      "name": "Двойные качели",
       "parent": "kacheli",
       "sectionId": "playgrounds"
     },
     {
       "code": "detskie-kacheli-iz-dereva",
-      "name": "ДЕТСКИЕ КАЧЕЛИ ИЗ ДЕРЕВА",
+      "name": "Детские качели из дерева",
       "parent": "kacheli",
       "sectionId": "playgrounds"
     },
     {
       "code": "ulichnye-kacheli",
-      "name": "УЛИЧНЫЕ КАЧЕЛИ",
+      "name": "Уличные качели",
       "parent": "kacheli",
       "sectionId": "playgrounds"
     },
     {
       "code": "gorki-dlya-detskikh-sadov",
-      "name": "ГОРКИ ДЛЯ ДЕТСКИХ САДОВ",
+      "name": "Горки для детских садов",
       "parent": "gorki-detskie",
       "sectionId": "playgrounds"
     },
     {
       "code": "detskie-gorki-dlya-dachi",
-      "name": "ДЕТСКИЕ ГОРКИ ДЛЯ ДАЧИ",
+      "name": "Детские горки для дачи",
       "parent": "gorki-detskie",
       "sectionId": "playgrounds"
     },
     {
       "code": "karuseli-dlya-detskoy-ploshchadki",
-      "name": "КАРУСЕЛИ ДЛЯ ДЕТСКОЙ ПЛОЩАДКИ",
+      "name": "Карусели для детской площадки",
       "parent": "karuseli-detskie",
       "sectionId": "playgrounds"
     },
     {
       "code": "karuseli-detskie-ulichnye",
-      "name": "КАРУСЕЛИ ДЕТСКИЕ УЛИЧНЫЕ",
+      "name": "Карусели детские уличные",
       "parent": "karuseli-detskie",
       "sectionId": "playgrounds"
     },
     {
       "code": "pesochnitsa",
-      "name": "ДЕТСКИЕ ПЕСОЧНИЦЫ КОМПЛЕКСЫ",
+      "name": "Детские песочницы комплексы",
       "parent": "pesochnitsy-detskie",
       "sectionId": "playgrounds"
     },
     {
       "code": "pesochnitsy-dlya-detskikh-ploshchadok",
-      "name": "ПЕСОЧНИЦЫ ДЛЯ ДЕТСКИХ ПЛОЩАДОК",
+      "name": "Песочницы для детских площадок",
       "parent": "pesochnitsy-detskie",
       "sectionId": "playgrounds"
     },
     {
       "code": "detskie-pesochnitsy-s-kryshkoy",
-      "name": "ДЕТСКИЕ ПЕСОЧНИЦЫ С КРЫШКОЙ",
+      "name": "Детские песочницы с крышкой",
       "parent": "pesochnitsy-detskie",
       "sectionId": "playgrounds"
     },
     {
       "code": "shkafy-kartotechnye-dikom",
-      "name": "ШКАФЫ КАРТОТЕЧНЫЕ диком",
+      "name": "Шкафы картотечные ДиКом",
       "parent": "shkafy-kartotechnye",
       "sectionId": "metal-cabinets"
     },
     {
       "code": "shkafy-kartotechnye-promet",
-      "name": "ШКАФЫ КАРТОТЕЧНЫЕ промет",
+      "name": "Шкафы картотечные Промет",
       "parent": "shkafy-kartotechnye",
       "sectionId": "metal-cabinets"
     },
     {
       "code": "kartoteki-praktik",
-      "name": "КАРТОТЕКИ  ПРАКТИК",
+      "name": "Картотеки Практик",
       "parent": "shkafy-kartotechnye-promet",
       "sectionId": "metal-cabinets"
     },
     {
       "code": "kartoteki-nobilis",
-      "name": "КАРТОТЕКИ  NOBILIS",
+      "name": "Картотеки NOBILIS",
       "parent": "shkafy-kartotechnye-promet",
       "sectionId": "metal-cabinets"
     },
     {
       "code": "kartoteki-bolshikh-formatov",
-      "name": "КАРТОТЕКИ  БОЛЬШИХ ФОРМАТОВ",
+      "name": "Картотеки больших форматов",
       "parent": "shkafy-kartotechnye-promet",
       "sectionId": "metal-cabinets"
     },
     {
       "code": "mnogoyashchichnye-shkafy-praktik",
-      "name": "МНОГОЯЩИЧНЫЕ  ШКАФЫ ПРАКТИК",
+      "name": "Многоящичные шкафы Практик",
       "parent": "shkafy-kartotechnye-promet",
       "sectionId": "metal-cabinets"
     },
     {
       "code": "shkafy-kartotechnye-paks",
-      "name": "ШКАФЫ КАРТОТЕЧНЫЕ пакс",
+      "name": "Шкафы картотечные ПАКС",
       "parent": "shkafy-kartotechnye",
       "sectionId": "metal-cabinets"
     },
     {
       "code": "shkafy-kartotechnye-metall-zavod-",
-      "name": "ШКАФЫ КАРТОТЕЧНЫЕ металл - завод",
+      "name": "Шкафы картотечные Металл-Завод",
       "parent": "shkafy-kartotechnye",
       "sectionId": "metal-cabinets"
     },
@@ -1232,85 +1232,85 @@
     },
     {
       "code": "shkafy-dlya-mobilnykh-telefonov-versiya",
-      "name": "ШКАФЫ ДЛЯ МОБИЛЬНЫХ ТЕЛЕФОНОВ версия",
+      "name": "Шкафы для мобильных телефонов Версия",
       "parent": "shkafy-dlya-mobilnykh-telefonov",
       "sectionId": "metal-cabinets"
     },
     {
       "code": "shkafy-dlya-mobilnykh-telefonov-dvk",
-      "name": "ШКАФЫ ДЛЯ МОБИЛЬНЫХ ТЕЛЕФОНОВ двк",
+      "name": "Шкафы для мобильных телефонов ДВК",
       "parent": "shkafy-dlya-mobilnykh-telefonov",
       "sectionId": "metal-cabinets"
     },
     {
       "code": "shkafy-abonentskie-versiya",
-      "name": "ШКАФЫ АБОНЕНТСКИЕ версия",
+      "name": "Шкафы абонентские Версия",
       "parent": "shkafy-dlya-abonentov",
       "sectionId": "metal-cabinets"
     },
     {
       "code": "shkafy-s-okoshkami",
-      "name": "ШКАФЫ С ОКОШКАМИ",
+      "name": "Шкафы с окошками",
       "parent": "shkafy-abonentskie-versiya",
       "sectionId": "metal-cabinets"
     },
     {
       "code": "shkafy-s-prorezyami",
-      "name": "ШКАФЫ С ПРОРЕЗЯМИ",
+      "name": "Шкафы с прорезями",
       "parent": "shkafy-abonentskie-versiya",
       "sectionId": "metal-cabinets"
     },
     {
       "code": "shkafy-so-sploshnymi-dvertsami-",
-      "name": "ШКАФЫ СО СПЛОШНЫМИ ДВЕРЦАМИ",
+      "name": "Шкафы со сплошными дверцами",
       "parent": "shkafy-abonentskie-versiya",
       "sectionId": "metal-cabinets"
     },
     {
       "code": "shkafy-abonentskie-promet",
-      "name": "ШКАФЫ АБОНЕНТСКИЕ промет",
+      "name": "Шкафы абонентские Промет",
       "parent": "shkafy-dlya-abonentov",
       "sectionId": "metal-cabinets"
     },
     {
       "code": "shkafy-depozitnye-dvk",
-      "name": "ШКАФЫ ДЕПОЗИТНЫЕ двк",
+      "name": "Шкафы депозитные ДВК",
       "parent": "shkafy-dlya-abonentov",
       "sectionId": "metal-cabinets"
     },
     {
       "code": "shkafy-abonentskie-dikom",
-      "name": "ШКАФЫ АБОНЕНТСКИЕ ДиКом",
+      "name": "Шкафы абонентские ДиКом",
       "parent": "shkafy-dlya-abonentov",
       "sectionId": "metal-cabinets"
     },
     {
       "code": "shkafy-arkhivnye-mz",
-      "name": "ШКАФЫ АРХИВНЫЕ мз",
+      "name": "Шкафы архивные МЗ",
       "parent": "shkafy-dlya-dokumentov",
       "sectionId": "metal-cabinets"
     },
     {
       "code": "shkafy-arkhivnye-pa-",
-      "name": "ШКАФЫ АРХИВНЫЕ па",
+      "name": "Шкафы архивные ПА",
       "parent": "shkafy-dlya-dokumentov",
       "sectionId": "metal-cabinets"
     },
     {
       "code": "shkafy-ofisnye-dv-",
-      "name": "ШКАФЫ ОФИСНЫЕ дв",
+      "name": "Шкафы офисные ДВ",
       "parent": "shkafy-dlya-dokumentov",
       "sectionId": "metal-cabinets"
     },
     {
       "code": "shkafy-ofisnye-di",
-      "name": "ШКАФЫ ОФИСНЫЕ ди",
+      "name": "Шкафы офисные ДИ",
       "parent": "shkafy-dlya-dokumentov",
       "sectionId": "metal-cabinets"
     },
     {
       "code": "shkafy-ofisnye-pr",
-      "name": "ШКАФЫ ОФИСНЫЕ пр",
+      "name": "Шкафы офисные ПР",
       "parent": "shkafy-dlya-dokumentov",
       "sectionId": "metal-cabinets"
     },
@@ -1340,7 +1340,7 @@
     },
     {
       "code": "gorizontalnye-muzeynye-vitriny",
-      "name": "ГОРИЗОНТАЛЬНЫЕ МУЗЕЙНЫЕ ВИТРИНЫ",
+      "name": "Горизонтальные музейные витрины",
       "parent": "muzeynoe-oborudovanie",
       "sectionId": "trade-equipment"
     },
@@ -1378,6 +1378,10 @@
       ],
       "price": 20870,
       "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "500х400х300"
+        },
         {
           "label": "Материалы",
           "value": "ДСП 16мм, стекло 5мм, фурнитура импортная, тросиковая система"
@@ -4220,6 +4224,10 @@
         {
           "label": "Вес, кг",
           "value": "22"
+        },
+        {
+          "label": "Количество полок",
+          "value": "4"
         }
       ],
       "oldPrice": 5670
