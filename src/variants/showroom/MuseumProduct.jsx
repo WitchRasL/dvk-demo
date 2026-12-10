@@ -27,7 +27,7 @@ export default function MuseumProduct({ product, sample = false }) {
   const detail = sample ? product : getMuseumDetails(product.slug);
   const crumbs = sample ? catalogCrumbs(productScope(product)) : [{ label: 'Главная', to: '/showroom' }, { label: 'Музейные витрины', to: museumSectionRoute }];
   const [expanded, setExpanded] = useState(false);
-  const description = sample ? productDescriptions[product.bitrixId] : detail?.description;
+  const description = sample ? (productDescriptions[product.bitrixId] ?? product.description) : detail?.description;
   const similar = similarShowroomProducts(product);
   const paragraphs = (description ?? '').split(/\n+/).map(line => line.trim()).filter(Boolean);
   return <main className="page sr-museum">
