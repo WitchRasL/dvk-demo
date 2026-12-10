@@ -1,6 +1,4 @@
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
-import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { afterAll, afterEach, expect, it, vi } from 'vitest';
 import { installBrowserStubs, renderApp } from '../../../core/pages/test-utils.jsx';
 import { sampleProducts } from '../../../core/catalog/showroom.js';
@@ -11,19 +9,26 @@ installBrowserStubs();
 afterEach(cleanup);
 afterAll(() => vi.unstubAllEnvs());
 
-it('в V3 девять плиток на главной показывают товар в обстановке, а быстрый просмотр и карточка — одно белое фото', async () => {
+it('в V3 первые шесть плиток используют оригиналы V2, а в быстром просмотре и карточке одно белое фото', async () => {
   await renderApp('/showroom');
   const heading = await screen.findByRole('heading', { name: /Каталог под подсветкой/ });
   const cards = within(heading.closest('section')).getAllByRole('article');
   expect(cards).toHaveLength(9);
   const directions = [];
-  for (const card of cards) {
+  const v2Files = [
+    'product-watch-vitrine', 'product-korablik', 'product-tool-cabinet',
+    'product-trade-island', 'product-g713', 'product-workbench',
+  ];
+  for (const [index, card] of cards.entries()) {
     const name = within(card).getByRole('heading').textContent;
     const product = sampleProducts.find(item => displayName(item.name) === name);
     directions.push(product.direction);
-    const file = 'images/showcase-scenes/' + product.slug + '-1280.webp';
-    expect(card.querySelector('img').src).toContain(file);
-    expect(existsSync(resolve('public', file))).toBe(true);
+    const original = v2Files[index];
+    const base = original ? 'images/gen/showroom/' + original : 'images/showcase-scenes/' + product.slug;
+    const widths = original ? [800, 1600] : [1280];
+    const img = card.querySelector('img');
+    expect(img.src).toContain(base + '-' + widths[0] + '.webp');
+    for (const width of widths) expect(img.srcset).toContain(base + '-' + width + '.webp ' + width + 'w');
     expect(card.querySelector('.sr-card__niche').dataset.kind).toBe('photo');
   }
 

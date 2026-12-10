@@ -7,6 +7,7 @@ import company from '../../data/company.json';
 import projects from '../../data/projects.json';
 import products from '../../data/products.json';
 import { getProduct } from '../../core/catalog/index.js';
+import { IMAGE_WIDTHS } from '../../lib/images.js';
 import { installBrowserStubs, renderApp, resetStores } from '../../core/pages/test-utils.jsx';
 import { HERO_FRAME, HERO_LAMPS, frameToStage } from './hero-config.js';
 import showroom from './index.jsx';
@@ -273,7 +274,7 @@ describe('твики: выбор фото главной', () => {
       }
     }
     for (const photo of [INDUSTRY_PHOTOS, TILE_PHOTOS, PRODUCT_PHOTOS, PROJECT_PHOTOS].flatMap((set) => Object.values(set))) {
-      for (const width of [800, 1600]) {
+      for (const width of photo.widths ?? IMAGE_WIDTHS) {
         const path = `${photo.base}-${width}.webp`;
         if (!existsSync(resolve(process.cwd(), 'public', path))) missing.push(path);
       }

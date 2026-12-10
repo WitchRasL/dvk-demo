@@ -2,7 +2,7 @@
 // Появляются группой: вдоль ряда проходит полоса света, и светильники над нишами зажигаются по ходу её движения.
 import { ArrowUpRight } from 'lucide-react';
 import { getProduct } from '../../../core/catalog/index.js';
-import { showroomFeatured, showroomFeaturedPhoto } from '../../../core/catalog/showroom-featured.js';
+import { showroomFeatured } from '../../../core/catalog/showroom-featured.js';
 import { isHomeOnlyDemo, isShowroomPreview } from '../../../core/demo/demo.js';
 import { useQuickView } from '../../../core/pages/parts/QuickView.jsx';
 import { useVariant } from '../../../core/variants/VariantContext.jsx';
@@ -19,7 +19,8 @@ export function Showcase() {
   const preview = isShowroomPreview();
   const slugs = preview ? showroomFeatured : showroomFeatured.slice(0, 6);
   const products = slugs.map((slug) => getProduct(slug)).filter(Boolean);
-  const demoPhotos = useTweaks().values.catalog === GENERATED ? PRODUCT_PHOTOS : {};
+  const catalogStyle = useTweaks().values.catalog;
+  const showScenes = preview || catalogStyle === GENERATED;
   // Режим показа: только главная — быстрого просмотра товара в нём нет.
   const onQuickView = isHomeOnlyDemo() ? undefined : openQuickView;
   return (
@@ -48,7 +49,7 @@ export function Showcase() {
                 <ProductCard
                   product={product}
                   onQuickView={onQuickView}
-                  photo={preview ? showroomFeaturedPhoto(product.slug) : demoPhotos[product.slug]}
+                  photo={showScenes ? PRODUCT_PHOTOS[product.slug] : undefined}
                 />
               </li>
             ))}

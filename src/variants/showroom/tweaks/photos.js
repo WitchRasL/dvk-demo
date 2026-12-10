@@ -1,6 +1,7 @@
 // Сгенерированные фото для главной «Шоурума» (Higgsfield, Nano Banana 2.1): кандидаты кадра hero, плитки
 // направлений, отрасли и товары каталога. Исходные фото доступны в карточках товаров и проектов.
-// Файлы лежат парами <base>-800.webp и <base>-1600.webp; у кадров hero есть ещё <base>-2400.webp.
+// Основные размеры — 800 и 1600 пикселей. Для дополнительных кадров V3 размер задан в widths.
+// У кадров hero есть ещё <base>-2400.webp.
 const DIR = 'images/gen/showroom';
 
 /** Значение твика hero «оставить ролик, который стоит сейчас». */
@@ -72,7 +73,9 @@ export const TILE_PHOTOS = Object.freeze({
   'metal-furniture': pic('tile-metal-furniture', 'Мастерская: верстаки, инструментальные панели и шкафы'),
 });
 
-/** Товары каталога-витрины по slug: предмет в интерьере, во всю рамку карточки. */
+const archivedScene = (slug, alt) => ({ base: `images/showcase-scenes/${slug}`, w: 1280, h: 1024, widths: [1280], alt });
+
+/** Первые шесть товаров используют оригиналы V2, у трёх добавленных в V3 свои кадры. */
 export const PRODUCT_PHOTOS = Object.freeze({
   'vitrina-dlya-chasov-vchyu-23': pic('product-watch-vitrine', 'Стеклянная витрина для часов на тёмной тумбе в бутике'),
   'igrovoy-kompleks-mgm-78-korablik': pic('product-korablik', 'Игровой комплекс в виде корабля во дворе'),
@@ -80,6 +83,9 @@ export const PRODUCT_PHOTOS = Object.freeze({
   'torgovyy-modul-tmd-3210': pic('product-trade-island', 'Торговый островок со стеклянными прилавками в торговом центре'),
   'detskaya-gorka-g-713-srednevekove': pic('product-g713', 'Горка Г-713 «Средневековье» с деревянной башней, лестницей и скатом во дворе', { w: 1600, h: 1200 }),
   'verstak-vl-200-05-s-ekranom-vl-200-e4': pic('product-workbench', 'Слесарный верстак с перфорированным экраном в мастерской'),
+  'muzeynaya-vitrina-mvp-12': archivedScene('muzeynaya-vitrina-mvp-12', 'Музейная витрина МВП-12 в выставочном зале'),
+  'skameyka-stalnaya-gorod': archivedScene('skameyka-stalnaya-gorod', 'Стальная скамейка «Город» у парковой дорожки'),
+  'stellazh-arkhivnyy-stf-1034-2-5': archivedScene('stellazh-arkhivnyy-stf-1034-2-5', 'Стеллаж СТФ 1034-2.5 в архивном помещении'),
 });
 
 /** Проекты экрана «Проекты» по slug. */
