@@ -113,6 +113,6 @@ export const showroomSearchRows = [
     if (p.parent?.startsWith('/articles/') && p.parent !== '/articles/') kind = 'Статья';
     if (p.parent === '/news/') kind = 'Новость';
     if (p.parent === '/actions/') kind = 'Акция';
-    return [p.title, special.get(p.path) ?? p.path, kind];
+    return [p.title, special.get(p.path) ?? p.path, kind, p.searchTerms];
   }),
 ];

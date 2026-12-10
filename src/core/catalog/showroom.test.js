@@ -1,10 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import taxonomy from '../../data/categories.json';
 import selection from '../../data/showroom-catalog.json';
+import { searchSite, showroomSearchEntries } from './site-search.js';
 import { catalogCrumbs, catalogRoot, productScope, productsForScope, sampleProducts,
   showroomCatalogAt, showroomPageAt, showroomPages, showroomProductAt, showroomRouteFor } from './showroom.js';
 
 describe('Публикация всех разделов V3 с ограниченной выборкой', () => {
+  it('находит условия заказа по части слова «оферта» и разным падежам', () => {
+    for (const query of ['оферт', 'публичная оферта', 'оферты', 'об оферте', 'условия заказа', 'информация о сайте']) {
+      expect(searchSite(query, showroomSearchEntries)[0]?.path).toBe('/company/informatsiya-o-sayte/');
+    }
+  });
+
   it('показывает по десять уникальных карточек во всех основных разделах', () => {
     const sections = catalogRoot.children.flatMap(d => d.children);
     expect(sections).toHaveLength(10);

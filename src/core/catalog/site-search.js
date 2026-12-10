@@ -13,7 +13,9 @@ const regionalHosts = { spb: 'https://dvk-style.ru', msk: 'https://msk.dvk-style
 export const searchHost = city => regionalHosts[city] ?? regionalHosts.spb;
 
 export function makeSearchEntries(rows) {
-  return rows.map(([title, path, kind = 'Раздел каталога']) => ({ title, path, kind, key: normalizeSearchKey(title) }));
+  return rows.map(([title, path, kind = 'Раздел каталога', terms]) => ({
+    title, path, kind, key: normalizeSearchKey(terms ? title + ' ' + terms : title),
+  }));
 }
 export const showroomSearchEntries = makeSearchEntries(showroomSearchRows);
 
