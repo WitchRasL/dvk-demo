@@ -40,8 +40,9 @@ describe('Похожие товары V3', () => {
     expect(related.every(p => /витрин/i.test(p.name))).toBe(true);
   });
   it('предлагает для горки другие горки, а для слесарного верстака другие верстаки', () => {
-    expect(similarShowroomProducts(item(4452)).map(p => p.bitrixId)).toContain(4483);
-    expect(similarShowroomProducts(item(4452)).every(p => p.categoryId === 'slides')).toBe(true);
+    const slides = similarShowroomProducts(item(4452));
+    expect(slides).toHaveLength(3);
+    expect(slides.every(p => p.categoryId === 'slides' && /горк/i.test(p.name))).toBe(true);
     const workbenches = similarShowroomProducts(item(400));
     expect(workbenches.length).toBeGreaterThan(0);
     expect(workbenches.every(p => p.categoryId === 'workbenches' && /верстак/i.test(p.name))).toBe(true);
