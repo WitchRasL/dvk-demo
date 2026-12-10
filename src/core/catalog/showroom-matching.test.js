@@ -39,9 +39,11 @@ describe('Похожие товары V3', () => {
     expect(related.length).toBeGreaterThan(0);
     expect(related.every(p => /витрин/i.test(p.name))).toBe(true);
   });
-  it('отличает горку от качелей, не заполняет пустой блок верстака шкафами', () => {
+  it('предлагает для горки другие горки, а для слесарного верстака другие верстаки', () => {
     expect(similarShowroomProducts(item(4452)).map(p => p.bitrixId)).toContain(4483);
     expect(similarShowroomProducts(item(4452)).every(p => p.categoryId === 'slides')).toBe(true);
-    expect(similarShowroomProducts(item(400))).toEqual([]);
+    const workbenches = similarShowroomProducts(item(400));
+    expect(workbenches.length).toBeGreaterThan(0);
+    expect(workbenches.every(p => p.categoryId === 'workbenches' && /верстак/i.test(p.name))).toBe(true);
   });
 });
