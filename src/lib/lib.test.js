@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import photoRevisions from '../data/catalog-photo-revisions.json';
 import { asset } from './base-url.js';
 import { imageSrc, srcSet } from './images.js';
 import { cn } from './utils.js';
@@ -19,6 +23,16 @@ describe('asset', () => {
 });
 
 describe('srcSet и imageSrc', () => {
+  it('обновляет адреса исправленных фото и миниатюр по содержимому файла', () => {
+    for (const [file, revision] of Object.entries(photoRevisions)) {
+      const [, base, width] = file.match(/^(.*)-(\d+)\.webp$/);
+      const bytes = readFileSync(resolve('public', file));
+      expect(createHash('sha256').update(bytes).digest('hex').slice(0, 12)).toBe(revision);
+      expect(imageSrc(base, Number(width))).toBe(`${asset(file)}?v=${revision}`);
+      expect(srcSet(base, [Number(width)])).toBe(`${imageSrc(base, Number(width))} ${width}w`);
+    }
+  });
+
   it('srcset из двух размеров WebP', () => {
     expect(srcSet('images/products/vitrina/1')).toBe(
       '/dvk-demo/images/products/vitrina/1-800.webp 800w, /dvk-demo/images/products/vitrina/1-1600.webp 1600w',
