@@ -110,10 +110,8 @@ function family(product) {
 function series(product) {
   return product.name.toUpperCase().match(/(?:^|[\s«(])([А-ЯЁA-Z]{2,})\s*[-–]\s*\d/u)?.[1];
 }
-function similarity(source, candidate) {
-  const groups = new Set(source.groups ?? []);
+function similarity(source, candidate, groups, line) {
   const shared = (candidate.groups ?? []).filter(g => groups.has(g)).length;
-  const line = series(source);
   const a = productDimensions(source);
   const b = productDimensions(candidate);
   const known = dimensionAxes.filter(({ key }) => a[key] && b[key]);
@@ -123,11 +121,21 @@ function similarity(source, candidate) {
   return (source.categoryId && candidate.categoryId === source.categoryId ? 5 : 0) +
     (line && series(candidate) === line ? 3 : 0) + Math.min(shared, 4) * .5 + comparable + cost * .25;
 }
+const productsByFamily = new Map();
+for (const product of index.values()) {
+  const key = family(product);
+  if (!key) continue;
+  if (!productsByFamily.has(key)) productsByFamily.set(key, []);
+  productsByFamily.get(key).push(product);
+}
+
 export function similarShowroomProducts(product, limit = 3) {
-  const group = family(product);
-  if (!group || limit <= 0) return [];
-  return [...index.values()].filter(p => p.bitrixId !== product.bitrixId && p.path !== product.path && family(p) === group)
-    .map(p => ({ p, score: similarity(product, p) }))
+  if (limit <= 0) return [];
+  const candidates = productsByFamily.get(family(product)) ?? [];
+  const groups = new Set(product.groups ?? []);
+  const line = series(product);
+  return candidates.filter(p => p.bitrixId !== product.bitrixId && p.path !== product.path)
+    .map(p => ({ p, score: similarity(product, p, groups, line) }))
     .sort((a, b) => b.score - a.score || a.p.bitrixId - b.p.bitrixId)
     .slice(0, limit).map(row => row.p);
 }
