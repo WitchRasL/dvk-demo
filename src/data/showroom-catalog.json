@@ -54394,6 +54394,2908 @@
       ],
       "description": "Металлический шкаф-купе архивный AL-2012 (одна секция, две двери- купе) комплектуется:\n4 регулируемые полки, один замок-кнопка.\nМаксимальная вместимость папок Шх55мм - 105шт.\nШкаф сборно-разборный, собирается с помощью саморезов и поставляется в разобранном виде.\nШаг размещения полок по высоте: 50 мм.\nДопустимая нагрузка на полку: 90 кг.\nШкаф изготовлен из металла толщиной 0,8 мм.\nПокрытие полимерное (порошковое) RAL 7035 светло-серого цвета.\nУпаковка: гофрокартон, стянутый упаковочной лентой.",
       "oldPrice": 35900
+    },
+    {
+      "bitrixId": 3552,
+      "slug": "pesochnitsa-mf-1-15",
+      "name": "Детская песочница МФ-1.15",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-ploshchadki",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnitsa-mf-1-15/",
+      "images": [
+        {
+          "base": "images/white-products/3552",
+          "alt": "Детская песочница МФ-1.15",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1800х1500х1400"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "Для детей 2-7 лет"
+        },
+        {
+          "label": "Площадь зоны безопасности, м2",
+          "value": "5,9"
+        }
+      ],
+      "description": "Материалы:\nвлагостойкая ФСФ фанера;\nклееный брус 100х100 мм;\nоцинкованный крепеж;\nпластиковые заглушки на места резьбовых соединений;\nдвухкомпонентная краска для деревянных элементов;\nбрус хвойных пород",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 3553,
+      "slug": "pesochnitsa-mf-1-16",
+      "name": "Детская песочница МФ-1.16",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-ploshchadki",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnitsa-mf-1-16/",
+      "images": [
+        {
+          "base": "images/white-products/3553",
+          "alt": "Детская песочница МФ-1.16",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "320х1400х1400"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "Для детей 2-7 лет"
+        },
+        {
+          "label": "Площадь зоны безопасности, м2",
+          "value": "5,6"
+        }
+      ],
+      "description": "Материалы:\nоцинкованный крепеж;\nдвухкомпонентная краска для деревянных элементов;\nбрус хвойных пород",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 3554,
+      "slug": "pesochnitsa-mf-1-17",
+      "name": "Детская песочница МФ-1.17",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-ploshchadki",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnitsa-mf-1-17/",
+      "images": [
+        {
+          "base": "images/white-products/3554",
+          "alt": "Детская песочница МФ-1.17",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "320х3000х2000"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "Для детей 2-7 лет"
+        },
+        {
+          "label": "Площадь зоны безопасности, м2",
+          "value": "8,9"
+        }
+      ],
+      "description": "Материалы:\nоцинкованный крепеж;\nдвухкомпонентная краска для деревянных элементов;\nбрус хвойных пород",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4221,
+      "slug": "kachalka-na-pruzhinakh-k-50-plot",
+      "name": "Качалка на пружинах К-50 \"Плот\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "swings",
+      "groups": [
+        "detskie-ploshchadki",
+        "kachalki-na-pruzhine",
+        "kacheli",
+        "ulichnye-kacheli"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kachalki-na-pruzhine/kachalka-na-pruzhinakh-k-50-plot/",
+      "images": [
+        {
+          "base": "images/white-products/4221",
+          "alt": "Качалка на пружинах К-50 \"Плот\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "2120х1520х2160"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 12 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "270"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4219,
+      "slug": "kachalka-na-pruzhine-k-37-1",
+      "name": "Качалка на пружине К-37/1",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "swings",
+      "groups": [
+        "detskie-ploshchadki",
+        "kachalki-na-pruzhine",
+        "kacheli",
+        "ulichnye-kacheli"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kachalki-na-pruzhine/kachalka-na-pruzhine-k-37-1/",
+      "images": [
+        {
+          "base": "images/white-products/4219",
+          "alt": "Качалка на пружине К-37/1",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1000х1000х595"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "79"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4770,
+      "slug": "kartoteka-praktik-afc-04",
+      "name": "Картотека ПРАКТИК AFC-04",
+      "direction": "metal",
+      "sectionId": "metal-cabinets",
+      "categoryId": "card-index-cabinets",
+      "groups": [
+        "kartoteki-drayvera",
+        "kartoteki-praktik",
+        "metallicheskaya-mebel",
+        "metallicheskie-shkafy",
+        "shkafy-kartotechnye",
+        "shkafy-kartotechnye-promet"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kartoteki-praktik/kartoteka-praktik-afc-04/",
+      "images": [
+        {
+          "base": "images/white-products/4770",
+          "alt": "Картотека ПРАКТИК AFC-04",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 22540,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1330x470x630"
+        },
+        {
+          "label": "Материалы",
+          "value": "Металл"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "50"
+        },
+        {
+          "label": "Максимально допустимая нагрузка на ящик тумбы, кг",
+          "value": "30"
+        }
+      ],
+      "description": "Предназначен для систематизации и удобного хранения документации.\nизделия сертифицированы на соответствие требованиям ГОСТ 16371-2014\nтелескопические направляющие выдвижных ящиков\nсистема полного выдвижения ящиков\nнадежность подтверждена промышленным испытанием 50000 открываний, при нагрузке на ящик 30 кг\nоборудованы антиопрокидывающим устройством, не позволяющим одновременно выдвигать более чем один ящик\nкомплектуются центральным замком ПРАКТИК (2000 комбинаций), с возможностью смены цилиндра и мастер-ключом\nгабариты ящиков рассчитаны для хранения подвесных папок формата А4 или Foolscap\nпоставляются в разобранном виде\nопция: окраска передних панелей в другие цвета из палитры производителя, +10% к стоимости (при заказе от 50 шт.)",
+      "oldPrice": 28190
+    },
+    {
+      "bitrixId": 4793,
+      "slug": "mnogoyashchichnyy-shkaf-praktik-mdc-a4-910-9",
+      "name": "Многоящичный шкаф ПРАКТИК MDC-A4/910/9",
+      "direction": "metal",
+      "sectionId": "metal-cabinets",
+      "categoryId": "card-index-cabinets",
+      "groups": [
+        "kartoteki-drayvera",
+        "metallicheskaya-mebel",
+        "metallicheskie-shkafy",
+        "mnogoyashchichnye-shkafy-praktik",
+        "shkafy-kartotechnye",
+        "shkafy-kartotechnye-promet"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/mnogoyashchichnye-shkafy-praktik/mnogoyashchichnyy-shkaf-praktik-mdc-a4-910-9/",
+      "images": [
+        {
+          "base": "images/white-products/4793",
+          "alt": "Многоящичный шкаф ПРАКТИК MDC-A4/910/9",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 21390,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "910x277x405"
+        },
+        {
+          "label": "Материалы",
+          "value": "Металл"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "23"
+        }
+      ],
+      "description": "Предназначен для систематизации и удобного хранения документов формата А4, канцелярских принадлежностей и мелких предметов\nсварной корпус (сталь 1 мм) придает изделию повышенную прочность и долговечность в использовании\nполное выдвижение ящиков даже при полной загрузке\nналичие центрального ключевого замка\nкаждый ящик комплектуется информационной табличкой\nпоставляются в собранном виде",
+      "oldPrice": 27100
+    },
+    {
+      "bitrixId": 4795,
+      "slug": "mnogoyashchichnyy-shkaf-praktik-mdc-a3-910-9",
+      "name": "Многоящичный шкаф ПРАКТИК MDC-A3/910/9",
+      "direction": "metal",
+      "sectionId": "metal-cabinets",
+      "categoryId": "card-index-cabinets",
+      "groups": [
+        "kartoteki-drayvera",
+        "metallicheskaya-mebel",
+        "metallicheskie-shkafy",
+        "mnogoyashchichnye-shkafy-praktik",
+        "shkafy-kartotechnye",
+        "shkafy-kartotechnye-promet"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/mnogoyashchichnye-shkafy-praktik/mnogoyashchichnyy-shkaf-praktik-mdc-a3-910-9/",
+      "images": [
+        {
+          "base": "images/white-products/4795",
+          "alt": "Многоящичный шкаф ПРАКТИК MDC-A3/910/9",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 18950,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "910x347x546"
+        },
+        {
+          "label": "Материалы",
+          "value": "Металл"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "29"
+        }
+      ],
+      "description": "Предназначен для систематизации и удобного хранения документов формата А3, канцелярских принадлежностей и мелких предметов\nсварной корпус (сталь 1 мм) придает изделию повышенную прочность и долговечность в использовании\nполное выдвижение ящиков даже при полной загрузке\nналичие центрального ключевого замка\nкаждый ящик комплектуется информационной табличкой\nпоставляются в собранном виде",
+      "oldPrice": 24000
+    },
+    {
+      "bitrixId": 3555,
+      "slug": "pesochnitsa-mf-1-18",
+      "name": "Детская песочница МФ-1.18",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-ploshchadki",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnitsa-mf-1-18/",
+      "images": [
+        {
+          "base": "images/white-products/3555",
+          "alt": "Детская песочница МФ-1.18",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "440х3440х2540"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "Для детей 2-7 лет"
+        },
+        {
+          "label": "Площадь зоны безопасности, м2",
+          "value": "15,4"
+        }
+      ],
+      "description": "Материалы:\nоцинкованный крепеж;\nдвухкомпонентная краска для деревянных элементов;\nбрус хвойных пород",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 3556,
+      "slug": "pesochnitsa-mf-1-20",
+      "name": "Детская песочница МФ-1.20",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-ploshchadki",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnitsa-mf-1-20/",
+      "images": [
+        {
+          "base": "images/white-products/3556",
+          "alt": "Детская песочница МФ-1.20",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "340х2000х2000"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "Для детей 2-7 лет"
+        },
+        {
+          "label": "Площадь зоны безопасности, м2",
+          "value": "8,9"
+        }
+      ],
+      "description": "Материалы:\nоцинкованный крепеж;\nдвухкомпонентная краска для деревянных элементов;\nбрус хвойных пород",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 3557,
+      "slug": "pesochnitsa-mf-1-21",
+      "name": "Детская песочница МФ-1.21",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-ploshchadki",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnitsa-mf-1-21/",
+      "images": [
+        {
+          "base": "images/white-products/3557",
+          "alt": "Детская песочница МФ-1.21",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 1800,
+      "specs": [
+        {
+          "label": "Возрастная группа",
+          "value": "Для детей 2-7 лет"
+        },
+        {
+          "label": "Площадь зоны безопасности, м2",
+          "value": "5,6"
+        }
+      ],
+      "description": "Материалы:\nвлагостойкая ФСФ фанера;\nпокрытые порошковыми красками металлические элементы;\nоцинкованный крепеж;\nпластиковые заглушки на места резьбовых соединений;\nдвухкомпонентная краска для деревянных элементов;\nбрус хвойных пород"
+    },
+    {
+      "bitrixId": 3558,
+      "slug": "pesochnitsa-mf-1-22",
+      "name": "Детская песочница МФ-1.22",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-ploshchadki",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnitsa-mf-1-22/",
+      "images": [
+        {
+          "base": "images/white-products/3558",
+          "alt": "Детская песочница МФ-1.22",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1800х2000х2000"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "Для детей 2-7 лет"
+        },
+        {
+          "label": "Площадь зоны безопасности, м2",
+          "value": "9"
+        }
+      ],
+      "description": "Материалы:\nвлагостойкая ФСФ фанера;\nпокрытые порошковыми красками металлические элементы;\nоцинкованный крепеж;\nпластиковые заглушки на места резьбовых соединений;\nдвухкомпонентная краска для деревянных элементов;\nбрус хвойных пород",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4140,
+      "slug": "kachalka-balansir-eko-k-1001",
+      "name": "Качалка-балансир ЭКО К-1001",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "swings",
+      "groups": [
+        "detskie-kacheli-iz-dereva",
+        "detskie-ploshchadki",
+        "dvoynye-kacheli",
+        "kacheli",
+        "kacheli-balansiry",
+        "ulichnye-kacheli"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kacheli-balansiry/kachalka-balansir-eko-k-1001/",
+      "images": [
+        {
+          "base": "images/white-products/4140",
+          "alt": "Качалка-балансир ЭКО К-1001",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "2350х500х860"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4104,
+      "slug": "igrovoy-kompleks-fantasy-g-4021-pterodaktel",
+      "name": "Игровой комплекс Fantasy Г-4021 Птеродактель",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-so-sportivnymi-elementami/igrovoy-kompleks-fantasy-g-4021-pterodaktel/",
+      "images": [
+        {
+          "base": "images/white-products/4104",
+          "alt": "Игровой комплекс Fantasy Г-4021 Птеродактель",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "9800х8400х3000"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4106,
+      "slug": "igrovoy-kompleks-mg-96-afrika",
+      "name": "Игровой комплекс МГ-96 \"Африка\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-so-sportivnymi-elementami/igrovoy-kompleks-mg-96-afrika/",
+      "images": [
+        {
+          "base": "images/white-products/4106",
+          "alt": "Игровой комплекс МГ-96 \"Африка\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "6190х5930х3000"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4123,
+      "slug": "igrovoy-kompleks-eko-dk-12-korabl",
+      "name": "Игровой комплекс ЭКО ДК-12 Корабль",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-kompleksy-korabliki",
+        "detskie-ploshchadki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/detskie-kompleksy-korabliki/igrovoy-kompleks-eko-dk-12-korabl/",
+      "images": [
+        {
+          "base": "images/white-products/4123",
+          "alt": "Игровой комплекс ЭКО ДК-12 Корабль",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "3430х1735х2755"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "249"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4713,
+      "slug": "pesochnyy-dvorik-pe-52-1-romashka",
+      "name": "Песочный дворик ПЕ-52/1 Ромашка",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-pesochnitsy-s-kryshkoy",
+        "detskie-ploshchadki",
+        "pesochnitsa",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie",
+        "pesochnitsy-dlya-detskikh-ploshchadok"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnyy-dvorik-pe-52-1-romashka/",
+      "images": [
+        {
+          "base": "images/white-products/4713",
+          "alt": "Песочный дворик ПЕ-52/1 Ромашка",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1715х1670х1470"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "71"
+        }
+      ],
+      "description": "КРЫШКА ДЛЯ ПЕСОЧНИЦЫ\nКрышка для песочницы заказывается отдельно.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4715,
+      "slug": "pesochnyy-dvorik-pe-53-bozhya-korovka",
+      "name": "Песочный дворик ПЕ-53 Божья коровка",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-pesochnitsy-s-kryshkoy",
+        "detskie-ploshchadki",
+        "pesochnitsa",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie",
+        "pesochnitsy-dlya-detskikh-ploshchadok"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnyy-dvorik-pe-53-bozhya-korovka/",
+      "images": [
+        {
+          "base": "images/white-products/4715",
+          "alt": "Песочный дворик ПЕ-53 Божья коровка",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1855х1810х1680"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "86"
+        }
+      ],
+      "description": "КРЫШКА ДЛЯ ПЕСОЧНИЦЫ\nКрышка для песочницы заказывается отдельно.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4718,
+      "slug": "pesochnyy-dvorik-dps-pe-57",
+      "name": "Песочный дворик ДПС ПЕ-57",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-pesochnitsy-s-kryshkoy",
+        "detskie-ploshchadki",
+        "pesochnitsa",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie",
+        "pesochnitsy-dlya-detskikh-ploshchadok"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnyy-dvorik-dps-pe-57/",
+      "images": [
+        {
+          "base": "images/white-products/4718",
+          "alt": "Песочный дворик ДПС ПЕ-57",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "2690х2690х1880"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "169"
+        }
+      ],
+      "description": "КРЫШКА ДЛЯ ПЕСОЧНИЦЫ\nКрышка для песочницы заказывается отдельно.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4719,
+      "slug": "pesochnyy-dvorik-novyy-god-pe-57",
+      "name": "Песочный дворик Новый год ПЕ-57",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-pesochnitsy-s-kryshkoy",
+        "detskie-ploshchadki",
+        "pesochnitsa",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie",
+        "pesochnitsy-dlya-detskikh-ploshchadok"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnyy-dvorik-novyy-god-pe-57/",
+      "images": [
+        {
+          "base": "images/white-products/4719",
+          "alt": "Песочный дворик Новый год ПЕ-57",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "2690х2690х1880"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "169"
+        }
+      ],
+      "description": "КРЫШКА ДЛЯ ПЕСОЧНИЦЫ\nКрышка для песочницы заказывается отдельно.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4720,
+      "slug": "pesochnyy-dvorik-siti-a-pe-57",
+      "name": "Песочный дворик Сити А ПЕ-57",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-pesochnitsy-s-kryshkoy",
+        "detskie-ploshchadki",
+        "pesochnitsa",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie",
+        "pesochnitsy-dlya-detskikh-ploshchadok"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnyy-dvorik-siti-a-pe-57/",
+      "images": [
+        {
+          "base": "images/white-products/4720",
+          "alt": "Песочный дворик Сити А ПЕ-57",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "2690х2690х1880"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "169"
+        }
+      ],
+      "description": "КРЫШКА ДЛЯ ПЕСОЧНИЦЫ\nКрышка для песочницы заказывается отдельно.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4721,
+      "slug": "pesochnyy-dvorik-skazka-pe-57",
+      "name": "Песочный дворик Сказка ПЕ-57",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-pesochnitsy-s-kryshkoy",
+        "detskie-ploshchadki",
+        "pesochnitsa",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie",
+        "pesochnitsy-dlya-detskikh-ploshchadok"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnyy-dvorik-skazka-pe-57/",
+      "images": [
+        {
+          "base": "images/white-products/4721",
+          "alt": "Песочный дворик Сказка ПЕ-57",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "2690х2690х1880"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "169"
+        }
+      ],
+      "description": "КРЫШКА ДЛЯ ПЕСОЧНИЦЫ\nКрышка для песочницы заказывается отдельно.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4722,
+      "slug": "pesochnyy-dvorik-srednevekove-pe-57",
+      "name": "Песочный дворик Средневековье ПЕ-57",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-ploshchadki",
+        "pesochnitsa",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnyy-dvorik-srednevekove-pe-57/",
+      "images": [
+        {
+          "base": "images/white-products/4722",
+          "alt": "Песочный дворик Средневековье ПЕ-57",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "2690х2690х1880"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "169"
+        }
+      ],
+      "description": "КРЫШКА ДЛЯ ПЕСОЧНИЦЫ\nКрышка для песочницы заказывается отдельно.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 697,
+      "slug": "stellazh-konsolnyy-st-062-s-nastilom",
+      "name": "Стеллаж консольный СТ-062 с настилом",
+      "direction": "metal",
+      "sectionId": "metal-racks",
+      "categoryId": "cantilever-racks",
+      "groups": [
+        "metallicheskie-stellazhi",
+        "skladskie-stellazhi",
+        "stellazhi-s-konsolyami"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/stellazhi-s-konsolyami/stellazh-konsolnyy-st-062-s-nastilom/",
+      "images": [
+        {
+          "base": "images/white-products/697",
+          "alt": "Стеллаж консольный СТ-062 с настилом",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Высота стеллажа, мм",
+          "value": "2500"
+        },
+        {
+          "label": "Длина консоли, мм",
+          "value": "1500"
+        },
+        {
+          "label": "Страна производитель",
+          "value": "Россия"
+        },
+        {
+          "label": "Глубина консоли, мм",
+          "value": "630"
+        },
+        {
+          "label": "Тип хранения",
+          "value": "грузы от 1,5 м - на консолях, грузы до 1,5 м - на настилах"
+        },
+        {
+          "label": "Укладка",
+          "value": "продольная"
+        },
+        {
+          "label": "Обслуживание",
+          "value": "ручное, штабелеры, автоматизированное"
+        },
+        {
+          "label": "Максимальная нагрузка на пару консолей",
+          "value": "1400 кг"
+        },
+        {
+          "label": "Максимальная нагрузка на стойку",
+          "value": "2000 кг"
+        },
+        {
+          "label": "Максимальная нагрузка на настил",
+          "value": "400 кг"
+        }
+      ],
+      "description": "Консольный стеллаж СТ-062 с настилом предназначен для хранения длинномерных грузов - труб, балок, профилей и т.п.\nГрузы длиной от 1,5 метров укладывется на консоли. Грузы менее 1,5 метров укладываются на настилы. Консоли могут устанавливаться, как прямо, так и под углом. Дополнительно можно оборудовать стеллаж ограничителями для избежания скатывания груза.\nСтеллаж обеспечивает удобный доступ к грузу. Обслуживание может быть ручными, штабелерами или автоматизированное.\nПара консолей выдерживает до 1400 кг, стойка - до 2000 кг. Нагрузка на настил - до 400 кг при условии, что груз не соприкасается с консолями.\nТребования к покрытию пола: бетонное с уклоном не более 2 мм на 1000 мм длины.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 936,
+      "slug": "verstak-woker-wb-1500-101",
+      "name": "Верстак слесарный WOKER WB 1500.101",
+      "direction": "metal",
+      "sectionId": "metal-furniture",
+      "categoryId": "workbenches",
+      "groups": [
+        "metallicheskaya-mebel",
+        "promyshlennaya-mebel",
+        "verstaki",
+        "verstaki-dlya-garazha",
+        "verstaki-metallicheskie-woker-do-1000-kg",
+        "verstaki-metallicheskie-woker-do-1000-kg1",
+        "verstaki1"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/verstaki-metallicheskie-woker-do-1000-kg/verstak-woker-wb-1500-101/",
+      "images": [
+        {
+          "base": "images/white-products/936",
+          "alt": "Верстак слесарный WOKER WB 1500.101",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 50500,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1357 x 1500 x 700"
+        },
+        {
+          "label": "Цвет",
+          "value": "комбинированный (синий RAL5005/серый RAL7035)"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "95,62"
+        },
+        {
+          "label": "Максимальная нагрузка, кг",
+          "value": "1000"
+        }
+      ],
+      "description": "Нагрузка на верстак: 1000 кг\nТип столешницы: фанера (влагостойкая) 27мм, цвет \"махагон\" (красное дерево)\nКомплектация: тумба с дверцей - 2шт., экран с навесками, столешница\nТип замка на тумбе: цилиндрический стальной замок с поворотной ручкой\nПетли дверные на тумбе: наружные, обеспечивают открывание двери на 180гр\nКол-в полок в тумбе: 2\nНагрузка на полку в тумбе: 50 кг\nТип покрытия: порошковое\nГарантия: 2 года\nПроизводитель, страна: Россия",
+      "oldPrice": 61808
+    },
+    {
+      "bitrixId": 3400,
+      "slug": "verstak-smart-1760-1-s2-4-d",
+      "name": "Верстак слесарный SMART 1760.1.S2.4.d",
+      "direction": "metal",
+      "sectionId": "metal-furniture",
+      "categoryId": "workbenches",
+      "groups": [
+        "metallicheskaya-mebel",
+        "promyshlennaya-mebel",
+        "verstaki",
+        "verstaki-dlya-garazha",
+        "verstaki-metallicheskie-serii-smart",
+        "verstaki-metallicheskie-serii-smart1",
+        "verstaki1"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/verstaki-metallicheskie-serii-smart/verstak-smart-1760-1-s2-4-d/",
+      "images": [
+        {
+          "base": "images/white-products/3400",
+          "alt": "Верстак слесарный SMART 1760.1.S2.4.d",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 30400,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1364x1766x605"
+        },
+        {
+          "label": "Цвет",
+          "value": "1364x1766x605"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "74.3"
+        }
+      ],
+      "description": "Производитель: Предприятие ДВК\nКонструкция: сборно-разборная\nВнешние размеры (ВхШхГ): 1364x1766x605\nВес, кг: 74.3\nЦвет корпуса: RAL 7016/RAL7035\nТип покрытия: порошковое\nГарантия: 2 года\nНагрузка на полку, кг: 30\nНагрузка на столешницу, кг: 300\nКомплектация:\nСтолешница 1760 SMART - 1 шт.;\nТумба SMART 1 - 1 шт.;\nТумба SMART 4 - 1 шт.;\nЭкран 1760 SMART - 1 шт.;\nКомплект косынок для экрана - 1 шт.;\nПолка/стенка 740 SMART - 1 шт.\nСовременная серия металлической мебели \"SMART\" разработанная в 2018 г. Она предназначена для использования на легких производствах, в мастерских и гаражах.\nСборно-разборная конструкция верстака позволяет производить быструю замену элементов мебели в случае выхода кого-либо элемента из строя.\nВсе элементы изготовлены из высококачественной листовой стали и учитывают структуру расположения волокон металла, что позволяет уменьшить толщины применяемого металла и уменьшает вес изделия с сохранением несущих нагрузок.\nВсе двери имеют перфорацию на внутренней стороне для размещения навесных элементов, как отечественных стандартов (круглая перфорация) так и европейских (квадратная перфорация).\nДверцы тумб имеют возможность смены стороны открывания двери.\nВыдвижные ящики имеют габариты предназначенные для монтажа систем органайзеров инструментов \"Licota\"\nНаправляющие ящиков телескопические полного выдвижения с фиксатором в закрытом положении, рассчитаны на 50 000 циклов.\nВсе ящики запираются на единый цилиндрический замок секретностью 2000 комбинаций (2 ключа в комплекте)\nЛицевая панель ящиков выполнена из листа толщиной 1,2 мм и оборудована пластиковой ручкой эргономичной формы. Для выдерживания циклов 50 000 открываний ручки усилены металлической проставкой изготовленной путем лазерной резки.\nВ дополнительную комплектацию элементов мебели могут входить такие элементы как антискользящие коврики, перегородки, ящики-органайзеры, навески под все типы ручного инструмента, урна, крепление для монитора, держатель полотенец.\nНагрузка на полку: 30 кг\nТип покрытия: порошковое устойчивое к механическим воздействиям и агрессивным жидкостям",
+      "oldPrice": 38487
+    },
+    {
+      "bitrixId": 3403,
+      "slug": "verstak-smart-1760-1-s3-0-d",
+      "name": "Верстак слесарный SMART 1760.1.S3.0.d",
+      "direction": "metal",
+      "sectionId": "metal-furniture",
+      "categoryId": "workbenches",
+      "groups": [
+        "metallicheskaya-mebel",
+        "promyshlennaya-mebel",
+        "verstaki",
+        "verstaki-dlya-garazha",
+        "verstaki-metallicheskie-serii-smart",
+        "verstaki-metallicheskie-serii-smart1",
+        "verstaki1"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/verstaki-metallicheskie-serii-smart/verstak-smart-1760-1-s3-0-d/",
+      "images": [
+        {
+          "base": "images/white-products/3403",
+          "alt": "Верстак слесарный SMART 1760.1.S3.0.d",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 18100,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1364x1766x605"
+        },
+        {
+          "label": "Цвет",
+          "value": "RAL 7016/RAL7035"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "57.1"
+        }
+      ],
+      "description": "Производитель: Предприятие ДВК\nКонструкция: сборно-разборная\nВнешние размеры (ВхШхГ): 1364x1766x605\nВес, кг: 57.1\nЦвет корпуса: RAL 7016/RAL7035\nТип покрытия: порошковое\nГарантия: 2 года\nНагрузка на полку, кг: 30\nНагрузка на столешницу, кг: 300\nКомплектация:\nСтолешница 1760 SMART - 1 шт.;\nОпора SMART - 1 шт.;\nТумба SMART 1 - 1 шт.;\nПолка/стенка 1100 SMART - 1 шт.;\nЭкран 1760 SMART - 1 шт.;\nКомплект косынок для экрана - 1 шт.\nСовременная серия металлической мебели \"SMART\" разработанная в 2018 г. Она предназначена для использования на легких производствах, в мастерских и гаражах.\nСборно-разборная конструкция верстака позволяет производить быструю замену элементов мебели в случае выхода кого-либо элемента из строя.\nВсе элементы изготовлены из высококачественной листовой стали и учитывают структуру расположения волокон металла, что позволяет уменьшить толщины применяемого металла и уменьшает вес изделия с сохранением несущих нагрузок.\nВсе двери имеют перфорацию на внутренней стороне для размещения навесных элементов, как отечественных стандартов (круглая перфорация) так и европейских (квадратная перфорация).\nДверцы тумб имеют возможность смены стороны открывания двери.\nВыдвижные ящики имеют габариты предназначенные для монтажа систем органайзеров инструментов \"Licota\"\nНаправляющие ящиков телескопические полного выдвижения с фиксатором в закрытом положении, рассчитаны на 50 000 циклов.\nВсе ящики запираются на единый цилиндрический замок секретностью 2000 комбинаций (2 ключа в комплекте)\nЛицевая панель ящиков выполнена из листа толщиной 1,2 мм и оборудована пластиковой ручкой эргономичной формы. Для выдерживания циклов 50 000 открываний ручки усилены металлической проставкой изготовленной путем лазерной резки.\nВ дополнительную комплектацию элементов мебели могут входить такие элементы как антискользящие коврики, перегородки, ящики-органайзеры, навески под все типы ручного инструмента, урна, крепление для монитора, держатель полотенец.\nНагрузка на полку: 30 кг\nТип покрытия: порошковое устойчивое к механическим воздействиям и агрессивным жидкостям",
+      "oldPrice": 26180
+    },
+    {
+      "bitrixId": 3415,
+      "slug": "verstak-smart-1760-4-p-y-1-d",
+      "name": "Верстак слесарный SMART 1760.4.P.Y.1.d",
+      "direction": "metal",
+      "sectionId": "metal-furniture",
+      "categoryId": "workbenches",
+      "groups": [
+        "metallicheskaya-mebel",
+        "promyshlennaya-mebel",
+        "verstaki",
+        "verstaki-dlya-garazha",
+        "verstaki-metallicheskie-serii-smart",
+        "verstaki-metallicheskie-serii-smart1",
+        "verstaki1"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/verstaki-metallicheskie-serii-smart/verstak-smart-1760-4-p-y-1-d/",
+      "images": [
+        {
+          "base": "images/white-products/3415",
+          "alt": "Верстак слесарный SMART 1760.4.P.Y.1.d",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 45670,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1364x1766x605"
+        },
+        {
+          "label": "Цвет",
+          "value": "RAL 7016/RAL7035"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "97.6"
+        }
+      ],
+      "description": "Производитель: Предприятие ДВК\nКонструкция: сборно-разборная\nВнешние размеры (ВхШхГ): 1364x1766x605\nВес, кг: 97.6\nЦвет корпуса: RAL 7016/RAL7035\nТип покрытия: порошковое\nГарантия: 2 года\nНагрузка на полку, кг: 30\nНагрузка на столешницу, кг: 300\nКомплектация:\nСтолешница 1760 SMART - 1 шт.;\nТумба SMART 1 - 1 шт.;\nТумба SMART 4 - 1 шт.;\nКомплект косынок для экрана- 1 шт.;\nЭкран 1760 SMART - 1 шт.;\nТумба-пенал SMART - 1 шт.;\nЯщик подвесной SMART-1 - 1 шт.\nСовременная серия металлической мебели \"SMART\" разработанная в 2018 г. Она предназначена для использования на легких производствах, в мастерских и гаражах.\nСборно-разборная конструкция верстака позволяет производить быструю замену элементов мебели в случае выхода кого-либо элемента из строя.\nВсе элементы изготовлены из высококачественной листовой стали и учитывают структуру расположения волокон металла, что позволяет уменьшить толщины применяемого металла и уменьшает вес изделия с сохранением несущих нагрузок.\nВсе двери имеют перфорацию на внутренней стороне для размещения навесных элементов, как отечественных стандартов (круглая перфорация) так и европейских (квадратная перфорация).\nДверцы тумб имеют возможность смены стороны открывания двери.\nВыдвижные ящики имеют габариты предназначенные для монтажа систем органайзеров инструментов \"Licota\"\nНаправляющие ящиков телескопические полного выдвижения с фиксатором в закрытом положении, рассчитаны на 50 000 циклов.\nВсе ящики запираются на единый цилиндрический замок секретностью 2000 комбинаций (2 ключа в комплекте)\nЛицевая панель ящиков выполнена из листа толщиной 1,2 мм и оборудована пластиковой ручкой эргономичной формы. Для выдерживания циклов 50 000 открываний ручки усилены металлической проставкой изготовленной путем лазерной резки.\nВ дополнительную комплектацию элементов мебели могут входить такие элементы как антискользящие коврики, перегородки, ящики-органайзеры, навески под все типы ручного инструмента, урна, крепление для монитора, держатель полотенец.\nНагрузка на полку: 30 кг\nТип покрытия: порошковое устойчивое к механическим воздействиям и агрессивным жидкостям",
+      "oldPrice": 57676
+    },
+    {
+      "bitrixId": 3421,
+      "slug": "verstak-smart-1760-4-s2-1-1-d",
+      "name": "Верстак слесарный SMART 1760.4.S2.1-1.d",
+      "direction": "metal",
+      "sectionId": "metal-furniture",
+      "categoryId": "workbenches",
+      "groups": [
+        "metallicheskaya-mebel",
+        "promyshlennaya-mebel",
+        "verstaki",
+        "verstaki-dlya-garazha",
+        "verstaki-metallicheskie-serii-smart",
+        "verstaki-metallicheskie-serii-smart1",
+        "verstaki1"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/verstaki-metallicheskie-serii-smart/verstak-smart-1760-4-s2-1-1-d/",
+      "images": [
+        {
+          "base": "images/white-products/3421",
+          "alt": "Верстак слесарный SMART 1760.4.S2.1-1.d",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 63400,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1364x1766x605"
+        },
+        {
+          "label": "Цвет",
+          "value": "RAL 7016/RAL7035"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "75.5"
+        }
+      ],
+      "description": "Производитель: Предприятие ДВК\nКонструкция: сборно-разборная\nВнешние размеры (ВхШхГ): 1364x1766x605\nВес, кг: 75.5\nЦвет корпуса: RAL 7016/RAL7035\nТип покрытия: порошковое\nГарантия: 2 года\nНагрузка на полку, кг: 30\nНагрузка на столешницу, кг: 300\nКомплектация:\nСтолешница 1760 SMART - 1 шт.;\nТумба SMART 1-1 - 1 шт.;\nТумба SMART 4 -1 шт.;\nКомплект косынок для экрана - 1 шт.;\nЭкран 1760 SMART - 1 шт.;\nПолка/стенка 740 SMART - 1 шт.\nСовременная серия металлической мебели \"SMART\" разработанная в 2018 г. Она предназначена для использования на легких производствах, в мастерских и гаражах.\nСборно-разборная конструкция верстака позволяет производить быструю замену элементов мебели в случае выхода кого-либо элемента из строя.\nВсе элементы изготовлены из высококачественной листовой стали и учитывают структуру расположения волокон металла, что позволяет уменьшить толщины применяемого металла и уменьшает вес изделия с сохранением несущих нагрузок.\nВсе двери имеют перфорацию на внутренней стороне для размещения навесных элементов, как отечественных стандартов (круглая перфорация) так и европейских (квадратная перфорация).\nДверцы тумб имеют возможность смены стороны открывания двери.\nВыдвижные ящики имеют габариты предназначенные для монтажа систем органайзеров инструментов \"Licota\"\nНаправляющие ящиков телескопические полного выдвижения с фиксатором в закрытом положении, рассчитаны на 50 000 циклов.\nВсе ящики запираются на единый цилиндрический замок секретностью 2000 комбинаций (2 ключа в комплекте)\nЛицевая панель ящиков выполнена из листа толщиной 1,2 мм и оборудована пластиковой ручкой эргономичной формы. Для выдерживания циклов 50 000 открываний ручки усилены металлической проставкой изготовленной путем лазерной резки.\nВ дополнительную комплектацию элементов мебели могут входить такие элементы как антискользящие коврики, перегородки, ящики-органайзеры, навески под все типы ручного инструмента, урна, крепление для монитора, держатель полотенец.\nНагрузка на полку: 30 кг\nТип покрытия: порошковое устойчивое к механическим воздействиям и агрессивным жидкостям",
+      "oldPrice": 71836
+    },
+    {
+      "bitrixId": 3424,
+      "slug": "verstak-smart-1760-4-s3-0-d",
+      "name": "Верстак слесарный SMART 1760.4.S3.0.d",
+      "direction": "metal",
+      "sectionId": "metal-furniture",
+      "categoryId": "workbenches",
+      "groups": [
+        "metallicheskaya-mebel",
+        "promyshlennaya-mebel",
+        "verstaki",
+        "verstaki-dlya-garazha",
+        "verstaki-metallicheskie-serii-smart",
+        "verstaki-metallicheskie-serii-smart1",
+        "verstaki1"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/verstaki-metallicheskie-serii-smart/verstak-smart-1760-4-s3-0-d/",
+      "images": [
+        {
+          "base": "images/white-products/3424",
+          "alt": "Верстак слесарный SMART 1760.4.S3.0.d",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 26700,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1364x1766x605"
+        },
+        {
+          "label": "Цвет",
+          "value": "RAL 7016/RAL7035"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "67"
+        }
+      ],
+      "description": "Производитель: Предприятие ДВК\nКонструкция: сборно-разборная\nВнешние размеры (ВхШхГ): 1364x1766x605\nВес, кг: 67\nЦвет корпуса: RAL 7016/RAL7035\nТип покрытия: порошковое\nГарантия: 2 года\nНагрузка на полку, кг: 30\nНагрузка на столешницу, кг: 300\nКомплектация:\nСтолешница 1760 SMART - 1 шт.;\nТумба SMART 4 - 1 шт.;\nКомплект косынок для экрана - 1 шт.;\nЭкран 1760 SMART - 1 шт.;\nПолка/стенка 1100 SMART - 1 шт.;\nОпора SMART - 1 шт.\nСовременная серия металлической мебели \"SMART\" разработанная в 2018 г. Она предназначена для использования на легких производствах, в мастерских и гаражах.\nСборно-разборная конструкция верстака позволяет производить быструю замену элементов мебели в случае выхода кого-либо элемента из строя.\nВсе элементы изготовлены из высококачественной листовой стали и учитывают структуру расположения волокон металла, что позволяет уменьшить толщины применяемого металла и уменьшает вес изделия с сохранением несущих нагрузок.\nВсе двери имеют перфорацию на внутренней стороне для размещения навесных элементов, как отечественных стандартов (круглая перфорация) так и европейских (квадратная перфорация).\nДверцы тумб имеют возможность смены стороны открывания двери.\nВыдвижные ящики имеют габариты предназначенные для монтажа систем органайзеров инструментов \"Licota\"\nНаправляющие ящиков телескопические полного выдвижения с фиксатором в закрытом положении, рассчитаны на 50 000 циклов.\nВсе ящики запираются на единый цилиндрический замок секретностью 2000 комбинаций (2 ключа в комплекте)\nЛицевая панель ящиков выполнена из листа толщиной 1,2 мм и оборудована пластиковой ручкой эргономичной формы. Для выдерживания циклов 50 000 открываний ручки усилены металлической проставкой изготовленной путем лазерной резки.\nВ дополнительную комплектацию элементов мебели могут входить такие элементы как антискользящие коврики, перегородки, ящики-органайзеры, навески под все типы ручного инструмента, урна, крепление для монитора, держатель полотенец.\nНагрузка на полку: 30 кг\nТип покрытия: порошковое устойчивое к механическим воздействиям и агрессивным жидкостям",
+      "oldPrice": 34625
+    },
+    {
+      "bitrixId": 3934,
+      "slug": "igrovoy-kompleks-g-130-mayak",
+      "name": "Игровой комплекс Г-130 Маяк",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-gorodki-s-gorkoy/igrovoy-kompleks-g-130-mayak/",
+      "images": [
+        {
+          "base": "images/white-products/3934",
+          "alt": "Игровой комплекс Г-130 Маяк",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "7560х6130х4820"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "855"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4048,
+      "slug": "detskiy-gorodok-g-7-1-staryy-gorod",
+      "name": "Детский городок Г-7/1 \"Старый город\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-s-basketbolnym-shchitom"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-s-basketbolnym-shchitom/detskiy-gorodok-g-7-1-staryy-gorod/",
+      "images": [
+        {
+          "base": "images/white-products/4048",
+          "alt": "Детский городок Г-7/1 \"Старый город\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "11410х7260х4270"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4066,
+      "slug": "detskiy-gorodok-g-52-mify-drevney-gretsii",
+      "name": "Детский городок Г-52 \"Мифы Древней Греции\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-s-basketbolnym-shchitom"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-s-basketbolnym-shchitom/detskiy-gorodok-g-52-mify-drevney-gretsii/",
+      "images": [
+        {
+          "base": "images/white-products/4066",
+          "alt": "Детский городок Г-52 \"Мифы Древней Греции\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "10340х10100х5400"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4079,
+      "slug": "detskiy-gorodok-mg-12-avenenok",
+      "name": "Детский городок МГ-12 \"Авененок\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-s-basketbolnym-shchitom"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-s-basketbolnym-shchitom/detskiy-gorodok-mg-12-avenenok/",
+      "images": [
+        {
+          "base": "images/white-products/4079",
+          "alt": "Детский городок МГ-12 \"Авененок\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "6565х3980х3360"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 1904,
+      "slug": "stoyka-demonstratsionnaya-sd-13",
+      "name": "Стойка демонстрационная СД-13",
+      "direction": "retail",
+      "sectionId": "trade-equipment",
+      "categoryId": "cosmetics-store-equipment",
+      "groups": [
+        "dlya-magazinov-kosmetiki-i-parfyumerii",
+        "torgovoe-oborudovanie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/dlya-magazinov-kosmetiki-i-parfyumerii/stoyka-demonstratsionnaya-sd-13/",
+      "images": [
+        {
+          "base": "images/white-products/1904",
+          "alt": "Стойка демонстрационная СД-13",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 52107,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "2000х1500х1500"
+        },
+        {
+          "label": "Материалы",
+          "value": "ДСП ламинированное 16мм, кромка противоударная 2мм, стекло прозрачное 5мм"
+        }
+      ],
+      "description": "Яркая модульная стойка, которая сразу же привлечёт внимание потенциальных покупателей к лучшим образцам выставляемой продукции. Изделие может быть выполнено в эконом-варианте или в премиум варианте. Рекламные наклейки в стоимость изделия не входят.\nВыигрышный случай приобрести стойки для косметики для торговых центров у нас. Они подчеркнут ваш отдел на фоне броской рекламы других торговых площадей.\nОригинальная дизайнерская расстановка наглядно покажет, эксклюзивность только для вас созданной обстановки магазина.\nВысокие пристенные витрины с выдвинутыми кубическими тумбами в сочетании с островными стеллажами создают ощущение элитности и приватности.\nВ каждом сегменте магазина косметики – создаётся отдельная группа парфюмерии и косметики, с наглядным выделением зоны каждого бренда. Каштановые цвета оборудования для парфюмерии с небольшим преобладанием бежевого фона стоек и витрин для парфюмерии подчеркивают элегантность и состоятельность человека пришедшего купить парфюмерию и косметику.\nСветодиодная подсветка, являющейся самой\nсовременной подсветкой для витрин и стоек\nдля косметики, позволяет красиво обыграть все\nтоварные группы..",
+      "oldPrice": 57230
+    },
+    {
+      "bitrixId": 3965,
+      "slug": "igrovoy-kompleks-fantasy-g-809-1",
+      "name": "Игровой комплекс Fantasy Г-809/1",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-gorodki-s-gorkoy/igrovoy-kompleks-fantasy-g-809-1/",
+      "images": [
+        {
+          "base": "images/white-products/3965",
+          "alt": "Игровой комплекс Fantasy Г-809/1",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "22530х13140х3990"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 3969,
+      "slug": "igrovoy-kompleks-fort-g-908",
+      "name": "Игровой комплекс Форт Г-908",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-s-basketbolnym-shchitom",
+        "kompleksy-so-sportivnymi-elementami",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-gorodki-s-gorkoy/igrovoy-kompleks-fort-g-908/",
+      "images": [
+        {
+          "base": "images/white-products/3969",
+          "alt": "Игровой комплекс Форт Г-908",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "7210х6950х4520"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "1069"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 3974,
+      "slug": "igrovoy-kompleks-next-g-2031",
+      "name": "Игровой комплекс NEXT Г-2031",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-gorodki-s-gorkoy/igrovoy-kompleks-next-g-2031/",
+      "images": [
+        {
+          "base": "images/white-products/3974",
+          "alt": "Игровой комплекс NEXT Г-2031",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "6965х6135х2760"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 3992,
+      "slug": "igrovoy-kompleks-gn-4000-edinorog",
+      "name": "Игровой комплекс ГН-4000 \"Единорог\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-ploshchadki",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-gorodki-s-gorkoy/igrovoy-kompleks-gn-4000-edinorog/",
+      "images": [
+        {
+          "base": "images/white-products/3992",
+          "alt": "Игровой комплекс ГН-4000 \"Единорог\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "11500х8550х5800"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4007,
+      "slug": "igrovoy-kompleks-mg-332-zamok",
+      "name": "Игровой комплекс МГ-332 \"Замок\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-ploshchadki",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-gorodki-s-gorkoy/igrovoy-kompleks-mg-332-zamok/",
+      "images": [
+        {
+          "base": "images/white-products/4007",
+          "alt": "Игровой комплекс МГ-332 \"Замок\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "3200х2275х3830"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 12 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4010,
+      "slug": "igrovoy-kompleks-fantasy-mg-3009-bizon",
+      "name": "Игровой комплекс Fantasy МГ-3009 Бизон",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-gorodki-s-gorkoy/igrovoy-kompleks-fantasy-mg-3009-bizon/",
+      "images": [
+        {
+          "base": "images/white-products/4010",
+          "alt": "Игровой комплекс Fantasy МГ-3009 Бизон",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "7480х3160х3100"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 12 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "627"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4020,
+      "slug": "igrovoy-kompleks-mgm-345-domik-gusenitsy",
+      "name": "Игровой комплекс МГМ-345 \"Домик гусеницы\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-gorodki-s-gorkoy/igrovoy-kompleks-mgm-345-domik-gusenitsy/",
+      "images": [
+        {
+          "base": "images/white-products/4020",
+          "alt": "Игровой комплекс МГМ-345 \"Домик гусеницы\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "5500х1930х3315"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "572"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4024,
+      "slug": "detskiy-gorodok-fort-mgm-911",
+      "name": "Детский городок Форт МГМ-911",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-ploshchadki",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-gorodki-s-gorkoy/detskiy-gorodok-fort-mgm-911/",
+      "images": [
+        {
+          "base": "images/white-products/4024",
+          "alt": "Детский городок Форт МГМ-911",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "2990х1600х1670"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4050,
+      "slug": "detskiy-gorodok-g-12-den-pobedy",
+      "name": "Детский городок Г-12 \"День Победы\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-s-basketbolnym-shchitom"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-s-basketbolnym-shchitom/detskiy-gorodok-g-12-den-pobedy/",
+      "images": [
+        {
+          "base": "images/white-products/4050",
+          "alt": "Детский городок Г-12 \"День Победы\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "9100х5140х4150"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4052,
+      "slug": "detskiy-gorodok-g-12-siti-a",
+      "name": "Детский городок Г-12 \"Сити A\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-s-basketbolnym-shchitom"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-s-basketbolnym-shchitom/detskiy-gorodok-g-12-siti-a/",
+      "images": [
+        {
+          "base": "images/white-products/4052",
+          "alt": "Детский городок Г-12 \"Сити A\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "9100х5140х4150"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4059,
+      "slug": "detskiy-gorodok-g-42-biznes",
+      "name": "Детский городок Г-42 \"Бизнес\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-s-basketbolnym-shchitom"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-s-basketbolnym-shchitom/detskiy-gorodok-g-42-biznes/",
+      "images": [
+        {
+          "base": "images/white-products/4059",
+          "alt": "Детский городок Г-42 \"Бизнес\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "10650х9630х4400"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "2267"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4062,
+      "slug": "detskiy-gorodok-g-43-biznes",
+      "name": "Детский городок Г-43 \"Бизнес\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-s-basketbolnym-shchitom"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-s-basketbolnym-shchitom/detskiy-gorodok-g-43-biznes/",
+      "images": [
+        {
+          "base": "images/white-products/4062",
+          "alt": "Детский городок Г-43 \"Бизнес\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "11475х10100х4150"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4063,
+      "slug": "detskiy-gorodok-g-43-kolobok",
+      "name": "Детский городок Г-43 \"Колобок\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-s-basketbolnym-shchitom"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-s-basketbolnym-shchitom/detskiy-gorodok-g-43-kolobok/",
+      "images": [
+        {
+          "base": "images/white-products/4063",
+          "alt": "Детский городок Г-43 \"Колобок\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "11475х10100х4150"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4064,
+      "slug": "detskiy-gorodok-g-43-siti-s",
+      "name": "Детский городок Г-43 \"Сити С\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-s-basketbolnym-shchitom"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-s-basketbolnym-shchitom/detskiy-gorodok-g-43-siti-s/",
+      "images": [
+        {
+          "base": "images/white-products/4064",
+          "alt": "Детский городок Г-43 \"Сити С\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "11475х10100х4150"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4082,
+      "slug": "detskiy-gorodok-mg-35-skazka",
+      "name": "Детский городок МГ-35 \"Сказка\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-s-basketbolnym-shchitom"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-s-basketbolnym-shchitom/detskiy-gorodok-mg-35-skazka/",
+      "images": [
+        {
+          "base": "images/white-products/4082",
+          "alt": "Детский городок МГ-35 \"Сказка\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "5150х2775х3220"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4092,
+      "slug": "igrovoy-kompleks-g-130-1-mayak",
+      "name": "Игровой комплекс Г-130/1 Маяк",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-so-sportivnymi-elementami/igrovoy-kompleks-g-130-1-mayak/",
+      "images": [
+        {
+          "base": "images/white-products/4092",
+          "alt": "Игровой комплекс Г-130/1 Маяк",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "3670х2050х4820"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4716,
+      "slug": "pesochnyy-dvorik-siti-a-pe-54",
+      "name": "Песочный дворик Сити A ПЕ-54",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-pesochnitsy-s-kryshkoy",
+        "detskie-ploshchadki",
+        "pesochnitsa",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie",
+        "pesochnitsy-dlya-detskikh-ploshchadok"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnyy-dvorik-siti-a-pe-54/",
+      "images": [
+        {
+          "base": "images/white-products/4716",
+          "alt": "Песочный дворик Сити A ПЕ-54",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "7140х3580х2000"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4717,
+      "slug": "pesochnyy-dvorik-akvarel-pe-57",
+      "name": "Песочный дворик Акварель ПЕ-57",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-pesochnitsy-s-kryshkoy",
+        "detskie-ploshchadki",
+        "pesochnitsa",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie",
+        "pesochnitsy-dlya-detskikh-ploshchadok"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnyy-dvorik-akvarel-pe-57/",
+      "images": [
+        {
+          "base": "images/white-products/4717",
+          "alt": "Песочный дворик Акварель ПЕ-57",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "2690х2690х1880"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "169"
+        }
+      ],
+      "description": "КРЫШКА ДЛЯ ПЕСОЧНИЦЫ\nКрышка для песочницы заказывается отдельно.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4723,
+      "slug": "pesochnyy-dvorik-dps-pe-58",
+      "name": "Песочный дворик ДПС ПЕ-58",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-ploshchadki",
+        "pesochnitsa",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnyy-dvorik-dps-pe-58/",
+      "images": [
+        {
+          "base": "images/white-products/4723",
+          "alt": "Песочный дворик ДПС ПЕ-58",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "4750х4070х1880"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "292"
+        }
+      ],
+      "description": "КРЫШКА ДЛЯ ПЕСОЧНИЦЫ\nКрышка для песочницы заказывается отдельно.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4775,
+      "slug": "kartoteka-praktik-afc-07",
+      "name": "Картотека ПРАКТИК AFC-07",
+      "direction": "metal",
+      "sectionId": "metal-cabinets",
+      "categoryId": "card-index-cabinets",
+      "groups": [
+        "kartoteki-drayvera",
+        "kartoteki-praktik",
+        "metallicheskaya-mebel",
+        "metallicheskie-shkafy",
+        "shkafy-kartotechnye",
+        "shkafy-kartotechnye-promet"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kartoteki-praktik/kartoteka-praktik-afc-07/",
+      "images": [
+        {
+          "base": "images/white-products/4775",
+          "alt": "Картотека ПРАКТИК AFC-07",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 30280,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1327x515x631"
+        },
+        {
+          "label": "Материалы",
+          "value": "Металл"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "71"
+        },
+        {
+          "label": "Максимально допустимая нагрузка на ящик тумбы, кг",
+          "value": "20"
+        }
+      ],
+      "description": "Предназначен для систематизации и удобного хранения документации\nизделия сертифицированы на соответствие требованиям ГОСТ 16371-2014\nтелескопические направляющие выдвижных ящиков\nсистема полного выдвижения ящиков\nнадежность подтверждена промышленным испытанием 50000 открываний, при нагрузке на ящик 20 кг\nоборудованы антиопрокидывающим устройством, не позволяющим одновременно выдвигать более чем один ящик\nкомплектуются центральным замком ПРАКТИК (2000 комбинаций), с возможностью смены цилиндра и мастер-ключом\nКартотеки AFC-07 – используются для хранения документов или карточек формата А5\nВ комплект поставки входит: 7 разделителей, 14 компрессионных пластин\nопция: окраска передних панелей в другие цвета из палитры производителя, +10% к стоимости (при заказе от 50 шт.)\nпоставляются в разобранном виде\nВарианты расположения перегородок и размеры ячеек в ящиках\nАксессуары:\nПластина компр. для AFC-07",
+      "oldPrice": 38100
+    },
+    {
+      "bitrixId": 1116,
+      "slug": "torgovyy-modul-tmd-01",
+      "name": "Торговый островок ТМД-180",
+      "direction": "retail",
+      "sectionId": "trade-islands",
+      "categoryId": "service-desks",
+      "groups": [
+        "chasy",
+        "ekspress-uslugi",
+        "mobilnaya-svyaz",
+        "ochki",
+        "pavilony-dlya-torgovogo-tsentra",
+        "servisnye-stoyki",
+        "torgovye-moduli",
+        "torgovye-ostrovki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/servisnye-stoyki/torgovyy-modul-tmd-01/",
+      "images": [
+        {
+          "base": "images/white-products/1116",
+          "alt": "Торговый островок ТМД-180",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 94720,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1200х1500х1500"
+        },
+        {
+          "label": "Материалы",
+          "value": "Ламинированное ДСП 16 мм, кромка противоударная АБС, стекло 5 - 6мм., подпятники регулируемые, фурнитура МДМ"
+        },
+        {
+          "label": "Страна производитель",
+          "value": "Россия"
+        }
+      ],
+      "description": "Торговый модуль может быть изготовлен:\nв \"эконом - классе\" из ламинированного ДСП ( производство Россия), по желанию заказчика возможно изготовление из ламинированного ДСП импортного производства.\nв \"бизнес - классе\" будет изготовлен из пластика фирмы \"АВET\" ( производство Италия) по технологии \"POSTFORMING\".\nв \"элит - классе\" изготовлен из МДФ и окрашен в глянцевом или матовом исполнении.\nДополнительные опции:\nзамки в прилавки и витрины;\nподсветка: светодиодная ( двух видов), галогеновая, люменисцентная\nпротивоударная пленка для стекол или стекло - триплекс\nлайтбоксы с подсветкой,\nдекоративные элементы: объёмные буквы, буквы подсвеченные, вывески из оргстекла.\nПо желанию Заказчика возможно изготовление по любым размерам и с изменением цветовой гаммы оборудования.\nСтоимость изделия на сайте представлена в «Эконом- классе» без дополнительных опций.",
+      "oldPrice": 119470
+    },
+    {
+      "bitrixId": 1117,
+      "slug": "torgovyy-modul-tmd-02",
+      "name": "Торговый островок ТМД-190",
+      "direction": "retail",
+      "sectionId": "trade-islands",
+      "categoryId": "islands-electronics",
+      "groups": [
+        "chasy",
+        "detskie-tovary",
+        "elektronika-bytovaya-tekhnika",
+        "kantselyarskie-tovary",
+        "kosmetika-parfyumeriya",
+        "mobilnaya-svyaz",
+        "ochki",
+        "pavilony-dlya-torgovogo-tsentra",
+        "servisnye-stoyki",
+        "suveniry-i-podarki",
+        "torgovye-moduli",
+        "torgovye-ostrovki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/elektronika-bytovaya-tekhnika/torgovyy-modul-tmd-02/",
+      "images": [
+        {
+          "base": "images/white-products/1117",
+          "alt": "Торговый островок ТМД-190",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 139530,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "2300х2700х2300"
+        },
+        {
+          "label": "Материалы",
+          "value": "Ламинированное ДСП 16 мм, кромка противоударная АБС, стекло 5 - 6мм., подпятники регулируемые, фурнитура МДМ"
+        },
+        {
+          "label": "Страна производитель",
+          "value": "Россия"
+        }
+      ],
+      "description": "Торговый модуль может быть изготовлен:\nв \"эконом - классе\" из ламинированного ДСП ( производство Россия), по желанию заказчика возможно изготовление из ламинированного ДСП импортного производства.\nв \"бизнес - классе\" будет изготовлен из пластика фирмы \"АВET\" ( производство Италия) по технологии \"POSTFORMING\".\nв \"элит - классе\" изготовлен из МДФ и окрашен в глянцевом или матовом исполнении.\nДополнительные опции:\nзамки в прилавки и витрины;\nподсветка: светодиодная ( двух видов), галогеновая, люменисцентная\nпротивоударная пленка для стекол или стекло - триплекс\nлайтбоксы с подсветкой,\nдекоративные элементы: объёмные буквы, буквы подсвеченные, вывески из оргстекла.\nПо желанию Заказчика возможно изготовление по любым размерам и с изменением цветовой гаммы оборудования.\nСтоимость изделия на сайте представлена в «Эконом- классе» без дополнительных опций.",
+      "oldPrice": 194530
+    },
+    {
+      "bitrixId": 1118,
+      "slug": "torgovyy-modul-tmd-03",
+      "name": "Торговый островок ТМД-200",
+      "direction": "retail",
+      "sectionId": "trade-islands",
+      "categoryId": "islands-costume-jewelry",
+      "groups": [
+        "bizhuteriya",
+        "chasy",
+        "detskie-tovary",
+        "elektronika-bytovaya-tekhnika",
+        "galantereynaya-produktsiya",
+        "igrushki",
+        "kantselyarskie-tovary",
+        "mobilnaya-svyaz",
+        "ochki",
+        "pavilony-dlya-torgovogo-tsentra",
+        "suveniry-i-podarki",
+        "torgovye-moduli",
+        "torgovye-ostrovki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/bizhuteriya/torgovyy-modul-tmd-03/",
+      "images": [
+        {
+          "base": "images/white-products/1118",
+          "alt": "Торговый островок ТМД-200",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 182530,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "2100х2000х2000"
+        },
+        {
+          "label": "Материалы",
+          "value": "Ламинированное ДСП 16 мм, кромка противоударная АБС, стекло 5 - 6мм., подпятники регулируемые, фурнитура МДМ"
+        },
+        {
+          "label": "Страна производитель",
+          "value": "Россия"
+        }
+      ],
+      "description": "Торговый модуль может быть изготовлен:\nв \"эконом - классе\" из ламинированного ДСП ( производство Россия), по желанию заказчика возможно изготовление из ламинированного ДСП импортного производства.\nв \"бизнес - классе\" будет изготовлен из пластика фирмы \"АВET\" ( производство Италия) по технологии \"POSTFORMING\".\nв \"элит - классе\" изготовлен из МДФ и окрашен в глянцевом или матовом исполнении.\nДополнительные опции:\nзамки в прилавки и витрины;\nподсветка: светодиодная ( двух видов), галогеновая, люменисцентная\nпротивоударная пленка для стекол или стекло - триплекс\nлайтбоксы с подсветкой,\nдекоративные элементы: объёмные буквы, буквы подсвеченные, вывески из оргстекла.\nПо желанию Заказчика возможно изготовление по любым размерам и с изменением цветовой гаммы оборудования.\nСтоимость изделия на сайте представлена в «Эконом- классе» без дополнительных опций.",
+      "oldPrice": 271950
+    },
+    {
+      "bitrixId": 1119,
+      "slug": "torgovyy-modul-tmd-40",
+      "name": "Торговый островок ТМД-210",
+      "direction": "retail",
+      "sectionId": "trade-islands",
+      "categoryId": "islands-food",
+      "groups": [
+        "napitki-produkty",
+        "pavilony-dlya-torgovogo-tsentra",
+        "torgovye-moduli",
+        "torgovye-ostrovki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/napitki-produkty/torgovyy-modul-tmd-40/",
+      "images": [
+        {
+          "base": "images/white-products/1119",
+          "alt": "Торговый островок ТМД-210",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 39870,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "2100х2000х1000"
+        },
+        {
+          "label": "Материалы",
+          "value": "Ламинированное ДСП 16 мм, кромка противоударная АБС, стекло 5 - 6мм., подпятники регулируемые, фурнитура МДМ"
+        },
+        {
+          "label": "Страна производитель",
+          "value": "Россия"
+        }
+      ],
+      "description": "Торговый модуль может быть изготовлен:\nв \"эконом - классе\" из ламинированного ДСП ( производство Россия), по желанию заказчика возможно изготовление из ламинированного ДСП импортного производства.\nв \"бизнес - классе\" будет изготовлен из пластика фирмы \"АВET\" ( производство Италия) по технологии \"POSTFORMING\".\nв \"элит - классе\" изготовлен из МДФ и окрашен в глянцевом или матовом исполнении.\nДополнительные опции:\nзамки в прилавки и витрины;\nподсветка: светодиодная ( двух видов), галогеновая, люменисцентная\nпротивоударная пленка для стекол или стекло - триплекс\nлайтбоксы с подсветкой,\nдекоративные элементы: объёмные буквы, буквы подсвеченные, вывески из оргстекла.\nПо желанию Заказчика возможно изготовление по любым размерам и с изменением цветовой гаммы оборудования.\nСтоимость изделия на сайте представлена в «Эконом- классе» без дополнительных опций.",
+      "oldPrice": 69870
+    },
+    {
+      "bitrixId": 1476,
+      "slug": "ostrovnoy-stellazhnyy-kompleks-osk-1",
+      "name": "Островной стеллажный комплекс ОСК-1",
+      "direction": "retail",
+      "sectionId": "pharmacy-equipment",
+      "categoryId": "pharmacy-racks",
+      "groups": [
+        "oborudovanie-dlya-aptek",
+        "seriya-aptek-orteka",
+        "stellazhi-dlya-aptek"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/stellazhi-dlya-aptek/ostrovnoy-stellazhnyy-kompleks-osk-1/",
+      "images": [
+        {
+          "base": "images/white-products/1476",
+          "alt": "Островной стеллажный комплекс ОСК-1",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 77650,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "Рассчитывается индивидуально"
+        },
+        {
+          "label": "Материалы",
+          "value": "стекло полированное 5 - 6 мм, ламинированное ДСП 16 мм"
+        }
+      ],
+      "description": "Стоимость в карточке товара за островной стеллажный комплекс представлена за 5 изделий, разной конфигурации, изображённых на фотографии.\nОстровной стеллажный комплекс располагается по центру торгового зала ортопедического отдела. Комплекс состоит из трех разновеликих стеллажей со стильно изогнутыми рамами и двух пуфиков.\nВсе элементы можно приобрести отдельно. По вопросу приобретения звоните по телефону или оставьте заявку на сайте.",
+      "oldPrice": 112450
+    },
+    {
+      "bitrixId": 1865,
+      "slug": "mobilnyy-vystavochnyy-stend-svm-58",
+      "name": "Мобильный выставочный стенд СВМ-58",
+      "direction": "retail",
+      "sectionId": "trade-equipment",
+      "categoryId": "exhibition-stands",
+      "groups": [
+        "torgovoe-oborudovanie",
+        "vystavochnye-stendy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/vystavochnye-stendy/mobilnyy-vystavochnyy-stend-svm-58/",
+      "images": [
+        {
+          "base": "images/white-products/1865",
+          "alt": "Мобильный выставочный стенд СВМ-58",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 21060,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "2000х900х300"
+        },
+        {
+          "label": "Материалы",
+          "value": "ДСП ламинированное 16мм, кромка противоударная 2мм, , акрил, различная фурнитура,стекло прозрачное 5мм, лампы галогеновые по желанию Покупателя поставляются дополнительно"
+        },
+        {
+          "label": "Цвет",
+          "value": "выбирается по желанию заказчика"
+        }
+      ],
+      "description": "Стоимость в карточке товара представлена за один экземпляр продукции.\nНа производстве, оснащенном современным оборудованием импортного производства: форматно - раскроечными и автоматическими фрезерными станками, производится раскрой и ламинирование всех деталей для сборки мобильных выставочных стендов и витрин.\nОкраска элементов мобильных выставочных стендов проводится в автоматической камере запекания по трибостатическому методу напыления.\nБлагодаря этому и тщательной проверке продукции сотрудника ОТК предприятия с конвейера предприятия выходит готовая продукция самого высокого качества.\nРазнообразный выбор мобильных выставочных конструкций изготовленных нашими сотрудниками поможет найти оптимальное решение для выставочной экспозиции.",
+      "oldPrice": 29780
+    },
+    {
+      "bitrixId": 2545,
+      "slug": "urna-u-53",
+      "name": "Урна бетонная У-53",
+      "direction": "landscape",
+      "sectionId": "small-architectural-forms",
+      "categoryId": "street-bins",
+      "groups": [
+        "malye-arkhitekturnye-formy",
+        "urny-ulichnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/urny-ulichnye/urna-u-53/",
+      "images": [
+        {
+          "base": "images/white-products/2545",
+          "alt": "Урна бетонная У-53",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 3600,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "400х400х600"
+        },
+        {
+          "label": "Материалы",
+          "value": "армированный фибробетон улучшенной марки с присадками для усиления прочностных характеристик, в комплект входит оцинкованное ведро – вставка. По желанию Заказчика окрашивается атмосферостойкими красками любого цвета, или краситель добавляется в бетонный раствор на этапе приготовления этого компонента."
+        }
+      ],
+      "description": "Урна квадратного сечения с арочным декором.\nДля поддержания чистоты на улицах города, во дворах, парках и скверах мы изготавливаем урны с металлическими вкладышами. Существует множество видов урн, отличающихся друг от друга как рисунками на стенках, так и размерами, которые производит наше предприятие.\nШирокое распространение получили антивандальные урны, которые имеют больший запас прочности и устойчивости по сравнению с обычными. Это достигается за счёт больших геометрических размеров, толщины стенок и дна, что делает ее устойчивее и тяжелее, препятствует поломке, краже, переносу с места на место.",
+      "oldPrice": 4100
+    },
+    {
+      "bitrixId": 2565,
+      "slug": "urna-u-154-s-kryshkoy",
+      "name": "Урна бетонная У-154 с крышкой",
+      "direction": "landscape",
+      "sectionId": "small-architectural-forms",
+      "categoryId": "street-bins",
+      "groups": [
+        "malye-arkhitekturnye-formy",
+        "urny-ulichnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/urny-ulichnye/urna-u-154-s-kryshkoy/",
+      "images": [
+        {
+          "base": "images/white-products/2565",
+          "alt": "Урна бетонная У-154 с крышкой",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "500х500х820"
+        },
+        {
+          "label": "Материалы",
+          "value": "армированный фибробетон улучшенной марки с присадками для усиления прочностных характеристик, в комплект входит оцинкованное ведро – вставка. По желанию Заказчика окрашивается атмосферостойкими красками любого цвета, или краситель добавляется в бетонный раствор на этапе приготовления этого компонента."
+        }
+      ],
+      "description": "Высокая урна-пепельница с зауженным горлышком.\nДля поддержания чистоты на улицах города, во дворах, парках и скверах мы изготавливаем урны с металлическими вкладышами. Существует множество видов урн, отличающихся друг от друга как рисунками на стенках, так и размерами, которые производит наше предприятие.\nШирокое распространение получили антивандальные урны, которые имеют больший запас прочности и устойчивости по сравнению с обычными. Это достигается за счёт больших геометрических размеров, толщины стенок и дна, что делает ее устойчивее и тяжелее, препятствует поломке, краже, переносу с места на место.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 2772,
+      "slug": "skamya-parkovaya-s-28-v-arkhitekturnoy-kroshke",
+      "name": "Скамейка бетонная парковая С-28 в архитектурной крошке №3",
+      "direction": "landscape",
+      "sectionId": "benches",
+      "categoryId": "benches-with-backrest",
+      "groups": [
+        "skameyki",
+        "skameyki-betonnye",
+        "skameyki-so-spinkoy",
+        "skameyki-ulichnye-parkovye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/skameyki-so-spinkoy/skamya-parkovaya-s-28-v-arkhitekturnoy-kroshke/",
+      "images": [
+        {
+          "base": "images/white-products/2772",
+          "alt": "Скамейка бетонная парковая С-28 в архитектурной крошке №3",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 20900,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "2200 х 570 х 850"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "285"
+        }
+      ],
+      "description": "Скамейки могут быть изготовлены:\n- с применением архитектурной крошки (5 вариантов отделки):\n- поверхность архитектурной крошки может быть заполирована\n- из бетона\n- из бетона с напыление защитного покрытия ( 4 варианта колора)\n- крашеные (4 варианта цвета).\nСкамейки предназначены для установки на улице во дворах, парках, скверах, возле школ и детских садов.\nНекоторые из образцов скамеек имеют емкости для цветов, которые выполняют роль комбинации скамейка – цветочница.",
+      "oldPrice": 25900
+    },
+    {
+      "bitrixId": 2792,
+      "slug": "skamya-parkovaya-s-46-beton-polirovannaya",
+      "name": "Скамейка бетонная парковая С-46 бетон полированная",
+      "direction": "landscape",
+      "sectionId": "benches",
+      "categoryId": "benches-with-backrest",
+      "groups": [
+        "skameyki",
+        "skameyki-betonnye",
+        "skameyki-so-spinkoy",
+        "skameyki-ulichnye-parkovye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/skameyki-so-spinkoy/skamya-parkovaya-s-46-beton-polirovannaya/",
+      "images": [
+        {
+          "base": "images/white-products/2792",
+          "alt": "Скамейка бетонная парковая С-46 бетон полированная",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 17500,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1050 х 1050 х 880"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "905"
+        }
+      ],
+      "description": "Скамейки могут быть изготовлены:\n- с применением архитектурной крошки (5 вариантов отделки):\n- поверхность архитектурной крошки может быть заполирована\n- из бетона\n- из бетона с напыление защитного покрытия ( 4 варианта колора)\n- крашеные (4 варианта цвета).\nСкамейки предназначены для установки на улице во дворах, парках, скверах, возле школ и детских садов.\nНекоторые из образцов скамеек имеют емкости для цветов, которые выполняют роль комбинации скамейка – цветочница.",
+      "oldPrice": 21500
     }
   ]
 }
