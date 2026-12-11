@@ -60,7 +60,15 @@ jobs:
           VITE_MAX_PROFILE_URL: ${{ vars.VITE_MAX_PROFILE_URL }}
           VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
       - name: Include V3 in Pages
-        run: mv version-three/dist dist/v3
+        # В показе V3 доступен Showroom с роликом island-loop. Исходные фильмы других макетов хранятся в репозитории.
+        run: >-
+          rsync -a
+          --exclude='/media/blueprint/*.mp4'
+          --exclude='/media/ral/*.mp4'
+          --exclude='/media/showroom/hero.mp4'
+          --exclude='/media/showroom/hero-mobile.mp4'
+          --exclude='/media/showroom/hero-lit-motion.mp4'
+          version-three/dist/ dist/v3/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -75,3 +83,5 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 1200000
