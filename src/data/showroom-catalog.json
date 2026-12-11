@@ -163553,6 +163553,3201 @@
         }
       ],
       "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 2351,
+      "slug": "detskaya-ploshchadka-g-2005-next",
+      "name": "Детская площадка Г-2005 NEXT",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-gorodki-s-kachelyami",
+        "detskie-ploshchadki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/detskie-gorodki-s-kachelyami/detskaya-ploshchadka-g-2005-next/",
+      "images": [
+        {
+          "base": "images/white-products/2351",
+          "alt": "Детская площадка Г-2005 NEXT",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "2970х4570х7015"
+        },
+        {
+          "label": "Материалы",
+          "value": "- металлическая труба различного диаметра; - брус хвойных пород; - влагостойкая фанера; - оцинкованный крепёж и фурнитура; - закладные штыри; - окраска атмосферостойкими красками яркой насыщенности (производство Финляндия)."
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 11 лет"
+        }
+      ],
+      "description": "Высота качелей: 2500 мм.\nВ «БИЗНЕС – ВАРИАНТЕ» оборудование расписывается вручную сюжетами русских народных сказок, былинными героями и персонажами мультипликационных фильмов.\nГарантийный срок на всё оборудование – 24 месяца, исключая износ эксплуатационного характера.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 2448,
+      "slug": "detskaya-ploshchadka-g-24-rub",
+      "name": "Детская площадка Г-24 РУБ",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-so-sportivnymi-elementami/detskaya-ploshchadka-g-24-rub/",
+      "images": [
+        {
+          "base": "images/white-products/2448",
+          "alt": "Детская площадка Г-24 РУБ",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "4480х10865х11170"
+        },
+        {
+          "label": "Материалы",
+          "value": "металлическая труба различного диаметра; - брус хвойных пород; - влагостойкая фанера; - оцинкованный крепёж и фурнитура; - закладные штыри; - окраска атмосферостойкими красками яркой насыщенности (производство Финляндия)."
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 11 лет"
+        }
+      ],
+      "description": "Высота горки: 1510 мм, 1260 мм, 1010 мм - 2 шт.\nВ «БИЗНЕС – ВАРИАНТЕ» оборудование расписывается вручную сюжетами русских народных сказок, былинными героями и персонажами мультипликационных фильмов.\nГарантийный срок на всё оборудование – 24 месяца, исключая износ эксплуатационного характера.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 2457,
+      "slug": "detskaya-ploshchadka-g-41-ed",
+      "name": "Детская площадка Г-41 ЕД",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-so-sportivnymi-elementami/detskaya-ploshchadka-g-41-ed/",
+      "images": [
+        {
+          "base": "images/white-products/2457",
+          "alt": "Детская площадка Г-41 ЕД",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "3880х11685х13345"
+        },
+        {
+          "label": "Материалы",
+          "value": "- металлическая труба различного диаметра; - брус хвойных пород; - влагостойкая фанера; - оцинкованный крепёж и фурнитура; - закладные штыри; - окраска атмосферостойкими красками яркой насыщенности (производство Финляндия)."
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 10 лет"
+        }
+      ],
+      "description": "Высота горок: 1550 мм, 1050 мм - 2 шт.\nВ «БИЗНЕС – ВАРИАНТЕ» оборудование расписывается вручную сюжетами русских народных сказок, былинными героями и персонажами мультипликационных фильмов.\nГарантийный срок на всё оборудование – 24 месяца, исключая износ эксплуатационного характера.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 2471,
+      "slug": "detskaya-ploshchadka-g-32-ed",
+      "name": "Детская площадка Г-32 ЕД",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-so-sportivnymi-elementami/detskaya-ploshchadka-g-32-ed/",
+      "images": [
+        {
+          "base": "images/white-products/2471",
+          "alt": "Детская площадка Г-32 ЕД",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "6300x4600x4300"
+        },
+        {
+          "label": "Материалы",
+          "value": "- металлическая труба различного диаметра; - брус хвойных пород; - влагостойкая фанера; - оцинкованный крепёж и фурнитура; - закладные штыри; - окраска атмосферостойкими красками яркой насыщенности (производство Финляндия)."
+        }
+      ],
+      "description": "Высота горки: 1300 мм.\nВ «БИЗНЕС – ВАРИАНТЕ» оборудование расписывается вручную сюжетами русских народных сказок, былинными героями и персонажами мультипликационных фильмов.\nГарантийный срок на всё оборудование – 24 месяца, исключая износ эксплуатационного характера.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 2475,
+      "slug": "detskaya-ploshchadka-g-7-ed",
+      "name": "Детская площадка Г-7 ЕД",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-so-sportivnymi-elementami/detskaya-ploshchadka-g-7-ed/",
+      "images": [
+        {
+          "base": "images/white-products/2475",
+          "alt": "Детская площадка Г-7 ЕД",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "11800x7300x4000"
+        },
+        {
+          "label": "Материалы",
+          "value": "- металлическая труба различного диаметра; - брус хвойных пород; - влагостойкая фанера; - оцинкованный крепёж и фурнитура; - закладные штыри; - окраска атмосферостойкими красками яркой насыщенности (производство Финляндия)."
+        }
+      ],
+      "description": "Высота горок: 1300 мм, 1050 мм.\nВ «БИЗНЕС – ВАРИАНТЕ» оборудование расписывается вручную сюжетами русских народных сказок, былинными героями и персонажами мультипликационных фильмов.\nГарантийный срок на всё оборудование – 24 месяца, исключая износ эксплуатационного характера.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 2480,
+      "slug": "detskaya-ploshchadka-g-45-rub",
+      "name": "Детская площадка Г-45 РУБ",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-so-sportivnymi-elementami/detskaya-ploshchadka-g-45-rub/",
+      "images": [
+        {
+          "base": "images/white-products/2480",
+          "alt": "Детская площадка Г-45 РУБ",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "11180х6090х4480"
+        },
+        {
+          "label": "Материалы",
+          "value": "- металлическая труба различного диаметра; - брус хвойных пород; - влагостойкая фанера; - оцинкованный крепёж и фурнитура; - закладные штыри; - окраска атмосферостойкими красками яркой насыщенности (производство Финляндия)."
+        }
+      ],
+      "description": "Высота горок: 1300 мм.\nВ «БИЗНЕС – ВАРИАНТЕ» оборудование расписывается вручную сюжетами русских народных сказок, былинными героями и персонажами мультипликационных фильмов.\nГарантийный срок на всё оборудование – 24 месяца, исключая износ эксплуатационного характера.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 2483,
+      "slug": "detskaya-ploshchadka-g-30-ed",
+      "name": "Детская площадка Г-30 ЕД",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-so-sportivnymi-elementami/detskaya-ploshchadka-g-30-ed/",
+      "images": [
+        {
+          "base": "images/white-products/2483",
+          "alt": "Детская площадка Г-30 ЕД",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "7335х6800х4230"
+        },
+        {
+          "label": "Материалы",
+          "value": "- металлическая труба различного диаметра; - брус хвойных пород; - влагостойкая фанера; - оцинкованный крепёж и фурнитура; - закладные штыри; - окраска атмосферостойкими красками яркой насыщенности (производство Финляндия)."
+        }
+      ],
+      "description": "Высота горки: 1300 мм.\nВ «БИЗНЕС – ВАРИАНТЕ» оборудование расписывается вручную сюжетами русских народных сказок, былинными героями и персонажами мультипликационных фильмов.\nГарантийный срок на всё оборудование – 24 месяца, исключая износ эксплуатационного характера.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 2491,
+      "slug": "detskaya-ploshchadka-g-6-rub",
+      "name": "Детская площадка Г- 6 РУБ",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-so-sportivnymi-elementami/detskaya-ploshchadka-g-6-rub/",
+      "images": [
+        {
+          "base": "images/white-products/2491",
+          "alt": "Детская площадка Г- 6 РУБ",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "4230х5590х6800"
+        },
+        {
+          "label": "Материалы",
+          "value": "- металлическая труба различного диаметра; - брус хвойных пород; - влагостойкая фанера; - оцинкованный крепёж и фурнитура; - закладные штыри; - окраска атмосферостойкими красками яркой насыщенности (производство Финляндия)."
+        }
+      ],
+      "description": "Возрастная группа детей - 7-12 лет\nВ «БИЗНЕС – ВАРИАНТЕ» оборудование расписывается вручную сюжетами русских народных сказок, былинными героями и персонажами мультипликационных фильмов.\nГарантийный срок на всё оборудование – 24 месяца, исключая износ эксплуатационного характера.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 2492,
+      "slug": "detskaya-ploshchadka-g-6-sk",
+      "name": "Детская площадка Г- 6 СК",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-so-sportivnymi-elementami/detskaya-ploshchadka-g-6-sk/",
+      "images": [
+        {
+          "base": "images/white-products/2492",
+          "alt": "Детская площадка Г- 6 СК",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "4230х5590х6800"
+        },
+        {
+          "label": "Материалы",
+          "value": "- металлическая труба различного диаметра; - брус хвойных пород; - влагостойкая фанера; - оцинкованный крепёж и фурнитура; - закладные штыри; - окраска атмосферостойкими красками яркой насыщенности (производство Финляндия)."
+        }
+      ],
+      "description": "В «БИЗНЕС – ВАРИАНТЕ» оборудование расписывается вручную сюжетами русских народных сказок, былинными героями и персонажами мультипликационных фильмов.\nГарантийный срок на всё оборудование – 24 месяца, исключая износ эксплуатационного характера.\nВозрастная группа детей - 7-12 лет",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 3837,
+      "slug": "igrovoy-kompleks-d-11-2-srednevekove",
+      "name": "Игровой комплекс Д-11/2 Средневековье",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-igrovye-kompleksy",
+        "detskie-kompleksy-korabliki",
+        "detskie-ploshchadki",
+        "gorodki-dlya-dachi",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/gorodki-dlya-dachi/igrovoy-kompleks-d-11-2-srednevekove/",
+      "images": [
+        {
+          "base": "images/white-products/3837",
+          "alt": "Игровой комплекс Д-11/2 Средневековье",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "4495х1420х2090"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "229"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 3848,
+      "slug": "igrovoy-kompleks-mg-90-aeroplan",
+      "name": "Игровой комплекс МГ-90 \"Аэроплан\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-ploshchadki",
+        "gorodki-dlya-dachi",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/gorodki-dlya-dachi/igrovoy-kompleks-mg-90-aeroplan/",
+      "images": [
+        {
+          "base": "images/white-products/3848",
+          "alt": "Игровой комплекс МГ-90 \"Аэроплан\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "5390х5120х1920"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "399"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 3858,
+      "slug": "igrovoy-kompleks-dlya-detskoy-ploshchadki-mgm-80-korablik",
+      "name": "Игровой комплекс для детской площадки МГМ-80 \"Кораблик\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-igrovye-kompleksy",
+        "detskie-kompleksy-korabliki",
+        "detskie-ploshchadki",
+        "gorodki-dlya-dachi",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/gorodki-dlya-dachi/igrovoy-kompleks-dlya-detskoy-ploshchadki-mgm-80-korablik/",
+      "images": [
+        {
+          "base": "images/white-products/3858",
+          "alt": "Игровой комплекс для детской площадки МГМ-80 \"Кораблик\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "4265х2410х2325"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 3 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 3885,
+      "slug": "igrovoy-kompleks-industrial-gn-2302",
+      "name": "Игровой комплекс Industrial ГН-2302",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-gorodki-s-gorkoy/igrovoy-kompleks-industrial-gn-2302/",
+      "images": [
+        {
+          "base": "images/white-products/3885",
+          "alt": "Игровой комплекс Industrial ГН-2302",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "13200х10700х6000"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 3908,
+      "slug": "igrovoy-kompleks-eko-dk-11-korabl",
+      "name": "Игровой комплекс ЭКО ДК-11 Корабль",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-igrovye-kompleksy",
+        "detskie-kompleksy-korabliki",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-gorodki-s-gorkoy/igrovoy-kompleks-eko-dk-11-korabl/",
+      "images": [
+        {
+          "base": "images/white-products/3908",
+          "alt": "Игровой комплекс ЭКО ДК-11 Корабль",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "9300х5200х4000"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 3912,
+      "slug": "igrovoy-kompleks-dk-20-1-batiskaf",
+      "name": "Игровой комплекс ДК-20/1 Батискаф",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-igrovye-kompleksy",
+        "detskie-kompleksy-korabliki",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-gorodki-s-gorkoy/igrovoy-kompleks-dk-20-1-batiskaf/",
+      "images": [
+        {
+          "base": "images/white-products/3912",
+          "alt": "Игровой комплекс ДК-20/1 Батискаф",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "8620х5060х3010"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 3950,
+      "slug": "igrovoy-kompleks-optima-g-502-1-1",
+      "name": "Игровой комплекс Оптима Г-502/1.1",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-gorodki-s-gorkoy/igrovoy-kompleks-optima-g-502-1-1/",
+      "images": [
+        {
+          "base": "images/white-products/3950",
+          "alt": "Игровой комплекс Оптима Г-502/1.1",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "4560х3885х3750"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "515"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 3962,
+      "slug": "igrovoy-kompleks-krepost-g-804",
+      "name": "Игровой комплекс Крепость Г-804",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-gorodki-s-gorkoy/igrovoy-kompleks-krepost-g-804/",
+      "images": [
+        {
+          "base": "images/white-products/3962",
+          "alt": "Игровой комплекс Крепость Г-804",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "6885х5050х5310"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 3978,
+      "slug": "igrovoy-kompleks-optima-g-2041",
+      "name": "Игровой комплекс Оптима Г-2041",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-gorodki-s-gorkoy/igrovoy-kompleks-optima-g-2041/",
+      "images": [
+        {
+          "base": "images/white-products/3978",
+          "alt": "Игровой комплекс Оптима Г-2041",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "7170х4390х3600"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "843"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4098,
+      "slug": "igrovoy-kompleks-g-2045",
+      "name": "Игровой комплекс Г-2045",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-so-sportivnymi-elementami/igrovoy-kompleks-g-2045/",
+      "images": [
+        {
+          "base": "images/white-products/4098",
+          "alt": "Игровой комплекс Г-2045",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "12530х7850х2780"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4110,
+      "slug": "igrovoy-kompleks-rusich-skazka-mgm-35-1",
+      "name": "Игровой комплекс Русич-Сказка МГМ-35/1",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kompleksy-so-sportivnymi-elementami/igrovoy-kompleks-rusich-skazka-mgm-35-1/",
+      "images": [
+        {
+          "base": "images/white-products/4110",
+          "alt": "Игровой комплекс Русич-Сказка МГМ-35/1",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "3485х2400х2660"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "198"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4133,
+      "slug": "igrovoy-kompleks-d-24-akula",
+      "name": "Игровой комплекс Д-24 \"Акула\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-complexes",
+      "groups": [
+        "detskie-igrovye-kompleksy",
+        "detskie-kompleksy-korabliki",
+        "detskie-ploshchadki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/detskie-kompleksy-korabliki/igrovoy-kompleks-d-24-akula/",
+      "images": [
+        {
+          "base": "images/white-products/4133",
+          "alt": "Игровой комплекс Д-24 \"Акула\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "9535х3230х3750"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4158,
+      "slug": "kachalka-balansir-k-56-1-labirint",
+      "name": "Качалка-балансир К-56/1 \"Лабиринт\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "swings",
+      "groups": [
+        "detskie-kacheli-iz-dereva",
+        "detskie-ploshchadki",
+        "kacheli",
+        "kacheli-balansiry",
+        "ulichnye-kacheli"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kacheli-balansiry/kachalka-balansir-k-56-1-labirint/",
+      "images": [
+        {
+          "base": "images/white-products/4158",
+          "alt": "Качалка-балансир К-56/1 \"Лабиринт\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1500х1500х450"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4162,
+      "slug": "kachalka-balansir-venetsiya-mk-8-077",
+      "name": "Качалка-балансир Венеция МК-8 (077)",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "swings",
+      "groups": [
+        "detskie-ploshchadki",
+        "dvoynye-kacheli",
+        "kacheli",
+        "kacheli-balansiry",
+        "ulichnye-kacheli"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kacheli-balansiry/kachalka-balansir-venetsiya-mk-8-077/",
+      "images": [
+        {
+          "base": "images/white-products/4162",
+          "alt": "Качалка-балансир Венеция МК-8 (077)",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "2710х770х945"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "55"
+        }
+      ],
+      "description": "Высота 945 мм - высота в состоянии равновесия.\nВысота сиденья 550 мм - высота в состоянии равновесия.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4165,
+      "slug": "kachalka-balansir-den-pobedy-mk-8-083",
+      "name": "Качалка-балансир День Победы МК-8 (083)",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "swings",
+      "groups": [
+        "detskie-ploshchadki",
+        "dvoynye-kacheli",
+        "kacheli",
+        "kacheli-balansiry",
+        "ulichnye-kacheli"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kacheli-balansiry/kachalka-balansir-den-pobedy-mk-8-083/",
+      "images": [
+        {
+          "base": "images/white-products/4165",
+          "alt": "Качалка-балансир День Победы МК-8 (083)",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "2710х770х945"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "55"
+        }
+      ],
+      "description": "Высота 945 мм - высота в состоянии равновесия.\nВысота сиденья 550 мм - высота в состоянии равновесия.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4218,
+      "slug": "kachalka-na-pruzhinakh-k-21-9-kolesnitsa",
+      "name": "Качалка на пружинах К-21/9 Колесница",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "swings",
+      "groups": [
+        "detskie-ploshchadki",
+        "kachalki-na-pruzhine",
+        "kacheli",
+        "ulichnye-kacheli"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kachalki-na-pruzhine/kachalka-na-pruzhinakh-k-21-9-kolesnitsa/",
+      "images": [
+        {
+          "base": "images/white-products/4218",
+          "alt": "Качалка на пружинах К-21/9 Колесница",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "3610х830х1120"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "136"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4222,
+      "slug": "kachalka-na-pruzhine-k-51-1",
+      "name": "Качалка на пружине К-51/1",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "swings",
+      "groups": [
+        "detskie-ploshchadki",
+        "kachalki-na-pruzhine",
+        "kacheli",
+        "ulichnye-kacheli"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kachalki-na-pruzhine/kachalka-na-pruzhine-k-51-1/",
+      "images": [
+        {
+          "base": "images/white-products/4222",
+          "alt": "Качалка на пружине К-51/1",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "2280х360х820"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "58"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4223,
+      "slug": "kachalka-na-pruzhine-k-51-3",
+      "name": "Качалка на пружине К-51/3",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "swings",
+      "groups": [
+        "detskie-ploshchadki",
+        "kachalki-na-pruzhine",
+        "kacheli",
+        "ulichnye-kacheli"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kachalki-na-pruzhine/kachalka-na-pruzhine-k-51-3/",
+      "images": [
+        {
+          "base": "images/white-products/4223",
+          "alt": "Качалка на пружине К-51/3",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1010х905х790"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "57"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4232,
+      "slug": "kachalka-na-pruzhine-venetsiya-mk-21-180",
+      "name": "Качалка на пружине Венеция МК-21 (180)",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "swings",
+      "groups": [
+        "detskie-ploshchadki",
+        "kachalki-na-pruzhine",
+        "kacheli",
+        "ulichnye-kacheli"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kachalki-na-pruzhine/kachalka-na-pruzhine-venetsiya-mk-21-180/",
+      "images": [
+        {
+          "base": "images/white-products/4232",
+          "alt": "Качалка на пружине Венеция МК-21 (180)",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "660х365х870"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "35"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4243,
+      "slug": "kachalka-na-pruzhine-mk-21-zayka-024",
+      "name": "Качалка на пружине МК-21 Зайка (024)",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "swings",
+      "groups": [
+        "detskie-ploshchadki",
+        "kachalki-na-pruzhine",
+        "kacheli",
+        "ulichnye-kacheli"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kachalki-na-pruzhine/kachalka-na-pruzhine-mk-21-zayka-024/",
+      "images": [
+        {
+          "base": "images/white-products/4243",
+          "alt": "Качалка на пружине МК-21 Зайка (024)",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "660х365х870"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "35"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4297,
+      "slug": "kachalka-na-pruzhine-mk-22-koshka",
+      "name": "Качалка на пружине МК-22 Кошка",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "swings",
+      "groups": [
+        "detskie-ploshchadki",
+        "kachalki-na-pruzhine",
+        "kacheli",
+        "ulichnye-kacheli"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kachalki-na-pruzhine/kachalka-na-pruzhine-mk-22-koshka/",
+      "images": [
+        {
+          "base": "images/white-products/4297",
+          "alt": "Качалка на пружине МК-22 Кошка",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "700х480х1020"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "39"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4309,
+      "slug": "kachalka-na-pruzhine-mk-21-pchelka-047",
+      "name": "Качалка на пружине МК-21 Пчелка (047)",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "swings",
+      "groups": [
+        "detskie-ploshchadki",
+        "kachalki-na-pruzhine",
+        "kacheli",
+        "ulichnye-kacheli"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/kachalki-na-pruzhine/kachalka-na-pruzhine-mk-21-pchelka-047/",
+      "images": [
+        {
+          "base": "images/white-products/4309",
+          "alt": "Качалка на пружине МК-21 Пчелка (047)",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "660х365х870"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "35"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4531,
+      "slug": "karusel-afrika-k-7-1",
+      "name": "Карусель Африка К-7/1",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "carousels",
+      "groups": [
+        "detskie-ploshchadki",
+        "karuseli-detskie",
+        "karuseli-dlya-detskoy-ploshchadki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/karuseli-detskie/karusel-afrika-k-7-1/",
+      "images": [
+        {
+          "base": "images/white-products/4531",
+          "alt": "Карусель Африка К-7/1",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1850х1850х720"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "181"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4532,
+      "slug": "karusel-venetsiya-k-7-1",
+      "name": "Карусель Венеция К-7/1",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "carousels",
+      "groups": [
+        "detskie-ploshchadki",
+        "karuseli-detskie",
+        "karuseli-dlya-detskoy-ploshchadki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/karuseli-detskie/karusel-venetsiya-k-7-1/",
+      "images": [
+        {
+          "base": "images/white-products/4532",
+          "alt": "Карусель Венеция К-7/1",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1850х1850х720"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "181"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4533,
+      "slug": "karusel-dps-k-7-1",
+      "name": "Карусель ДПС К-7/1",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "carousels",
+      "groups": [
+        "detskie-ploshchadki",
+        "karuseli-detskie",
+        "karuseli-dlya-detskoy-ploshchadki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/karuseli-detskie/karusel-dps-k-7-1/",
+      "images": [
+        {
+          "base": "images/white-products/4533",
+          "alt": "Карусель ДПС К-7/1",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1850х1850х720"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "181"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4534,
+      "slug": "karusel-kosmos-k-7-1",
+      "name": "Карусель Космос К-7/1",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "carousels",
+      "groups": [
+        "detskie-ploshchadki",
+        "karuseli-detskie",
+        "karuseli-dlya-detskoy-ploshchadki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/karuseli-detskie/karusel-kosmos-k-7-1/",
+      "images": [
+        {
+          "base": "images/white-products/4534",
+          "alt": "Карусель Космос К-7/1",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1850х1850х720"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "181"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4554,
+      "slug": "karusel-k-18",
+      "name": "Карусель К-18",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "carousels",
+      "groups": [
+        "detskie-ploshchadki",
+        "karuseli-detskie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/karuseli-detskie/karusel-k-18/",
+      "images": [
+        {
+          "base": "images/white-products/4554",
+          "alt": "Карусель К-18",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1300х1300х905"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "69"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4578,
+      "slug": "karusel-k-49",
+      "name": "Карусель К-49",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "carousels",
+      "groups": [
+        "detskie-ploshchadki",
+        "karuseli-detskie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/karuseli-detskie/karusel-k-49/",
+      "images": [
+        {
+          "base": "images/white-products/4578",
+          "alt": "Карусель К-49",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "4995х1000х2200"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "225"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4585,
+      "slug": "detskaya-karusel-mk-7-1p-meksika",
+      "name": "Детская карусель МК-7/1п \"Мексика\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "carousels",
+      "groups": [
+        "detskie-ploshchadki",
+        "karuseli-detskie",
+        "karuseli-detskie-ulichnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/karuseli-detskie/detskaya-karusel-mk-7-1p-meksika/",
+      "images": [
+        {
+          "base": "images/white-products/4585",
+          "alt": "Детская карусель МК-7/1п \"Мексика\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1495х1495х725"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "118"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4589,
+      "slug": "detskaya-karusel-mk-7-1p-skoryy-poezd",
+      "name": "Детская карусель МК-7/1п \"Скорый поезд\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "carousels",
+      "groups": [
+        "detskie-ploshchadki",
+        "karuseli-detskie",
+        "karuseli-detskie-ulichnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/karuseli-detskie/detskaya-karusel-mk-7-1p-skoryy-poezd/",
+      "images": [
+        {
+          "base": "images/white-products/4589",
+          "alt": "Детская карусель МК-7/1п \"Скорый поезд\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1495х1495х725"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "118"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4593,
+      "slug": "detskaya-karusel-mk-7n-1p-staryy-gorod",
+      "name": "Детская карусель МК-7н/1п \"Старый город\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "carousels",
+      "groups": [
+        "detskie-ploshchadki",
+        "karuseli-detskie",
+        "karuseli-detskie-ulichnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/karuseli-detskie/detskaya-karusel-mk-7n-1p-staryy-gorod/",
+      "images": [
+        {
+          "base": "images/white-products/4593",
+          "alt": "Детская карусель МК-7н/1п \"Старый город\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1495х1495х725"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "109"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4621,
+      "slug": "pesochnitsa-optima-s-otkidnoy-dvustvorchatoy-kryshkoy-p-1",
+      "name": "Песочница Оптима с откидной двустворчатой крышкой П-1",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-pesochnitsy-s-kryshkoy",
+        "detskie-ploshchadki",
+        "pesochnitsy-detskie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/detskie-pesochnitsy-s-kryshkoy/pesochnitsa-optima-s-otkidnoy-dvustvorchatoy-kryshkoy-p-1/",
+      "images": [
+        {
+          "base": "images/white-products/4621",
+          "alt": "Песочница Оптима с откидной двустворчатой крышкой П-1",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1490х1490х450"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "53"
+        }
+      ],
+      "description": "КРЫШКА ДЛЯ ПЕСОЧНИЦЫ\nКрышка для песочницы заказывается отдельно.\nРазмеры с открытой крышкой: 2580х1490х230 мм",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4670,
+      "slug": "pesochnitsa-p-13",
+      "name": "Песочница П-13",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-ploshchadki",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie",
+        "pesochnitsy-dlya-detskikh-ploshchadok"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnitsa-p-13/",
+      "images": [
+        {
+          "base": "images/white-products/4670",
+          "alt": "Песочница П-13",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "3600х1900х2150"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "176"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4673,
+      "slug": "pesochnitsa-p-15",
+      "name": "Песочница П-15",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-ploshchadki",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie",
+        "pesochnitsy-dlya-detskikh-ploshchadok"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnitsa-p-15/",
+      "images": [
+        {
+          "base": "images/white-products/4673",
+          "alt": "Песочница П-15",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "3480х1900х1020"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "49"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4709,
+      "slug": "pesochnyy-dvorik-rusich-skazka-pe-51",
+      "name": "Песочный дворик Русич-Сказка ПЕ-51",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-pesochnitsy-s-kryshkoy",
+        "detskie-ploshchadki",
+        "pesochnitsa",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie",
+        "pesochnitsy-dlya-detskikh-ploshchadok"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnyy-dvorik-rusich-skazka-pe-51/",
+      "images": [
+        {
+          "base": "images/white-products/4709",
+          "alt": "Песочный дворик Русич-Сказка ПЕ-51",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "2290х2290х1970"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "118"
+        }
+      ],
+      "description": "КРЫШКА ДЛЯ ПЕСОЧНИЦЫ\nКрышка для песочницы заказывается отдельно.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4710,
+      "slug": "pesochnyy-dvorik-siti-a-pe-51",
+      "name": "Песочный дворик Сити A ПЕ-51",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-pesochnitsy-s-kryshkoy",
+        "detskie-ploshchadki",
+        "pesochnitsa",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie",
+        "pesochnitsy-dlya-detskikh-ploshchadok"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnyy-dvorik-siti-a-pe-51/",
+      "images": [
+        {
+          "base": "images/white-products/4710",
+          "alt": "Песочный дворик Сити A ПЕ-51",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "2290х2290х1970"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "114"
+        }
+      ],
+      "description": "КРЫШКА ДЛЯ ПЕСОЧНИЦЫ\nКрышка для песочницы заказывается отдельно.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4727,
+      "slug": "pesochnyy-dvorik-siti-c-pe-59",
+      "name": "Песочный дворик Сити C ПЕ-59",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-ploshchadki",
+        "pesochnitsa",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnyy-dvorik-siti-c-pe-59/",
+      "images": [
+        {
+          "base": "images/white-products/4727",
+          "alt": "Песочный дворик Сити C ПЕ-59",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "5180х2300х2330"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "259"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4732,
+      "slug": "pesochnyy-dvorik-optima-pe-100",
+      "name": "Песочный дворик Оптима ПЕ-100",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-ploshchadki",
+        "pesochnitsa",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnyy-dvorik-optima-pe-100/",
+      "images": [
+        {
+          "base": "images/white-products/4732",
+          "alt": "Песочный дворик Оптима ПЕ-100",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "3040х2185х3160"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4736,
+      "slug": "pesochnitsa-dlya-detey-s-ogranichennymi-vozmozhnostyami-po-1",
+      "name": "Песочница для детей с ограниченными возможностями ПО-1",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-ploshchadki",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnitsa-dlya-detey-s-ogranichennymi-vozmozhnostyami-po-1/",
+      "images": [
+        {
+          "base": "images/white-products/4736",
+          "alt": "Песочница для детей с ограниченными возможностями ПО-1",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1490х1490х650"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 12 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "78"
+        }
+      ],
+      "description": "КРЫШКА ДЛЯ ПЕСОЧНИЦЫ\nКрышка для песочницы заказывается отдельно.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4742,
+      "slug": "pesochnitsa-derevyannaya-optima-pu-6-d",
+      "name": "Песочница деревянная Оптима ПУ-6 д",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "sandboxes",
+      "groups": [
+        "detskie-ploshchadki",
+        "pesochnitsa-detskaya-derevyannaya",
+        "pesochnitsa-dlya-detskogo-sada",
+        "pesochnitsy-detskie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/pesochnitsa-dlya-detskogo-sada/pesochnitsa-derevyannaya-optima-pu-6-d/",
+      "images": [
+        {
+          "base": "images/white-products/4742",
+          "alt": "Песочница деревянная Оптима ПУ-6 д",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "1660х1460х195"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 0 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "48"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 2026,
+      "slug": "trk-1-3-trenazhernaya-besedka-iz-14-trenazherov-na-rame",
+      "name": "Тренажерная беседка ТРК-1.3 из 14 тренажеров на раме",
+      "direction": "landscape",
+      "sectionId": "small-architectural-forms",
+      "categoryId": "outdoor-fitness",
+      "groups": [
+        "malye-arkhitekturnye-formy",
+        "ulichnye-silovye-trenazhyery",
+        "ulichnye-trenazhery"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-trenazhery/trk-1-3-trenazhernaya-besedka-iz-14-trenazherov-na-rame/",
+      "images": [
+        {
+          "base": "images/white-products/2026",
+          "alt": "Тренажерная беседка ТРК-1.3 из 14 тренажеров на раме",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "10200х4800"
+        },
+        {
+          "label": "Материалы",
+          "value": "цельнометаллические стальные балки ; листовая сталь; шариковые подшипники закрытого типа; усиленная рёбрами жёсткости пластмасса; пластиковые заглушки; порошковая краска на полиэфирной основе; сотовый поликарбонат 8 мм; многослойная ламинированная фанера с износостойким перфорированным слоем; атмосферостойкий полиэтилен"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 14 лет"
+        },
+        {
+          "label": "Общая высота, мм",
+          "value": "3200"
+        },
+        {
+          "label": "Площадь основания, м2",
+          "value": "49"
+        },
+        {
+          "label": "Количество тренажеров",
+          "value": "14"
+        }
+      ],
+      "description": "Тренажерная беседка ТРК-1.3 - это комплексное решение, включающее в себя все виды уличных тренажёров. В таком виде тренажёры могут эксплуатироваться круглогодично во всех климатических зонах. В составе 14 прекрасных инструментов для занятий силовыми упражнениями на свежем воздухе, подходящее и взрослым и детям.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 2029,
+      "slug": "vorkaut-w-01-002",
+      "name": "Воркаут площадка W-01-002",
+      "direction": "landscape",
+      "sectionId": "small-architectural-forms",
+      "categoryId": "workout",
+      "groups": [
+        "malye-arkhitekturnye-formy",
+        "varkaut"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/varkaut/vorkaut-w-01-002/",
+      "images": [
+        {
+          "base": "images/white-products/2029",
+          "alt": "Воркаут площадка W-01-002",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1500х6600"
+        },
+        {
+          "label": "Материалы",
+          "value": "Материалы: покрытые порошковыми красками металлические элементы; оцинкованный крепеж; покрытые порошковыми красками опорные столбы d=108 мм"
+        },
+        {
+          "label": "Площадь зоны безопасности, м2",
+          "value": "43,2"
+        },
+        {
+          "label": "Общая высота, мм",
+          "value": "2600"
+        }
+      ],
+      "description": "Шесть турников классического хвата, разноуровневый рукоход.\nЧаще всего применяется словосочетание « Стрит Воркаут», что означает уличная тренировка. Турники, брусья, лавки, перекладины, лесенки в уличном исполнении применяются при выполнении физических упражнений.\nНаправление «Стрит Воркаут» подразумевает основной упор в работе с собственным весом, повышение силы и выносливости. Также этот вид спорта получил название « уличный фитнес», с каждым годом находит всё больше последователей по всему миру.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 2030,
+      "slug": "vorkaut-w-01-003",
+      "name": "Воркаут площадка W-01-003",
+      "direction": "landscape",
+      "sectionId": "small-architectural-forms",
+      "categoryId": "workout",
+      "groups": [
+        "malye-arkhitekturnye-formy",
+        "varkaut"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/varkaut/vorkaut-w-01-003/",
+      "images": [
+        {
+          "base": "images/white-products/2030",
+          "alt": "Воркаут площадка W-01-003",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1500х6500"
+        },
+        {
+          "label": "Материалы",
+          "value": "покрытые порошковыми красками металлические элементы; оцинкованный крепеж; покрытые порошковыми красками опорные столбы d=108 мм"
+        },
+        {
+          "label": "Площадь зоны безопасности, м2",
+          "value": "36,1"
+        },
+        {
+          "label": "Общая высота, мм",
+          "value": "2600"
+        }
+      ],
+      "description": "Четыре классических турника, шведская стенка, один турник с хватом \"молоток\", рукоход \"змейка\".\nЧаще всего применяется словосочетание « Стрит Воркаут», что означает уличная тренировка. Турники, брусья, лавки, перекладины, лесенки в уличном исполнении применяются при выполнении физических упражнений.\nНаправление «Стрит Воркаут» подразумевает основной упор в работе с собственным весом, повышение силы и выносливости. Также этот вид спорта получил название « уличный фитнес», с каждым годом находит всё больше последователей по всему миру.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 2037,
+      "slug": "vorkaut-w-01-010",
+      "name": "Воркаут площадка W-01-010",
+      "direction": "landscape",
+      "sectionId": "small-architectural-forms",
+      "categoryId": "workout",
+      "groups": [
+        "malye-arkhitekturnye-formy",
+        "varkaut"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/varkaut/vorkaut-w-01-010/",
+      "images": [
+        {
+          "base": "images/white-products/2037",
+          "alt": "Воркаут площадка W-01-010",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "3200х5700"
+        },
+        {
+          "label": "Материалы",
+          "value": "покрытые порошковыми красками металлические элементы; оцинкованный крепеж; оцинкованные цепи d=6мм; покрытые порошковыми красками опорные столбы d=108 мм"
+        },
+        {
+          "label": "Площадь зоны безопасности, м2",
+          "value": "41,4"
+        },
+        {
+          "label": "Общая высота, мм",
+          "value": "2600"
+        }
+      ],
+      "description": "Кольца гимнастические, три турника классического хвата, канат, шведская стенка, брусья, лавка для упражнений на пресс наклонная.\nЧаще всего применяется словосочетание « Стрит Воркаут», что означает уличная тренировка. Турники, брусья, лавки, перекладины, лесенки в уличном исполнении применяются при выполнении физических упражнений.\nНаправление «Стрит Воркаут» подразумевает основной упор в работе с собственным весом, повышение силы и выносливости. Также этот вид спорта получил название « уличный фитнес», с каждым годом находит всё больше последователей по всему миру.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 2042,
+      "slug": "vorkaut-w-02-004",
+      "name": "Воркаут площадка W-02-004",
+      "direction": "landscape",
+      "sectionId": "small-architectural-forms",
+      "categoryId": "workout",
+      "groups": [
+        "malye-arkhitekturnye-formy",
+        "varkaut"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/varkaut/vorkaut-w-02-004/",
+      "images": [
+        {
+          "base": "images/white-products/2042",
+          "alt": "Воркаут площадка W-02-004",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1500х1500"
+        },
+        {
+          "label": "Материалы",
+          "value": "покрытые порошковыми красками металлические элементы; оцинкованный крепеж; покрытые порошковыми красками опорные столбы d=108 мм"
+        },
+        {
+          "label": "Площадь зоны безопасности, м2",
+          "value": "19,4"
+        },
+        {
+          "label": "Общая высота, мм",
+          "value": "2600"
+        }
+      ],
+      "description": "Четыре турника классического хвата, расположенные в форме квадрата.\nЧаще всего применяется словосочетание « Стрит Воркаут», что означает уличная тренировка. Турники, брусья, лавки, перекладины, лесенки в уличном исполнении применяются при выполнении физических упражнений.\nНаправление «Стрит Воркаут» подразумевает основной упор в работе с собственным весом, повышение силы и выносливости. Также этот вид спорта получил название « уличный фитнес», с каждым годом находит всё больше последователей по всему миру.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 2060,
+      "slug": "vorkaut-w-03-004",
+      "name": "Воркаут площадка W-03-004",
+      "direction": "landscape",
+      "sectionId": "small-architectural-forms",
+      "categoryId": "workout",
+      "groups": [
+        "malye-arkhitekturnye-formy",
+        "varkaut"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/varkaut/vorkaut-w-03-004/",
+      "images": [
+        {
+          "base": "images/white-products/2060",
+          "alt": "Воркаут площадка W-03-004",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "700х1500"
+        },
+        {
+          "label": "Материалы",
+          "value": "покрытые порошковыми красками металлические элементы; оцинкованный крепеж; покрытые порошковыми красками опорные столбы d=108 мм"
+        },
+        {
+          "label": "Площадь зоны безопасности, м2",
+          "value": "15,7"
+        },
+        {
+          "label": "Общая высота, мм",
+          "value": "1400"
+        }
+      ],
+      "description": "Брусья для отжимания не параллельные.\nЧаще всего применяется словосочетание « Стрит Воркаут», что означает уличная тренировка. Турники, брусья, лавки, перекладины, лесенки в уличном исполнении применяются при выполнении физических упражнений.\nНаправление «Стрит Воркаут» подразумевает основной упор в работе с собственным весом, повышение силы и выносливости. Также этот вид спорта получил название « уличный фитнес», с каждым годом находит всё больше последователей по всему миру.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 2605,
+      "slug": "nastennyy-vazon",
+      "name": "Настенный вазон",
+      "direction": "landscape",
+      "sectionId": "small-architectural-forms",
+      "categoryId": "planters",
+      "groups": [
+        "malye-arkhitekturnye-formy",
+        "vazony-plastikovye",
+        "vazony-tsvetochnitsy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/vazony-plastikovye/nastennyy-vazon/",
+      "images": [
+        {
+          "base": "images/white-products/2605",
+          "alt": "Настенный вазон",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "800 х 300 х 300"
+        },
+        {
+          "label": "Материалы",
+          "value": "Армированный композитный материал; стеклопластик."
+        },
+        {
+          "label": "Цвет",
+          "value": "Любой цвет из классической коллекции цветов по таблице RAL или с каменной крошкой на выбор"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "6,5"
+        }
+      ],
+      "description": "Навесные вазоны нашего производства позволяют создавать различные композиционные варианты не только на перильных и дорожных ограждениях, но и на стене здания.\nЦветовое решение навесных вазонов: цвет на выбор по таблице RAL или под \"камень\".\nВ навесных вазонах предусмотрена дренажная система.\nНавесные вазоны поставляются без крепления. Вы можете заказать крепление у нас отдельно в зависимости от места установки вазонов.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 5102,
+      "slug": "skameyka-stalnaya-imp",
+      "name": "Скамейка стальная «Имп»",
+      "direction": "landscape",
+      "sectionId": "benches",
+      "categoryId": "metal-benches",
+      "groups": [
+        "metallicheskie-skameyki",
+        "skameyki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/metallicheskie-skameyki/skameyka-stalnaya-imp/",
+      "images": [
+        {
+          "base": "images/white-products/5102",
+          "alt": "Скамейка стальная «Имп»",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "600 - 3000x610x970"
+        },
+        {
+          "label": "Материалы",
+          "value": "Опоры: Сталь. Покрыты порошковой полимерной краской. Стандартный цвет – чёрный RAL 9005 или серый RAL 7040. Сиденье и спинка: Брус из хвойных пород древесины. Покрытие - атмосферостойкая лессирующая акриловая пропитка с лаком. Стандартные цвета: Палисандр, Махагон, Тик."
+        },
+        {
+          "label": "Цвет",
+          "value": "Махагон, палисандр, тик"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "от 14,8"
+        }
+      ],
+      "description": "Поставляется в разобранном виде.\nТехнические характеристики:\nШирина сиденья: 410 мм\nВысота сиденья: 440 мм\nО модели\nВарианты исполнения: ангарская сосна, лиственница, композитные материалы, термодерево. Возможность выбора цвета из палитры.\nПроизводство деревянных деталей не предусматривает выбора по сортности. Использование сортов Экстра, Прима и других сортов без сучков - с дополнительной наценкой.\nМеталлические части: Возможность выбора цвета по каталогу RAL.\nСкамейка имеет дополнительную защиту от раскачивания.\nСкамейка стальная «Олимп» спроектирована для установки в торговых комплексах, местах с большой проходимостью людей. Для предотвращения передвижения скамеек «Имп», предусмотрена возможность бетонирования металлических опор или крепления на анкерные болты. Также скамейка «Имп» может быть установлена и на садовом участке, при необходимости обустройства экстерьера в едином стиле мы можем предложить лавочку без спинки или стол, который повторяет узоры стальных опор.",
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 5136,
+      "slug": "banketka-chugunnaya-rshava",
+      "name": "Банкетка чугунная «Ршава»",
+      "direction": "landscape",
+      "sectionId": "benches",
+      "categoryId": "metal-benches",
+      "groups": [
+        "metallicheskie-skameyki",
+        "sadovye-skameyki",
+        "skameyki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/metallicheskie-skameyki/banketka-chugunnaya-rshava/",
+      "images": [
+        {
+          "base": "images/white-products/5136",
+          "alt": "Банкетка чугунная «Ршава»",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 26730,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "600 - 3000x500x450"
+        },
+        {
+          "label": "Материалы",
+          "value": "Опоры: Чугунное художественное литьё. Покрыты порошковой полимерной краской. Стандартный цвет – чёрный RAL 9005 или серый RAL 7040. Сиденье: Брус из хвойных пород древесины. Покрытие - атмосферостойкая лессирующая акриловая пропитка с лаком. Стандартные цвета: Палисандр, Махагон, Тик."
+        },
+        {
+          "label": "Цвет",
+          "value": "Палисандр, Махагон, Тик."
+        },
+        {
+          "label": "Вес, кг",
+          "value": "от 50"
+        }
+      ],
+      "description": "Поставляется в разобранном виде.\nТехнические характеристики:\nШирина сиденья: 500 мм\nВысота сиденья: 450 мм\nО модели\nВарианты исполнения: ангарская сосна, лиственница, композитные материалы, термодерево). Возможность выбора цвета из палитры.\nПроизводство деревянных деталей не предусматривает выбора по сортности. Использование сортов Экстра, Прима и других бессучковых - с дополнительной наценкой.\nМеталлические части: Возможность выбора цвета по каталогу RAL.\nШирокое посадочное место банкетки чугунной «Ршава» делает её одной из самых удобных скамеек на рынке. Дизайн банкетки позволяет её использовать не только в парках и скверах города, но и на вашем приусадебном участке.\nОчень важным качеством этой банкетки является её большой вес и хорошие антивандальные качества - это будет полезно нашим корпоративным покупателям. Огромный выбор цветов покраски деревянного бруса, возможность выбора цвета опор по каталогу RAL позволяет подобрать скамейку к экстерьеру в любом стиле."
+    },
+    {
+      "bitrixId": 5164,
+      "slug": "skameyka-uare-1-s-podsvetkoy",
+      "name": "Скамейка «Uare 1» с подсветкой",
+      "direction": "landscape",
+      "sectionId": "benches",
+      "categoryId": "metal-benches",
+      "groups": [
+        "metallicheskie-skameyki",
+        "sadovye-skameyki",
+        "skameyki"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/metallicheskie-skameyki/skameyka-uare-1-s-podsvetkoy/",
+      "images": [
+        {
+          "base": "images/white-products/5164",
+          "alt": "Скамейка «Uare 1» с подсветкой",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 47300,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "600;1208;1808x600x450"
+        },
+        {
+          "label": "Материалы",
+          "value": "Скамейка: Полиэтилен. Питание: 220V. Подсветка: RGB, Белая. Количество ламп: 1. Герметизация: IP 65."
+        },
+        {
+          "label": "Вес, кг",
+          "value": "от 10"
+        }
+      ],
+      "description": "О модели\nЦвет пластика: Белый.\nЦвет металлического покрытия: RAL 9011, RAL 9010, RAL 1037, RAL 3028, RAL 4003, RAL 5012, RAL 6037, RAL 7021, RAL 8028, RAL 900.\nДнем скамейка Uare 1 с подсветкой выглядит как лаконичная и удобная тумба, но вечером становится настоящим арт-объектом. Светящаяся мебель украсит летнее кафе, террасу, садово-парковую зону и приусадебный участок. Тем более что сиденье конструкции изготовлено из полиэтилена и обладает степенью защиты IP 65: не боится пыли, грязи, дождя.\nМожно выбрать расцветку по каталогу RAL, чтобы успешно вписать элемент в интерьеры своего заведения или садовой зоны. Размеры скамейки Uare 1 с подсветкой также могут изменяться по желанию заказчика."
+    },
+    {
+      "bitrixId": 937,
+      "slug": "verstak-woker-wb-1500-104",
+      "name": "Верстак слесарный WOKER WB 1500.104",
+      "direction": "metal",
+      "sectionId": "metal-furniture",
+      "categoryId": "workbenches",
+      "groups": [
+        "metallicheskaya-mebel",
+        "promyshlennaya-mebel",
+        "verstaki",
+        "verstaki-dlya-garazha",
+        "verstaki-metallicheskie-woker-do-1000-kg",
+        "verstaki-metallicheskie-woker-do-1000-kg1",
+        "verstaki1"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/verstaki-metallicheskie-woker-do-1000-kg/verstak-woker-wb-1500-104/",
+      "images": [
+        {
+          "base": "images/white-products/937",
+          "alt": "Верстак слесарный WOKER WB 1500.104",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 58500,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1357 x 1500 x 700"
+        },
+        {
+          "label": "Цвет",
+          "value": "комбинированный (синий RAL5005/серый RAL7035)"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "106,22"
+        },
+        {
+          "label": "Максимальная нагрузка, кг",
+          "value": "1000"
+        }
+      ],
+      "description": "Нагрузка на верстак: 1000 кг\nТип столешницы: фанера (влагостойкая) 27мм, цвет \"махагон\" (красное дерево) К\nомплектация: тумба с дверцей - 1шт., тумба с 4-мя ящиками - 1шт., экран с навесками, столешница\nТип замка на тумбе: цилиндрический стальной замок с поворотной ручкой\nПетли дверные на тумбе: наружные, обеспечивают открывание двери на 180гр\nКол-в полок в тумбе: 2 шт Нагрузка на полку в тумбе: 50 кг\nНагрузка на ящик выдвижной в тумбе: 30 кг\nЯщики в тумбе: полного выдвижения\nТип покрытия: порошковое\nГарантия: 2 года\nПроизводитель, страна: Россия",
+      "oldPrice": 71833
+    },
+    {
+      "bitrixId": 2310,
+      "slug": "stellazh-dlya-potolochnykh-plitok-sdpp-1",
+      "name": "Стеллаж для потолочных плиток СДПП-1",
+      "direction": "retail",
+      "sectionId": "trade-furniture",
+      "categoryId": "hardware-store-equipment",
+      "groups": [
+        "oborudovanie-dlya-stroitelnykh-magazinov",
+        "torgovaya-mebel"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/oborudovanie-dlya-stroitelnykh-magazinov/stellazh-dlya-potolochnykh-plitok-sdpp-1/",
+      "images": [
+        {
+          "base": "images/white-products/2310",
+          "alt": "Стеллаж для потолочных плиток СДПП-1",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 12530,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "2000x500x500"
+        },
+        {
+          "label": "Материалы",
+          "value": "ДСП ламинированное 16мм; Кромка противоударная 2мм."
+        }
+      ],
+      "oldPrice": 16700
+    },
+    {
+      "bitrixId": 2731,
+      "slug": "stellazh-dlya-obuvi-sdo-56",
+      "name": "Стеллаж для обуви СДО-56",
+      "direction": "retail",
+      "sectionId": "trade-equipment",
+      "categoryId": "shoe-equipment",
+      "groups": [
+        "dlya-obuvnogo-magazina",
+        "torgovoe-oborudovanie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/dlya-obuvnogo-magazina/stellazh-dlya-obuvi-sdo-56/",
+      "images": [
+        {
+          "base": "images/white-products/2731",
+          "alt": "Стеллаж для обуви СДО-56",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 11260,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "Подбираются индивидуально из расчёта помещения Заказчика"
+        },
+        {
+          "label": "Материалы",
+          "value": "Ламинированное ДСП, противоударная кромка 2мм, мебельная фурнитура."
+        }
+      ],
+      "description": "Продукция для обувных магазинов изготавливается в двух вариантах «Эконом» и «Бизнес».\nВ «Бизнес» варианте вместо ДСП применяется МДФ и пластик для создания объёма, толщины и привлекательности оборудования, для дополнительного привлечения Покупателей.",
+      "oldPrice": 15340
+    },
+    {
+      "bitrixId": 2732,
+      "slug": "stellazh-dlya-obuvi-sdo-57",
+      "name": "Стеллаж для обуви СДО-57",
+      "direction": "retail",
+      "sectionId": "trade-equipment",
+      "categoryId": "shoe-equipment",
+      "groups": [
+        "dlya-obuvnogo-magazina",
+        "torgovoe-oborudovanie"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/dlya-obuvnogo-magazina/stellazh-dlya-obuvi-sdo-57/",
+      "images": [
+        {
+          "base": "images/white-products/2732",
+          "alt": "Стеллаж для обуви СДО-57",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 14260,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "Подбираются индивидуально из расчёта помещения Заказчика"
+        },
+        {
+          "label": "Материалы",
+          "value": "Ламинированное ДСП, противоударная кромка 2мм, мебельная фурнитура."
+        }
+      ],
+      "description": "Продукция для обувных магазинов изготавливается в двух вариантах «Эконом» и «Бизнес».\nВ «Бизнес» варианте вместо ДСП применяется МДФ и пластик для создания объёма, толщины и привлекательности оборудования, для дополнительного привлечения Покупателей.",
+      "oldPrice": 18480
+    },
+    {
+      "bitrixId": 870,
+      "slug": "sistema-khraneniya-sortex-1915-m-base-mob",
+      "name": "Система хранения инструмента SORTEX 1915-M Base (мобильная)",
+      "direction": "metal",
+      "sectionId": "metal-furniture",
+      "categoryId": "tool-storage",
+      "groups": [
+        "metallicheskaya-mebel",
+        "promyshlennaya-mebel",
+        "sistema-khraneniya-instrumenta",
+        "sistema-khraneniya-instrumenta1"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/sistema-khraneniya-instrumenta/sistema-khraneniya-sortex-1915-m-base-mob/",
+      "images": [
+        {
+          "base": "images/white-products/870",
+          "alt": "Система хранения инструмента SORTEX 1915-M Base (мобильная)",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 14400,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "2125 x 995 x 955"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "41,65"
+        }
+      ],
+      "description": "Предназначены для удобства и оптимизации выбора ,требуемых систем хранения для оснащения материальных и инструментальных кладовых, а также иных мест , где требуется хранение большого объема груза и инструмента.\nБазовые секции состоят из набора комплектующих и в зависимости от конструкции опоры делятся на четыре типа:подвесные (опоры нет), односторонние, двухсторонние и мобильные.\nВсе секции имеют в своем составе стойки из цельногнутого металлического профиля из стали толщиной 1,5 мм с сечением 40х60 мм, которые имеют двойной ряд перфорации, позволяющий набирать секции любой длины по принципу \" основной+ дополнительный\" (с экономией одной стойки).\nСтойки секций имеют три типоразмера по высоте: 1075;1495;1915 мм.\nДопустимая нагрузка на секцию до 400 кг в не зависимости от типа системы хранения.\nПодвесные и односторонние секции имеют возможность анкерного крепления к стене.\nМобильные секции имеют в опоре комплект колес d= 125 мм( поворотные с тормозом - 2 шт.) и удобную ручку с обеих сторон для перемещения секции. -- Все базовые секции могут комплектоваться различными полками,стенками, ригелями, шкафами и тд., представленными в разделе \"Комплектующие\" для создания оптимального рабочего места или системы хранения.\nЦвета отделки: светло серый (RAL 7035), синий ( RAL 5005)\nГарантия 2 года.\nПроизводитель, страна:ДВК (Россия).",
+      "oldPrice": 18864
+    },
+    {
+      "bitrixId": 3316,
+      "slug": "shkaf-arkhivnyy-shkha-2-850",
+      "name": "Шкаф архивный ШХА/2-850",
+      "direction": "metal",
+      "sectionId": "metal-cabinets",
+      "categoryId": "archive-cabinets",
+      "groups": [
+        "metallicheskie-shkafy",
+        "shkafy-metallicheskie-arkhivnye",
+        "shkafy-metallicheskie-dvukhsektsionnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/shkafy-metallicheskie-arkhivnye/shkaf-arkhivnyy-shkha-2-850/",
+      "images": [
+        {
+          "base": "images/white-products/3316",
+          "alt": "Шкаф архивный ШХА/2-850",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 9060,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "920x850x500"
+        },
+        {
+          "label": "Цвет",
+          "value": "Светло-серый (RAL 7035)"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "26"
+        }
+      ],
+      "description": "Производитель: МЕТАЛЛ-ЗАВОД\nВнешние размеры (ВхШхГ): 920х850х500 мм\nВес, кг: 26 кг\nТип замка: Ригельный\nТип покрытия: Порошковое\nКоличество полок: 1\nМеталлический шкаф архивный ШХА/2-850 (50) сборно-разборный (одна секция, две распашные двери) комплектуется:\nОдна регулируемая полка, один ригельный замок с ручкой.\nМаксимальная вместимость папок Шх55мм - 30шт.\nШкаф собирается при помощи винтов.\nШаг размещения полок по высоте: 50 мм.\nДопустимая нагрузка на полку: 60 кг.\nПокрытие полимерное (порошковое) RAL 7035 светло-серого цвета.\nШкаф поставляется в разобранном виде.\nУпаковка: гофрокартон, стянутый упаковочной лентой.",
+      "oldPrice": 10670
+    },
+    {
+      "bitrixId": 3317,
+      "slug": "shkaf-arkhivnyy-shkha-850-40",
+      "name": "Шкаф архивный ШХА-850 (40)",
+      "direction": "metal",
+      "sectionId": "metal-cabinets",
+      "categoryId": "archive-cabinets",
+      "groups": [
+        "metallicheskie-shkafy",
+        "shkafy-metallicheskie-arkhivnye",
+        "shkafy-metallicheskie-dvukhsektsionnye",
+        "shkafy-metallicheskie-napolnye"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/shkafy-metallicheskie-arkhivnye/shkaf-arkhivnyy-shkha-850-40/",
+      "images": [
+        {
+          "base": "images/white-products/3317",
+          "alt": "Шкаф архивный ШХА-850 (40)",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 12570,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1850x850x385"
+        },
+        {
+          "label": "Цвет",
+          "value": "Светло-серый (RAL 7035)"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "40"
+        }
+      ],
+      "description": "Производитель: МЕТАЛЛ-ЗАВОД\nВнешние размеры (ВхШхГ): 1850х850х385 мм\nВес, кг: 40 кг\nТип замка: Ригельный\nТип покрытия: Полимерное\nКоличество полок: 3\nМеталлический шкаф архивный ШХА-850 (40) сборно-разборный состоит из одной секция, двух распашных дверей.\nКомплектуется тремя регулируемыми полками, одним ригельным замком с ручкой.\nМаксимальная вместимость папок Шх55мм - 60шт.\nШкаф собирается при помощи винтов.\nШаг размещения полок по высоте: 50 мм.\nДопустимая нагрузка на полку: 60 кг.\nПокрытие полимерное (порошковое) RAL 7035 светло-серого цвета.\nШкаф поставляется в разобранном виде, упакованный в гофрокартон.",
+      "oldPrice": 14790
+    },
+    {
+      "bitrixId": 4979,
+      "slug": "metallicheskiy-shkaf-dlya-dokumentov-sham-0-5",
+      "name": "Металлический шкаф для документов ШАМ-0.5",
+      "direction": "metal",
+      "sectionId": "metal-cabinets",
+      "categoryId": "document-cabinets",
+      "groups": [
+        "metallicheskie-shkafy",
+        "shkafy-arkhivnye-pa-",
+        "shkafy-dlya-dokumentov"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/shkafy-arkhivnye-pa-/metallicheskiy-shkaf-dlya-dokumentov-sham-0-5/",
+      "images": [
+        {
+          "base": "images/white-products/4979",
+          "alt": "Металлический шкаф для документов ШАМ-0.5",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 8230,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "930х850х500"
+        },
+        {
+          "label": "Материалы",
+          "value": "Металл"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "26"
+        }
+      ],
+      "description": "Шкаф металлический архивный. Предназначен для хранения архивов, офисной и бухгалтерской документации. Может быть использован как антресоль или тумба под оргтехнику и комнатные растения. Имеет одну регулируемую по высоте полку, дверь шкафа оборудована замком повышенной секретности и ригельной системой запирания. Полимерное порошковое покрытие светло-серого цвета (RAL 7035).\nКомплектация: 1 полка, 1 ригельный замок\nРавномерно распределенная нагрузка на полку 60 кг.\nЦвет: Светло-серый RAL 7035, возможность окраски в любые цвета RAL\nСрок службы: 10 лет",
+      "oldPrice": 10290
+    },
+    {
+      "bitrixId": 1215,
+      "slug": "shkaf-instrumentalnyy-dikom-vl-051-06",
+      "name": "Шкаф инструментальный ДиКом ВЛ-051-06",
+      "direction": "metal",
+      "sectionId": "metal-furniture",
+      "categoryId": "tool-cabinets",
+      "groups": [
+        "metallicheskaya-mebel",
+        "promyshlennaya-mebel",
+        "shkafy-instrumentalnye",
+        "shkafy-instrumentalnye-serii-vs-i-vl",
+        "shkafy-instrumentalnye-serii-vs-i-vl1",
+        "shkafy-instrumentalnye-vl",
+        "shkafy-instrumentalnye-vl1",
+        "shkafy-instrumentalnye1"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/shkafy-instrumentalnye-vl/shkaf-instrumentalnyy-dikom-vl-051-06/",
+      "images": [
+        {
+          "base": "images/white-products/1215",
+          "alt": "Шкаф инструментальный ДиКом ВЛ-051-06",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": 13640,
+      "specs": [
+        {
+          "label": "Размеры ВхШхГ, мм",
+          "value": "1000×1024×625"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "47,89"
+        },
+        {
+          "label": "Окраска",
+          "value": "Порошковая эпоксидная краска"
+        },
+        {
+          "label": "Замок",
+          "value": "Замок-ручка"
+        },
+        {
+          "label": "Страна-производитель",
+          "value": "Россия"
+        },
+        {
+          "label": "Гарантия",
+          "value": "1 год"
+        }
+      ],
+      "description": "Инструментальные шкафы ВЛ предназначены для производственных предприятий, ремонтных мастерских, гаражей и т.д. Используются для хранения инструмента и оснастки.\nПоверхность окрашена порошковой эпоксидной краской: корпус, аксессуары— серый RAL 7038, дверцы, ящики и экраны — синие RAL 5012. Полки — оцинкованные.\nНа шкаф сверху можно установить Столешницу из фанеры, покрытую бесцветным воском (приобретается отдельно).\nШкаф закрывается на замок «EURO- LOCKS» (Германия). Система запирания — ригельная (тяги вверх-вниз).\nШкаф укомплектован полкой и экраном.\nМаксимальная нагрузка на полку — 80 кг.\nНа экран с помощью зацепов навешиваются Аксессуары. Шаг перфорации — 35 мм.\nОбщие характеристики\nГабаритные размеры: 1000х1024х625 мм\nОбласть применения: Хранение инструментов и комплектующих на производстве и в мастерской\nТип корпуса: Сборно-разборный\nТолщина металла (корпус и двери): 0,8 мм\nВес шкафа в сборе: 47,89 кг\nСтрана-производитель: Россия\nГарантия: 12 месяцев с даты продажи\nЗамок и система запирания\nСистема запирания: Ригельная\nМарка и страна-производитель: EURO-LOCKS (Германия)\nКоличество комбинаций: 500\nКонструкция петель: Верхняя и нижняя петли: металлическая ось, пластиковая втулка\nТяги: Круглые металлические\nНаличие демпфера: Есть\nТип замка: Замок-ручка\nКлюч вынимается при открытой двери: Да\nНаличие проушины для навесного замка: Нет\nПокрытие\nТип краски: Порошковая эпоксидная краска\nБренд краски: TEKNOS (Финляндия)\nУстойчива к механическим воздействиям и агрессивным жидкостям: Да\nНаличие антикоррозийной обработки: Есть\nЦвет корпуса, аксессуаров: Серый RAL 7038\nЦвет дверей, ящиков, экранов: Синий RAL 5012\nПоверхность: Гладкая матовая\nПолки\nМаксимально допустимая нагрузка на полку: 80 кг\nПоверхность: Оцинкованная\nГабаритные размеры: 37х1018х560 мм\nЭкран\nГабаритные размеры (ВхШхГ): 450х1007х35 мм\nШаг перфорации: 35 мм\nМаксимально допустимая нагрузка на экран: 50 кг\nВозможность установки освещения: Светильник (продается отдельно) может быть установлен на экран с помощью кронштейна крепления (продается отдельно)\nЯщики\nМаксимально допустимая нагрузка на ящик: 40/80 кг\nВнутренний размер ящика: 130х920х460 мм\nКорпус ящиков: Сварной\nНаличие системы антиопрокидывания: Нет\nНаличие системы идентификации: Нет\nВместимость ящиков: Два комплекта лотков-01\nТип направляющих: Телескопические\nВыдвижение ящиков: 98%\nГарантированное количество циклов открывания и закрывания: При нагрузке 80 кг — 20 000 циклов, при нагрузке 40 кг — 50 000 циклов.\nСтрана-производитель направляющих: Тайвань\nТранспортировка и сборка\nКак поставляется: В разобранном виде\nТип упаковки: Коробки из пятислойного картона\nСборка: Средней сложности\nКомплектация: Элементы шкафа в зависимости от модели, паспорт изделия",
+      "oldPrice": 16600
+    },
+    {
+      "bitrixId": 4008,
+      "slug": "igrovoy-kompleks-khobbity-mg-339-7",
+      "name": "Игровой комплекс Хоббиты МГ-339/7",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-gorodki-s-gorkoy/igrovoy-kompleks-khobbity-mg-339-7/",
+      "images": [
+        {
+          "base": "images/white-products/4008",
+          "alt": "Игровой комплекс Хоббиты МГ-339/7",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "9850х7505х1830"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "627"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 4021,
+      "slug": "igrovoy-kompleks-mgm-352-derevnya-elfov",
+      "name": "Игровой комплекс МГМ-352 \"Деревня эльфов\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-gorodki-s-gorkoy/igrovoy-kompleks-mgm-352-derevnya-elfov/",
+      "images": [
+        {
+          "base": "images/white-products/4021",
+          "alt": "Игровой комплекс МГМ-352 \"Деревня эльфов\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "6000х4010х2255"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 3 до 6 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "301"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 3881,
+      "slug": "igrovoy-kompleks-industrial-gn-2211-arena",
+      "name": "Игровой комплекс Industrial ГН-2211 \"Арена\"",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-gorodki-s-gorkoy/igrovoy-kompleks-industrial-gn-2211-arena/",
+      "images": [
+        {
+          "base": "images/white-products/3881",
+          "alt": "Игровой комплекс Industrial ГН-2211 \"Арена\"",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "10700х10200х4400"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        }
+      ],
+      "priceNote": "по запросу"
+    },
+    {
+      "bitrixId": 3890,
+      "slug": "igrovoy-kompleks-industrial-gn-2306",
+      "name": "Игровой комплекс Industrial ГН-2306",
+      "direction": "landscape",
+      "sectionId": "playgrounds",
+      "categoryId": "play-towns",
+      "groups": [
+        "detskie-gorodki",
+        "detskie-igrovye-kompleksy",
+        "detskie-ploshchadki",
+        "kompleksy-so-sportivnymi-elementami",
+        "ulichnye-gorodki-s-gorkoy"
+      ],
+      "sourceUrl": "https://dvk-style.ru/catalog/ulichnye-gorodki-s-gorkoy/igrovoy-kompleks-industrial-gn-2306/",
+      "images": [
+        {
+          "base": "images/white-products/3890",
+          "alt": "Игровой комплекс Industrial ГН-2306",
+          "w": 1280,
+          "h": 1024,
+          "widths": [
+            1280
+          ]
+        }
+      ],
+      "price": null,
+      "specs": [
+        {
+          "label": "Размеры ДхШхВ, мм",
+          "value": "14800х12760х5620"
+        },
+        {
+          "label": "Материалы",
+          "value": "Сталь нержавеющая; крепеж, фурнитура; брус хвойных пород"
+        },
+        {
+          "label": "Возрастная группа",
+          "value": "от 7 до 14 лет"
+        },
+        {
+          "label": "Вес, кг",
+          "value": "3416"
+        }
+      ],
+      "priceNote": "по запросу"
     }
   ]
 }
