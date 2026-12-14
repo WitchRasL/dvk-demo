@@ -1,4 +1,4 @@
-import { cleanup, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterAll, afterEach, expect, it, vi } from 'vitest';
 import { installBrowserStubs, renderApp } from '../../core/pages/test-utils.jsx';
 import { showroomRouteFor } from '../../core/catalog/showroom.js';
@@ -8,6 +8,26 @@ vi.hoisted(() => { vi.stubEnv('VITE_DEMO', 'showroom'); });
 installBrowserStubs();
 afterEach(cleanup);
 afterAll(() => vi.unstubAllEnvs());
+
+it('открывает нужные разделы каталога из текста «О компании» и списка «По теме»', async () => {
+  await renderApp('/showroom/company/');
+  const article = await screen.findByRole('article');
+  const related = screen.getByRole('list', { name: 'По теме' });
+  for (const [name, code] of [
+    ['детские площадки', 'detskie-ploshchadki'],
+    ['металлической мебели', 'metal'],
+    ['гардеробные шкафы', 'metallicheskie-garderobnye-shkafy'],
+  ]) {
+    for (const area of [article, related]) {
+      const link = within(area).getByRole('link', { name });
+      expect(link.getAttribute('href')).toBe(`/showroom/catalog/${code}/`);
+    }
+  }
+  await act(async () => {
+    fireEvent.click(within(article).getByRole('link', { name: 'детские площадки' }));
+  });
+  expect(await screen.findByRole('heading', { level: 1, name: 'Детские игровые площадки' })).toBeTruthy();
+});
 
 it('показывает всех сотрудников с портретами, должностями и рабочими контактами', async () => {
   await renderApp('/showroom/company/employees/');
