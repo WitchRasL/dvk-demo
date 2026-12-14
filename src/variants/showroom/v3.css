@@ -739,6 +739,12 @@ button[aria-haspopup='dialog']:not([disabled]) { cursor: pointer; }
 .sr-trust__gov:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 1px var(--sr-brass); }
 .v2-messengers[data-compact] { margin-block: .55rem; gap: .35rem; }
 [data-variant='showroom'] .v2-messengers[data-compact] > a { display: inline-flex; gap: .3rem; padding: .4rem .55rem; font-size: .84rem; min-height: 2.5rem; }
+[data-variant='showroom'] .sr-footer__cities .v2-messengers[data-compact] > a { padding-inline: .35rem; }
+@media (640px <= width < 1024px) {
+  .sr-request__places li { display: flex; flex-direction: column; }
+  .sr-request__places .v2-messengers { margin-top: auto; padding-top: .7rem; gap: .35rem; }
+  .sr-request__places .v2-messengers > a { font-size: .875rem; gap: .3rem; padding-inline: .5rem; }
+}
 [data-variant='showroom'] .sr-detailed { padding: clamp(1.1rem, 2vw, 1.85rem); }
 .sr-detailed .quiz form { gap: 1.05rem; margin-top: 1.1rem; }
 .sr-detailed .quiz-contact-portrait { width: clamp(5rem, 9vw, 8rem); height: auto; }

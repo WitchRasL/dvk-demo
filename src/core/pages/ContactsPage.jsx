@@ -61,7 +61,7 @@ function CityBlock({ cityId, contacts, selected, onSelect }) {
 
       <dl className="mt-3 divide-y divide-line">
         <Row icon={MapPin} label={contacts.note ? `Адрес · ${contacts.note.toLowerCase()}` : 'Адрес'}>
-          {contacts.address}
+          <span className="contacts-city__address">{contacts.address}</span>
           {ui.Messengers && <ui.Messengers compact city={contacts.label} />}
           {contacts.mapUrl ? (
             <a href={contacts.mapUrl} target="_blank" rel="noopener noreferrer" className={cn(linkClass, 'mt-1 flex text-sm')}>

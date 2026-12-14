@@ -334,6 +334,14 @@
   color: var(--sr-brass);
 }
 
+@media (min-width: 64rem) {
+  [data-variant='showroom'] .contacts-city > div:first-child { min-height: 2.5rem; }
+  [data-variant='showroom'] .contacts-city { container-type: inline-size; }
+  @container (width < 34rem) {
+    .contacts-city__address { display: block; min-height: 2lh; }
+  }
+}
+
 /* ───────────── Запрос КП и квиз ───────────── */
 
 [data-variant='showroom'] .page .quiz-option {

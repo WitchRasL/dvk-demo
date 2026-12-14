@@ -21,9 +21,8 @@ export function buildSpecRows(product) {
   return rows;
 }
 
-/** @param {{ product: object, limit?: number, className?: string }} props */
-export function SpecTable({ product, limit, className }) {
-  const all = buildSpecRows(product);
+/** @param {{ product: object, rows?: { label: string, value: string }[], limit?: number, className?: string }} props */
+export function SpecTable({ product, rows: all = buildSpecRows(product), limit, className }) {
   const rows = limit ? all.slice(0, limit) : all;
   if (!rows.length) {
     return <p className={cn('text-base text-fg-muted', className)}>Характеристики: [уточнить]</p>;

@@ -1426,9 +1426,8 @@
     text-decoration: underline;
   }
 
-  .sr-footer__cities {
-    display: grid;
-    gap: 1.75rem;
+  .sr-footer__col .sr-footer__cities {
+    gap: 1.75rem 1.25rem;
   }
 
   .sr-footer__cities li {
@@ -1445,6 +1444,8 @@
   }
 
   .sr-footer__address {
+    /* Короткий адрес занимает свободное место до общей линии мессенджеров. */
+    flex-grow: 1;
     margin-block: 0.35rem 0.25rem;
     max-width: 40ch;
     font-size: 0.875rem;
@@ -1481,6 +1482,10 @@
   }
 
   @media (min-width: 768px) {
+    .sr-footer__cols {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
     .sr-footer__cities {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1491,9 +1496,12 @@
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       align-items: end;
     }
+  }
 
+  /* Ставим площадки рядом с меню, только когда помещаются обе тройки кнопок. */
+  @media (min-width: 80rem) {
     .sr-footer__cols {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(37.5rem, 2fr);
     }
 
     .sr-footer__col--contacts {
