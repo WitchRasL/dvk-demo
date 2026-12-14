@@ -7,6 +7,22 @@ installBrowserStubs();
 afterEach(cleanup);
 afterAll(() => vi.unstubAllEnvs());
 
+it('показывает «Подробнее» после таблицы и сохраняет цену при добавлении HARD в КП', async () => {
+  await renderApp('/showroom/catalog/tyazhelye-modulnye-shkafy-serii-hard/shkaf-instrumentalnyy-hard-2000-062000/');
+  const specs = within(await screen.findByRole('region', { name: 'Характеристики' }));
+  const more = specs.getByRole('button', { name: 'Подробнее' });
+  const table = specs.getByRole('table');
+  expect(table.compareDocumentPosition(more) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  fireEvent.click(more);
+  expect(specs.getByText('Вес, кг')).toBeTruthy();
+  const article = within(screen.getByRole('heading', { level: 1 }).closest('article'));
+  fireEvent.click(article.getByRole('button', { name: 'Добавить в запрос КП' }));
+  expect(article.getByText(/64\s460 ₽/)).toBeTruthy();
+  expect(article.getByLabelText('Прежняя цена').textContent).toMatch(/82\s690 ₽/);
+  expect(article.getByRole('link', { name: /Открыть запрос КП/ })).toBeTruthy();
+  expect(specs.getByRole('button', { name: 'Свернуть', expanded: true })).toBe(more);
+});
+
 it('показывает три основных параметра шкафа и независимо раскрывает таблицу и описание', async () => {
   await renderApp('/showroom/catalog/shkafy-metallicheskie-arkhivnye/shkaf-arkhivnyy-nobilis-nst-1991/');
   const specs = within(await screen.findByRole('region', { name: 'Характеристики' }));

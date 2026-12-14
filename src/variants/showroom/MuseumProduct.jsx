@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { useState } from 'react';
-import { ArrowUpRight, ChevronDown, CreditCard, Tag, Truck } from 'lucide-react';
+import { ArrowUpRight, CreditCard, Tag, Truck } from 'lucide-react';
 import { OfferNotice } from '../../core/ui/OfferNotice.jsx';
 import { isShowroomPreview } from '../../core/demo/demo.js';
 import { museumSectionRoute } from '../../core/catalog/index.js';
@@ -13,7 +13,7 @@ import { buildSpecRows, SpecTable } from '../../core/pages/parts/SpecTable.jsx';
 import { usePageTitle } from '../../core/pages/parts/usePageTitle.js';
 import { AddToKp } from '../../core/ui/AddToKp.jsx';
 import { formatPrice } from '../../core/ui/format.js';
-import { Button, Crumbs, ProductCard } from './ui.jsx';
+import { Crumbs, ProductCard } from './ui.jsx';
 import './museum.css';
 
 const buyingInformation = [
@@ -49,16 +49,14 @@ function ProductSpecs({ product }) {
   const preview = ordered.slice(0, visibleSpecs).map(row => ({ ...row, value: excerpt(row.value, 160) }));
   const hasMore = rows.length > visibleSpecs || preview.some((row, i) => row.value !== ordered[i].value);
   return <section className="sr-museum__specs" aria-labelledby="museum-specs">
-    <div className="sr-museum__specs-head">
-      <h2 id="museum-specs">Характеристики</h2>
-      {hasMore && <Button type="button" variant="secondary" size="sm" aria-controls="museum-spec-rows"
-        aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-        {expanded ? 'Свернуть' : 'Подробнее'}<ChevronDown size={16} aria-hidden="true" />
-      </Button>}
-    </div>
+    <h2 id="museum-specs">Характеристики</h2>
     <div id="museum-spec-rows">
       <SpecTable product={product} rows={expanded ? ordered : preview} />
     </div>
+    {hasMore && <button type="button" className="sr-museum__expand" aria-controls="museum-spec-rows"
+      aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+      {expanded ? 'Свернуть' : 'Подробнее'}
+    </button>}
   </section>;
 }
 
@@ -79,10 +77,13 @@ export default function MuseumProduct({ product, sample = false }) {
         <div className="sr-museum__summary">
           <h1>{product.name}</h1>
           <div className="sr-museum__buy">
-            <p className="sr-museum__price">{formatPrice(product)}
-              {detail?.oldPrice && <del aria-label="Прежняя цена">{formatPrice({ price: detail.oldPrice })}</del>}
-            </p>
-            <AddToKp product={product} mode="full" requestTo={sample || isShowroomPreview() ? '/showroom/request' : '/showroom#sr-kp-review'} />
+            <div className="sr-museum__order">
+              <p className="sr-museum__price">{formatPrice(product)}
+                {detail?.oldPrice && <del aria-label="Прежняя цена">{formatPrice({ price: detail.oldPrice })}</del>}
+              </p>
+              <AddToKp product={product} mode="full" className="sr-museum__kp"
+                requestTo={sample || isShowroomPreview() ? '/showroom/request' : '/showroom#sr-kp-review'} />
+            </div>
             {isShowroomPreview() && <nav className="sr-buy-links" aria-label="Информация для покупателя">
               {buyingInformation.map(([label, path, Icon]) => <Link key={path} to={path}>
                 <Icon size={17} aria-hidden="true" />{label}<ArrowUpRight size={14} aria-hidden="true" />
@@ -94,7 +95,7 @@ export default function MuseumProduct({ product, sample = false }) {
         {paragraphs.length > 0 && <section className="sr-museum__description">
           <h2>Описание</h2>
           <div id="museum-description">{(expanded ? paragraphs : preview.split('\n')).map((line, i) => <p key={i}>{line}</p>)}</div>
-          {preview !== paragraphs.join('\n') && <button type="button" aria-controls="museum-description" aria-expanded={expanded}
+          {preview !== paragraphs.join('\n') && <button type="button" className="sr-museum__expand" aria-controls="museum-description" aria-expanded={expanded}
             onClick={() => setExpanded(!expanded)}>{expanded ? 'Свернуть описание' : 'Показать полностью'}</button>}
         </section>}
       </article>
