@@ -82,7 +82,7 @@ function Letters({ letters }) {
           </li>
         ))}
       </ul>
-      {!hasScans ? <p className="text-sm text-fg-muted">Сканы писем: [уточнить] — на сайте опубликованы только тексты.</p> : null}
+      {!hasScans ? <p className="text-sm text-fg-muted">Сканы писем: [уточнить] - на сайте опубликованы только тексты.</p> : null}
     </div>
   );
 }

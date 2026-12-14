@@ -6,7 +6,22 @@
 .sr-directory__copy p { line-height: 1.65; margin-block: .68rem; }
 .sr-page-links, .sr-catalog-children, .sr-site-tree, .sr-directory__projects, .sr-directory__documents { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .55rem 1.25rem; margin-block: 1.5rem; }
 .sr-page-links a, .sr-catalog-children a { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 3rem; height: 100%; padding: .7rem .2rem; border-bottom: 1px solid var(--line); text-wrap: pretty; }
-.sr-page-links svg, .sr-catalog-children a span { color: var(--sr-brass-text); flex-shrink: 0; }
+.sr-page-links svg, .sr-catalog-children [aria-hidden] { color: var(--sr-brass-text); flex-shrink: 0; }
+.sr-catalog-children__name {
+  min-width: 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.sr-catalog-children__name::after {
+  /* Неразрывный пробел оставляет кружок рядом с последним словом. */
+  content: '\00a0\00a0●' / '';
+  color: #f3c568;
+  font: 1.15em/0 Arial, sans-serif;
+}
+@media (min-width: 64rem) {
+  .sr-catalog-children[data-catalog-direction] { display: flex; gap: clamp(.75rem, 1.15vw, 1.25rem); }
+  .sr-catalog-children[data-catalog-direction] a { flex: 1 1 auto; min-width: 0; height: auto; gap: .35rem; }
+}
 .sr-page-links a:hover, .sr-catalog-children a:hover, .sr-site-tree a:hover { color: var(--sr-brass-text); }
 .sr-page-links small { display: block; color: var(--fg-muted); margin-top: .2rem; }
 .sr-site-tree section { border-top: 1px solid var(--line); padding-block: 1rem; }

@@ -90,8 +90,8 @@ export function ClientMap({ map, selected, camera, setCamera, onSelect, expanded
       tabIndex={0} data-zoom={camera.zoom} onKeyDown={keyDown} onPointerDown={pointerDown}
       onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={() => { gesture.current = null; }}>
       <metadata>
-        Границы регионов — Natural Earth (https://www.naturalearthdata.com/).
-        Координаты — GeoNames (https://www.geonames.org/), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+        Границы регионов - Natural Earth (https://www.naturalearthdata.com/).
+        Координаты - GeoNames (https://www.geonames.org/), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
         Отобраны и спроецированы по рабочей карте и портфолио ДВК Стиль.
       </metadata>
       <image href={background} x={view.left} y={view.top}

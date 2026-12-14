@@ -379,12 +379,20 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.25rem 0.6rem;
-    font-size: 0.7rem;
+    gap: 0.15rem 0.6rem;
+    font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
     font-weight: 500;
     line-height: 1.4;
-    letter-spacing: 0.055em;
+    letter-spacing: 0.01em;
     color: var(--fg-muted);
+  }
+
+  .sr-crumbs__item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .sr-crumbs a {
@@ -399,7 +407,7 @@
   }
 
   .sr-crumbs__slash {
-    color: rgb(226 196 146 / 0.45);
+    color: rgb(226 196 146 / 0.7);
   }
 
   .sr-crumbs [aria-current='page'] {

@@ -17,7 +17,7 @@ export default function SearchPage() {
       <input type="search" aria-label="Что найти" placeholder="Название раздела, товара или модели" value={draft} onChange={e => setDraft(e.target.value)} />
       <button className="sr-btn sr-btn--primary sr-btn--md">Найти</button>
     </form>
-    {term && <p role="status">{result.length ? 'Найдено по запросу «' + term + '» — ' + result.length : 'По запросу «' + term + '» ничего не найдено. Попробуйте название раздела или часть модели.'}</p>}
+    {term && <p role="status">{result.length ? 'Найдено по запросу «' + term + '» - ' + result.length : 'По запросу «' + term + '» ничего не найдено. Попробуйте название раздела или часть модели.'}</p>}
     <PageLinks items={result.map(p => ({ title: p.title, caption: p.kind, to: '/showroom' + p.path }))} />
   </Directory>;
 }

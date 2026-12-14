@@ -158,7 +158,7 @@ export default function ContactsPage() {
       <Container className="pt-8 md:pt-12">
         <ui.PageHeader
           title="Контакты"
-          lead={representatives.length ? 'Адреса, телефоны и почта офисов и региональных представительств ДВК Стиль.' : 'Две площадки: Санкт-Петербург и Москва. Выбранный в шапке город — первым.'}
+          lead={representatives.length ? 'Адреса, телефоны и почта офисов и региональных представительств ДВК Стиль.' : 'Две площадки: Санкт-Петербург и Москва. Выбранный в шапке город - первым.'}
           breadcrumbs={[{ label: 'Главная', to: `/${variantId}` }, { label: 'Контакты' }]}
         >
           <ui.Button to={`/${variantId}/request`}>Заявка на подбор</ui.Button>

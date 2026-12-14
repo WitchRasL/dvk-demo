@@ -6,13 +6,29 @@ import { products, featuredProducts } from './data.js';
 import { museumProducts } from './museum.js';
 import { getProduct, getProductById } from './lookup.js';
 import { searchSite, showroomSearchEntries } from './site-search.js';
-import { catalogCrumbs, catalogRoot, productScope, productsForScope, sampleProducts,
+import { catalogCrumbs, catalogFolders, catalogRoot, productScope, productsForScope, sampleProducts,
   showroomCatalogAt, showroomPageAt, showroomPages, showroomProductAt, showroomRouteFor } from './showroom.js';
 
 vi.hoisted(() => { vi.stubEnv('VITE_DEMO', 'showroom'); });
 afterAll(() => vi.unstubAllEnvs());
 
 describe('Публикация каталога V3', () => {
+  it('показывает прямые ссылки в нужном порядке и оставляет исходные пути к товарам', () => {
+    const retail = showroomCatalogAt('/catalog/retail/');
+    const landscape = showroomCatalogAt('/catalog/landscape/');
+    const metal = showroomCatalogAt('/catalog/metal/');
+    expect(metal.name).toBe('Металлическая мебель');
+    expect(catalogFolders(retail).slice(0, 2).map(n => n.name)).toEqual(['Музейные витрины', 'Торговое оборудование']);
+    expect(catalogFolders(landscape).at(-1).name).toBe('Детские городки');
+    expect(catalogFolders(metal).slice(-2).map(n => n.name)).toEqual(['Мебель для производства', 'Металлические верстаки']);
+    for (const [direction, code] of [[retail, 'vitriny-dlya-muzeya'], [landscape, 'detskie-gorodki'], [metal, 'verstaki']]) {
+      const folder = showroomCatalogAt('/catalog/' + code + '/');
+      expect(catalogFolders(direction)).toContain(folder);
+      expect(folder.parent.children).toContain(folder);
+      expect(productsForScope(folder).length).toBeGreaterThan(0);
+    }
+  });
+
   it('находит условия заказа по части слова «оферта» и разным падежам', () => {
     for (const query of ['оферт', 'публичная оферта', 'оферты', 'об оферте', 'условия заказа', 'информация о сайте']) {
       expect(searchSite(query, showroomSearchEntries)[0]?.path).toBe('/company/informatsiya-o-sayte/');

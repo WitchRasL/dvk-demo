@@ -3,6 +3,21 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { filmSources } from './src/variants/showroom/film-sources.js';
 
+// Повторный импорт из Битрикса не должен возвращать длинные тире в тексты V3.
+// Меняем пунктуацию при сборке данных, сохраняя диапазоны вроде 08:30–17:00.
+function showroomCopy() {
+  let enabled = false;
+  return {
+    name: 'showroom-copy',
+    enforce: 'pre',
+    configResolved(config) { enabled = config.env.VITE_DEMO === 'showroom'; },
+    transform(source, id) {
+      if (!enabled || !/\/src\/data\/[^/]+\.json$/.test(id)) return;
+      return source.replace(/—|(?<=\s)–(?=\s)/g, '-');
+    },
+  };
+}
+
 function preloadShowroomPoster() {
   let enabled = false;
   return {
@@ -24,5 +39,5 @@ function preloadShowroomPoster() {
 
 export default defineConfig({
   base: '/dvk-demo/',
-  plugins: [react(), tailwindcss(), preloadShowroomPoster()],
+  plugins: [react(), tailwindcss(), showroomCopy(), preloadShowroomPoster()],
 });

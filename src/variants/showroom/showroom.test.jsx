@@ -178,7 +178,7 @@ describe('главная «Шоурума»', () => {
   });
 
   it.each([
-    { width: 390, film: 'island-loop-mobile.mp4', poster: 'island-loop-poster-mobile.webp', subtitle: '— от витрины до детской площадки, по всей России' },
+    { width: 390, film: 'island-loop-mobile.mp4', poster: 'island-loop-poster-mobile.webp', subtitle: '- от витрины до детской площадки, по всей России' },
     { width: 980, film: 'island-loop.mp4', poster: 'island-loop-poster.webp', subtitle: 'От витрины до детской площадки, по всей России.' },
   ])('на вертикальном экране шириной $width берёт широкий кадр и текст выбранного режима', async ({ width, film, poster, subtitle }) => {
     const original = window.matchMedia;
@@ -417,11 +417,11 @@ describe('шапка «Шоурума»', () => {
     await renderApp('/showroom');
     await screen.findByRole('heading', { level: 1 });
     const header = siteHeader();
-    const logo = within(header).getByRole('link', { name: 'ДВК Стиль — на главную' });
+    const logo = within(header).getByRole('link', { name: 'ДВК Стиль - на главную' });
     const toggle = within(header).getByRole('button', { name: 'Меню' });
     fireEvent.click(toggle);
     const menu = screen.getByRole('dialog', { name: 'Меню' });
-    expect(within(menu).getByRole('link', { name: 'ДВК Стиль — на главную' })).toBe(logo);
+    expect(within(menu).getByRole('link', { name: 'ДВК Стиль - на главную' })).toBe(logo);
     expect(within(menu).getByRole('button', { name: 'Закрыть меню' })).toBe(toggle);
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
     fireEvent.keyDown(toggle, { key: 'Escape' });

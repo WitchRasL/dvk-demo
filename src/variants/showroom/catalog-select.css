@@ -111,5 +111,8 @@
   .sr-catalog-select__trigger { padding-inline: .65rem; gap: .35rem; font-size: .9375rem; }
 }
 @media (max-width: 23rem) {
+  .sr-catalog-select__trigger { padding-inline: .45rem; line-height: 1.25; }
+}
+@media (width < 20rem) {
   .sr-museum__filters > .sr-catalog-select { grid-column: 1 / -1; }
 }

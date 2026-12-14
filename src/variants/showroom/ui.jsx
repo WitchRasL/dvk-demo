@@ -1,6 +1,6 @@
 // UI «Шоурума»: золотая кнопка заявки, карточка-«витрина» на каменном подиуме, заголовки со словом-акцентом,
 // шапка внутренней страницы с крошками «через слэш» и появление «свет включается».
-import { Fragment, useRef } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router';
 import { LoaderCircle } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -100,7 +100,7 @@ export function SectionHeading({ as: Tag = 'h2', title, lead, id, className }) {
   );
 }
 
-/** Крошки в языке референса: мелкий капс через слэш. Последняя — текущая страница. */
+/** Разделитель переносится вместе с названием следующего раздела. */
 export function Crumbs({ items = [], className }) {
   if (!items.length) return null;
   return (
@@ -109,20 +109,14 @@ export function Crumbs({ items = [], className }) {
         {items.map((crumb, index) => {
           const current = index === items.length - 1;
           return (
-            <Fragment key={`${crumb.label}-${index}`}>
-              {index > 0 ? (
-                <li className="sr-crumbs__slash" aria-hidden="true">
-                  /
-                </li>
-              ) : null}
-              <li className="sr-crumbs__item">
-                {crumb.to && !current ? (
-                  <Link to={crumb.to}>{crumb.label}</Link>
-                ) : (
-                  <span aria-current={current ? 'page' : undefined}>{crumb.label}</span>
-                )}
-              </li>
-            </Fragment>
+            <li className="sr-crumbs__item" key={`${crumb.label}-${index}`}>
+              {index > 0 && <span className="sr-crumbs__slash" aria-hidden="true">/</span>}
+              {crumb.to && !current ? (
+                <Link to={crumb.to}>{crumb.label}</Link>
+              ) : (
+                <span aria-current={current ? 'page' : undefined}>{crumb.label}</span>
+              )}
+            </li>
           );
         })}
       </ol>

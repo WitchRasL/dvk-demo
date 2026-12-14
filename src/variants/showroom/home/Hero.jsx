@@ -18,7 +18,7 @@ import { FilmCallout } from './FilmCallout.jsx';
 import { useHeroPlayback } from './useHeroPlayback.js';
 
 const company = getCompany();
-const [, positioningTail] = company.positioning.split(' — ');
+const [, positioningTail] = company.positioning.split(/ [-—] /);
 
 const teasers = {
   retail: 'Музейные витрины, прилавки, островки',
@@ -60,7 +60,7 @@ function HeroScene({ photo, still, source, phonePortrait }) {
   const [progress, setProgress] = useState(0);
   const showPlayLabel = ['idle', 'blocked', 'retry'].includes(status);
   const phone = contacts?.phones?.[0];
-  const subtitle = phonePortrait && positioningTail ? '— ' + positioningTail : 'От витрины до детской площадки, по всей России.';
+  const subtitle = phonePortrait && positioningTail ? '- ' + positioningTail : 'От витрины до детской площадки, по всей России.';
   const note = HERO_CALLOUTS.find(item => progress >= item.from && progress < item.to);
 
   // Four callouts share two laps of the film, giving each about six seconds on screen.

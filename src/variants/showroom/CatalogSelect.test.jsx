@@ -7,6 +7,19 @@ installBrowserStubs();
 afterEach(cleanup);
 afterAll(() => vi.unstubAllEnvs());
 
+it('добавляет по 20 товаров и возвращает первую порцию при изменении фильтров', async () => {
+  await renderApp('/showroom/catalog/metal/');
+  const more = await screen.findByRole('button', { name: 'Показать ещё' });
+  const cards = () => document.querySelectorAll('.sr-museum__grid .sr-card');
+  expect(cards()).toHaveLength(20);
+  await act(async () => { fireEvent.click(more); });
+  expect(cards()).toHaveLength(40);
+  expect(more.nextElementSibling.textContent).toMatch(/^40 из /);
+  await act(async () => { fireEvent.change(screen.getByPlaceholderText('Название или модель'), { target: { value: 'шкаф' } }); });
+  expect(cards()).toHaveLength(20);
+  expect(screen.getByTestId('location').textContent).not.toContain('page=');
+});
+
 it('показывает параметры из ссылки и применяет выбор цены к той же подборке', async () => {
   await renderApp('/showroom/catalog/?price=priced&sort=desc&page=2');
   const price = await screen.findByRole('combobox', { name: 'Цена' });

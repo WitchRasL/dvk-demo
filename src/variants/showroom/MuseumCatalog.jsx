@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowDownUp, Search, Tag } from 'lucide-react';
 import { Link, useNavigationType, useSearchParams } from 'react-router';
 import { getIndustry, museumProducts, museumSectionRoute, normalizeSearchKey } from '../../core/catalog/index.js';
-import { catalogCrumbs, productsForScope, showroomPath } from '../../core/catalog/showroom.js';
+import { catalogCrumbs, catalogFolders, productsForScope, showroomPath } from '../../core/catalog/showroom.js';
 import { dimensionAxes, dimensionRanges, fitsDimensions } from '../../core/catalog/showroom-matching.js';
 import { usePageTitle } from '../../core/pages/parts/usePageTitle.js';
 import { wordFor } from '../../core/ui/format.js';
@@ -16,7 +16,7 @@ import { OfferNotice } from '../../core/ui/OfferNotice.jsx';
 const sectionName = 'Музейные витрины';
 const home = { label: 'Главная', to: '/showroom' };
 const section = { label: sectionName, to: museumSectionRoute };
-const pageSize = 12;
+const pageSize = 20;
 const priceOptions = [
   { value: '', label: 'Любая' },
   { value: 'priced', label: 'С указанной ценой' },
@@ -30,6 +30,7 @@ const sortOptions = [
 
 export default function MuseumCatalog({ scope }) {
   const title = scope?.name ?? sectionName;
+  const folders = catalogFolders(scope);
   usePageTitle(title);
   const [urlParams, setParams] = useSearchParams();
   const [params, setDraft] = useState(urlParams);
@@ -83,8 +84,11 @@ export default function MuseumCatalog({ scope }) {
           width={cover.w} height={cover.h} alt="" fetchPriority="high" />}
         <h1>{!scope || scope.code === 'vitriny-dlya-muzeya' ? <>Музейные <em>витрины</em></> : title}</h1>
       </header>
-      {scope?.children.length > 0 && <nav aria-label="Подразделы каталога" className="sr-catalog-children">
-        {scope.children.map(child => <Link key={child.path} to={showroomPath(child.path)}>{child.name}<span aria-hidden="true">↗</span></Link>)}
+      {folders.length > 0 && <nav aria-label="Подразделы каталога" className="sr-catalog-children" data-catalog-direction={scope.direction}>
+        {folders.map(child => <Link key={child.path} to={showroomPath(child.path)}>
+          <span className="sr-catalog-children__name">{child.name}</span>
+          <span aria-hidden="true">↗</span>
+        </Link>)}
       </nav>}
       {industry && <p className="sr-catalog-industry">Подборка по отрасли «{industry.name}» · <Link to={showroomPath(scope.path)}>Все товары раздела</Link></p>}
       <div className="sr-museum__filters" role="search" aria-label="Поиск и фильтры по разделу">
@@ -126,8 +130,8 @@ export default function MuseumCatalog({ scope }) {
         <Link className="sr-link-arrow" to={showroomPath(scope.parent.path)}>Перейти в раздел «{scope.parent.name}» ↗</Link>
       </div> : <p className="sr-museum__empty">Подходящих позиций не найдено. Измените запрос или сбросьте фильтры.</p>}
       {visible.length < results.length && <div className="sr-museum__more">
-        <button type="button" className="sr-btn sr-btn--secondary sr-btn--md" onClick={() => change('page', String(page + 1))}>Показать ещё</button>
-        <span>{visible.length} из {results.length}</span>
+        <button type="button" className="sr-btn sr-btn--primary" onClick={() => change('page', String(page + 1))}>Показать ещё</button>
+        <span aria-live="polite" aria-atomic="true">{visible.length} из {results.length}</span>
       </div>}
       <OfferNotice kind="catalog" />
     </div>

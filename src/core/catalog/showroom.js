@@ -12,6 +12,11 @@ const paths = new Map([[catalog.path, catalog]]);
 const byCode = new Map();
 const aliases = new Map();
 const productsByPath = new Map();
+const folderNames = {
+  'vitriny-dlya-muzeya': 'Музейные витрины',
+  'metallicheskaya-mebel': 'Мебель для производства',
+  verstaki: 'Металлические верстаки',
+};
 const categoryCodes = new Map(taxonomy.directions.flatMap(d => d.sections.flatMap(s =>
   s.categories.map(c => [c.id, new URL(c.sourceUrl).pathname.split('/')[2]]))));
 function normalPath(value) {
@@ -28,6 +33,10 @@ for (const direction of taxonomy.directions) {
 }
 for (const record of selection.sections) {
   const node = { ...record, path: '/catalog/' + record.code + '/', children: [] };
+  if (folderNames[record.code]) {
+    node.searchTerms = record.name;
+    node.name = folderNames[record.code];
+  }
   paths.set(node.path, node);
   byCode.set(record.code, node);
 }
@@ -67,6 +76,16 @@ for (const page of pages.filter(p => p.parent === '/company/partners_and_clients
 }
 
 export const catalogRoot = catalog;
+// Прямые ссылки на вложенные разделы не меняют дерево, адреса товаров и подсчёт позиций.
+export function catalogFolders(scope) {
+  const children = scope?.children ?? [];
+  switch (scope?.direction) {
+    case 'retail': return [byCode.get('vitriny-dlya-muzeya'), ...children];
+    case 'landscape': return [...children, byCode.get('detskie-gorodki')];
+    case 'metal': return [...children, byCode.get('verstaki')];
+    default: return children;
+  }
+}
 export const showroomPages = pages;
 export const showroomPath = path => root + path;
 export function showroomCatalogAt(path) {
@@ -102,9 +121,7 @@ export function productScope(product) {
   return byCode.get(primary) ?? byCode.get(product.groups?.at(-1)) ?? catalog;
 }
 export const showroomSearchRows = [
-  ['Музейные витрины', '/catalog/vitriny-dlya-muzeya/', 'Раздел каталога'],
-  ['Металлические верстаки', '/catalog/verstaki/', 'Раздел каталога'],
-  ...[...paths.values()].map(n => [n.name, n.path, 'Раздел каталога']),
+  ...[...paths.values()].map(n => [n.name, n.path, 'Раздел каталога', n.searchTerms]),
   ...sampleProducts.map(p => [p.name, p.path, 'Товар']),
   ...taxonomy.industries.map(i => [i.name, '/solutions/' + i.slug, 'Решение']),
   ...projects.map(p => [p.title, '/projects/' + p.slug, 'Проект']),

@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router';
 import { getCategory, getSection, museumProducts, museumRouteFor, museumSectionPath } from '../../core/catalog/index.js';
 import { DEMO_REQUEST_ID, isHomeOnlyDemo, isShowroomPreview } from '../../core/demo/demo.js';
-import { showroomRouteFor } from '../../core/catalog/showroom.js';
+import { showroomCatalogAt, showroomRouteFor } from '../../core/catalog/showroom.js';
 import { useNav } from '../../core/layout/nav.js';
 
 export const catalogUrl = 'https://dvk-style.ru/catalog/';
@@ -13,7 +13,11 @@ export const museumShowcases = {
 export function useShowroomNav() {
   const { items, directions } = useNav();
   return { items, directions: directions.map(direction => {
-    const sections = direction.sections.map(section => ({ ...section, sourceUrl: getSection(direction.id, section.id)?.sourceUrl }));
+    const sections = direction.sections.map(section => {
+      const sourceUrl = getSection(direction.id, section.id)?.sourceUrl;
+      const folder = sourceUrl && showroomCatalogAt(new URL(sourceUrl).pathname);
+      return { ...section, name: folder?.name ?? section.name, sourceUrl };
+    });
     function categoryEntry(id, name) {
       const category = getCategory(id);
       const parent = sections.find(s => s.id === category.sectionId);

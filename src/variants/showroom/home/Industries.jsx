@@ -38,7 +38,7 @@ function frameOf(entry, tweaks) {
   if (entry.project) {
     const project = getProject(entry.project);
     const image = project?.images?.[entry.image] ?? project?.images?.[0];
-    return image ? { kind: 'photo', image, caption: `${project.title}${project.city ? `, ${project.city}` : ''} — объект ДВК` } : null;
+    return image ? { kind: 'photo', image, caption: `${project.title}${project.city ? `, ${project.city}` : ''} - объект ДВК` } : null;
   }
   const product = getProduct(entry.product);
   const image = product?.images?.[0];
@@ -93,7 +93,7 @@ export function Industries() {
               Решения для вашего <em>объекта</em>
             </>
           }
-          lead="Для музея, магазина, торгового центра или двора — выберите свой объект и посмотрите подходящее оборудование в каталоге ДВК Стиль."
+          lead="Для музея, магазина, торгового центра или двора - выберите свой объект и посмотрите подходящее оборудование в каталоге ДВК Стиль."
         />
         <div className="sr-industries__layout">
           <div {...tabs.listProps} aria-label="Отрасли" className="sr-industries__tabs">

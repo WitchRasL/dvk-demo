@@ -26,7 +26,7 @@ const HOVER_CLOSE_MS = 220;
 /** Знак ДВК: две латунные наклонные планки (развитие знака из референса) и словесный знак. */
 export function Logo({ to, className, onClick, id }) {
   return (
-    <Link id={id} to={to} onClick={onClick} className={cn('sr-logo', className)} aria-label="ДВК Стиль — на главную">
+    <Link id={id} to={to} onClick={onClick} className={cn('sr-logo', className)} aria-label="ДВК Стиль - на главную">
       <svg className="sr-logo__mark" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
         <use href={asset('images/brand/dvk-style-modern.svg#mark')} />
       </svg>

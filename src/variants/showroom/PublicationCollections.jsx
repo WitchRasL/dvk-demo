@@ -30,7 +30,7 @@ export function PublicationCards({ paths, label, albums = false }) {
       <div className="sr-publication-caption">
         {page.date && <time dateTime={page.date}>{new Date(page.date + 'T12:00:00Z').toLocaleDateString('ru-RU', { timeZone: 'UTC' })}</time>}
         <h3>{page.title}<ArrowUpRight size={16} aria-hidden="true" /></h3>
-        {albums ? <p>Фотографий в альбоме — {copy[path].gallery.length}</p> : card?.summary && <p>{card.summary}</p>}
+        {albums ? <p>Фотографий в альбоме - {copy[path].gallery.length}</p> : card?.summary && <p>{card.summary}</p>}
       </div>
     </Link>
       {albums && card?.summary && <details className="sr-album-description">

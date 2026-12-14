@@ -17,7 +17,7 @@ import { formatPhone } from './phone.js';
 import { useQuiz } from './quiz.js';
 import { OTHER_CITY, validateFile, validateStep } from './validation.js';
 
-const UNSURE_DIRECTION = 'Пока не знаю — нужна консультация';
+const UNSURE_DIRECTION = 'Пока не знаю - нужна консультация';
 const OTHER_OBJECT = 'Другое';
 const TIMING_OPTIONS = ['Как можно скорее', 'В ближайшие 1–3 месяца', 'Через 3–6 месяцев и позже', 'Пока оцениваю варианты'];
 const FILE_ACCEPT = '.pdf,.jpg,.jpeg,.png,.dwg,application/pdf,image/jpeg,image/png';
@@ -84,7 +84,7 @@ function StepProgress({ steps, step }) {
             <span className={cn('flex items-center gap-1 truncate', current ? 'font-medium text-fg' : 'text-fg-muted')}>
               {done ? <Check className="size-3.5 shrink-0" aria-hidden="true" /> : <span className="tabular" aria-hidden="true">{index + 1}</span>}
               <span className="truncate">{STEP_LABELS[stepId]}</span>
-              <span className="sr-only">{done ? ' — готово' : current ? ' — текущий шаг' : ''}</span>
+              <span className="sr-only">{done ? ' - готово' : current ? ' - текущий шаг' : ''}</span>
             </span>
           </li>
         );
@@ -388,7 +388,7 @@ export function Quiz({ className, labelledBy, title, privacyUrl, catalogHref, co
                 {(!compact || kp.count > 0) && <p className="text-sm text-fg-muted">
                   {kp.count
                     ? `К заявке приложим вашу подборку: ${kp.count} из запроса КП.`
-                    : 'Подборки товаров нет — это нормально: подберём оборудование сами.'}
+                    : 'Подборки товаров нет - это нормально: подберём оборудование сами.'}
                 </p>}
               </div>
             </fieldset>

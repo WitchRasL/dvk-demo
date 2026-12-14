@@ -17,7 +17,7 @@ export class ErrorBoundary extends Component {
     return (
       <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-4 px-6 font-body">
         <h1 className="text-2xl font-semibold">Не удалось открыть страницу</h1>
-        <p className="text-fg-muted">Возможно, прототип обновился. Обновите страницу — обычно этого достаточно.</p>
+        <p className="text-fg-muted">Возможно, прототип обновился. Обновите страницу - обычно этого достаточно.</p>
         <div>
           <button
             type="button"
