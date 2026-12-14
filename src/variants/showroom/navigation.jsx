@@ -5,9 +5,20 @@ import { showroomCatalogAt, showroomRouteFor } from '../../core/catalog/showroom
 import { useNav } from '../../core/layout/nav.js';
 
 export const catalogUrl = 'https://dvk-style.ru/catalog/';
+export const clientAnchor = client => client.logo && 'client-' + client.logo.base.split('/').pop();
+
+export function clientLink(client) {
+  const { sourceUrl } = client;
+  if (isShowroomPreview() && sourceUrl && new URL(sourceUrl).pathname === '/company/') {
+    return { to: '/showroom/company/partners_and_clients/#' + clientAnchor(client) };
+  }
+  return { sourceUrl };
+}
+
 export const museumShowcases = {
   id: 'museum-equipment', name: 'Музейные витрины',
-  sourceUrl: new URL(museumSectionPath, catalogUrl).href, count: museumProducts.length,
+  sourceUrl: new URL(museumSectionPath, catalogUrl).href,
+  count: isShowroomPreview() ? showroomCatalogAt(museumSectionPath).count : museumProducts.length,
 };
 
 export function useShowroomNav() {
@@ -46,7 +57,8 @@ export function SectionLink({ to, targetId, onClick, children, ...props }) {
   }
   const sameSection = onHome && (targetId === DEMO_REQUEST_ID || to === '/showroom#' + targetId);
   if (!isHomeOnlyDemo() && !sameSection) return <Link to={to} onClick={onClick} {...props}>{children}</Link>;
-  return <a href={'#' + targetId} {...props} onClick={event => {
+  return <a href={(isShowroomPreview() ? '#/showroom#' : '#') + targetId} {...props} onClick={event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
     const inDialog = event.currentTarget.closest('dialog[open], [aria-modal="true"]');
     onClick?.(event);

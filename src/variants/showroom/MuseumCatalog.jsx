@@ -4,6 +4,7 @@ import { Link, useNavigationType, useSearchParams } from 'react-router';
 import { getIndustry, museumProducts, museumSectionRoute, normalizeSearchKey } from '../../core/catalog/index.js';
 import { catalogCrumbs, catalogFolders, productsForScope, showroomPath } from '../../core/catalog/showroom.js';
 import { dimensionAxes, dimensionRanges, fitsDimensions } from '../../core/catalog/showroom-matching.js';
+import { searchMatcher } from '../../core/catalog/text.js';
 import { usePageTitle } from '../../core/pages/parts/usePageTitle.js';
 import { wordFor } from '../../core/ui/format.js';
 import { imageSrc, srcSet } from '../../lib/images.js';
@@ -41,7 +42,7 @@ export default function MuseumCatalog({ scope }) {
   const query = params.get('q') ?? '';
   const price = params.get('price') ?? '';
   const order = params.get('sort') ?? '';
-  const words = normalizeSearchKey(query).split(' ').filter(Boolean);
+  const matches = searchMatcher(query);
   const industry = scope && getIndustry(params.get('industry'));
   const source = scope ? productsForScope(scope) : museumProducts;
   const { ranges, error } = dimensionRanges(params);
@@ -51,8 +52,7 @@ export default function MuseumCatalog({ scope }) {
     if (industry && !product.industries.includes(industry.id)) return false;
     const hasPrice = product.price != null;
     if ((price === 'priced' && !hasPrice) || (price === 'request' && hasPrice)) return false;
-    const name = normalizeSearchKey(product.name);
-    return words.every(word => name.includes(word));
+    return matches(normalizeSearchKey(product.name));
   });
   if (order === 'asc' || order === 'desc') {
     results.sort((a, b) => {

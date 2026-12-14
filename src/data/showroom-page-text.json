@@ -282,7 +282,7 @@
     "links": [
       [
         "металлической мебели",
-        "/catalog/metallicheskaya-mebel/"
+        "/catalog/metal/"
       ],
       [
         "металлических шкафов",
@@ -364,7 +364,7 @@
       ],
       [
         "металлической мебели",
-        "/catalog/metallicheskaya-mebel/"
+        "/catalog/metal/"
       ]
     ],
     "originals": [
@@ -484,11 +484,11 @@
     "links": [
       [
         "металлической мебели",
-        "/catalog/metallicheskaya-mebel/"
+        "/catalog/metal/"
       ],
       [
         "музейных витрин",
-        "/catalog/muzeynoe-oborudovanie/"
+        "/catalog/vitriny-dlya-muzeya/"
       ],
       [
         "верстаков",
@@ -508,7 +508,7 @@
       ],
       [
         "металлических стеллажей",
-        "/catalog/skladskie-stellazhi/"
+        "/catalog/metallicheskie-stellazhi/"
       ],
       [
         "малых архитектурных форм",
@@ -553,7 +553,7 @@
       ],
       [
         "металлические стеллажи",
-        "/catalog/skladskie-stellazhi/"
+        "/catalog/metallicheskie-stellazhi/"
       ]
     ],
     "originals": [
@@ -626,7 +626,7 @@
     "links": [
       [
         "каталоге металлической мебели",
-        "/catalog/metallicheskaya-mebel/"
+        "/catalog/metal/"
       ],
       [
         "верстаков",
@@ -743,7 +743,7 @@
       ],
       [
         "стеллажи",
-        "/catalog/skladskie-stellazhi/"
+        "/catalog/metallicheskie-stellazhi/"
       ],
       [
         "шкафы для документов",
@@ -805,7 +805,7 @@
       ],
       [
         "балансиры",
-        "/catalog/balansiry/"
+        "/catalog/kacheli-balansiry/"
       ],
       [
         "качалки на пружине",
@@ -813,7 +813,7 @@
       ],
       [
         "площадки, стилизованные под целые замки",
-        "/catalog/detskie-gorodki/detskaya-ploshchadka-g-53/"
+        "/catalog/detskie-igrovye-kompleksy/?q=Г-42"
       ]
     ],
     "originals": [
@@ -835,7 +835,7 @@
         "/catalog/detskie-ploshchadki/"
       ],
       [
-        "етские горки",
+        "детские горки",
         "/catalog/gorki-detskie/"
       ],
       [
@@ -1114,7 +1114,7 @@
     "links": [
       [
         "по изготовлению музейных витрин",
-        "/catalog/muzeynoe-oborudovanie/"
+        "/catalog/vitriny-dlya-muzeya/"
       ]
     ],
     "originals": [
@@ -1195,10 +1195,6 @@
       [
         "производстве верстаков",
         "/catalog/verstaki/"
-      ],
-      [
-        "легкие верстаки",
-        "/catalog/verstaki-metallicheskie-serii-vl-k-do-200-kg/"
       ],
       [
         "системы хранения инструмента",
@@ -1469,8 +1465,12 @@
   "/news/kak-karuseli-deystvuyut-na-detey/": {
     "links": [
       [
-        "детская площадка и карусели",
+        "Детские площадки",
         "/catalog/detskie-ploshchadki/"
+      ],
+      [
+        "Карусели",
+        "/catalog/karuseli-detskie/"
       ]
     ],
     "originals": [
@@ -1489,7 +1489,7 @@
     "links": [
       [
         "стеллажи.",
-        "/catalog/skladskie-stellazhi/"
+        "/catalog/metallicheskie-stellazhi/"
       ],
       [
         "располагаться паллеты",
@@ -1531,11 +1531,11 @@
     "links": [
       [
         "мебель металлическая",
-        "/catalog/metallicheskaya-mebel/"
+        "/catalog/metal/"
       ],
       [
         "гардеробные шкафы",
-        "/catalog/shkafy-dlya-odezhdy/"
+        "/catalog/metallicheskie-garderobnye-shkafy/"
       ]
     ],
     "originals": [
@@ -1689,7 +1689,7 @@
     "links": [
       [
         "Прилавок - витрина",
-        "/services/transportnye-uslugi/dostavka-transportom-tk-samovyvoz/"
+        "/catalog/prilavki-vitriny/"
       ],
       [
         "изготавливаем прилавки на заказ",
@@ -1758,7 +1758,7 @@
       ],
       [
         "эконом-варианты музейных витрин серии ВТ",
-        "/catalog/vitriny/muzeynoe-oborudovanie-vt-11/"
+        "/catalog/vitriny-dlya-muzeya/?q=ВТ-"
       ]
     ],
     "originals": [
@@ -1964,8 +1964,12 @@
   "/news/novye-resheniya-v-dizayne-torgovogo-oborudovaniya/": {
     "links": [
       [
-        "модульные ювелирные витрины серии ЮВ 16/17",
-        "/catalog/vitriny/vitrina-yuvelirnaya-yuv-15/"
+        "Витрины ЮВ-16",
+        "/catalog/yuvelirnoe-torgovoe-oborudovanie/?q=ЮВ-16"
+      ],
+      [
+        "Витрины ЮВ-17",
+        "/catalog/yuvelirnoe-torgovoe-oborudovanie/?q=ЮВ-17"
       ],
       [
         "выставочные комплексы для сувениров",
@@ -2044,7 +2048,7 @@
       ],
       [
         "стильные витрины для салонов сотовой связи",
-        "/catalog/dlya-magazinov-bytovoy-tekhniki/"
+        "/catalog/dlya-magazinov-bytovoy-tekhniki/?q=витрин"
       ],
       [
         "серии ювелирного торгового оборудования",
@@ -2213,7 +2217,7 @@
     "links": [
       [
         "каталоге металлической мебели",
-        "/catalog/metallicheskaya-mebel/"
+        "/catalog/metal/"
       ],
       [
         "металлические шкафы различного назначения",
@@ -2267,7 +2271,7 @@
       ],
       [
         "шкафы гардеробные",
-        "/catalog/shkafy-dlya-odezhdy/"
+        "/catalog/metallicheskie-garderobnye-shkafy/"
       ]
     ],
     "originals": [
@@ -2386,7 +2390,7 @@
       ],
       [
         "стеллажи для магазинов сотовой связи",
-        "/catalog/dlya-magazinov-bytovoy-tekhniki/"
+        "/catalog/dlya-magazinov-bytovoy-tekhniki/?q=стеллаж"
       ]
     ],
     "originals": [
@@ -2405,7 +2409,7 @@
     "links": [
       [
         "металлической мебели",
-        "/catalog/metallicheskaya-mebel/"
+        "/catalog/metal/"
       ],
       [
         "металлические шкафы",
@@ -2427,7 +2431,7 @@
   "/news/modernizatsiya-proizvodstva/": {
     "links": [
       [
-        "т",
+        "торговом оборудовании",
         "/catalog/torgovoe-oborudovanie/"
       ]
     ],
@@ -2497,7 +2501,7 @@
     "links": [
       [
         "металлические паллетные стеллажи",
-        "/catalog/metallicheskaya-mebel/"
+        "/catalog/stellazhi-frontalnye/"
       ]
     ],
     "originals": [
@@ -2516,7 +2520,7 @@
     "links": [
       [
         "Металлические разборные стеллажи",
-        "/catalog/skladskie-stellazhi/"
+        "/catalog/metallicheskie-stellazhi/"
       ]
     ],
     "originals": [
@@ -2539,7 +2543,7 @@
       ],
       [
         "Торговые стеллажи",
-        "/catalog/skladskie-stellazhi/"
+        "/catalog/retail/?q=торговый стеллаж"
       ]
     ],
     "originals": [
@@ -2558,7 +2562,7 @@
     "links": [
       [
         "Металлические стеллажи",
-        "/catalog/skladskie-stellazhi/"
+        "/catalog/metallicheskie-stellazhi/"
       ]
     ],
     "originals": [
@@ -2615,7 +2619,7 @@
     "links": [
       [
         "торговая мебель на заказ",
-        "/catalog/torgovoe-oborudovanie/"
+        "/catalog/torgovaya-mebel/"
       ]
     ],
     "originals": [
@@ -2634,7 +2638,7 @@
     "links": [
       [
         "Пристенные стеллажи",
-        "/catalog/torgovoe-oborudovanie/"
+        "/catalog/retail/?q=пристенный стеллаж"
       ]
     ],
     "originals": [
@@ -2653,7 +2657,7 @@
     "links": [
       [
         "торговое оборудование для магазинов одежды.",
-        "/catalog/torgovoe-oborudovanie/"
+        "/catalog/oborudovanie-dlya-odezhdy/"
       ]
     ],
     "originals": [
@@ -2672,7 +2676,7 @@
     "links": [
       [
         "Стеклянные витрины",
-        "/catalog/torgovoe-oborudovanie/"
+        "/catalog/vitriny-steklyannye/"
       ]
     ],
     "originals": [
@@ -2805,7 +2809,7 @@
     "links": [
       [
         "мебель для торгового зала",
-        "/catalog/torgovoe-oborudovanie/"
+        "/catalog/torgovaya-mebel/"
       ]
     ],
     "originals": [
@@ -2899,11 +2903,11 @@
   "/articles/torgovoe-oborudovanie/prilavki-i-vitriny/": {
     "links": [
       [
-        "Прилавки и витрины",
+        "Прилавки",
         "/catalog/prilavki/"
       ],
       [
-        "прилавки и витрины",
+        "Витрины",
         "/catalog/vitriny/"
       ]
     ],
@@ -2946,11 +2950,11 @@
       ],
       [
         "стеклянные витрины",
-        "/catalog/vitriny/"
+        "/catalog/vitriny-steklyannye/"
       ],
       [
         "грузовые и паллетные стеллажи",
-        "/catalog/metallicheskaya-mebel/"
+        "/catalog/stellazhi-frontalnye/"
       ]
     ],
     "originals": [
@@ -2969,7 +2973,7 @@
     "links": [
       [
         "Идеальный шкаф для офиса",
-        "/catalog/metallicheskie-shkafy/"
+        "/catalog/shkafy-ofisnye-/"
       ]
     ],
     "originals": [
@@ -3026,7 +3030,7 @@
     "links": [
       [
         "Игровые комплексы серии ДИКС",
-        "/catalog/kompleksy-so-sportivnymi-elementami/"
+        "/catalog/kompleksy-so-sportivnymi-elementami/?q=ДИКС"
       ],
       [
         "купить детский городок уличный",
@@ -5926,7 +5930,7 @@
         " и ",
         [
           "a",
-          "https://dvk-style.ru/catalog/metallicheskaya-mebel/",
+          "/catalog/metal/",
           "металлической мебели"
         ],
         ". "

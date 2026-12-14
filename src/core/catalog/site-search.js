@@ -1,4 +1,4 @@
-import { normalizeSearchKey } from './text.js';
+import { normalizeSearchKey, searchMatcher } from './text.js';
 import { getDirections } from './lookup.js';
 import { showroomSearchRows } from './showroom.js';
 
@@ -42,9 +42,10 @@ export function searchSite(query, entries, limit = 7) {
   const key = normalizeSearchKey(query);
   if (!key) return [];
   const tokens = key.split(' ');
+  const matches = searchMatcher(query);
   const scored = [];
   for (const entry of entries) {
-    if (!tokens.every(token => entry.key.includes(token))) continue;
+    if (!matches(entry.key)) continue;
     const rank = (entry.key === key ? 120 : 0) + (paths.has(entry.path) ? 48 : 0)
       + (entry.kind === 'Товар' ? 0 : 25) + (entry.key.startsWith(key) ? 22 : 0)
       + (tokens.every(token => (' ' + entry.key).includes(' ' + token)) ? 14 : 0);

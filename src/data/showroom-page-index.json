@@ -135,7 +135,7 @@
     "path": "/services/dostavka-transportom-tk-samovyvoz/",
     "title": "Доставка транспортом ТК, самовывоз",
     "parent": "/services/",
-    "alias": "/services/transportnye-uslugi/"
+    "alias": "/services/transportnye-uslugi/dostavka-transportom-tk-samovyvoz/"
   },
   {
     "path": "/projects/dizayn-oborudovaniya-dlya-aptek/",

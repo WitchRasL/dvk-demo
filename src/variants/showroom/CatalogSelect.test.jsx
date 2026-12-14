@@ -7,6 +7,14 @@ installBrowserStubs();
 afterEach(cleanup);
 afterAll(() => vi.unstubAllEnvs());
 
+it('открывает по ссылке на ЮВ-16 только эту серию, без ПЮ-16 и ВЮ-16', async () => {
+  await renderApp('/showroom/catalog/yuvelirnoe-torgovoe-oborudovanie/?q=' + encodeURIComponent('ЮВ-16'));
+  await screen.findByDisplayValue('ЮВ-16');
+  const cards = document.querySelectorAll('.sr-museum__grid .sr-card');
+  expect(cards.length).toBeGreaterThan(0);
+  for (const card of cards) expect(card.textContent).toContain('ЮВ-16');
+});
+
 it('добавляет по 20 товаров и возвращает первую порцию при изменении фильтров', async () => {
   await renderApp('/showroom/catalog/metal/');
   const more = await screen.findByRole('button', { name: 'Показать ещё' });

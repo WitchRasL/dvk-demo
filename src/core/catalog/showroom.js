@@ -31,8 +31,12 @@ for (const direction of taxonomy.directions) {
   byCode.set(direction.id, node);
   catalog.children.push(node);
 }
+const groupCounts = new Map();
+for (const product of selection.products) {
+  for (const code of product.groups) groupCounts.set(code, (groupCounts.get(code) ?? 0) + 1);
+}
 for (const record of selection.sections) {
-  const node = { ...record, path: '/catalog/' + record.code + '/', children: [] };
+  const node = { ...record, count: groupCounts.get(record.code) ?? 0, path: '/catalog/' + record.code + '/', children: [] };
   if (folderNames[record.code]) {
     node.searchTerms = record.name;
     node.name = folderNames[record.code];
@@ -43,7 +47,8 @@ for (const record of selection.sections) {
 for (const record of selection.sections) {
   const node = byCode.get(record.code);
   node.parent = byCode.get(record.parent);
-  node.parent.children.push(node);
+  // Сохранённые адреса пустых серий остаются доступны, но в навигации их не предлагаем.
+  if (node.count) node.parent.children.push(node);
 }
 for (const direction of taxonomy.directions) {
   for (const section of direction.sections) {
@@ -100,9 +105,11 @@ export function showroomRouteFor(source) {
   try { url = new URL(source, base); } catch { return null; }
   if (!ownedHosts.has(url.hostname)) return null;
   const path = normalPath(url.pathname);
-  const target = paths.get(path)?.path ?? aliases.get(path)?.path ?? special.get(path) ??
+  const folder = paths.get(path) ?? aliases.get(path);
+  const query = folder && url.searchParams.get('q')?.trim();
+  const target = folder?.path ?? special.get(path) ??
     pagesByPath.get(path)?.alias ?? pagesByPath.get(path)?.path ?? productsByPath.get(path)?.path;
-  return target == null ? null : root + target;
+  return target == null ? null : root + target + (query ? '?q=' + encodeURIComponent(query) : '');
 }
 export function productsForScope(scope) {
   if (!scope || scope === catalog) return sampleProducts;
@@ -121,7 +128,7 @@ export function productScope(product) {
   return byCode.get(primary) ?? byCode.get(product.groups?.at(-1)) ?? catalog;
 }
 export const showroomSearchRows = [
-  ...[...paths.values()].map(n => [n.name, n.path, 'Раздел каталога', n.searchTerms]),
+  ...[...paths.values()].filter(n => n.count !== 0).map(n => [n.name, n.path, 'Раздел каталога', n.searchTerms]),
   ...sampleProducts.map(p => [p.name, p.path, 'Товар']),
   ...taxonomy.industries.map(i => [i.name, '/solutions/' + i.slug, 'Решение']),
   ...projects.map(p => [p.title, '/projects/' + p.slug, 'Проект']),

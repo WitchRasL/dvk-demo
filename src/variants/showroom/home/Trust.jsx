@@ -1,4 +1,4 @@
-import { SiteLink } from '../navigation.jsx';
+import { clientLink, SiteLink } from '../navigation.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { getCompany } from '../../../core/catalog/index.js';
@@ -37,7 +37,7 @@ function ClientGallery({ clients }) {
       <ul className="sr-trust__logos" ref={track} id="sr-client-list" aria-label="Заказчики ДВК Стиль">
         {clients.map(client => (
           <li key={client.name}>
-            <SiteLink sourceUrl={client.sourceUrl} className="sr-trust__plaque">
+            <SiteLink {...clientLink(client)} className="sr-trust__plaque">
               <img src={imageSrc(client.logo.base)} width={client.logo.w} height={client.logo.h} alt={client.name} loading="lazy" decoding="async" />
             </SiteLink>
           </li>

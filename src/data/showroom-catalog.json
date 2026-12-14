@@ -22292,7 +22292,10 @@
       "categoryId": "hardware-store-equipment",
       "groups": [
         "oborudovanie-dlya-stroitelnykh-magazinov",
-        "torgovaya-mebel"
+        "torgovaya-mebel",
+        "stellazhi-frontalnye",
+        "metallicheskie-stellazhi",
+        "skladskie-stellazhi"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/oborudovanie-dlya-stroitelnykh-magazinov/stellazh-palletnyy-sp-1/",
       "images": [
@@ -26476,7 +26479,8 @@
         "vitriny-dlya-muzeya",
         "vitriny-otkrytye",
         "vitriny-s-podsvetkoy",
-        "vitriny-steklyannye"
+        "vitriny-steklyannye",
+        "muzeynye-kompleksy"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/muzeynoe-oborudovanie/kompleks-muzeynykh-vitrin-dsv-1/",
       "images": [
@@ -40277,7 +40281,8 @@
         "vitriny",
         "vitriny-dlya-muzeya",
         "vitriny-s-podsvetkoy",
-        "vitriny-steklyannye"
+        "vitriny-steklyannye",
+        "muzeynye-kompleksy"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/torgovoe-oborudovanie/muzeynyy-kompleks-dlya-znamyen-mkz-1/",
       "images": [
@@ -40610,7 +40615,8 @@
         "vitriny",
         "vitriny-dlya-muzeya",
         "vitriny-s-podsvetkoy",
-        "vitriny-steklyannye"
+        "vitriny-steklyannye",
+        "muzeynye-kompleksy"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/muzeynoe-oborudovanie/muzeynyy-kompleks-mvp-13/",
       "images": [
@@ -41202,7 +41208,8 @@
         "vitriny",
         "vitriny-dlya-muzeya",
         "vitriny-s-podsvetkoy",
-        "vitriny-steklyannye"
+        "vitriny-steklyannye",
+        "muzeynye-kompleksy"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/muzeynoe-oborudovanie/muzeynyy-kompleks-mkz-2/",
       "images": [
@@ -41244,7 +41251,8 @@
         "vitriny",
         "vitriny-dlya-muzeya",
         "vitriny-s-podsvetkoy",
-        "vitriny-steklyannye"
+        "vitriny-steklyannye",
+        "muzeynye-kompleksy"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/vitriny-dlya-muzeya/muzeynyy-kompleks-mkz-3/",
       "images": [
@@ -41286,7 +41294,8 @@
         "vitriny",
         "vitriny-dlya-muzeya",
         "vitriny-s-podsvetkoy",
-        "vitriny-steklyannye"
+        "vitriny-steklyannye",
+        "muzeynye-kompleksy"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/vitriny-steklyannye/muzeynyy-kompleks-mkz-4/",
       "images": [
@@ -42039,7 +42048,8 @@
         "vitriny-dlya-muzeya",
         "vitriny-otkrytye",
         "vitriny-s-podsvetkoy",
-        "vitriny-steklyannye"
+        "vitriny-steklyannye",
+        "muzeynye-kompleksy"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/muzeynoe-oborudovanie/muzeynyy-kompleks-dsv-2/",
       "images": [
@@ -45567,7 +45577,8 @@
         "metallicheskie-shkafy",
         "shkafy-dlya-odezhdy",
         "shkafy-dlya-razdevalok",
-        "shkafy-metallicheskie-napolnye"
+        "shkafy-metallicheskie-napolnye",
+        "mebel-dlya-fitnesa"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-odezhdy/shkaf-dlya-odezhdy-praktik-ls-31/",
       "images": [
@@ -45611,7 +45622,8 @@
         "metallicheskie-shkafy",
         "shkafy-dlya-odezhdy",
         "shkafy-dlya-razdevalok",
-        "shkafy-metallicheskie-napolnye"
+        "shkafy-metallicheskie-napolnye",
+        "mebel-dlya-fitnesa"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-odezhdy/shkaf-dlya-odezhdy-praktik-ls-41/",
       "images": [
@@ -45648,7 +45660,8 @@
         "shkafy-dlya-odezhdy",
         "shkafy-dlya-razdevalok",
         "shkafy-metallicheskie-dvukhsektsionnye",
-        "shkafy-metallicheskie-napolnye"
+        "shkafy-metallicheskie-napolnye",
+        "mebel-dlya-fitnesa"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-odezhdy/shkaf-dlya-odezhdy-praktik-ls-21-80/",
       "images": [
@@ -45684,7 +45697,8 @@
         "metallicheskie-shkafy",
         "shkafy-dlya-odezhdy",
         "shkafy-dlya-razdevalok",
-        "shkafy-metallicheskie-napolnye"
+        "shkafy-metallicheskie-napolnye",
+        "mebel-dlya-fitnesa"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-odezhdy/shkaf-dlya-odezhdy-praktik-ls-22/",
       "images": [
@@ -50015,7 +50029,8 @@
         "shkafy-dlya-odezhdy",
         "shkafy-dlya-razdevalok",
         "shkafy-metallicheskie-dvukhsektsionnye",
-        "shkafy-metallicheskie-napolnye"
+        "shkafy-metallicheskie-napolnye",
+        "mebel-dlya-fitnesa"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-odezhdy/shkaf-dlya-odezhdy-praktik-ls-21-60/",
       "images": [
@@ -51173,7 +51188,8 @@
         "metallicheskie-shkafy",
         "shkafy-dlya-odezhdy",
         "shkafy-dlya-razdevalok",
-        "shkafy-metallicheskie-napolnye"
+        "shkafy-metallicheskie-napolnye",
+        "mebel-dlya-fitnesa"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-odezhdy/shkaf-dlya-odezhdy-praktik-ls-001-pristavnaya-sektsiya/",
       "images": [
@@ -51214,7 +51230,8 @@
         "shkafy-dlya-odezhdy",
         "shkafy-dlya-razdevalok",
         "shkafy-metallicheskie-dvukhsektsionnye",
-        "shkafy-metallicheskie-napolnye"
+        "shkafy-metallicheskie-napolnye",
+        "mebel-dlya-fitnesa"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-odezhdy/shkaf-dlya-odezhdy-praktik-ls-21-u/",
       "images": [
@@ -51254,7 +51271,8 @@
         "metallicheskie-shkafy",
         "shkafy-dlya-odezhdy",
         "shkafy-dlya-razdevalok",
-        "shkafy-metallicheskie-napolnye"
+        "shkafy-metallicheskie-napolnye",
+        "mebel-dlya-fitnesa"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-odezhdy/shkaf-dlya-odezhdy-praktik-ls-24/",
       "images": [
@@ -51294,7 +51312,8 @@
         "metallicheskie-shkafy",
         "shkafy-dlya-odezhdy",
         "shkafy-dlya-razdevalok",
-        "shkafy-metallicheskie-napolnye"
+        "shkafy-metallicheskie-napolnye",
+        "mebel-dlya-fitnesa"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-odezhdy/shkaf-dlya-odezhdy-praktik-ls-34/",
       "images": [
@@ -71007,7 +71026,8 @@
         "shkafy-dlya-odezhdy",
         "shkafy-dlya-razdevalok",
         "shkafy-metallicheskie-dvukhsektsionnye",
-        "shkafy-metallicheskie-napolnye"
+        "shkafy-metallicheskie-napolnye",
+        "mebel-dlya-fitnesa"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-odezhdy/shkaf-dlya-odezhdy-praktik-ls-21-80u/",
       "images": [
@@ -76744,7 +76764,8 @@
         "metallicheskie-shkafy",
         "shkafy-dlya-odezhdy",
         "shkafy-dlya-razdevalok",
-        "shkafy-metallicheskie-napolnye"
+        "shkafy-metallicheskie-napolnye",
+        "mebel-dlya-fitnesa"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-odezhdy/shkaf-dlya-odezhdy-shrm-14/",
       "images": [
@@ -76788,7 +76809,8 @@
         "metallicheskie-shkafy",
         "shkafy-dlya-odezhdy",
         "shkafy-dlya-razdevalok",
-        "shkafy-metallicheskie-napolnye"
+        "shkafy-metallicheskie-napolnye",
+        "mebel-dlya-fitnesa"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-odezhdy/shkaf-dlya-odezhdy-shrm-21/",
       "images": [
@@ -103921,7 +103943,8 @@
         "metallicheskie-shkafy",
         "shkafy-dlya-odezhdy",
         "shkafy-dlya-razdevalok",
-        "shkafy-metallicheskie-napolnye"
+        "shkafy-metallicheskie-napolnye",
+        "mebel-dlya-fitnesa"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-odezhdy/shkaf-dlya-odezhdy-praktik-ls-01-40/",
       "images": [
@@ -104005,7 +104028,8 @@
         "metallicheskie-shkafy",
         "shkafy-dlya-odezhdy",
         "shkafy-dlya-razdevalok",
-        "shkafy-metallicheskie-napolnye"
+        "shkafy-metallicheskie-napolnye",
+        "mebel-dlya-fitnesa"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-odezhdy/shkaf-dlya-odezhdy-praktik-ls-001-40-pristavnaya-sektsiya/",
       "images": [
@@ -119581,7 +119605,8 @@
         "metallicheskie-shkafy",
         "shkafy-dlya-odezhdy",
         "shkafy-dlya-razdevalok",
-        "shkafy-metallicheskie-napolnye"
+        "shkafy-metallicheskie-napolnye",
+        "mebel-dlya-fitnesa"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-odezhdy/shkaf-dlya-odezhdy-shrm-14-m/",
       "images": [
@@ -135467,7 +135492,8 @@
         "metallicheskie-shkafy",
         "shkafy-dlya-odezhdy",
         "shkafy-dlya-razdevalok",
-        "shkafy-metallicheskie-napolnye"
+        "shkafy-metallicheskie-napolnye",
+        "mebel-dlya-fitnesa"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-odezhdy/shkaf-dlya-odezhdy-shrm-28-new/",
       "images": [
@@ -135511,7 +135537,8 @@
         "metallicheskie-shkafy",
         "shkafy-dlya-odezhdy",
         "shkafy-dlya-razdevalok",
-        "shkafy-metallicheskie-napolnye"
+        "shkafy-metallicheskie-napolnye",
+        "mebel-dlya-fitnesa"
       ],
       "sourceUrl": "https://dvk-style.ru/catalog/shkafy-dlya-odezhdy/shkaf-dlya-odezhdy-shrm-312/",
       "images": [

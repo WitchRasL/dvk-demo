@@ -113,7 +113,7 @@ describe('Публикация каталога V3', () => {
       if (page.parent) expect(showroomPageAt(page.parent)).toBeDefined();
       expect(showroomRouteFor(page.path)).toBeTruthy();
     }
-    expect(showroomRouteFor('/services/dostavka-transportom-tk-samovyvoz/')).toBe('/showroom/services/transportnye-uslugi/');
+    expect(showroomRouteFor('/services/dostavka-transportom-tk-samovyvoz/')).toBe('/showroom/services/transportnye-uslugi/dostavka-transportom-tk-samovyvoz/');
     expect(showroomRouteFor('/company/contacts/')).toBe('/showroom/contacts');
     expect(showroomRouteFor('/company/index.php')).toBe('/showroom/company/');
     expect(showroomRouteFor('/company/partners_and_clients/clients/')).toBe('/showroom/company/partners_and_clients/');

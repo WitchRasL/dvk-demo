@@ -174,7 +174,7 @@ function IndustryView({ industry }) {
                     className="flex items-baseline justify-between gap-4 py-3 text-base text-fg transition-[opacity] duration-fast ease-out hover:bg-surface-2"
                   >
                     <span>{category.name}</span>
-                    <span className="tabular text-sm text-fg-muted" title="Позиций на dvk-style.ru">
+                    <span className="tabular text-sm text-fg-muted" title="Позиций в каталоге">
                       {category.count}
                     </span>
                   </Link>

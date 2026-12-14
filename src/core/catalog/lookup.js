@@ -2,26 +2,38 @@
 // Индексы строятся один раз при загрузке модуля; сами данные приходят из data.js.
 import { categories, clientGeography, company, products, featuredProducts, projects } from './data.js';
 import { museumProducts } from './museum.js';
-import { sampleProducts } from './showroom.js';
+import { sampleProducts, showroomCatalogAt } from './showroom.js';
 import { showroomGallery } from './showroom-gallery.js';
 import { isShowroomPreview } from '../demo/demo.js';
 import { UNKNOWN } from './labels.js';
+
+const showroom = isShowroomPreview();
+function catalogCount(entry) {
+  if (!showroom || !entry.sourceUrl) return entry.count;
+  return showroomCatalogAt(new URL(entry.sourceUrl).pathname)?.count ?? entry.count;
+}
 
 /** Дерево с обратными ссылками: у раздела есть directionId, у категории — sectionId и directionId. */
 const directions = (categories?.directions ?? []).map((direction) => ({
   ...direction,
   sections: (direction.sections ?? []).map((section) => ({
     ...section,
+    count: catalogCount(section),
     directionId: direction.id,
     categories: (section.categories ?? []).map((category) => ({
       ...category,
+      count: catalogCount(category),
       sectionId: section.id,
       directionId: direction.id,
     })),
   })),
 }));
 
-const industries = categories?.industries ?? [];
+const industries = (categories?.industries ?? []).map(industry => showroom ? {
+  ...industry,
+  count: sampleProducts.filter(product => product.industries.includes(industry.id)).length,
+  series: industry.series?.map(series => ({ ...series, count: catalogCount(series) })),
+} : industry);
 
 /** Находит по id, а если такого нет — по slug. */
 function findByIdOrSlug(list, value) {
@@ -57,9 +69,10 @@ export function getCategory(id, sectionId) {
   return findByIdOrSlug(allCategories, id);
 }
 
-/** Итог позиций направления на dvk-style.ru: сумма `count` его разделов. Принимает id, slug или сам объект. */
+/** Товар может состоять в нескольких разделах. Для V3 считаем его один раз. */
 export function getDirectionTotal(direction) {
   const source = direction && typeof direction === 'object' ? direction : getDirection(direction);
+  if (showroom && source?.id) return sampleProducts.filter(p => p.direction === source.id).length;
   return (source?.sections ?? []).reduce((sum, section) => sum + (Number(section?.count) || 0), 0);
 }
 
@@ -71,7 +84,6 @@ export function getIndustry(slug) {
   return findByIdOrSlug(industries, slug);
 }
 
-const showroom = isShowroomPreview();
 const productList = showroom ? sampleProducts : (products ?? []);
 // Карточки главной доступны по прямой ссылке и в запросе КП. Выборка демонстрационного каталога задаётся отдельно.
 const legacyProducts = [...(products ?? []), ...featuredProducts];

@@ -1,7 +1,8 @@
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterAll, afterEach, expect, it, vi } from 'vitest';
 import { installBrowserStubs, renderApp } from '../../core/pages/test-utils.jsx';
-import { showroomRouteFor } from '../../core/catalog/showroom.js';
+import { showroomCatalogAt, showroomProductAt, showroomRouteFor } from '../../core/catalog/showroom.js';
+import articles from '../../data/showroom-editorial.json';
 import copy from '../../data/showroom-page-text.json';
 
 vi.hoisted(() => { vi.stubEnv('VITE_DEMO', 'showroom'); });
@@ -27,6 +28,40 @@ it('открывает нужные разделы каталога из тек�
     fireEvent.click(within(article).getByRole('link', { name: 'детские площадки' }));
   });
   expect(await screen.findByRole('heading', { level: 1, name: 'Детские игровые площадки' })).toBeTruthy();
+});
+
+it('переходит из новости о прилавке и из блока «По теме» в прилавки-витрины', async () => {
+  await renderApp('/showroom/news/prilavok-vitrina-ot-dvk-stil/');
+  const article = await screen.findByRole('article');
+  for (const area of [article, screen.getByRole('list', { name: 'По теме' })]) {
+    expect(within(area).getByRole('link', { name: 'Прилавок - витрина' }).getAttribute('href'))
+      .toBe('/showroom/catalog/prilavki-vitriny/');
+  }
+});
+
+it('ведёт из публикаций в доступные товары и непустые разделы, сохраняя поиск по серии', () => {
+  const links = new Set();
+  function collect(node) {
+    if (!Array.isArray(node)) return;
+    if (node[0] === 'a') links.add(node[1]);
+    node.forEach(collect);
+  }
+  for (const article of Object.values(articles)) collect(article.body);
+  for (const page of Object.values(copy)) {
+    collect(page.after);
+    for (const [, href] of page.links ?? []) links.add(href);
+  }
+  for (const href of links) {
+    const url = new URL(href, 'https://dvk-style.ru');
+    if (!url.pathname.startsWith('/catalog/')) continue;
+    const route = showroomRouteFor(href);
+    expect(route, href).toBeTruthy();
+    const resolved = new URL(route, url);
+    const path = resolved.pathname.slice('/showroom'.length);
+    expect(resolved.searchParams.get('q')).toBe(url.searchParams.get('q'));
+    const section = showroomCatalogAt(path);
+    expect(showroomProductAt(path) || (section && section.count !== 0), href).toBeTruthy();
+  }
 });
 
 it('показывает всех сотрудников с портретами, должностями и рабочими контактами', async () => {

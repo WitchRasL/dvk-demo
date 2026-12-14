@@ -1,4 +1,6 @@
-import { Link } from 'react-router';
+import { useLayoutEffect } from 'react';
+import { Link, useLocation } from 'react-router';
+import { clientAnchor } from './navigation.jsx';
 import { getCompany, getProjects } from '../../core/catalog/index.js';
 import { showroomPageAt, showroomPages, showroomPath, showroomRouteFor } from '../../core/catalog/showroom.js';
 import { imageSrc, srcSet } from '../../lib/images.js';
@@ -32,6 +34,13 @@ export default function InformationPage({ page }) {
     company.clients.find(c => c.sourceUrl && new URL(c.sourceUrl).pathname === page.path);
   const documents = page.path === '/company/licenses/';
   const partners = page.path === '/company/partners_and_clients/';
+  const { hash } = useLocation();
+  useLayoutEffect(() => {
+    if (!partners || !hash.startsWith('#client-')) return;
+    const card = document.getElementById(hash.slice(1));
+    card?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    card?.focus({ preventScroll: true });
+  }, [partners, hash]);
   const content = copy[page.path] ?? {};
   const article = articles[page.path];
   const paragraphs = (content.paragraphs ?? []).filter(line => (!documents || !company.certificates.some(c => c.title === line)) && (!partners || !company.clients.some(c => c.name === line)));
@@ -65,7 +74,7 @@ export default function InformationPage({ page }) {
       const local = c.sourceUrl && new URL(c.sourceUrl).pathname;
       const identity = c.logo ? <img src={imageSrc(c.logo.base, 800)} width={c.logo.w} height={c.logo.h} alt={c.name} loading="lazy" /> : c.name;
       const summary = copy[local]?.card?.summary;
-      return <li key={c.name}>{local?.startsWith(page.path) && showroomPageAt(local)
+      return <li key={c.name} id={clientAnchor(c)} tabIndex={-1}>{local?.startsWith(page.path) && showroomPageAt(local)
         ? <Link to={showroomRouteFor(local)}>{identity}</Link> : <span>{identity}</span>}
         {summary && <p>{summary}</p>}</li>;
     })}</ul>}

@@ -100,7 +100,7 @@ function CatalogPanel({ id, variantId, directions, onNavigate, onPointerEnter })
             Весь каталог
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </SiteLink>
-          <SectionLink to={`/${variantId}/solutions/museums`} targetId={homeSections.solutions} onClick={onNavigate} className="sr-mega__all">Решения по отраслям <ArrowUpRight size={16} /></SectionLink>
+          <SectionLink to={isShowroomPreview() ? '/showroom#' + homeSections.solutions : `/${variantId}/solutions/museums`} targetId={homeSections.solutions} onClick={onNavigate} className="sr-mega__all">Решения по отраслям <ArrowUpRight size={16} /></SectionLink>
         </div>
       </div>
     </section>
@@ -109,17 +109,17 @@ function CatalogPanel({ id, variantId, directions, onNavigate, onPointerEnter })
 
 const buyerGroups = [
   { title: 'Услуги', links: [
-    ['Замер и планировка', '#sr-step-measure'],
-    ['Дизайн-проект', '#sr-step-design'],
+    ['Замер и планировка', '/services/zamer/zamer-i-planirovka/'],
+    ['Дизайн-проект', '/services/dizayn-proekt/dizayn-magazina/'],
     ['Доставка и самовывоз', '/services/transportnye-uslugi/dostavka-transportom-tk-samovyvoz/'],
     ['Монтаж и такелаж', '/services/montazh-takelazh/montazh/'],
     ['Оплата', '/services/oplata/oplata-torgovogo-oborudovaniya-metallicheskoy-mebeli-detskogo-oborudovaniya/'],
-    ['Госзаказ и тендеры', '#sr-trust-gov'],
+    ['Госзаказ и тендеры', '/services/goszakazy-tendery/podgotovka-tekhzadaniya/'],
   ] },
   { title: 'О компании', links: [
     ['О ДВК Стиль', '/company/'],
     ['Наше производство', '/company/nashe-proizvodstvo/'],
-    ['Заказчики', '#sr-trust-title'],
+    ['Заказчики', '/company/partners_and_clients/'],
     ['Отзывы и письма', '/reviews/'],
     ['Сертификаты', '/company/licenses/'],
     ['Реквизиты', '/company/requisites/'],
