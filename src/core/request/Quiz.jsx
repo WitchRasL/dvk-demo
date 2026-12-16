@@ -115,7 +115,7 @@ function OptionalProjectFields({ compact, fileError, children }) {
 }
 
 /** A containing section may supply its heading and contact links when embedding the quiz. */
-export function Quiz({ className, labelledBy, title, privacyUrl, catalogHref, contactPortrait, compact = false, quote = false }) {
+export function Quiz({ className, labelledBy, title, privacyUrl, catalogHref, contactPortrait, compact = false, quoteServices, onSubmitted }) {
   const { id: variantId, ui } = useVariant();
   const quiz = useQuiz();
   const kp = useKp();
@@ -173,7 +173,8 @@ export function Quiz({ className, labelledBy, title, privacyUrl, catalogHref, co
       if (!check) return;
       captchaToken = check.token;
     }
-    const result = await quiz.submit({ variant: variantId, spamTrap: readSpamTrap(event.currentTarget), captchaToken, quote });
+    const result = await quiz.submit({ variant: variantId, spamTrap: readSpamTrap(event.currentTarget), captchaToken, quoteServices });
+    if (result?.ok) onSubmitted?.();
     if (result && !result.ok) captcha.current?.reset();
   }
 

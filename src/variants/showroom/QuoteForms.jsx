@@ -1,7 +1,7 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { Quiz } from '../../core/request/Quiz.jsx';
-import { quoteOptions } from '../../core/request/quote-options.js';
+import { NO_SERVICES, quoteCustomer } from '../../core/request/quote-options.js';
 import { useStore } from '../../core/kp/persisted-store.js';
 import { consultantPortrait, QuickRequestForm } from './QuickRequest.jsx';
 
@@ -9,7 +9,10 @@ export function QuoteForms() {
   const [params, setParams] = useSearchParams();
   const mode = params.get('form') === 'detailed' ? 'detailed' : 'quick';
   const group = useId();
-  const options = useStore(quoteOptions);
+  const customerType = useStore(quoteCustomer);
+  // Общий выбор для двух способов отправки только на время текущей заявки.
+  const [services, setServices] = useState(NO_SERVICES);
+  const clearServices = () => setServices(NO_SERVICES);
   function choose(value) {
     const next = new URLSearchParams(params);
     if (value === 'detailed') next.set('form', value);
@@ -21,14 +24,14 @@ export function QuoteForms() {
       <div className="sr-quote-options">
         <fieldset><legend>Услуги</legend>
           {[['assembly', 'Сборка'], ['delivery', 'Доставка']].map(([key, label]) => (
-            <label key={key}><input type="checkbox" checked={options[key]}
-              onChange={event => quoteOptions.dispatch({ [key]: event.target.checked })} />{label}</label>
+            <label key={key}><input type="checkbox" autoComplete="off" checked={services[key]}
+              onChange={event => setServices({ ...services, [key]: event.target.checked })} />{label}</label>
           ))}
         </fieldset>
         <fieldset><legend>Заказчик</legend>
           {[['individual', 'Физлицо'], ['company', 'Юрлицо']].map(([value, label]) => (
             <label key={value}><input type="radio" name={group + '-customer'} value={value}
-              checked={options.customerType === value} onChange={() => quoteOptions.dispatch({ customerType: value })} />{label}</label>
+              checked={customerType === value} onChange={() => quoteCustomer.dispatch(value)} />{label}</label>
           ))}
         </fieldset>
       </div>
@@ -42,11 +45,11 @@ export function QuoteForms() {
         ))}
       </fieldset>
       <div hidden={mode !== 'quick'}>
-        <QuickRequestForm quote active={mode === 'quick'} />
+        <QuickRequestForm quoteServices={services} active={mode === 'quick'} onCompletedChange={clearServices} />
       </div>
       {mode === 'detailed' && (
         <div className="sr-detailed">
-          <Quiz quote contactPortrait={consultantPortrait} privacyUrl="/showroom/company/konfid.php" />
+          <Quiz quoteServices={services} onSubmitted={clearServices} contactPortrait={consultantPortrait} privacyUrl="/showroom/company/konfid.php" />
         </div>
       )}
     </>

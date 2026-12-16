@@ -8,7 +8,7 @@ import { formatPhone, isPhoneComplete, submitRequest } from '../../core/request/
 import { RequestCaptcha } from '../../core/request/RequestCaptcha.jsx';
 import { SpamTrap } from '../../core/request/SpamTrap.jsx';
 import { trapFieldName } from '../../core/request/submit.js';
-import { quoteOptions } from '../../core/request/quote-options.js';
+import { getQuoteOptions } from '../../core/request/quote-options.js';
 import { OfferNotice } from '../../core/ui/OfferNotice.jsx';
 import { toTel } from '../../core/ui/format.js';
 import { asset } from '../../lib/base-url.js';
@@ -121,7 +121,7 @@ export function Messengers({ city, compact = false }) {
   </div>;
 }
 
-export function QuickRequestForm({ active = true, inline = false, quote = false, phoneOnly = false, officePhone, officeCity, onCompletedChange }) {
+export function QuickRequestForm({ active = true, inline = false, quoteServices, phoneOnly = false, officePhone, officeCity, onCompletedChange }) {
   const { city } = useCity();
   const kp = useKp();
   const id = useId();
@@ -132,6 +132,7 @@ export function QuickRequestForm({ active = true, inline = false, quote = false,
   const [invalid, setInvalid] = useState('');
   const [comment, setComment] = useState(false);
   const heading = phoneOnly ? 'Обратный звонок' : 'Быстрая заявка';
+  const quote = Boolean(quoteServices);
   const withSelection = quote && kp.count > 0;
   const submitLabel = phoneOnly ? 'Перезвоните мне' : quote ? (withSelection ? 'Отправить запрос КП' : 'Отправить заявку') : 'Свяжитесь со мной';
   const offices = getCompany().cities;
@@ -161,7 +162,7 @@ export function QuickRequestForm({ active = true, inline = false, quote = false,
     try {
       const result = await submitRequest({ variant: 'showroom', captchaToken: check.token, objectType: heading, spamTrap: fields.get(trapFieldName()), city: officeCity ?? office?.label ?? city, officePhone, name,
         email: email ? contact : '', phone: phone ? formatPhone(contact) : '', comment: fields.get('comment')?.trim() ?? '', consent: fields.has('consent'),
-        quoteOptions: quote || kp.count > 0 ? quoteOptions.getSnapshot() : undefined,
+        quoteOptions: quote || kp.count > 0 ? getQuoteOptions(quoteServices) : undefined,
         items: kpItemsToPayload(kp.items) });
       if (result.ok) { setState(result.demo ? 'demo' : 'sent'); onCompletedChange?.(true); }
       else { captcha.current?.reset(); setError(result.error); setState('idle'); }

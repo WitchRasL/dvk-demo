@@ -1,7 +1,7 @@
 // Контакты: обе площадки сразу, выбранный город первым; реквизиты; кнопка заявки.
 import './pages.css';
-import { useState } from 'react';
-import { Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
+import { lazy, Suspense, useRef, useState } from 'react';
+import { Clock, Download, ExternalLink, Mail, MapPin, Maximize2, Phone, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { getCompany, getRepresentativeOffices } from '../catalog/index.js';
 import { isShowroomPreview } from '../demo/demo.js';
 import { CITIES, useCity } from '../city/index.js';
@@ -13,6 +13,7 @@ import { RequestCta } from './parts/RequestCta.jsx';
 import { usePageTitle } from './parts/usePageTitle.js';
 
 const linkClass = 'inline-flex min-h-9 items-center gap-2 text-base text-fg underline-offset-4 hover:underline';
+const OfficeMap = lazy(() => import('./parts/OfficeMap.jsx'));
 
 function Row({ icon: Icon, label, children }) {
   return (
@@ -26,18 +27,56 @@ function Row({ icon: Icon, label, children }) {
   );
 }
 
+function Directions({ image: [path, width, height, alt] }) {
+  const dialog = useRef(null);
+  const [zoomed, setZoomed] = useState(false);
+  const src = asset(path);
+  return <>
+    <button className="sr-scheme-open" type="button" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>
+      <img src={src} width={width} height={height} alt={alt} />
+      <span><Maximize2 size={16} aria-hidden="true" /> Открыть схему целиком</span>
+    </button>
+    <dialog ref={dialog} className="sr-scheme-dialog" aria-label={alt} onClose={() => setZoomed(false)}
+      onClick={event => { if (event.target === event.currentTarget) dialog.current.close(); }}>
+      <div className="sr-scheme-tools">
+        <strong>Схема проезда в Колпино</strong>
+        <button type="button" onClick={() => setZoomed(!zoomed)}>
+          {zoomed ? <ZoomOut size={18} aria-hidden="true" /> : <ZoomIn size={18} aria-hidden="true" />}
+          {zoomed ? 'Вписать' : 'Увеличить'}
+        </button>
+        <a href={src} download="ДВК Стиль - схема проезда в Колпино.webp" aria-label="Скачать схему">
+          <Download size={18} aria-hidden="true" /><span>Скачать</span>
+        </a>
+        <button type="button" aria-label="Закрыть схему" onClick={() => dialog.current.close()}><X size={21} aria-hidden="true" /></button>
+      </div>
+      <div className="sr-scheme-sheet" data-zoomed={zoomed || undefined} tabIndex={zoomed ? 0 : undefined}>
+        <img src={src} width={width} height={height} alt={alt} />
+      </div>
+    </dialog>
+  </>;
+}
+
 function AddressMap({ address }) {
   const [open, setOpen] = useState(false);
-  if (!isShowroomPreview() || !address.mapEmbed) return null;
-  return <details className="sr-address-map" onToggle={event => setOpen(event.currentTarget.open)}>
-    <summary>{address.directions ? 'Карта и схема проезда на производство' : 'Показать на карте'}</summary>
-    {open && <>
-      {address.directions && <a href={asset(address.directions[0])} target="_blank" rel="noreferrer">
-        <img src={asset(address.directions[0])} width={address.directions[1]} height={address.directions[2]} alt={address.directions[3]} />
-      </a>}
-      <iframe src={address.mapEmbed} title={'Карта проезда · ' + address.address} loading="lazy" />
-    </>}
-  </details>;
+  const point = isShowroomPreview() && address.mapPoint;
+  const coords = point && `${point.lon},${point.lat}`;
+  const url = point ? `https://yandex.ru/maps/?ll=${coords}&z=17&pt=${coords},pm2rdm` : address.mapUrl;
+  return <>
+    {url && <a href={url} target="_blank" rel="noopener noreferrer" className={cn(linkClass, 'mt-1 flex text-sm')}>
+      Открыть в Яндекс Картах
+      <ExternalLink className="size-3.5" aria-hidden="true" />
+      <span className="sr-only">(откроется в новой вкладке)</span>
+    </a>}
+    {point && <details className="sr-address-map" onToggle={event => setOpen(event.currentTarget.open)}>
+      <summary>{address.directions ? 'Карта и схема проезда на производство' : 'Показать на карте'}</summary>
+      {open && <>
+        {address.directions && <Directions image={address.directions} />}
+        <Suspense fallback={<div className="office-map" role="status">Загружаем карту…</div>}>
+          <OfficeMap point={point} address={address.address} />
+        </Suspense>
+      </>}
+    </details>}
+  </>;
 }
 
 function CityBlock({ cityId, contacts, selected, onSelect }) {
@@ -63,13 +102,6 @@ function CityBlock({ cityId, contacts, selected, onSelect }) {
         <Row icon={MapPin} label={contacts.note ? `Адрес · ${contacts.note.toLowerCase()}` : 'Адрес'}>
           <span className="contacts-city__address">{contacts.address}</span>
           {ui.Messengers && <ui.Messengers compact city={contacts.label} />}
-          {contacts.mapUrl ? (
-            <a href={contacts.mapUrl} target="_blank" rel="noopener noreferrer" className={cn(linkClass, 'mt-1 flex text-sm')}>
-              Открыть в Яндекс Картах
-              <ExternalLink className="size-3.5" aria-hidden="true" />
-              <span className="sr-only">(откроется в новой вкладке)</span>
-            </a>
-          ) : null}
           <AddressMap address={contacts} />
         </Row>
         {contacts.extraAddresses?.map((extra) => (

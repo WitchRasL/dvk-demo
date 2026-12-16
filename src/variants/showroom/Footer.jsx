@@ -166,6 +166,7 @@ export function Footer() {
         {isShowroomPreview() && <SiteLink to="/showroom/site-map">Все разделы сайта</SiteLink>}
         {isShowroomPreview() && <SiteLink to={'/showroom' + siteTermsPath}>Информация о сайте</SiteLink>}
         <a ref={privacy} href={PRIVACY_URL} target="_blank" rel="noreferrer">Политика обработки персональных данных</a>
+        {isShowroomPreview() && <small className="sr-footer__copyright">ДВК Стиль © 1998 - {new Date().getFullYear()}</small>}
         <BackToTop privacy={privacy} />
         {import.meta.env.BASE_URL.endsWith('/v2/') && <a href="../">Сравнить с V1 ↗</a>}
       </div>

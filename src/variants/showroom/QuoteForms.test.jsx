@@ -6,12 +6,55 @@ import { installBrowserStubs, renderApp, resetStores } from '../../core/pages/te
 import { submitRequest } from '../../core/request/index.js';
 
 vi.hoisted(() => { vi.stubEnv('VITE_DEMO', 'showroom'); });
-vi.mock('../../core/request/index.js', async importOriginal => ({
+vi.mock('../../core/request/submit.js', async importOriginal => ({
   ...await importOriginal(), submitRequest: vi.fn(async () => ({ ok: true, demo: true })),
 }));
 installBrowserStubs();
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 afterAll(() => vi.unstubAllEnvs());
+
+it('не отмечает услуги из старого запроса, смены вкладки или предыдущего посещения', async () => {
+  const key = 'dvk-showroom-quote-options-v1';
+  const legacy = JSON.stringify({ assembly: true, delivery: true, customerType: 'company' });
+  localStorage.setItem(key, legacy);
+  await resetStores();
+  await renderApp('/showroom/request');
+  await screen.findByLabelText('Сборка');
+  const services = () => ['Сборка', 'Доставка'].map(name => screen.getByLabelText(name).checked);
+  expect(services()).toEqual([false, false]);
+  fireEvent.click(screen.getByLabelText('Доставка'));
+  fireEvent.click(screen.getByLabelText('Физлицо'));
+  expect(JSON.parse(localStorage.getItem(key))).toEqual({ customerType: 'individual' });
+  localStorage.setItem(key, legacy);
+  fireEvent(window, new StorageEvent('storage', { key, newValue: legacy }));
+  expect(services()).toEqual([false, true]);
+  expect(screen.getByLabelText('Юрлицо').checked).toBe(true);
+  cleanup();
+  await renderApp('/showroom/request?form=detailed');
+  await screen.findByLabelText('Сборка');
+  expect(services()).toEqual([false, false]);
+  localStorage.removeItem(key);
+});
+
+it('передаёт только выбранную услугу в подробном запросе и сбрасывает её после отправки', async () => {
+  await resetStores();
+  await renderApp('/showroom/request?form=detailed');
+  fireEvent.click(await screen.findByLabelText('Доставка'));
+  const form = within(document.querySelector('.sr-detailed'));
+  for (const name of [/Ритейл и экспозиция/, /Аптеки/, /Как можно скорее/]) {
+    fireEvent.click(await form.findByRole('radio', { name }));
+    fireEvent.click(form.getByRole('button', { name: /Далее/ }));
+  }
+  fireEvent.change(form.getByLabelText('Имя'), { target: { value: 'Анна' } });
+  fireEvent.change(form.getByLabelText('Телефон'), { target: { value: '9123456789' } });
+  fireEvent.click(form.getByRole('checkbox', { name: /Подтвердите, что вы человек/ }));
+  fireEvent.click(form.getByRole('checkbox', { name: /Согласен на обработку/ }));
+  await act(async () => { fireEvent.click(form.getByRole('button', { name: 'Отправить заявку' })); });
+  expect(submitRequest).toHaveBeenCalledWith(expect.objectContaining({
+    quoteOptions: expect.objectContaining({ assembly: false, delivery: true }),
+  }), undefined);
+  expect(screen.getByLabelText('Доставка').checked).toBe(false);
+});
 
 it('передаёт в быструю заявку текущую подборку после редактирования корзины и переключения формы', async () => {
   const [first, second, removed] = sampleProducts;
@@ -45,6 +88,7 @@ it('передаёт в быструю заявку текущую подбор�
     quoteOptions: { assembly: true, delivery: true, customerType: 'company' },
     items: [first, second].map(product => ({ id: product.id, name: product.name, qty: 2, sourceUrl: product.sourceUrl })),
   }));
+  for (const label of ['Сборка', 'Доставка']) expect(screen.getByLabelText(label).checked).toBe(false);
 });
 
 it('показывает региональные представительства сразу после Санкт-Петербурга на главной и на странице контактов', async () => {
@@ -67,6 +111,13 @@ it('показывает региональные представительст
   checkOrder();
   cleanup();
   await renderApp('/showroom/contacts');
+  const spb = within(await screen.findByRole('region', { name: 'Санкт-Петербург' }));
+  expect(document.querySelector('.sr-footer__copyright').textContent).toBe('ДВК Стиль © 1998 - ' + new Date().getFullYear());
+  expect(document.querySelectorAll('main .sr-address-map')).toHaveLength(5);
+  expect(document.querySelectorAll('main .office-map')).toHaveLength(0);
+  const mapUrl = new URL(spb.getAllByRole('link', { name: /Открыть в Яндекс Картах/ })[0].href);
+  expect(mapUrl.searchParams.get('pt')).toBe('30.5992,59.7478,pm2rdm');
+  expect(mapUrl.searchParams.get('ll')).toBe('30.5992,59.7478');
   for (const office of regional) {
     const block = await screen.findByRole('region', { name: office.label });
     expect(within(block).getByText(office.address)).toBeTruthy();

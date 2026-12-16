@@ -3,7 +3,7 @@ import { useCity } from '../city/index.js';
 import { kpItemsToPayload, useKp } from '../kp/index.js';
 import { createPersistedStore, useStore } from '../kp/persisted-store.js';
 import { SUBMIT_ERRORS, submitRequest } from './submit.js';
-import { quoteOptions } from './quote-options.js';
+import { getQuoteOptions } from './quote-options.js';
 import { OTHER_CITY, validateStep } from './validation.js';
 
 export const QUIZ_STEPS = ['direction', 'object', 'timing', 'contacts'];
@@ -147,7 +147,7 @@ export function useQuiz({ store = defaultStore, kpStore, cityStore, submitOption
   const { city } = useCity(cityStore);
   const stepId = QUIZ_STEPS[state.step];
 
-  async function submit({ variant, spamTrap = '', captchaToken, quote = false } = {}) {
+  async function submit({ variant, spamTrap = '', captchaToken, quoteServices } = {}) {
     const before = store.getSnapshot();
     store.dispatch({ type: 'submitStart' });
     const after = store.getSnapshot();
@@ -156,7 +156,7 @@ export function useQuiz({ store = defaultStore, kpStore, cityStore, submitOption
     let result;
     try {
       const payload = buildPayload(after.values, { variant, items: kp.items, city });
-      const options = variant === 'showroom' && (quote || kp.count > 0) ? quoteOptions.getSnapshot() : undefined;
+      const options = variant === 'showroom' && (quoteServices || kp.count > 0) ? getQuoteOptions(quoteServices) : undefined;
       result = await submitRequest({ ...payload, quoteOptions: options, spamTrap, captchaToken }, submitOptions);
     } catch {
       result = { ok: false, error: SUBMIT_ERRORS.service };
