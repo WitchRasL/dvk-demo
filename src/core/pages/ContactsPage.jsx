@@ -41,7 +41,7 @@ function Directions({ image: [path, width, height, alt] }) {
         <strong>Схема проезда в Колпино</strong>
         <button type="button" onClick={() => setZoomed(!zoomed)}>
           {zoomed ? <ZoomOut size={18} aria-hidden="true" /> : <ZoomIn size={18} aria-hidden="true" />}
-          {zoomed ? 'Вписать' : 'Увеличить'}
+          {zoomed ? 'Уменьшить' : 'Увеличить'}
         </button>
         <a href={src} download="ДВК Стиль - схема проезда в Колпино.webp" aria-label="Скачать схему">
           <Download size={18} aria-hidden="true" /><span>Скачать</span>
