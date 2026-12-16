@@ -263,7 +263,7 @@ describe('о компании', () => {
 describe('контакты', () => {
   const order = () => screen.getAllByRole('heading', { level: 2 }).map((node) => node.textContent).filter((text) => ['Санкт-Петербург', 'Москва'].includes(text));
 
-  it('обе площадки: обратный звонок, почта, Яндекс Карты, режим работы — [уточнить]; выбранный город первым', async () => {
+  it('показывает график, телефоны, почту и карты для каждого города, выбранный город первым', async () => {
     await renderApp('/showroom/contacts');
     await heading1('Контакты');
     expect(order()).toEqual(['Санкт-Петербург', 'Москва']);
@@ -272,11 +272,34 @@ describe('контакты', () => {
     const maps = screen.getAllByRole('link', { name: /Открыть в Яндекс Картах/ });
     expect(maps.length).toBe(2);
     expect(maps.every((link) => link.getAttribute('href').startsWith('https://yandex.ru/maps'))).toBe(true);
-    expect(screen.getAllByText('[уточнить]').length).toBeGreaterThanOrEqual(2);
+    const spb = within(screen.getByRole('region', { name: 'Санкт-Петербург' }));
+    const msk = within(screen.getByRole('region', { name: 'Москва' }));
+    expect(spb.getByText('Пн-пт 09:30 - 17:30')).toBeTruthy();
+    expect(msk.getByText('Пн-пт 09:00 - 17:30')).toBeTruthy();
+    for (const office of [spb, msk]) {
+      expect(office.getByText('Суббота и воскресенье - выходные')).toBeTruthy();
+      expect(office.queryByText('[уточнить]')).toBeNull();
+    }
     expect(screen.getByText('7817113879')).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: /Показывать в шапке/ }));
     expect(order()).toEqual(['Москва', 'Санкт-Петербург']);
+  });
+
+  it('отделяет номера производства от телефонов на Ново-Рыбинской и номера мессенджеров', async () => {
+    await renderApp('/showroom/contacts');
+    const spb = await screen.findByRole('region', { name: 'Санкт-Петербург' });
+    const phonesAt = address => {
+      const list = within(spb).getByRole('list', { name: address });
+      return within(list).getAllByRole('button', { name: /Обратный звонок/ }).map(button => button.textContent);
+    };
+    expect(phonesAt(/Колпино, бульвар Победы/)).toEqual([
+      '+7 (812) 461-97-51', '+7 (812) 460-83-55', '+7 (812) 461-21-99',
+    ]);
+    expect(phonesAt(/ул. Ново-Рыбинская/)).toEqual(['+7 (812) 461-48-22', '+7 (931) 236-70-23']);
+    const second = within(spb).getByText(/ул. Ново-Рыбинская/).closest('dd');
+    expect(within(second).getByRole('button', { name: 'Обратный звонок, +7 (950) 013-79-14' })).toBeTruthy();
+    expect(within(spb).getAllByText('+7 (931) 236-70-23')).toHaveLength(1);
   });
 });
 

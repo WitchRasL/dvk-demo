@@ -334,11 +334,17 @@
   color: var(--sr-brass);
 }
 
+[data-variant='showroom'] .contacts-city__location { border-bottom: 0; padding-bottom: 0; }
+[data-variant='showroom'] .contacts-city__phone-row > svg { margin-top: .5rem; }
+[data-variant='showroom'] .contacts-city__phones :is(button, a) { font-weight: 500; }
+
 @media (min-width: 64rem) {
   [data-variant='showroom'] .contacts-city > div:first-child { min-height: 2.5rem; }
   [data-variant='showroom'] .contacts-city { container-type: inline-size; }
   @container (width < 34rem) {
     .contacts-city__address { display: block; min-height: 2lh; }
+    [data-variant='showroom'] .contacts-city__phones { column-gap: .7rem; }
+    [data-variant='showroom'] .contacts-city__phones :is(button, a) { font-size: .875rem; }
   }
 }
 

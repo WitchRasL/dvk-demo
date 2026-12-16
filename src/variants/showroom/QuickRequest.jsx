@@ -111,13 +111,15 @@ export function CallbackPhone({ phone, officeCity, children, className, ...props
     onClick={event => openForm('phone', event.currentTarget, phone, officeCity)} {...props}>{children ?? phone}</button>;
 }
 
-export function Messengers({ city, compact = false }) {
+export function Messengers({ city, compact = false, showNumber = !compact }) {
   const contacts = getCompany().messengers;
+  const number = showNumber && <span className="v2-messenger-number">Телефон для мессенджеров <CallbackPhone phone={compact ? formatPhone(contacts.phone) : contacts.phone} officeCity={city} /></span>;
   return <div className="v2-messengers" data-compact={compact || undefined} role="group" aria-label={compact && city ? "Мессенджеры · " + city : "Мессенджеры"}>
-    {!compact && <span className="v2-messenger-number">Телефон для мессенджеров <CallbackPhone phone={contacts.phone} officeCity={city} /></span>}
+    {!compact && number}
     <a href={contacts.telegram} target="_blank" rel="noreferrer"><Send size={17} aria-hidden="true" /> Telegram</a>
     <a href={contacts.whatsapp} target="_blank" rel="noreferrer"><Phone size={16} aria-hidden="true" /> WhatsApp</a>
     <a href={contacts.max} target="_blank" rel="noreferrer"><MessageCircle size={17} aria-hidden="true" /> MAX</a>
+    {compact && number}
   </div>;
 }
 

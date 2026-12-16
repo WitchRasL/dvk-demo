@@ -15,9 +15,9 @@ import { usePageTitle } from './parts/usePageTitle.js';
 const linkClass = 'inline-flex min-h-9 items-center gap-2 text-base text-fg underline-offset-4 hover:underline';
 const OfficeMap = lazy(() => import('./parts/OfficeMap.jsx'));
 
-function Row({ icon: Icon, label, children }) {
+function Row({ icon: Icon, label, className, children }) {
   return (
-    <div className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-3 gap-y-0.5 py-3">
+    <div className={cn('grid grid-cols-[1.25rem_minmax(0,1fr)] gap-x-3 gap-y-0.5 py-3', className)}>
       <Icon className="mt-1 size-5 text-fg-muted" aria-hidden="true" />
       <div className="min-w-0">
         <dt className="text-sm text-fg-muted">{label}</dt>
@@ -79,6 +79,29 @@ function AddressMap({ address }) {
   </>;
 }
 
+function AddressRows({ address, city, additional = false }) {
+  const { ui } = useVariant();
+  const label = address.note ? `Адрес · ${address.note.toLowerCase()}` : additional ? 'Ещё адрес' : 'Адрес';
+  return <>
+    <Row icon={MapPin} label={label} className={cn(address.phones?.length && 'contacts-city__location', additional && 'pt-7')}>
+      <span className="contacts-city__address">{address.address}</span>
+      {ui.Messengers && <ui.Messengers compact city={city} showNumber={additional} />}
+      <AddressMap address={address} />
+    </Row>
+    {address.phones?.length > 0 && (
+      <Row icon={Phone} label={<span className="sr-only">Телефоны</span>} className="contacts-city__phone-row pt-1">
+        <ul className="contacts-city__phones flex flex-wrap gap-x-6" aria-label={`Телефоны · ${address.address}`}>
+          {address.phones.map(phone => (
+            <li key={phone}>
+              <ui.PhoneLink phone={phone} {...(isShowroomPreview() ? { officeCity: city } : {})} className={cn(linkClass, 'tabular whitespace-nowrap')} />
+            </li>
+          ))}
+        </ul>
+      </Row>
+    )}
+  </>;
+}
+
 function CityBlock({ cityId, contacts, selected, onSelect }) {
   const { ui } = useVariant();
   const headingId = `contacts-${cityId}`;
@@ -99,30 +122,10 @@ function CityBlock({ cityId, contacts, selected, onSelect }) {
       </div>
 
       <dl className="mt-3 divide-y divide-line">
-        <Row icon={MapPin} label={contacts.note ? `Адрес · ${contacts.note.toLowerCase()}` : 'Адрес'}>
-          <span className="contacts-city__address">{contacts.address}</span>
-          {ui.Messengers && <ui.Messengers compact city={contacts.label} />}
-          <AddressMap address={contacts} />
-        </Row>
+        <AddressRows address={contacts} city={contacts.label} />
         {contacts.extraAddresses?.map((extra) => (
-          <Row key={extra.address} icon={MapPin} label="Ещё адрес">
-            {extra.address}
-            {ui.Messengers && <ui.Messengers compact city={contacts.label} />}
-            {extra.phones?.length ? <span className="tabular block text-sm text-fg-muted">{extra.phones.join(', ')}</span> : null}
-            <AddressMap address={extra} />
-          </Row>
+          <AddressRows key={extra.address} address={extra} city={contacts.label} additional />
         ))}
-        {contacts.phones?.length ? (
-          <Row icon={Phone} label="Телефоны">
-            <ul className="flex flex-col">
-              {contacts.phones.map((phone) => (
-                <li key={phone}>
-                  <ui.PhoneLink phone={phone} {...(isShowroomPreview() ? { officeCity: contacts.label } : {})} className={cn(linkClass, 'tabular')} />
-                </li>
-              ))}
-            </ul>
-          </Row>
-        ) : null}
         {contacts.emails?.length ? (
           <Row icon={Mail} label="Почта">
             <ul className="flex flex-col">
@@ -136,8 +139,9 @@ function CityBlock({ cityId, contacts, selected, onSelect }) {
             </ul>
           </Row>
         ) : null}
-        {(contacts.hours || onSelect) && <Row icon={Clock} label="Режим работы">
-          {contacts.hours ? contacts.hours : <span className="text-fg-muted">[уточнить]</span>}
+        {contacts.hours && <Row icon={Clock} label="Режим работы">
+          <span className="tabular">{contacts.hours}</span>
+          {contacts.daysOff && <span className="block text-fg-muted">{contacts.daysOff} - выходные</span>}
         </Row>}
       </dl>
     </section>
