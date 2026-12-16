@@ -25,10 +25,13 @@ it('возвращает позицию, ленту товаров и выбра
   await act(async () => { fireEvent.click(document.querySelector('[data-nav="contacts"] a')); });
   await screen.findByRole('heading', { level: 1, name: 'Контакты' });
   expect(document.querySelector('.request-cta')).toBeNull();
-  expect(document.querySelectorAll('.sr-footer__act')).toHaveLength(1);
+  expect(document.querySelector('.sr-footer__act')).toBeNull();
+  expect(document.querySelectorAll('.sr-footer__help a')).toHaveLength(1);
   vi.stubGlobal('scrollY', 0);
   await act(async () => { fireEvent.click(screen.getByText('Вернуться по истории')); });
   await screen.findByRole('heading', { name: /Каталог под подсветкой/ });
+  expect(document.querySelectorAll('.sr-footer__act')).toHaveLength(1);
+  expect(document.querySelector('.sr-footer__help')).toBeNull();
   expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 3825, left: 0, behavior: 'instant' });
   expect(document.querySelector('.sr-showcase__list').scrollLeft).toBe(810);
   expect(document.querySelectorAll('.sr-industries__tab')[3].getAttribute('aria-selected')).toBe('true');

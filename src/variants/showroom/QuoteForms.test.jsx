@@ -119,13 +119,16 @@ it('показывает региональные представительст
   expect(document.querySelector('.sr-footer__copyright').textContent).toBe('ДВК Стиль © 1998 - ' + new Date().getFullYear());
   expect(document.querySelectorAll('main .sr-address-map')).toHaveLength(5);
   expect(document.querySelectorAll('main .office-map')).toHaveLength(0);
-  const mapUrl = new URL(spb.getAllByRole('link', { name: /Открыть в Яндекс Картах/ })[0].href);
+  fireEvent.click(spb.getByRole('button', { name: /Карта и схема/ }));
+  const mapUrl = new URL(spb.getByRole('link', { name: /Открыть в Яндекс Картах/ }).href);
   expect(mapUrl.searchParams.get('pt')).toBe('30.5992,59.7478,pm2rdm');
   expect(mapUrl.searchParams.get('ll')).toBe('30.5992,59.7478');
   for (const office of regional) {
     const block = await screen.findByRole('region', { name: office.label });
     checkRegionalPhones(block);
-    expect(within(block).getByText(office.address)).toBeTruthy();
+    expect(within(block).getByText(office.address.slice(office.label.length + 2), { selector: 'p', exact: false })).toBeTruthy();
+    expect(within(block).getByText('Пн-пт 09:30 - 17:30')).toBeTruthy();
+    expect(within(block).getByText('Суббота и воскресенье - выходные')).toBeTruthy();
     expect(within(block).getByRole('link', { name: office.emails[0] }).getAttribute('href')).toBe('mailto:' + office.emails[0]);
   }
 });
@@ -134,21 +137,43 @@ it('открывает Яндекс Карты только по запросу 
   await resetStores();
   await renderApp('/showroom/contacts');
   await screen.findByRole('region', { name: 'Санкт-Петербург' });
-  const maps = document.querySelectorAll('main .sr-address-map');
+  const maps = within(document.querySelector('main')).getAllByRole('button', { name: /Показать на карте|Карта и схема/ });
   expect(maps).toHaveLength(5);
-  for (const map of maps) {
-    const row = within(map.closest('dd'));
-    const address = map.closest('dd').querySelector('.contacts-city__address').textContent;
-    const link = new URL(row.getByRole('link', { name: /Открыть в Яндекс Картах/ }).href);
+  for (const button of maps) {
+    const map = document.getElementById(button.getAttribute('aria-controls'));
+    const address = button.textContent.split(' · ')[1];
     expect(map.querySelector('iframe')).toBeNull();
-    map.open = true;
-    fireEvent(map, new Event('toggle'));
-    const widget = new URL(row.getByTitle(`Яндекс Карты · ${address}`).src);
+    fireEvent.click(button);
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    const link = new URL(within(map).getByRole('link', { name: /Открыть в Яндекс Картах/ }).href);
+    const widget = new URL(within(map).getByTitle(`Яндекс Карты · ${address}`).src);
     expect(widget.origin + widget.pathname).toBe('https://yandex.ru/map-widget/v1/');
     expect(widget.searchParams.get('ll')).toBe(link.searchParams.get('ll'));
     expect(widget.searchParams.get('pt')).toBe(link.searchParams.get('pt'));
-    map.open = false;
-    fireEvent(map, new Event('toggle'));
+    fireEvent.click(button);
+    expect(button.getAttribute('aria-expanded')).toBe('false');
     expect(map.querySelector('iframe')).toBeNull();
   }
+});
+
+it('только в контактах V3 оставляет один блок мессенджеров и компактный подвал', async () => {
+  await resetStores();
+  await renderApp('/showroom/contacts/');
+  await screen.findByRole('region', { name: 'Санкт-Петербург' });
+  const main = within(document.querySelector('main'));
+  const messengers = main.getByRole('group', { name: 'Мессенджеры' });
+  expect(within(messengers).getAllByRole('link').map(a => a.textContent.trim())).toEqual(['Telegram', 'WhatsApp', 'MAX']);
+  expect(main.getByText('+7 (950) 013-79-14')).toBeTruthy();
+  expect(main.queryByText('Заявка на подбор')).toBeNull();
+  const footer = document.querySelector('footer');
+  expect(footer.querySelector('.sr-footer__cities, .sr-footer__top, .v2-messengers')).toBeNull();
+  expect(within(footer).getByRole('link', { name: /Заявка на подбор/ }).getAttribute('href')).toBe('/showroom#demo-request');
+  fireEvent.click(main.getByRole('button', { name: 'Краснодар' }));
+  expect(document.activeElement.textContent).toBe('Краснодар');
+  await act(async () => { fireEvent.click(within(footer).getByRole('link', { name: 'Весь каталог' })); });
+  await screen.findByRole('heading', { name: 'Площадки' });
+  expect(screen.getByTestId('location').textContent).toMatch(/^\/showroom\/catalog\/?$/);
+  expect(document.querySelector('footer .sr-footer__top')).toBeTruthy();
+  expect(document.querySelectorAll('footer .sr-footer__cities .v2-messengers')).toHaveLength(2);
+  expect(document.querySelector('footer .sr-footer__help')).toBeNull();
 });

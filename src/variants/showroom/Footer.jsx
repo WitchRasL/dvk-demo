@@ -72,28 +72,35 @@ export function Footer() {
   const pages = items.filter((item) => !item.children);
   const cities = [city, ...CITIES.filter((other) => other !== city)].filter((cityId) => company.cities?.[cityId]);
 
+  const compact = isShowroomPreview() && pathname.replace(/\/+$/, '') === '/showroom/contacts';
+  const requestButton = (
+    <Button to={`/${id}/request`}>
+      Заявка на подбор
+      <ArrowUpRight className="size-4" aria-hidden="true" />
+    </Button>
+  );
+
   return (
-    <footer className="sr-footer">
-      <span className="sr-footer__lamp" aria-hidden="true" />
+    <footer className={compact ? 'sr-footer sr-footer--directory' : 'sr-footer'}>
+      {!compact && <span className="sr-footer__lamp" aria-hidden="true" />}
       {isDemoHome(pathname.replace(/\/$/, '') || '/') && <ClientGeography />}
-      <div className="sr-wrap sr-footer__top">
-        <div className="sr-footer__brand">
-          <p className="sr-footer__claim">{company.positioning}</p>
+      {!compact && (
+        <div className="sr-wrap sr-footer__top">
+          <div className="sr-footer__brand">
+            <p className="sr-footer__claim">{company.positioning}</p>
+          </div>
+          <div className="sr-footer__act">
+            {requestButton}
+            {phone ? (
+              <CallbackPhone phone={phone} className="sr-footer__phone tabular">
+                {phone}
+                <span className="sr-only">, {contacts.label}</span>
+              </CallbackPhone>
+            ) : null}
+            <p className="sr-footer__promise">{company.promise}</p>
+          </div>
         </div>
-        <div className="sr-footer__act">
-          <Button to={`/${id}/request`}>
-            Заявка на подбор
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </Button>
-          {phone ? (
-            <CallbackPhone phone={phone} className="sr-footer__phone tabular">
-              {phone}
-              <span className="sr-only">, {contacts.label}</span>
-            </CallbackPhone>
-          ) : null}
-          <p className="sr-footer__promise">{company.promise}</p>
-        </div>
-      </div>
+      )}
 
       <div className="sr-wrap sr-footer__cols">
         <nav aria-label="Каталог в подвале" className="sr-footer__col">
@@ -127,38 +134,45 @@ export function Footer() {
                 <SectionLink to={item.to} targetId={homeSections[item.id]}>{item.label}</SectionLink>
               </li>
             ))}
-            <li>
+            {(!compact || count > 0) && <li>
               <SectionLink to={`/${id}/request`} targetId={count ? 'sr-kp-review' : DEMO_REQUEST_ID}>{count ? 'Корзина запроса' : 'Быстрая заявка'}</SectionLink>
-            </li>
+            </li>}
           </ul>
         </nav>
-        <div className="sr-footer__col sr-footer__col--contacts">
-          <h2 className="sr-footer__title">Площадки</h2>
-          <ul className="sr-footer__cities">
-            {cities.map((cityId) => {
-              const place = company.cities[cityId];
-              return (
-                <li key={cityId}>
-                  <h3 className="sr-footer__city">{place.label}</h3>
-                  <p className="sr-footer__address">{place.address}</p>
-                  <Messengers compact city={place.label} />
-                  {place.phones?.[0] ? (
-                    <CallbackPhone phone={place.phones[0]} className="tabular">
-                      <span className="sr-only">{place.label}: </span>
-                      {place.phones[0]}
-                    </CallbackPhone>
-                  ) : null}
-                  {place.emails?.[0] ? (
-                    <a href={`mailto:${place.emails[0]}`}>
-                      <span className="sr-only">{place.label}: </span>
-                      {place.emails[0]}
-                    </a>
-                  ) : null}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+        {compact ? (
+          <div className="sr-footer__help">
+            <h2>Нужна помощь с выбором?</h2>
+            {requestButton}
+          </div>
+        ) : (
+          <div className="sr-footer__col sr-footer__col--contacts">
+            <h2 className="sr-footer__title">Площадки</h2>
+            <ul className="sr-footer__cities">
+              {cities.map((cityId) => {
+                const place = company.cities[cityId];
+                return (
+                  <li key={cityId}>
+                    <h3 className="sr-footer__city">{place.label}</h3>
+                    <p className="sr-footer__address">{place.address}</p>
+                    <Messengers compact city={place.label} />
+                    {place.phones?.[0] ? (
+                      <CallbackPhone phone={place.phones[0]} className="tabular">
+                        <span className="sr-only">{place.label}: </span>
+                        {place.phones[0]}
+                      </CallbackPhone>
+                    ) : null}
+                    {place.emails?.[0] ? (
+                      <a href={`mailto:${place.emails[0]}`}>
+                        <span className="sr-only">{place.label}: </span>
+                        {place.emails[0]}
+                      </a>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
       </div>
 
       <div className="sr-wrap sr-footer__base">

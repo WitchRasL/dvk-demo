@@ -37,6 +37,7 @@ export default {
   Home,
   MuseumCatalog: lazy(() => import('./MuseumCatalog.jsx')),
   MuseumProduct: lazy(() => import('./MuseumProduct.jsx')),
+  ContactDirectory: lazy(() => import('./ContactDirectory.jsx')),
   InformationPage: lazy(() => import('./InformationPage.jsx')),
   SiteMap: lazy(() => import('./SiteMap.jsx')),
   SearchPage: lazy(() => import('./SearchPage.jsx')),

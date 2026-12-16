@@ -1,14 +1,12 @@
 // Контакты: обе площадки сразу, выбранный город первым; реквизиты; кнопка заявки.
 import './pages.css';
-import { useRef, useState } from 'react';
-import { Clock, Download, ExternalLink, Mail, MapPin, Maximize2, Phone, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import { getCompany, getRepresentativeOffices } from '../catalog/index.js';
 import { isShowroomPreview } from '../demo/demo.js';
 import { CITIES, useCity } from '../city/index.js';
 import { Container } from '../ui/layout.jsx';
 import { useVariant } from '../variants/VariantContext.jsx';
 import { cn } from '../../lib/utils.js';
-import { asset } from '../../lib/base-url.js';
 import { RequestCta } from './parts/RequestCta.jsx';
 import { usePageTitle } from './parts/usePageTitle.js';
 
@@ -26,61 +24,12 @@ function Row({ icon: Icon, label, className, children }) {
   );
 }
 
-function Directions({ image: [path, width, height, alt] }) {
-  const dialog = useRef(null);
-  const [zoomed, setZoomed] = useState(false);
-  const src = asset(path);
-  return <>
-    <button className="sr-scheme-open" type="button" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>
-      <img src={src} width={width} height={height} alt={alt} />
-      <span><Maximize2 size={16} aria-hidden="true" /> Открыть схему целиком</span>
-    </button>
-    <dialog ref={dialog} className="sr-scheme-dialog" aria-label={alt} onClose={() => setZoomed(false)}
-      onClick={event => { if (event.target === event.currentTarget) dialog.current.close(); }}>
-      <div className="sr-scheme-tools">
-        <strong>Схема проезда в Колпино</strong>
-        <button type="button" onClick={() => setZoomed(!zoomed)}>
-          {zoomed ? <ZoomOut size={18} aria-hidden="true" /> : <ZoomIn size={18} aria-hidden="true" />}
-          {zoomed ? 'Уменьшить' : 'Увеличить'}
-        </button>
-        <a href={src} download="ДВК Стиль - схема проезда в Колпино.webp" aria-label="Скачать схему">
-          <Download size={18} aria-hidden="true" /><span>Скачать</span>
-        </a>
-        <button type="button" aria-label="Закрыть схему" onClick={() => dialog.current.close()}><X size={21} aria-hidden="true" /></button>
-      </div>
-      <div className="sr-scheme-sheet" data-zoomed={zoomed || undefined} tabIndex={zoomed ? 0 : undefined}>
-        <img src={src} width={width} height={height} alt={alt} />
-      </div>
-    </dialog>
-  </>;
-}
-
 function AddressMap({ address }) {
-  const [open, setOpen] = useState(false);
-  const point = isShowroomPreview() && address.mapPoint;
-  const coords = point && `${point.lon},${point.lat}`;
-  const marker = point && `ll=${coords}&pt=${coords},pm2rdm`;
-  const url = point ? `https://yandex.ru/maps/?${marker}&z=17` : address.mapUrl;
-  return <>
-    {url && <a href={url} target="_blank" rel="noopener noreferrer" className={cn(linkClass, 'mt-1 flex text-sm')}>
-      Открыть в Яндекс Картах
-      <ExternalLink className="size-3.5" aria-hidden="true" />
-      <span className="sr-only">(откроется в новой вкладке)</span>
-    </a>}
-    {point && <details className="sr-address-map" onToggle={event => setOpen(event.currentTarget.open)}>
-      <summary>{address.directions ? 'Карта и схема проезда на производство' : 'Показать на карте'}</summary>
-      {open && <>
-        {address.directions && <Directions image={address.directions} />}
-        <iframe
-          className="office-map"
-          title={`Яндекс Карты · ${address.address}`}
-          src={`https://yandex.ru/map-widget/v1/?${marker}&z=16&lang=ru_RU`}
-          loading="lazy"
-          allowFullScreen
-        />
-      </>}
-    </details>}
-  </>;
+  return address.mapUrl && <a href={address.mapUrl} target="_blank" rel="noopener noreferrer" className={cn(linkClass, 'mt-1 flex text-sm')}>
+    Открыть в Яндекс Картах
+    <ExternalLink className="size-3.5" aria-hidden="true" />
+    <span className="sr-only">(откроется в новой вкладке)</span>
+  </a>;
 }
 
 function AddressRows({ address, city, additional = false }) {
@@ -168,15 +117,21 @@ const REQUISITE_FIELDS = [
   ['bik', 'БИК'],
 ];
 
-function Requisites({ requisites }) {
-  const rows = REQUISITE_FIELDS.filter(([key]) => requisites[key]);
+function requisiteRows(requisites) {
+  return REQUISITE_FIELDS.filter(([key]) => requisites?.[key]).map(([key, label]) => ({
+    key, label,
+    value: key === 'legalAddress' ? requisites[key].replace(/[, ]+помещение\s+\S+$/i, '') : requisites[key],
+  }));
+}
+
+function Requisites({ rows }) {
   return (
     <div className="flex flex-col gap-4">
       <dl className="grid border-t border-line md:grid-cols-2 md:gap-x-12">
-        {rows.map(([key, label]) => (
+        {rows.map(({ key, label, value }) => (
           <div key={key} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 border-b border-line py-3">
             <dt className="text-sm text-fg-muted">{label}</dt>
-            <dd className="tabular min-w-0 text-base break-words text-fg">{key === 'legalAddress' ? requisites[key].replace(/[, ]+помещение\s+\S+$/i, '') : requisites[key]}</dd>
+            <dd className="tabular min-w-0 text-base break-words text-fg">{value}</dd>
           </div>
         ))}
       </dl>
@@ -185,20 +140,31 @@ function Requisites({ requisites }) {
 }
 
 export default function ContactsPage() {
-  const { id: variantId, ui } = useVariant();
+  const { id: variantId, ui, module } = useVariant();
   const { city, setCity } = useCity();
   const company = getCompany();
   usePageTitle('Контакты');
 
   const ordered = [city, ...CITIES.filter((id) => id !== city)].filter((id) => company.cities?.[id]);
-  const representatives = isShowroomPreview() ? getRepresentativeOffices() : [];
+  const rows = requisiteRows(company.requisites);
+  if (isShowroomPreview() && module.ContactDirectory) {
+    const offices = [
+      ...ordered.map(id => ({ ...company.cities[id], id })),
+      ...getRepresentativeOffices().map(office => ({ ...office, id: office.city })),
+    ];
+    return (
+      <module.ContactDirectory offices={offices} rows={rows}>
+        <Requisites rows={rows} />
+      </module.ContactDirectory>
+    );
+  }
 
   return (
     <main className="page page-contacts">
       <Container className="pt-8 md:pt-12">
         <ui.PageHeader
           title="Контакты"
-          lead={representatives.length ? 'Адреса, телефоны и почта офисов и региональных представительств ДВК Стиль.' : 'Две площадки: Санкт-Петербург и Москва. Выбранный в шапке город - первым.'}
+          lead="Две площадки: Санкт-Петербург и Москва. Выбранный в шапке город - первым."
           breadcrumbs={[{ label: 'Главная', to: `/${variantId}` }, { label: 'Контакты' }]}
         >
           <ui.Button to={`/${variantId}/request`}>Заявка на подбор</ui.Button>
@@ -211,11 +177,6 @@ export default function ContactsPage() {
             <CityBlock cityId={id} contacts={company.cities[id]} selected={id === city} onSelect={() => setCity(id)} />
           </ui.Reveal>
         ))}
-        {representatives.map(office => (
-          <ui.Reveal key={office.city} className="min-w-0">
-            <CityBlock cityId={office.city} contacts={office} />
-          </ui.Reveal>
-        ))}
       </Container>
 
       {company.requisites ? (
@@ -223,7 +184,7 @@ export default function ContactsPage() {
           <ui.Reveal>
             <ui.SectionHeading title="Реквизиты" />
             <div className="mt-6">
-              <Requisites requisites={company.requisites} />
+              <Requisites rows={rows} />
             </div>
           </ui.Reveal>
         </Container>
