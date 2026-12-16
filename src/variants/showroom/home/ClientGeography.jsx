@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router';
+import { useRef, useState } from 'react';
 import { getClientGeography } from '../../../core/catalog/index.js';
 import { SectionHeading } from '../ui.jsx';
 import { ClientMap } from './ClientMap.jsx';
@@ -20,38 +19,34 @@ function PlaceSelect({ selected, onSelect }) {
   </label>;
 }
 
+export function followMapAnchor(target) {
+  let active = true;
+  function align() {
+    if (active) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  // К шрифту и фотографиям выше карты могут примениться размеры уже после перехода по ссылке.
+  const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(align);
+  observer?.observe(document.body);
+  const frame = requestAnimationFrame(align);
+  document.fonts?.ready.then(align);
+  const events = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+  function stop() {
+    active = false;
+    observer?.disconnect();
+    cancelAnimationFrame(frame);
+    events.forEach(name => window.removeEventListener(name, stop, true));
+  }
+  events.forEach(name => window.addEventListener(name, stop, { capture: true, passive: true }));
+  const end = window.setTimeout(stop, 2000);
+  return () => { window.clearTimeout(end); stop(); };
+}
+
 export function ClientGeography() {
-  const { hash } = useLocation();
-  const section = useRef(null);
   const dialog = useRef(null);
   const opener = useRef(null);
   const [selected, setSelected] = useState(map.places[0]);
   const [camera, setCamera] = useState(() => overview(map));
   const [expanded, setExpanded] = useState(false);
-
-  useEffect(() => {
-    if (hash !== '#geography') return;
-    const target = section.current;
-    let active = true;
-    function align() {
-      if (active) target.scrollIntoView({ block: 'start', behavior: 'instant' });
-    }
-    // К шрифту и фотографиям выше карты могут примениться размеры уже после перехода по ссылке.
-    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(align);
-    observer?.observe(document.body);
-    const frame = requestAnimationFrame(align);
-    document.fonts?.ready.then(align);
-    const events = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
-    function stop() {
-      active = false;
-      observer?.disconnect();
-      cancelAnimationFrame(frame);
-      events.forEach(name => window.removeEventListener(name, stop, true));
-    }
-    events.forEach(name => window.addEventListener(name, stop, { capture: true, passive: true }));
-    const end = window.setTimeout(stop, 2000);
-    return () => { window.clearTimeout(end); stop(); };
-  }, [hash]);
 
   function selectPlace(place) {
     setSelected(place);
@@ -68,7 +63,7 @@ export function ClientGeography() {
   }
   const viewer = { map, selected, camera, setCamera, onSelect: selectPlace };
   return (
-    <section ref={section} id="geography" className="sr-geography sr-wrap" aria-labelledby="sr-geography-title">
+    <section id="geography" className="sr-geography sr-wrap" aria-labelledby="sr-geography-title">
       <SectionHeading id="sr-geography-title" title={<>География наших <em>заказчиков</em></>} />
       <ClientMap {...viewer} onExpand={openMap} />
       <dialog ref={dialog} className="sr-atlas-dialog" aria-label="Большая карта заказчиков" onClose={closeMap}>

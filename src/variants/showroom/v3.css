@@ -532,11 +532,28 @@ button[aria-haspopup='dialog']:not([disabled]) { cursor: pointer; }
   .sr-back-to-top { width: 2.85rem; padding: 0; border-radius: 50%; }
   .sr-back-to-top span { display: none; }
 }
+.sr-mega, .sr-drawer {
+  --fg-muted: #e2d4c1;
+  --sr-brass-text: #ffda92;
+  --line: rgb(255 221 160 / .24);
+  background: linear-gradient(165deg, #524234, #403329 75%);
+  border-top: 1px solid #b69662;
+}
+.sr-mega {
+  border-bottom: 1px solid #a68a60;
+  box-shadow: 0 1.25rem 2.5rem -.75rem rgb(14 9 4 / .65);
+}
+.sr-mega__summary { color: #e6d9c6; }
+.sr-mega__section { color: #f3e8d6; }
+.sr-mega__section:is(:hover, :focus-visible), .sr-buyers a:is(:hover, :focus-visible) {
+  color: #ffe4ae;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 .sr-buyers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
 .sr-buyers h3 { margin: 0 0 .65rem; color: var(--sr-brass-text); font: 400 1.35rem/1.2 var(--font-display); }
 .sr-buyers ul, .sr-header__nav .sr-buyers ul { display: grid; gap: .1rem; }
 .sr-buyers a { display: block; padding-block: .4rem; color: var(--fg); }
-.sr-buyers a:hover { color: var(--sr-brass-hi); text-decoration: underline; }
 .sr-drawer .sr-buyers { grid-template-columns: 1fr; gap: 1rem; padding: .5rem 1rem 1rem; }
 .sr-drawer .sr-buyers h3 { font-size: 1rem; }
 .sr-drawer .sr-buyers ul { padding: 0; }
@@ -769,10 +786,13 @@ button[aria-haspopup='dialog']:not([disabled]) { cursor: pointer; }
   max-width: 75ch; padding: 0 clamp(1rem, 2.2vw, 2rem) 1.4rem; margin: 0;
   color: #ded0bb; font-size: 1rem; line-height: 1.6;
 }
-@media (min-width: 132rem) {
-  .sr-showcase__list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+/* Девять товаров, в каждой строке по одному из трёх направлений. */
+[data-variant='showroom'] .sr-showcase > .sr-wrap {
+  max-width: calc(90rem + 2 * var(--sr-gutter));
+  margin-inline: auto;
 }
 
+.page-contacts { padding-bottom: clamp(2.5rem, 5vw, 5rem); }
 [data-variant='showroom'] .sr-footer__claim { margin-top: 0; }
 [data-variant='showroom'] .sr-footer__base { padding-inline-end: max(6.7rem, var(--sr-gutter)); }
 .sr-trust__gov { display: block; color: var(--fg); text-decoration: none; }

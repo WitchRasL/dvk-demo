@@ -1,4 +1,6 @@
 import seo from '../../data/showroom-seo.json';
+import previewNews from '../../data/showroom-news-preview.json';
+import { isShowroomPreview } from '../demo/demo.js';
 
 // The primary domain and the Moscow subdomain used the same Bitrix templates.
 function expand(record, name = '') {
@@ -15,7 +17,10 @@ export function productSeo(product) {
 }
 
 export function pageSeo(path) {
-  return expand(seo.pages[path]);
+  const meta = expand(seo.pages[path]);
+  const title = isShowroomPreview() && previewNews[path]?.title;
+  if (!title) return meta;
+  return { ...meta, title: title + ' | ДВК Стиль', alt: title, imageTitle: title, previewAlt: title, previewTitle: title };
 }
 
 export function sourcePath(pathname) {

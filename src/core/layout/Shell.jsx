@@ -1,4 +1,4 @@
-import { Fragment, Suspense, useLayoutEffect, useRef } from 'react';
+import { Fragment, Suspense, useLayoutEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { DemoGuard } from '../demo/DemoGuard.jsx';
 import { isDemoHome, isHomeOnlyDemo, isShowroomPreview } from '../demo/demo.js';
@@ -21,13 +21,21 @@ export function Shell() {
   const { pathname, hash, key } = useLocation();
   const pagePath = pathname.replace(/^\/[^/]*/, ''); // путь без варианта
   const rootRef = useRef(null);
+  const [homePositions] = useState(() => isShowroomPreview() ? new Map() : null);
   const demo = isHomeOnlyDemo();
 
   // При повторном переходе по логотипу путь прежний, но ключ записи истории меняется.
   const singleVariant = demo || isShowroomPreview();
-  const homeEntry = singleVariant && isDemoHome(pathname) ? key : null;
+  const homeEntry = singleVariant && isDemoHome(pathname.replace(/\/$/, '') || '/') ? key : null;
+  // В V3 положением главной и её горизонтальных лент управляет сама страница.
   useLayoutEffect(() => {
-    if (hash) return;
+    if (!isShowroomPreview() || !('scrollRestoration' in window.history)) return;
+    const previous = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+    return () => { window.history.scrollRestoration = previous; };
+  }, []);
+  useLayoutEffect(() => {
+    if (hash || (homeEntry != null && isShowroomPreview())) return;
     function openAtTop() { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
     openAtTop();
     if (homeEntry == null) return;
@@ -42,7 +50,7 @@ export function Shell() {
           {Header ? <Header /> : null}
           <div className="flex-1">
             <Suspense fallback={<PageFallback />}>
-              <Outlet />
+              <Outlet context={homePositions} />
             </Suspense>
           </div>
           {Footer ? <Footer /> : null}

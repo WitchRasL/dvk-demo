@@ -36,7 +36,7 @@
     ],
     "actions": [
       {
-        "title": "Закажите обратный звонок! 7 (495) 268-15-21",
+        "title": "Закажите обратный звонок! +7 (495) 268‑15‑21",
         "to": "/showroom#demo-request",
         "photo": [
           "images/company/service-icons/49a8dc57263125bb.webp",
@@ -46,7 +46,7 @@
         ]
       },
       {
-        "title": "Легкое оформление заказавсего в 1 клик!",
+        "title": "Лёгкое оформление заказа всего в 1 клик!",
         "to": "/showroom#demo-request",
         "photo": [
           "images/company/service-icons/4fe5a26544e14275.webp",

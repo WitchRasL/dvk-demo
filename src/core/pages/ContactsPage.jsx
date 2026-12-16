@@ -189,7 +189,7 @@ export default function ContactsPage() {
         </Container>
       ) : null}
 
-      <RequestCta />
+      {!isShowroomPreview() && <RequestCta />}
     </main>
   );
 }

@@ -4,6 +4,7 @@ import { clientAnchor } from './navigation.jsx';
 import { getCompany, getProjects } from '../../core/catalog/index.js';
 import { showroomPageAt, showroomPages, showroomPath, showroomRouteFor } from '../../core/catalog/showroom.js';
 import { imageSrc, srcSet } from '../../lib/images.js';
+import { asset } from '../../lib/base-url.js';
 import { EditorialBody, EditorialImage } from './EditorialBody.jsx';
 import { ProjectGallery, PublicationCards, PublicationOriginals, Team } from './PublicationCollections.jsx';
 import { CallbackPhone } from './QuickRequest.jsx';
@@ -69,7 +70,10 @@ export default function InformationPage({ page }) {
     {content.gallery && <ProjectGallery images={content.gallery} label={page.title} />}
     {content.originals && <PublicationOriginals photos={content.originals} />}
     {content.actions && <ul className="sr-company-actions">{content.actions.map(action =>
-      <li key={action.title}><Link to={action.to}><EditorialImage photo={action.photo} />{action.title}</Link></li>)}</ul>}
+      <li key={action.title}><Link to={action.to}>
+        <span aria-hidden="true" style={{ '--service-icon': `url("${asset(action.photo[0])}")` }} />
+        {action.title}
+      </Link></li>)}</ul>}
     {partners && <ul className="sr-directory__clients">{company.clients.map(c => {
       const local = c.sourceUrl && new URL(c.sourceUrl).pathname;
       const identity = c.logo ? <img src={imageSrc(c.logo.base, 800)} width={c.logo.w} height={c.logo.h} alt={c.name} loading="lazy" /> : c.name;

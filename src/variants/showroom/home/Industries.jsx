@@ -70,11 +70,11 @@ function IndustryLinks({ industry, variantId }) {
   </SiteLink>);
 }
 
-export function Industries() {
+export function Industries({ initial = 0 }) {
   const { id: variantId } = useVariant();
   const list = INDUSTRIES;
   const desktop = useMediaQuery('(min-width: 1024px)');
-  const tabs = useTabs({ count: list.length, orientation: desktop ? 'vertical' : 'horizontal' });
+  const tabs = useTabs({ count: list.length, initial, orientation: desktop ? 'vertical' : 'horizontal' });
   const tweaks = useTweaks().values;
   const current = list[tabs.selected];
   if (!current) return null;

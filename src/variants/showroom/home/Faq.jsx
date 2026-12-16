@@ -11,8 +11,8 @@ const questions = [
   ['Можно ли назначить монтаж после закрытия магазина?', 'Да, работаем днём и ночью. Укажите часы доступа в помещение - согласуем с вами время доставки и монтажа.'],
 ];
 
-export function Faq() {
-  const [open, setOpen] = useState(0);
+export function Faq({ initial = 0 }) {
+  const [open, setOpen] = useState(initial);
   return (
     <section className="sr-screen sr-faq" aria-labelledby="sr-faq-title">
       <div className="sr-wrap">

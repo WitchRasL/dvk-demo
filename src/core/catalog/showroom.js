@@ -1,7 +1,9 @@
 import taxonomy from '../../data/categories.json';
 import selection from '../../data/showroom-catalog.json';
 import { showroomGallery } from './showroom-gallery.js';
-import pages from '../../data/showroom-page-index.json';
+import sourcePages from '../../data/showroom-page-index.json';
+import previewNews from '../../data/showroom-news-preview.json';
+import { isShowroomPreview } from '../demo/demo.js';
 import projects from '../../data/projects.json';
 import { showroomFeatured } from './showroom-featured.js';
 
@@ -70,6 +72,10 @@ export const sampleProducts = selection.products.map(record => {
   productsByPath.set(path, product);
   return product;
 });
+// Макет V3 использует свой календарь. Исходные даты Битрикса и адреса новостей сохраняются.
+const pages = isShowroomPreview()
+  ? sourcePages.map(page => previewNews[page.path] ? { ...page, ...previewNews[page.path] } : page)
+  : sourcePages;
 const pagesByPath = new Map(pages.map(page => [page.path, page]));
 const ownedHosts = new Set(['dvk-style.ru', 'www.dvk-style.ru', 'msk.dvk-style.ru']);
 const special = new Map([['/', ''], ['/projects/', '/projects'], ['/company/contacts/', '/contacts'],

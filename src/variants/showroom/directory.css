@@ -152,8 +152,15 @@
 @media (max-width: 32rem) {
   .sr-project-albums .sr-publications a { display: grid; grid-template-columns: 6rem minmax(0, 1fr); align-items: center; }
 }
-.sr-company-actions a { display: flex; align-items: center; gap: 1rem; border-block-start: 1px solid var(--line); padding-block: .8rem; }
-.sr-company-actions img { width: 3rem; height: 3rem; object-fit: contain; }
+.sr-company-actions a { display: flex; align-items: center; gap: 1rem; border-block-start: 1px solid var(--line); padding-block: .8rem; text-wrap: balance; }
+.sr-company-actions { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); }
+.sr-company-actions a > span {
+  flex: 0 0 3rem;
+  height: 3rem;
+  background: var(--sr-gold);
+  -webkit-mask: var(--service-icon) center / contain no-repeat;
+  mask: var(--service-icon) center / contain no-repeat;
+}
 .sr-publication-originals { margin-block: 1.5rem; border-block: 1px solid var(--line); }
 .sr-publication-originals summary { cursor: pointer; color: var(--sr-brass-text); padding-block: .85rem; }
 .sr-publication-originals > ul { display: flex; flex-wrap: wrap; gap: 1rem; padding-bottom: 1rem; }

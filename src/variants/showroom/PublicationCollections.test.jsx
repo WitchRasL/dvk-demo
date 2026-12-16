@@ -4,6 +4,7 @@ import { installBrowserStubs, renderApp } from '../../core/pages/test-utils.jsx'
 import { showroomCatalogAt, showroomProductAt, showroomRouteFor } from '../../core/catalog/showroom.js';
 import articles from '../../data/showroom-editorial.json';
 import copy from '../../data/showroom-page-text.json';
+import originalPages from '../../data/showroom-page-index.json';
 
 vi.hoisted(() => { vi.stubEnv('VITE_DEMO', 'showroom'); });
 installBrowserStubs();
@@ -14,6 +15,9 @@ it('открывает нужные разделы каталога из тек�
   await renderApp('/showroom/company/');
   const article = await screen.findByRole('article');
   const related = screen.getByRole('list', { name: 'По теме' });
+  const actions = document.querySelector('.sr-company-actions');
+  expect(actions.querySelectorAll('a > span[aria-hidden="true"]')).toHaveLength(3);
+  expect(actions.textContent).toContain('заказа всего в 1 клик!');
   for (const [name, code] of [
     ['детские площадки', 'detskie-ploshchadki'],
     ['металлической мебели', 'metal'],
@@ -28,6 +32,25 @@ it('открывает нужные разделы каталога из тек�
     fireEvent.click(within(article).getByRole('link', { name: 'детские площадки' }));
   });
   expect(await screen.findByRole('heading', { level: 1, name: 'Детские игровые площадки' })).toBeTruthy();
+});
+
+it('показывает в списке и самой новости календарь V3, сохраняя исходные адреса и даты', async () => {
+  await renderApp('/showroom/news/');
+  const list = await screen.findByRole('list', { name: 'Новости' });
+  const dates = [...list.querySelectorAll('time')].map(t => t.dateTime);
+  expect(dates.slice(0, 4)).toEqual(['2027-01-15', '2026-10-20', '2026-06-09', '2026-03-19']);
+  expect(dates).toHaveLength(79);
+  expect(dates.every((date, i) => !i || date < dates[i-1])).toBe(true);
+  const path = copy['/news/'].entries[2];
+  const source = originalPages.find(page => page.path === path);
+  expect(source.date).toBe('2024-06-06');
+  const link = list.querySelectorAll('a')[2];
+  expect(link.getAttribute('href')).toBe('/showroom' + path);
+  expect(link.textContent).toContain('дизайна 2027 года');
+  await act(async () => { fireEvent.click(link); });
+  await screen.findByRole('heading', { level: 1, name: /дизайна 2027 года/ });
+  expect(document.querySelector('main time').dateTime).toBe(dates[2]);
+  expect(document.title).toContain('дизайна 2027 года');
 });
 
 it('переходит из новости о прилавке и из блока «По теме» в прилавки-витрины', async () => {
