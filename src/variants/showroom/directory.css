@@ -168,25 +168,9 @@
 .sr-fact-phone { margin-inline-end: 1rem; color: var(--sr-brass-text); }
 .sr-address-map summary { cursor: pointer; color: var(--sr-brass-text); padding-block: .6rem; }
 .sr-address-map .office-map {
-  position: relative; isolation: isolate;
   display: block; width: 100%; height: clamp(17rem, 42svh, 22rem);
   border: 1px solid var(--line); border-radius: var(--radius-lg);
 }
-.sr-address-map .office-map[role="status"] { display: grid; place-items: center; background: var(--surface); }
-.office-map .office-pin::before {
-  content: ''; position: absolute; inset: 0; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
-  border: 2px solid #fff9e8; background: var(--sr-gold); box-shadow: -2px 3px 8px #2b190a6b;
-}
-.office-map .office-pin::after { content: ''; position: absolute; inset: 10px; border-radius: 50%; background: #312319; }
-.office-map .office-caption {
-  background: #2b2119; color: #ffe0a2; border: 1px solid #edc275; padding: .28rem .65rem;
-  border-radius: var(--radius); box-shadow: 0 2px 8px #32201140; font: 500 .9rem/1.35 var(--font-body);
-}
-.office-map .office-caption::before { display: none; }
-.office-map .leaflet-control-zoom a { color: #392818; background: #fffcf5; width: 2.5rem; height: 2.5rem; line-height: 2.5rem; }
-.office-map .leaflet-control-zoom a:hover { background: #fff0cc; }
-.office-map .leaflet-control-attribution { background: rgb(255 255 255 / .93); color: #392818; font-size: .75rem; }
-.office-map .leaflet-control-attribution a { color: inherit; text-decoration: underline; }
 .sr-scheme-open {
   display: block; width: 100%; margin: .4rem 0 1rem; overflow: hidden; cursor: zoom-in;
   background: var(--surface); color: var(--sr-brass-text); border: 1px solid var(--line); border-radius: var(--radius-lg);

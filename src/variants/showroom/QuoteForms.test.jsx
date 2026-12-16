@@ -129,3 +129,26 @@ it('показывает региональные представительст
     expect(within(block).getByRole('link', { name: office.emails[0] }).getAttribute('href')).toBe('mailto:' + office.emails[0]);
   }
 });
+
+it('открывает Яндекс Карты только по запросу и ставит ту же метку, что и в ссылке каждого адреса', async () => {
+  await resetStores();
+  await renderApp('/showroom/contacts');
+  await screen.findByRole('region', { name: 'Санкт-Петербург' });
+  const maps = document.querySelectorAll('main .sr-address-map');
+  expect(maps).toHaveLength(5);
+  for (const map of maps) {
+    const row = within(map.closest('dd'));
+    const address = map.closest('dd').querySelector('.contacts-city__address').textContent;
+    const link = new URL(row.getByRole('link', { name: /Открыть в Яндекс Картах/ }).href);
+    expect(map.querySelector('iframe')).toBeNull();
+    map.open = true;
+    fireEvent(map, new Event('toggle'));
+    const widget = new URL(row.getByTitle(`Яндекс Карты · ${address}`).src);
+    expect(widget.origin + widget.pathname).toBe('https://yandex.ru/map-widget/v1/');
+    expect(widget.searchParams.get('ll')).toBe(link.searchParams.get('ll'));
+    expect(widget.searchParams.get('pt')).toBe(link.searchParams.get('pt'));
+    map.open = false;
+    fireEvent(map, new Event('toggle'));
+    expect(map.querySelector('iframe')).toBeNull();
+  }
+});

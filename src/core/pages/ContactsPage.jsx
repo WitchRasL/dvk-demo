@@ -1,6 +1,6 @@
 // Контакты: обе площадки сразу, выбранный город первым; реквизиты; кнопка заявки.
 import './pages.css';
-import { lazy, Suspense, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Clock, Download, ExternalLink, Mail, MapPin, Maximize2, Phone, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { getCompany, getRepresentativeOffices } from '../catalog/index.js';
 import { isShowroomPreview } from '../demo/demo.js';
@@ -13,7 +13,6 @@ import { RequestCta } from './parts/RequestCta.jsx';
 import { usePageTitle } from './parts/usePageTitle.js';
 
 const linkClass = 'inline-flex min-h-9 items-center gap-2 text-base text-fg underline-offset-4 hover:underline';
-const OfficeMap = lazy(() => import('./parts/OfficeMap.jsx'));
 
 function Row({ icon: Icon, label, className, children }) {
   return (
@@ -60,7 +59,8 @@ function AddressMap({ address }) {
   const [open, setOpen] = useState(false);
   const point = isShowroomPreview() && address.mapPoint;
   const coords = point && `${point.lon},${point.lat}`;
-  const url = point ? `https://yandex.ru/maps/?ll=${coords}&z=17&pt=${coords},pm2rdm` : address.mapUrl;
+  const marker = point && `ll=${coords}&pt=${coords},pm2rdm`;
+  const url = point ? `https://yandex.ru/maps/?${marker}&z=17` : address.mapUrl;
   return <>
     {url && <a href={url} target="_blank" rel="noopener noreferrer" className={cn(linkClass, 'mt-1 flex text-sm')}>
       Открыть в Яндекс Картах
@@ -71,9 +71,13 @@ function AddressMap({ address }) {
       <summary>{address.directions ? 'Карта и схема проезда на производство' : 'Показать на карте'}</summary>
       {open && <>
         {address.directions && <Directions image={address.directions} />}
-        <Suspense fallback={<div className="office-map" role="status">Загружаем карту…</div>}>
-          <OfficeMap point={point} address={address.address} />
-        </Suspense>
+        <iframe
+          className="office-map"
+          title={`Яндекс Карты · ${address.address}`}
+          src={`https://yandex.ru/map-widget/v1/?${marker}&z=16&lang=ru_RU`}
+          loading="lazy"
+          allowFullScreen
+        />
       </>}
     </details>}
   </>;
