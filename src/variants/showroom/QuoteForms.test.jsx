@@ -98,12 +98,16 @@ it('показывает региональные представительст
   const cities = () => within(offices).getAllByRole('heading').map(heading => heading.textContent);
   const regional = getRepresentativeOffices();
   expect(regional.map(office => office.label)).toEqual(['Краснодар', 'Южно-Сахалинск']);
+  function checkRegionalPhones(block) {
+    const calls = within(block).getAllByRole('button', { name: /^Обратный звонок, \+7 \(9(31|91)\)/ });
+    expect(calls.map(button => button.textContent)).toEqual(['+7 (931) 236-70-23', '+7 (991) 815-58-40']);
+  }
   function checkOrder() {
     const labels = cities();
     const index = labels.indexOf('Санкт-Петербург');
     expect(index).toBeGreaterThanOrEqual(0);
     expect(labels.slice(index + 1, index + 3)).toEqual(['Краснодар', 'Южно-Сахалинск']);
-    for (const office of regional) expect(within(offices).getByText(office.address)).toBeTruthy();
+    for (const office of regional) checkRegionalPhones(within(offices).getByText(office.address).closest('li'));
   }
   checkOrder();
   const header = document.querySelector('.sr-header__bar');
@@ -120,6 +124,7 @@ it('показывает региональные представительст
   expect(mapUrl.searchParams.get('ll')).toBe('30.5992,59.7478');
   for (const office of regional) {
     const block = await screen.findByRole('region', { name: office.label });
+    checkRegionalPhones(block);
     expect(within(block).getByText(office.address)).toBeTruthy();
     expect(within(block).getByRole('link', { name: office.emails[0] }).getAttribute('href')).toBe('mailto:' + office.emails[0]);
   }

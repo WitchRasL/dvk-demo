@@ -338,6 +338,14 @@
 [data-variant='showroom'] .contacts-city__phone-row > svg { margin-top: .5rem; }
 [data-variant='showroom'] .contacts-city__phones :is(button, a) { font-weight: 500; }
 
+@media (max-width: 767px) {
+  /* Оставляем место справа для плавающей кнопки «Наверх». */
+  [data-variant='showroom'] .contacts-city__phones { padding-inline-end: 3rem; column-gap: .7rem; }
+}
+@media (min-width: 24rem) and (max-width: 27rem) {
+  [data-variant='showroom'] .contacts-city__phones :is(button, a) { font-size: .875rem; }
+}
+
 @media (min-width: 64rem) {
   [data-variant='showroom'] .contacts-city > div:first-child { min-height: 2.5rem; }
   [data-variant='showroom'] .contacts-city { container-type: inline-size; }

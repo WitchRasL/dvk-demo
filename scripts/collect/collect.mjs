@@ -549,9 +549,10 @@ async function buildCompany(projects) {
       sourceUrl: contacts,
     },
   };
+  const regionalPhones = ['+7 (931) 236-70-23', '+7 (991) 815-58-40'];
   const representativeOffices = [
-    { city: 'Южно-Сахалинск', address: 'Южно-Сахалинск, проспект Мира, дом 56, корпус 3, офис 308', phones: ['+7 (931) 236-70-23'], emails: ['dvkstyle@inbox.ru'], sourceUrl: contacts },
-    { city: 'Краснодар', address: 'Краснодар, ул. Севастопольская, 2, корп. 3, офис 31 (цоколь подъезда 3)', phones: ['+7 (931) 236-70-23'], emails: ['dvkstyle1@yandex.ru'], sourceUrl: contacts },
+    { city: 'Южно-Сахалинск', address: 'Южно-Сахалинск, проспект Мира, дом 56, корпус 3, офис 308', phones: regionalPhones, emails: ['dvkstyle@inbox.ru'], sourceUrl: contacts },
+    { city: 'Краснодар', address: 'Краснодар, ул. Севастопольская, 2, корп. 3, офис 31 (цоколь подъезда 3)', phones: regionalPhones, emails: ['dvkstyle1@yandex.ru'], sourceUrl: contacts },
   ];
 
   // Реквизиты: пары «подпись → значение» со страницы реквизитов.
@@ -625,7 +626,6 @@ async function buildCompany(projects) {
   addTodo('гарантия: общих гарантийных сроков на сайте нет (у части товаров в характеристиках — свои: 12 месяцев, 5–6 лет); нужна формулировка гарантии компании');
   addTodo('число выполненных объектов и сроки производства: на сайте не указаны');
   addTodo('тендеры: на странице «Госзаказы, тендеры» — «согласно Федеральному закону №43 и №223», вероятно опечатка (44-ФЗ); подтвердить');
-  addTodo('представительства в Южно-Сахалинске и Краснодаре: показывать ли их на сайте');
 
   return {
     name: 'ДВК Стиль',
