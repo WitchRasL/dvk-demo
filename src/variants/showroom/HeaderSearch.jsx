@@ -1,18 +1,20 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
-import { ArrowRight, Search } from 'lucide-react';
+import { ArrowRight, LayoutGrid, Search } from 'lucide-react';
 import { useCity } from '../../core/city/index.js';
 import { getCompany, loadSiteSearch, museumRouteFor, primarySearchEntries, searchHost, searchSite } from '../../core/catalog/index.js';
 import { isShowroomPreview } from '../../core/demo/demo.js';
+import { useMediaQuery } from '../../core/hooks/media.js';
 import { SectionLink } from './navigation.jsx';
 import { fullSearchEntries, homeSearchEntries } from './search-entries.js';
 import { CallbackPhone } from './QuickRequest.jsx';
 
-export function HeaderSearch() {
+export function HeaderSearch({ onCatalogClick }) {
   const { city } = useCity();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const preview = isShowroomPreview();
+  const compact = useMediaQuery('(max-width: 349px), (min-width: 1100px) and (max-width: 1620px)');
   const home = pathname === '/' || pathname.replace(/\/$/, '') === '/showroom';
   const id = useId();
   const field = useRef(null);
@@ -72,13 +74,16 @@ export function HeaderSearch() {
     (links[next] ?? field.current).focus();
   }
   return <div className="sr-header__search-area">
+    {preview && <Link to="/showroom/catalog/" onClick={onCatalogClick} className="sr-btn sr-btn--primary sr-btn--sm sr-catalog-shortcut">
+      <LayoutGrid size={16} aria-hidden="true" />Каталог
+    </Link>}
     <form ref={form} className="sr-site-search" role="search" aria-label="Поиск по сайту" action={action} method="get"
       onSubmit={event => {
         if (!term) { event.preventDefault(); field.current.value = ''; setQuery(''); field.current.reportValidity(); }
         else if (preview) { event.preventDefault(); setOpen(false); navigate(resultsRoute); }
         else field.current.value = term;
       }} onKeyDown={handleKey}>
-      <input ref={field} type="search" name="q" value={query} enterKeyHint="search" aria-label="Поиск по сайту" placeholder="Поиск по сайту"
+      <input ref={field} type="search" name="q" value={query} enterKeyHint="search" aria-label="Поиск по сайту" placeholder={compact ? 'Поиск' : 'Поиск по сайту'}
         autoComplete="off" maxLength={200} required aria-controls={visible ? id : undefined}
         onFocus={activate} onClick={activate} onChange={event => { setQuery(event.target.value); setOpen(true); if (!index && !open) activate(); }} />
       <button type="submit" aria-label="Найти"><Search size={19} aria-hidden="true" /></button>

@@ -1,10 +1,9 @@
 // Шапка «Шоурума»: знак и меню, мега-меню каталога по трём равным направлениям, решения по отраслям,
 // город, телефон, счётчик запроса КП и золотая заявка. На главной лежит поверх hero и проявляется, когда hero ушёл.
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { ArrowUpRight, ChevronDown, ShoppingCart, Phone } from 'lucide-react';
 import { cn } from '../../lib/utils.js';
-import { asset } from '../../lib/base-url.js';
 import { useCity } from '../../core/city/index.js';
 import { getCompany, getIndustry } from '../../core/catalog/index.js';
 import { DEMO_REQUEST_ID, isShowroomPreview } from '../../core/demo/demo.js';
@@ -25,10 +24,19 @@ const HOVER_CLOSE_MS = 220;
 
 /** Знак ДВК: две латунные наклонные планки (развитие знака из референса) и словесный знак. */
 export function Logo({ to, className, onClick, id }) {
+  const gradient = useId();
   return (
     <Link id={id} to={to} onClick={onClick} className={cn('sr-logo', className)} aria-label="ДВК Стиль - на главную">
       <svg className="sr-logo__mark" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
-        <use href={asset('images/brand/dvk-style-modern.svg#mark')} />
+        <defs>
+          <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
+            <stop stopColor="#ffe6aa" />
+            <stop offset=".55" stopColor="#e9bb6a" />
+            <stop offset="1" stopColor="#b97e32" />
+          </linearGradient>
+        </defs>
+        <path d="M11.5 28 22 2h4.5L16 28z" fill={`url(#${gradient})`} />
+        <path d="M3.5 28 9 14.5h3.4L6.9 28z" fill={`url(#${gradient})`} />
       </svg>
       <span className="sr-logo__word">ДВК Стиль</span>
     </Link>
@@ -346,13 +354,13 @@ export function Header() {
                   <li key={item.id} onPointerEnter={hoverOpen(key)}>
                     <button
                       type="button"
-                      className="sr-nav__item"
+                      className="sr-btn sr-btn--primary sr-btn--sm sr-nav__catalog"
                       data-active={active || undefined}
                       {...triggerProps(key)}
                       onClick={toggle(key)}
                     >
                       {item.label}
-                      <ChevronDown className="sr-nav__chevron size-3.5" aria-hidden="true" />
+                      <ChevronDown className="sr-nav__chevron size-4" aria-hidden="true" />
                     </button>
                   </li>
                 );
@@ -376,7 +384,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <HeaderSearch />
+        <HeaderSearch onCatalogClick={mobileOpen ? closeMenu : undefined} />
         <div className="sr-header__tools">
           <div className="sr-header__contact">
             <CitySwitch className="sr-header__city" />
