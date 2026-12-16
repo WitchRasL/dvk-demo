@@ -50,7 +50,7 @@ export default function InformationPage({ page }) {
   const projects = page.path.startsWith('/projects/') && page.path !== '/projects/' ? getProjects().filter(p => p.sourceUrl && new URL(p.sourceUrl).pathname === page.path) : [];
   return <Directory title={page.title} crumbs={crumbs} reading
     dateLine={page.date && <time dateTime={page.date}>{printedDate(page.date)}</time>}
-    visual={article?.cover && <EditorialImage photo={article.cover} lead />}>
+    visual={article?.cover && <EditorialImage photo={article.cover} pagePath={page.path} lead />}>
     {client?.logo && <img className="sr-directory__logo" src={imageSrc(client.logo.base, 800)} width={client.logo.w} height={client.logo.h} alt={client.name} />}
     {article?.body.length > 0 && <EditorialBody nodes={article.body} />}
     {content.team && <Team people={content.team} />}
@@ -81,7 +81,7 @@ export default function InformationPage({ page }) {
     {documents && <Certificates items={company.certificates} />}
     {projects.length > 0 && <ul className="sr-directory__projects">{projects.map(project =>
       <li key={project.slug}><Link to={'/showroom/projects/' + project.slug}>
-        {project.images[0] && <img src={imageSrc(project.images[0].base, 800)} srcSet={srcSet(project.images[0].base)} sizes="(max-width: 700px) 90vw, 30vw" alt="" loading="lazy" />}
+        {project.images[0] && <img src={imageSrc(project.images[0].base, 800)} srcSet={srcSet(project.images[0].base)} sizes="(max-width: 700px) 90vw, 30vw" alt={project.images[0].alt || project.title} loading="lazy" />}
         {project.title}</Link></li>)}</ul>}
     {!partners && <PageLinks label="Страницы раздела" items={children.map(p => ({ title: p.title, to: showroomRouteFor(p.path), caption: p.date && printedDate(p.date) }))} />}
     {entries.length > 0 && <PublicationCards paths={entries} label={page.title} />}

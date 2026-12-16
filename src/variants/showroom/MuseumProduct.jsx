@@ -14,6 +14,7 @@ import { usePageTitle } from '../../core/pages/parts/usePageTitle.js';
 import { AddToKp } from '../../core/ui/AddToKp.jsx';
 import { formatPrice } from '../../core/ui/format.js';
 import { Crumbs, ProductCard } from './ui.jsx';
+import { linkedParagraphs, ProductFooter } from './CatalogFooter.jsx';
 import './museum.css';
 
 const buyingInformation = [
@@ -61,7 +62,7 @@ function ProductSpecs({ product }) {
 }
 
 export default function MuseumProduct({ product, sample = false }) {
-  usePageTitle(product.name);
+  usePageTitle(product.name, sample ? product : undefined);
   const detail = sample ? product : getMuseumDetails(product.slug);
   const crumbs = sample ? catalogCrumbs(productScope(product)) : [{ label: 'Главная', to: '/showroom' }, { label: 'Музейные витрины', to: museumSectionRoute }];
   const [expanded, setExpanded] = useState(false);
@@ -94,7 +95,10 @@ export default function MuseumProduct({ product, sample = false }) {
         </div>
         {paragraphs.length > 0 && <section className="sr-museum__description">
           <h2>Описание</h2>
-          <div id="museum-description">{(expanded ? paragraphs : preview.split('\n')).map((line, i) => <p key={i}>{line}</p>)}</div>
+          <div id="museum-description">
+            {!expanded && preview !== paragraphs.join('\n') && linkedParagraphs(preview.split('\n'), product.bitrixId)}
+            <div hidden={!expanded && preview !== paragraphs.join('\n')}>{linkedParagraphs(paragraphs, product.bitrixId)}</div>
+          </div>
           {preview !== paragraphs.join('\n') && <button type="button" className="sr-museum__expand" aria-controls="museum-description" aria-expanded={expanded}
             onClick={() => setExpanded(!expanded)}>{expanded ? 'Свернуть описание' : 'Показать полностью'}</button>}
         </section>}
@@ -106,6 +110,7 @@ export default function MuseumProduct({ product, sample = false }) {
           {similar.map(item => <li key={item.bitrixId}><ProductCard product={item} /></li>)}
         </ul> : <p>Нужна альтернатива этой модели? <Link to="/showroom#demo-request">Попросить менеджера подобрать аналог ↗</Link></p>}
       </section>
+      {sample && <ProductFooter product={product} />}
     </div>
   </main>;
 }

@@ -14,6 +14,7 @@ function Photo({ image, alt, eager, sizes, className }) {
       width={image.w}
       height={image.h}
       alt={alt}
+      title={image.title}
       loading={eager ? 'eager' : 'lazy'}
       fetchPriority={eager ? 'high' : undefined}
       decoding="async"

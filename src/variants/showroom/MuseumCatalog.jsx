@@ -13,6 +13,8 @@ import { TILE_PHOTOS } from './tweaks/photos.js';
 import CatalogSelect from './CatalogSelect.jsx';
 import './museum.css';
 import { OfferNotice } from '../../core/ui/OfferNotice.jsx';
+import { pageSeo } from '../../core/catalog/showroom-seo.js';
+import { CatalogFooter } from './CatalogFooter.jsx';
 
 const sectionName = 'Музейные витрины';
 const home = { label: 'Главная', to: '/showroom' };
@@ -31,6 +33,7 @@ const sortOptions = [
 
 export default function MuseumCatalog({ scope }) {
   const title = scope?.name ?? sectionName;
+  const meta = pageSeo(scope?.path);
   const folders = catalogFolders(scope);
   usePageTitle(title);
   const [urlParams, setParams] = useSearchParams();
@@ -81,7 +84,7 @@ export default function MuseumCatalog({ scope }) {
       <Crumbs items={scope ? catalogCrumbs(scope) : [home, section]} className="sr-museum__crumbs" />
       <header className="sr-museum__hero">
         {cover && <img src={imageSrc(cover.base, 1600)} srcSet={srcSet(cover.base)} sizes="(max-width: 1280px) 100vw, 1280px"
-          width={cover.w} height={cover.h} alt="" fetchPriority="high" />}
+          width={cover.w} height={cover.h} alt={meta.alt || title} title={meta.imageTitle} fetchPriority="high" />}
         <h1>{!scope || scope.code === 'vitriny-dlya-muzeya' ? <>Музейные <em>витрины</em></> : title}</h1>
       </header>
       {folders.length > 0 && <nav aria-label="Подразделы каталога" className="sr-catalog-children" data-catalog-direction={scope.direction}>
@@ -124,7 +127,7 @@ export default function MuseumCatalog({ scope }) {
         }}>Сбросить фильтры</button>}
       </div>
       {visible.length ? <ul className="sr-museum__grid">
-        {visible.map(product => <li key={product.bitrixId}><ProductCard product={product} /></li>)}
+        {visible.map(product => <li key={product.bitrixId}><ProductCard product={product} fromCatalog /></li>)}
       </ul> : !source.length && scope ? <div className="sr-museum__empty">
         <p>Примеры товаров из этого подраздела пока не добавлены.</p>
         <Link className="sr-link-arrow" to={showroomPath(scope.parent.path)}>Перейти в раздел «{scope.parent.name}» ↗</Link>
@@ -133,6 +136,7 @@ export default function MuseumCatalog({ scope }) {
         <button type="button" className="sr-btn sr-btn--primary" onClick={() => change('page', String(page + 1))}>Показать ещё</button>
         <span aria-live="polite" aria-atomic="true">{visible.length} из {results.length}</span>
       </div>}
+      {scope && <CatalogFooter key={scope.path} scope={scope} />}
       <OfferNotice kind="catalog" />
     </div>
   </main>;

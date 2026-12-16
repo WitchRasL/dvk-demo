@@ -141,7 +141,8 @@ export function PageHeader({ title, lead, breadcrumbs = [], children, className 
  * ({ product, onQuickView }) — карточка-«витрина»: фото с белого фона стоит в светлой каменной нише
  * (белое растворяется в камне), мягкая тень у подножия, тёплый блик сверху; ниже — название, цена, «В запрос КП».
  */
-export function ProductCard({ product, onQuickView, className, photo }) {
+export function ProductCard({ product, onQuickView, className, photo, fromCatalog }) {
+  const state = fromCatalog ? { fromCatalog: true } : undefined;
   const { id: variantId, ui } = useVariant();
   const image = photo ?? product.images?.[0];
   const kind = image?.presentation ?? (photo ? 'photo' : photoKind(product));
@@ -150,7 +151,7 @@ export function ProductCard({ product, onQuickView, className, photo }) {
   const name = displayName(product.name);
   return (
     <article className={cn('sr-card', className)}>
-      <SiteLink to={to} sourceUrl={product.sourceUrl} tabIndex={-1} aria-hidden="true" className="sr-card__niche" data-kind={kind}>
+      <SiteLink to={to} state={state} sourceUrl={product.sourceUrl} tabIndex={-1} aria-hidden="true" className="sr-card__niche" data-kind={kind}>
         <span className="sr-card__lamp" />
         {image ? (
           <img
@@ -159,7 +160,8 @@ export function ProductCard({ product, onQuickView, className, photo }) {
             sizes="(min-width: 1280px) 26vw, (min-width: 640px) 45vw, 80vw"
             width={image.w}
             height={image.h}
-            alt={displayName(image.alt) || name}
+            alt={image.previewAlt || displayName(image.alt) || name}
+            title={image.previewTitle}
             loading="lazy"
             decoding="async"
             className="sr-card__photo"
@@ -171,7 +173,7 @@ export function ProductCard({ product, onQuickView, className, photo }) {
       </SiteLink>
       <div className="sr-card__body">
         <h3 className="sr-card__name">
-            <SiteLink to={to} sourceUrl={product.sourceUrl}>{name}</SiteLink>
+            <SiteLink to={to} state={state} sourceUrl={product.sourceUrl}>{name}</SiteLink>
         </h3>
         <p className={cn('sr-card__price tabular', !priced && 'is-request')}>{formatPrice(product)}</p>
         <div className="sr-card__actions">

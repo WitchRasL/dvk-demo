@@ -26,7 +26,7 @@ export function PublicationCards({ paths, label, albums = false }) {
     const card = copy[path]?.card;
     const photo = articles[path]?.cover ?? card?.photo;
     return <li key={path}><Link to={showroomRouteFor(path)}>
-      {photo && <div className="sr-publication-photo"><EditorialImage photo={photo} /></div>}
+      {photo && <div className="sr-publication-photo"><EditorialImage photo={photo} pagePath={path} /></div>}
       <div className="sr-publication-caption">
         {page.date && <time dateTime={page.date}>{new Date(page.date + 'T12:00:00Z').toLocaleDateString('ru-RU', { timeZone: 'UTC' })}</time>}
         <h3>{page.title}<ArrowUpRight size={16} aria-hidden="true" /></h3>
@@ -45,7 +45,7 @@ export function ProjectGallery({ images, label }) {
     <ul className="sr-directory__projects">{images.map(image =>
       <li key={image.file}><a href={asset(image.file)} target="_blank" rel="noreferrer">
         {image.preview ? <EditorialImage photo={image.preview} /> :
-          <img src={asset(image.file)} width={image.w} height={image.h} alt="" loading="lazy" />}
+          <img src={asset(image.file)} width={image.w} height={image.h} alt={image.caption || label} loading="lazy" />}
         <span>{image.caption}</span><span className="sr-only"> (открыть оригинал)</span>
       </a></li>)}</ul>
   </section>;

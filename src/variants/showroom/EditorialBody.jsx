@@ -3,24 +3,29 @@ import { CreditCard, Landmark, Wallet } from 'lucide-react';
 import { Link } from 'react-router';
 import { museumRouteFor } from '../../core/catalog/museum.js';
 import { showroomRouteFor } from '../../core/catalog/showroom.js';
+import { pageSeo } from '../../core/catalog/showroom-seo.js';
 import { asset } from '../../lib/base-url.js';
 
 const elements = new Set(['p', 'div', 'h2', 'h3', 'ul', 'ol', 'li', 'strong', 'em', 'blockquote', 'thead', 'tbody', 'tfoot', 'tr', 'td', 'th', 'caption']);
 
 const paymentIcons = { cash: Wallet, transfer: Landmark, card: CreditCard };
 
-export function EditorialImage({ photo, lead = false }) {
-  const [file, width, height, alt, small] = photo;
+export function EditorialImage({ photo, lead = false, pagePath }) {
+  const [file, width, height, caption, small, originalTitle] = photo;
+  const meta = pagePath && pageSeo(pagePath);
+  const alt = (lead ? meta?.alt : meta?.previewAlt) || caption;
+  const title = (lead ? meta?.imageTitle : meta?.previewTitle) || originalTitle;
   const srcSet = small && asset(small[0]) + ' ' + small[1] + 'w, ' + asset(file) + ' ' + width + 'w';
   const sizes = lead ? '(min-width: 82rem) 38rem, (min-width: 54rem) 47vw, 94vw' : '(min-width: 54rem) 49rem, 94vw';
   return <img src={asset(file)} srcSet={srcSet} sizes={small ? sizes : undefined}
-    width={width} height={height} alt={alt} loading={lead ? 'eager' : 'lazy'} decoding="async" />;
+    width={width} height={height} alt={alt} title={title || undefined} loading={lead ? 'eager' : 'lazy'} decoding="async" />;
 }
 
 function renderNode(node, key) {
   if (typeof node === 'string') return node;
   const [type, ...parts] = node;
   if (type === 'img') return <EditorialImage key={key} photo={parts} />;
+  if (type === 'zoom') return <a key={key} href={asset(parts[0])} target="_blank" rel="noopener noreferrer">{parts.slice(1).map(renderNode)}</a>;
   if (type === 'payment-icon') {
     const Icon = paymentIcons[parts[0]];
     return Icon ? <Icon key={key} className="sr-payment-icon" aria-hidden="true" size={26} strokeWidth={1.6} /> : null;
