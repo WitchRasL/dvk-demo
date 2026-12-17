@@ -405,6 +405,12 @@
     }
   },
   "/services/transportnye-uslugi/dostavka-transportom-dvk-elit/": {
+    "wideCover": [
+      "images/editorial/dvk-delivery-sunset.jpg",
+      1280,
+      720,
+      "Грузовик «ДВК Стиль» на мокрой трассе в лучах заката"
+    ],
     "links": [
       [
         "поставки оборудования по всей территории России",

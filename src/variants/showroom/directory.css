@@ -90,6 +90,7 @@
 .sr-reading-head[data-illustrated] { display: grid; align-items: center; gap: clamp(1.25rem, 4vw, 3.75rem); }
 .sr-reading-cover { display: grid; place-items: center; min-width: 0; margin: 0; }
 .sr-reading-cover img { display: block; width: auto; height: auto; max-width: 100%; max-height: 26rem; border-radius: var(--radius-lg); }
+.sr-reading-head[data-wide-cover] img { width: 100%; max-height: none; }
 .sr-reading-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -106,6 +107,19 @@
 .sr-reading .sr-directory__projects img { object-fit: contain; background: var(--surface-2); border-radius: var(--radius-lg); }
 @media (min-width: 54rem) {
   .sr-reading-head[data-illustrated] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .sr-reading-head[data-wide-cover] {
+    grid-template-columns: 30% minmax(0, 1fr);
+    gap: min(2.5vw, 2.5rem);
+    margin-block-start: .5rem;
+    /* Обложка может занять до 5rem правого поля, сохраняя отступ от края окна. */
+    margin-inline-end: clamp(-5rem, 50% - 46vw, 0rem);
+    padding-bottom: 1.75rem;
+  }
+  .sr-reading-head[data-wide-cover] img {
+    aspect-ratio: 11 / 5;
+    object-fit: cover;
+    object-position: center 35%;
+  }
 }
 @media (max-width: 53.99rem) {
   .sr-reading { max-width: 49rem; }

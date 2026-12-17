@@ -47,6 +47,7 @@ export default function InformationPage({ page }) {
   }, [partners, hash]);
   const content = copy[page.path] ?? {};
   const article = articles[page.path];
+  const cover = content.wideCover ?? article?.cover;
   const paragraphs = (content.paragraphs ?? []).filter(line => (!documents || !company.certificates.some(c => c.title === line)) && (!partners || !company.clients.some(c => c.name === line)));
   const entries = content.entries ?? [];
   const children = showroomPages.filter(p => p.parent === page.path && !p.alias && !entries.includes(p.path)).sort((a,b) => (b.date ?? '').localeCompare(a.date ?? ''));
@@ -55,7 +56,8 @@ export default function InformationPage({ page }) {
   const nextLink = <Link className="sr-link-arrow" to={project ? '/showroom/projects' : '/showroom#demo-request'}>{project ? 'Все проекты' : 'Обсудить с менеджером'} ↗</Link>;
   return <Directory title={page.title} crumbs={crumbs} reading
     dateLine={page.date && <time dateTime={page.date}>{printedDate(page.date)}</time>}
-    visual={article?.cover && <EditorialImage photo={article.cover} pagePath={page.path} lead />}>
+    wideCover={Boolean(content.wideCover)}
+    visual={cover && <EditorialImage photo={cover} pagePath={page.path} lead />}>
     {client?.logo && <img className="sr-directory__logo" src={imageSrc(client.logo.base, 800)} width={client.logo.w} height={client.logo.h} alt={client.name} />}
     {article?.body.length > 0 && <EditorialBody nodes={article.body} />}
     {content.team && <Team people={content.team} />}

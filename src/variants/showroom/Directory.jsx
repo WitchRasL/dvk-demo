@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Crumbs } from './ui.jsx';
 import { usePageTitle } from '../../core/pages/parts/usePageTitle.js';
 
-export function Directory({ title, crumbs = [], reading = false, visual, dateLine, children }) {
+export function Directory({ title, crumbs = [], reading = false, visual, wideCover, dateLine, children }) {
   usePageTitle(title);
   const trail = <Crumbs items={[{ label: 'Главная', to: '/showroom' }, ...crumbs, { label: title }]} />;
   if (!reading) return <main className="page sr-directory"><div className="sr-wrap">
@@ -13,7 +13,7 @@ export function Directory({ title, crumbs = [], reading = false, visual, dateLin
   return <main className="page sr-directory">
     <div className="sr-reading">
       {trail}
-      <header className="sr-reading-head" data-illustrated={visual ? true : undefined}>
+      <header className="sr-reading-head" data-illustrated={visual ? true : undefined} data-wide-cover={wideCover || undefined}>
         <div>{dateLine}<h1>{title}</h1></div>
         {visual && <figure className="sr-reading-cover">{visual}</figure>}
       </header>

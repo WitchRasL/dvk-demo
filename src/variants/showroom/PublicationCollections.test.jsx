@@ -33,9 +33,23 @@ it('ведёт с главной к отзывам ДВК Стиль в Колп
   expect(within(write.parentElement).getByRole('link', { name: /Обсудить с менеджером/ }).getAttribute('href')).toBe('/showroom#demo-request');
 });
 
+it('показывает присланную широкую обложку на странице доставки, сохраняя превью раздела', async () => {
+  const title = 'Доставка транспортом "ДВК Элит"';
+  await renderApp('/showroom/services/transportnye-uslugi/');
+  const preview = await screen.findByRole('img', { name: title });
+  expect(preview.src).toContain('/images/editorial/dvk-delivery-road.webp');
+  await act(async () => { fireEvent.click(preview.closest('a')); });
+  await screen.findByRole('heading', { level: 1, name: title });
+  const cover = document.querySelector('.sr-reading-head[data-wide-cover] img');
+  expect(cover.src).toContain('/images/editorial/dvk-delivery-sunset.jpg');
+  expect(cover.alt).toBe(title);
+  expect(cover.srcset).not.toContain('dvk-delivery-road');
+});
+
 it('открывает нужные разделы каталога из текста «О компании» и списка «По теме»', async () => {
   await renderApp('/showroom/company/');
   const article = await screen.findByRole('article');
+  expect(document.querySelector('.sr-reading-head[data-wide-cover]')).toBeNull();
   expect(document.querySelector('.sr-yandex-review')).toBeNull();
   const related = screen.getByRole('list', { name: 'По теме' });
   const actions = document.querySelector('.sr-company-actions');
