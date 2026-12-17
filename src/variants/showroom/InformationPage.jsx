@@ -12,6 +12,7 @@ import articles from '../../data/showroom-editorial.json';
 import copy from '../../data/showroom-page-text.json';
 import { Directory, PageLinks } from './Directory.jsx';
 import { OfferNotice } from '../../core/ui/OfferNotice.jsx';
+import { YandexReviewLink } from './YandexReviewLink.jsx';
 
 const printedDate = iso => new Intl.DateTimeFormat('ru-RU', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'));
 
@@ -35,6 +36,8 @@ export default function InformationPage({ page }) {
     company.clients.find(c => c.sourceUrl && new URL(c.sourceUrl).pathname === page.path);
   const documents = page.path === '/company/licenses/';
   const partners = page.path === '/company/partners_and_clients/';
+  const reviews = page.path === '/reviews/';
+  const project = page.path.startsWith('/projects/');
   const { hash } = useLocation();
   useLayoutEffect(() => {
     if (!partners || !hash.startsWith('#client-')) return;
@@ -48,7 +51,8 @@ export default function InformationPage({ page }) {
   const entries = content.entries ?? [];
   const children = showroomPages.filter(p => p.parent === page.path && !p.alias && !entries.includes(p.path)).sort((a,b) => (b.date ?? '').localeCompare(a.date ?? ''));
   const relatives = (content.links ?? []).map(([title,path]) => ({ title, to: showroomRouteFor(path) })).filter(i => i.to && i.to !== showroomPath(page.path));
-  const projects = page.path.startsWith('/projects/') && page.path !== '/projects/' ? getProjects().filter(p => p.sourceUrl && new URL(p.sourceUrl).pathname === page.path) : [];
+  const projects = project && page.path !== '/projects/' ? getProjects().filter(p => p.sourceUrl && new URL(p.sourceUrl).pathname === page.path) : [];
+  const nextLink = <Link className="sr-link-arrow" to={project ? '/showroom/projects' : '/showroom#demo-request'}>{project ? 'Все проекты' : 'Обсудить с менеджером'} ↗</Link>;
   return <Directory title={page.title} crumbs={crumbs} reading
     dateLine={page.date && <time dateTime={page.date}>{printedDate(page.date)}</time>}
     visual={article?.cover && <EditorialImage photo={article.cover} pagePath={page.path} lead />}>
@@ -62,7 +66,7 @@ export default function InformationPage({ page }) {
       <div key={label}><dt>{label}</dt><dd>{label === 'E-mail' ? <a href={'mailto:' + value}>{value}</a> :
         label === 'Сайт' ? <Link to="/showroom">{value}</Link> :
         label === 'Телефон' ? company.requisites.phones.map(phone => <CallbackPhone className="sr-fact-phone" key={phone} phone={phone} officeCity="Санкт-Петербург" />) : value}</dd></div>)}</dl>}
-    {page.path === '/reviews/' && <div className="sr-directory__letters">{company.letters.map(letter =>
+    {reviews && <div className="sr-directory__letters">{company.letters.map(letter =>
       <figure key={letter.from + letter.date}>
         <blockquote>{letter.summary}</blockquote>
         <figcaption>{letter.from}{letter.date && ' · ' + letter.date}</figcaption>
@@ -92,7 +96,8 @@ export default function InformationPage({ page }) {
     {content.after && <EditorialBody nodes={content.after} />}
     {page.path.startsWith('/actions/') && <OfferNotice kind="promotion" />}
     {relatives.length > 0 && <PageLinks label="По теме" items={relatives.filter((r,i) => relatives.findIndex(x => x.to === r.to) === i)} />}
-    {!children.length && !entries.length && !projects.length && !relatives.length && !documents && !partners &&
-      <Link className="sr-link-arrow" to={page.path.startsWith('/projects/') ? '/showroom/projects' : '/showroom#demo-request'}>{page.path.startsWith('/projects/') ? 'Все проекты' : 'Обсудить с менеджером'} ↗</Link>}
+    {reviews ? (
+      <div className="sr-review-actions">{nextLink}<YandexReviewLink write /></div>
+    ) : !children.length && !entries.length && !projects.length && !relatives.length && !documents && !partners && nextLink}
   </Directory>;
 }

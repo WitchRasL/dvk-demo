@@ -2,10 +2,12 @@ import { clientLink, SiteLink } from '../navigation.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { getCompany } from '../../../core/catalog/index.js';
+import { isShowroomPreview } from '../../../core/demo/demo.js';
 import { prefersReducedMotion } from '../../../core/hooks/media.js';
 import { imageSrc } from '../../../lib/images.js';
 import { useVariant } from '../../../core/variants/VariantContext.jsx';
 import { SectionHeading } from '../ui.jsx';
+import { YandexReviewLink } from '../YandexReviewLink.jsx';
 
 const LETTERS_SHOWN = 3;
 
@@ -94,12 +96,16 @@ export function Trust() {
               ))}
             </ul>
             <p className="sr-trust__note">
-              <SiteLink to={`/${id}/about`} sourceUrl={company.sources.reviews} className="sr-link-arrow">
-                Благодарственные письма
-                <ArrowUpRight className="size-4" aria-hidden="true" />
-              </SiteLink>
-              {' · '}
-              <SiteLink to={`/${id}/about`} sourceUrl={company.sources.licenses} className="sr-link-arrow">Сертификаты <ArrowUpRight size={16} aria-hidden="true" /></SiteLink>
+              <span className="sr-trust__documents">
+                <SiteLink to={`/${id}/about`} sourceUrl={company.sources.reviews} className="sr-link-arrow">
+                  Благодарственные письма <ArrowUpRight className="size-4" aria-hidden="true" />
+                </SiteLink>
+                <span aria-hidden="true">·</span>
+                <SiteLink to={`/${id}/about`} sourceUrl={company.sources.licenses} className="sr-link-arrow">
+                  Сертификаты <ArrowUpRight size={16} aria-hidden="true" />
+                </SiteLink>
+              </span>
+              {isShowroomPreview() && <YandexReviewLink />}
             </p>
           </div>
 
