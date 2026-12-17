@@ -11,11 +11,9 @@ installBrowserStubs();
 afterEach(cleanup);
 afterAll(() => vi.unstubAllEnvs());
 
-it('показывает переход к отзывам Яндекса на главной и приглашение оставить отзыв под письмами', async () => {
+it('ведёт с главной к отзывам ДВК Стиль в Колпино, а из писем к форме отзыва на той же карточке Яндекс Карт', async () => {
+  const reviewsUrl = 'https://yandex.ru/maps/org/dvk_stil/1517044069/reviews/';
   function checkBadge(link, image) {
-    const url = new URL(link.href);
-    expect(url.origin + url.pathname).toBe('https://yandex.ru/search/');
-    expect(url.searchParams.get('text')).toBe('отзывы двк стиль');
     expect(link.target).toBe('_blank');
     expect(link.relList.contains('noopener')).toBe(true);
     expect(within(link).getByRole('img').src).toContain('/images/brand/' + image);
@@ -24,12 +22,14 @@ it('показывает переход к отзывам Яндекса на г
   await renderApp('/showroom');
   const read = await screen.findByRole('link', { name: /Читать отзывы о ДВК Стиль в Яндексе/ });
   checkBadge(read, 'yandex-read-reviews.png');
+  expect(read.href).toBe(reviewsUrl);
   const documents = within(read.parentElement);
   expect(documents.getByRole('link', { name: 'Сертификаты' }).getAttribute('href')).toBe('/showroom/company/licenses/');
   await act(async () => { fireEvent.click(documents.getByRole('link', { name: 'Благодарственные письма' })); });
   await screen.findByRole('heading', { level: 1, name: 'Отзывы и письма' });
   const write = screen.getByRole('link', { name: /Оставить отзыв о ДВК Стиль в Яндексе/ });
   checkBadge(write, 'yandex-write-review.png');
+  expect(write.href).toBe(reviewsUrl + '?add-review=true');
   expect(within(write.parentElement).getByRole('link', { name: /Обсудить с менеджером/ }).getAttribute('href')).toBe('/showroom#demo-request');
 });
 
