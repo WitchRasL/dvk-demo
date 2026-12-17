@@ -6,7 +6,7 @@ import { showroomRouteFor } from '../../core/catalog/showroom.js';
 import { pageSeo } from '../../core/catalog/showroom-seo.js';
 import { asset } from '../../lib/base-url.js';
 
-const elements = new Set(['p', 'div', 'h2', 'h3', 'ul', 'ol', 'li', 'strong', 'em', 'blockquote', 'thead', 'tbody', 'tfoot', 'tr', 'td', 'th', 'caption']);
+const elements = new Set(['p', 'div', 'section', 'h2', 'h3', 'ul', 'ol', 'li', 'strong', 'em', 'blockquote', 'thead', 'tbody', 'tfoot', 'tr', 'td', 'th', 'caption']);
 
 const paymentIcons = { cash: Wallet, transfer: Landmark, card: CreditCard };
 

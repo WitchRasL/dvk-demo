@@ -60,6 +60,29 @@ it('сохраняет обычные карточки в общем списк�
   expect(within(list).getByRole('img', { name: /ДВК Элит/ }).src).toContain('/dvk-delivery-road.webp');
 });
 
+it('показывает фасад фабрики перед статьёй о производстве и четыре снимка в тексте', async () => {
+  await renderApp('/showroom/company/nashe-proizvodstvo/');
+  const article = await screen.findByRole('article');
+  const main = within(screen.getByRole('main'));
+  expect(main.getByRole('heading', { level: 1 }).textContent).toBe('Наше производство');
+  expect(main.getAllByRole('img').map(img => img.getAttribute('src').split('/').pop())).toEqual([
+    'dvk-factory-exterior.jpg', 'dvk-factory-workshop.jpg', 'woodworking.webp',
+    'dvk-factory-showcases.jpg', '0765e640f7fc52ab.webp',
+  ]);
+  expect(within(article).getAllByRole('img')).toHaveLength(4);
+  expect(within(article).getAllByRole('heading', { level: 2 }).map(h => h.textContent)).toEqual([
+    'От атомного гиганта к современному производству', 'Немецкое оборудование и короткие сроки',
+    'Наша продукция', 'Почему «ДВК Стиль»', 'Заключение',
+  ]);
+  expect(within(article).getAllByRole('listitem')).toHaveLength(5);
+  expect(article.textContent).toContain('За прошедшие 25 лет');
+  expect(article.textContent).not.toContain('За прошедшие 20 лет');
+  expect(Array.from(article.querySelectorAll('a[href*="/catalog/"]'), link => link.getAttribute('href'))).toEqual([
+    'vitriny-dlya-muzeya', 'torgovoe-oborudovanie', 'metallicheskie-shkafy',
+    'detskie-ploshchadki', 'sadovye-skameyki', 'malye-arkhitekturnye-formy',
+  ].map(code => '/showroom/catalog/' + code + '/'));
+});
+
 it('открывает нужные разделы каталога из текста «О компании» и списка «По теме»', async () => {
   await renderApp('/showroom/company/');
   const article = await screen.findByRole('article');
