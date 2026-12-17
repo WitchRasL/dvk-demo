@@ -94,7 +94,7 @@ export default function InformationPage({ page }) {
         {project.images[0] && <img src={imageSrc(project.images[0].base, 800)} srcSet={srcSet(project.images[0].base)} sizes="(max-width: 700px) 90vw, 30vw" alt={project.images[0].alt || project.title} loading="lazy" />}
         {project.title}</Link></li>)}</ul>}
     {!partners && <PageLinks label="Страницы раздела" items={children.map(p => ({ title: p.title, to: showroomRouteFor(p.path), caption: p.date && printedDate(p.date) }))} />}
-    {entries.length > 0 && <PublicationCards paths={entries} label={page.title} />}
+    {entries.length > 0 && <PublicationCards paths={entries} label={page.title} transport={page.path === '/services/transportnye-uslugi/'} />}
     {content.after && <EditorialBody nodes={content.after} />}
     {page.path.startsWith('/actions/') && <OfferNotice kind="promotion" />}
     {relatives.length > 0 && <PageLinks label="По теме" items={relatives.filter((r,i) => relatives.findIndex(x => x.to === r.to) === i)} />}

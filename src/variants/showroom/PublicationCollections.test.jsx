@@ -33,17 +33,31 @@ it('ведёт с главной к отзывам ДВК Стиль в Колп
   expect(within(write.parentElement).getByRole('link', { name: /Обсудить с менеджером/ }).getAttribute('href')).toBe('/showroom#demo-request');
 });
 
-it('показывает присланную широкую обложку на странице доставки, сохраняя превью раздела', async () => {
+it('показывает карту для самовывоза и фуру для доставки ДВК в транспортных услугах', async () => {
   const title = 'Доставка транспортом "ДВК Элит"';
   await renderApp('/showroom/services/transportnye-uslugi/');
-  const preview = await screen.findByRole('img', { name: title });
-  expect(preview.src).toContain('/images/editorial/dvk-delivery-road.webp');
-  await act(async () => { fireEvent.click(preview.closest('a')); });
+  const list = await screen.findByRole('list', { name: 'Транспортные услуги' });
+  const [pickup, delivery] = within(list).getAllByRole('link');
+  const map = within(pickup).getByRole('img', { name: 'Доставка транспортом ТК, самовывоз' });
+  const truck = within(delivery).getByRole('img', { name: title });
+  expect(map.src).toContain('/images/editorial/dvk-delivery-map.jpg');
+  expect(truck.src).toContain('/images/editorial/dvk-delivery-sunset.jpg');
+  expect(pickup.getAttribute('href')).toBe('/showroom/services/transportnye-uslugi/dostavka-transportom-tk-samovyvoz/');
+  expect(delivery.getAttribute('href')).toBe('/showroom/services/transportnye-uslugi/dostavka-transportom-dvk-elit/');
+  await act(async () => { fireEvent.click(delivery); });
   await screen.findByRole('heading', { level: 1, name: title });
   const cover = document.querySelector('.sr-reading-head[data-wide-cover] img');
   expect(cover.src).toContain('/images/editorial/dvk-delivery-sunset.jpg');
   expect(cover.alt).toBe(title);
   expect(cover.srcset).not.toContain('dvk-delivery-road');
+});
+
+it('сохраняет обычные карточки в общем списке услуг', async () => {
+  await renderApp('/showroom/services/');
+  const list = await screen.findByRole('list', { name: 'Услуги' });
+  expect(list.hasAttribute('data-transport')).toBe(false);
+  expect(within(list).getByRole('img', { name: /Доставка транспортом ТК/ }).src).toContain('/dispatch-dock.webp');
+  expect(within(list).getByRole('img', { name: /ДВК Элит/ }).src).toContain('/dvk-delivery-road.webp');
 });
 
 it('открывает нужные разделы каталога из текста «О компании» и списка «По теме»', async () => {

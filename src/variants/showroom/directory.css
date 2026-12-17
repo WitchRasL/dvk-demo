@@ -157,6 +157,26 @@
 .sr-publication-caption p, .sr-directory__clients li > p { margin-top: .55rem; }
 .sr-reading-body .sr-editorial:has(+ .sr-team) { margin-bottom: 0; }
 .sr-publication-caption time { margin-bottom: .45rem; }
+.sr-publications[data-transport] { grid-template-columns: minmax(0, 1fr); }
+.sr-publications[data-transport] li:first-child .sr-publication-photo { background: white; }
+.sr-publications[data-transport] .sr-publication-caption { padding: clamp(1rem, 1.5vw, 1.5rem); }
+.sr-publications[data-transport] h3 { font-size: clamp(1.25rem, 1.65vw, 1.65rem); text-wrap: balance; }
+.sr-publications[data-transport] p { font-size: 1rem; }
+@media (min-width: 48rem) {
+  .sr-reading:has(.sr-publications[data-transport]) {
+    width: auto;
+    max-width: 89rem;
+    margin-inline: max(var(--sr-gutter), (100% - 81rem) / 2) var(--sr-gutter);
+  }
+  .sr-publications[data-transport] {
+    grid-template-columns: 8fr 9fr;
+    gap: clamp(1.25rem, 2.5vw, 2.75rem);
+  }
+  /* В колонках шириной 8 и 9 долей эти пропорции дают одинаковую высоту фотографий. */
+  .sr-publications[data-transport] li:first-child .sr-publication-photo { aspect-ratio: 17 / 9; }
+  .sr-publications[data-transport] li:last-child .sr-publication-photo { aspect-ratio: 17 / 8; }
+  .sr-publications[data-transport] li:last-child img { object-fit: cover; object-position: center 35%; }
+}
 .sr-project-albums .sr-publications { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
 .sr-project-albums .sr-publications > li { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); }
 .sr-project-albums .sr-publications a { flex: 1; height: auto; border: 0; border-radius: 0; }

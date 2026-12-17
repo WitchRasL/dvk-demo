@@ -20,11 +20,12 @@ export function Team({ people }) {
     </li>)}</ul>;
 }
 
-export function PublicationCards({ paths, label, albums = false }) {
-  return <ul className="sr-publications" aria-label={label}>{paths.map(path => {
+export function PublicationCards({ paths, label, albums = false, transport = false }) {
+  return <ul className="sr-publications" aria-label={label} data-transport={transport || undefined}>{paths.map(path => {
     const page = showroomPageAt(path);
     const card = copy[path]?.card;
-    const photo = articles[path]?.cover ?? card?.photo;
+    const transportPhoto = transport ? card?.photo ?? copy[path]?.wideCover : null;
+    const photo = transportPhoto ?? articles[path]?.cover ?? card?.photo;
     return <li key={path}><Link to={showroomRouteFor(path)}>
       {photo && <div className="sr-publication-photo"><EditorialImage photo={photo} pagePath={path} /></div>}
       <div className="sr-publication-caption">
