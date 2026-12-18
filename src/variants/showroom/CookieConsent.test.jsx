@@ -25,10 +25,14 @@ afterAll(() => vi.unstubAllEnvs());
 it('показывает плашку и ссылку на политику при первом входе на внутреннюю страницу V4', async () => {
   await renderApp('/showroom/contacts');
   const panel = await screen.findByRole('region', { name: 'Файлы cookie' });
-  const policy = within(panel).getByRole('link');
+  expect(within(panel).queryByRole('heading')).toBeNull();
+  expect(panel.textContent.replace(/\s+/g, ' ')).toContain('С вашего согласия мы также собираем статистику посещений. Подробнее в Политике конфиденциальности.');
+  expect(panel.textContent).not.toContain('180 дней');
+  const policy = within(panel).getByRole('link', { name: /Подробнее в\sПолитике конфиденциальности/ });
   expect(policy.getAttribute('href')).toBe('#/showroom/company/konfid.php');
   expect(policy.target).toBe('_blank');
   fireEvent.click(within(panel).getByRole('button', { name: 'Настроить' }));
+  expect(screen.getByRole('dialog').textContent).toContain('Настройки cookie сохраняются на 180 дней.');
   expect(analytics().checked).toBe(false);
   fireEvent.click(screen.getByRole('button', { name: 'Закрыть настройки cookie' }));
   expect(notice()).toBeTruthy();

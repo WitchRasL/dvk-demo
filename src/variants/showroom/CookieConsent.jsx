@@ -5,7 +5,8 @@ import { Button } from './ui.jsx';
 import './cookies.css';
 
 const cookieName = 'dvk_v4_consent';
-const lifetime = 180 * 24 * 60 * 60;
+const choiceDays = 180;
+const lifetime = choiceDays * 24 * 60 * 60;
 
 // Не делим выбор с другими версиями демонстрационного сайта на том же домене.
 function readChoice() {
@@ -29,9 +30,9 @@ function saveChoice(value) {
   }
 }
 
-function PolicyLink() {
+function PolicyLink({ children = 'Политика конфиденциальности' }) {
   return <a className="sr-cookie-policy" href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">
-    Политика конфиденциальности<span className="sr-only"> (откроется в новой вкладке)</span>
+    {children}<span className="sr-only"> (откроется в новой вкладке)</span>
   </a>;
 }
 
@@ -55,10 +56,13 @@ function Notice({ onChoose, onConfigure }) {
   }, []);
 
   return (
-    <section ref={panel} className="sr-cookie-notice" aria-labelledby="sr-cookie-heading">
+    <section ref={panel} className="sr-cookie-notice" aria-label="Файлы cookie">
       <div className="sr-cookie-inner">
-        <h2 id="sr-cookie-heading">Файлы cookie</h2>
-        <p>Сохраняем ваш выбор на 180 дней. Аналитика — только с вашего согласия. <PolicyLink /></p>
+        <p>
+          Мы используем файлы cookie для корректной работы сайта и сохранения ваших настроек.
+          С&nbsp;вашего согласия мы также собираем статистику посещений.{' '}
+          <PolicyLink>Подробнее в&nbsp;Политике конфиденциальности.</PolicyLink>
+        </p>
         <div className="sr-cookie-actions">
           <Button size="sm" onClick={() => onChoose('all')}>Принять все</Button>
           <Button size="sm" variant="secondary" onClick={() => onChoose('necessary')}>Только необходимые</Button>
@@ -95,7 +99,7 @@ function Preferences({ choice, onChoose, onClose }) {
         <div className="sr-cookie-option">
           <strong>Необходимые</strong>
           <span className="sr-cookie-required">Всегда включены</span>
-          <span>Сайт сохраняет в браузере выбранный город, товары в запросе КП, черновик заявки и настройки cookie.</span>
+          <span>Сайт запоминает город, товары в запросе КП и черновик заявки. Настройки cookie сохраняются на {choiceDays} дней.</span>
         </div>
         <label className="sr-cookie-option">
           <strong>Аналитические</strong>

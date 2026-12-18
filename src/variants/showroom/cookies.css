@@ -28,19 +28,19 @@
 .sr-cookie-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
-  grid-template-areas: 'title actions settings' 'copy actions settings';
+  grid-template-areas: 'copy actions settings';
   align-items: center;
   gap: .25rem 1.5rem;
   max-width: 90rem;
   margin: auto;
 }
-.sr-cookie-inner h2 { grid-area: title; font: 600 1rem/1.35 var(--font-body); }
-.sr-cookie-inner p { grid-area: copy; color: var(--sr-stone); font-size: .875rem; line-height: 1.5; }
+.sr-cookie-inner p { grid-area: copy; color: var(--fg); font-size: .875rem; line-height: 1.45; }
 .sr-cookie-configure { grid-area: settings; color: var(--sr-brass-text); font-size: .9rem; font-weight: 500; }
 .sr-cookie-actions { grid-area: actions; display: flex; gap: .65rem; }
 .sr-cookie-actions .sr-btn { min-height: 2.75rem; }
 .sr-cookie-policy {
   display: inline-block;
+  text-wrap: balance;
   min-height: auto;
   color: var(--sr-brass-text);
   text-decoration: underline;
@@ -83,24 +83,17 @@ label.sr-cookie-option, .sr-cookie-option input { cursor: pointer; }
 
 @media (max-width: 59rem) {
   .sr-cookie-inner {
-    grid-template-columns: 1fr auto;
-    grid-template-areas: 'title settings' 'copy copy' 'actions actions';
-    gap: .5rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'copy copy' 'actions settings';
+    gap: .55rem 1rem;
   }
-  .sr-cookie-notice { padding-top: .35rem; }
-  .sr-cookie-configure { margin-bottom: -.2rem; }
   .sr-cookie-actions .sr-btn { flex: 1 1 auto; padding-inline: .5rem; }
 }
-@media (min-width: 32rem) and (max-width: 59rem) {
-  .sr-cookie-inner {
-    grid-template-areas: 'title title' 'copy copy' 'actions settings';
-    gap: .3rem 1rem;
-  }
-  .sr-cookie-notice { padding-top: .65rem; }
-}
 @media (max-width: 29rem) {
-  .sr-cookie-inner h2 { font-size: .95rem; }
-  .sr-cookie-configure { font-size: .83rem; }
+  .sr-cookie-inner { column-gap: .65rem; }
+  .sr-cookie-configure { font-size: .8125rem; }
+  .sr-cookie-configure svg { display: none; }
   .sr-cookie-actions { gap: .5rem; }
   .sr-cookie-actions .sr-btn { font-size: .8125rem; letter-spacing: 0; }
+  .sr-cookie-notice .sr-btn { padding: .3rem .4rem; }
 }
