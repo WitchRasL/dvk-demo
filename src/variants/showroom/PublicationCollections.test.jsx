@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterAll, afterEach, expect, it, vi } from 'vitest';
 import { installBrowserStubs, renderApp } from '../../core/pages/test-utils.jsx';
-import { showroomCatalogAt, showroomProductAt, showroomRouteFor } from '../../core/catalog/showroom.js';
+import { sampleProducts, showroomCatalogAt, showroomProductAt, showroomRouteFor } from '../../core/catalog/showroom.js';
 import articles from '../../data/showroom-editorial.json';
 import copy from '../../data/showroom-page-text.json';
 import originalPages from '../../data/showroom-page-index.json';
@@ -74,15 +74,20 @@ it('использует новые фотографии и в тексте до
 });
 
 it.each([
-  ['otgruzhena-bolshaya-partiya-skameek-dlya-torgovykh-tsentrov', 673, 'ССС-5/1'],
-  ['novye-skameyki-v-kataloge', 650, 'NES-4'],
-  ['novinki-skameek-dlya-magazinov', 644, 'NES-6С'],
-])('показывает в новости %s и в её галерее одну и ту же модель на белом фоне', (slug, id, model) => {
-  const path = '/news/' + slug + '/';
-  const picture = articles[path].body.find(node => node[0] === 'img').slice(1);
-  expect(picture[0]).toBe('images/white-products/' + id + '-1280.webp');
-  expect(picture[3]).toContain(model);
-  expect(copy[path].originals).toEqual([picture]);
+  ['/news/otgruzhena-bolshaya-partiya-skameek-dlya-torgovykh-tsentrov/', 673, 'ССС-5/1', 'bench-sss-5-1-mall'],
+  ['/news/novye-skameyki-v-kataloge/', 650, 'NES-4', 'bench-nes-4-lounge'],
+  ['/news/novinki-skameek-dlya-magazinov/', 644, 'NES-6С', 'bench-nes-6s-store'],
+  ['/articles/detskie-ploshchadki/opasnoe-sosedstvo-s-parazitami/', 4697, 'ПЕ-50 н', 'sandbox-pe-50-n-courtyard'],
+])('показывает модель в окружении на %s и сохраняет белый фон в карточке товара', (path, id, model, scene) => {
+  const product = sampleProducts.find(p => p.bitrixId === id);
+  expect(product.name).toContain(model);
+  expect(product.images[0].base).toBe('images/white-products/' + id);
+  const picture = copy[path].originals[0];
+  const base = 'images/editorial/' + scene;
+  expect(picture).toEqual([base + '.webp', 1280, 1024, expect.stringContaining(model), [base + '-720.webp', 720]]);
+  if (path.startsWith('/news/')) {
+    expect(articles[path].body).toContainEqual(['img', ...picture]);
+  }
 });
 
 it('показывает фасад фабрики перед статьёй о производстве и четыре снимка в тексте', async () => {

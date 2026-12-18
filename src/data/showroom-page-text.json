@@ -1780,10 +1780,14 @@
     ],
     "originals": [
       [
-        "images/white-products/673-1280.webp",
+        "images/editorial/bench-sss-5-1-mall.webp",
         1280,
         1024,
-        "Скамейка со спинкой ССС-5/1"
+        "Скамейка ССС-5/1 в просторной галерее торгового центра",
+        [
+          "images/editorial/bench-sss-5-1-mall-720.webp",
+          720
+        ]
       ]
     ],
     "card": {
@@ -1891,10 +1895,14 @@
     ],
     "originals": [
       [
-        "images/white-products/644-1280.webp",
+        "images/editorial/bench-nes-6s-store.webp",
         1280,
         1024,
-        "Скамейка со спинкой NES-6С"
+        "Скамейка NES-6С со светлым деревянным сиденьем в магазине",
+        [
+          "images/editorial/bench-nes-6s-store-720.webp",
+          720
+        ]
       ]
     ],
     "card": {
@@ -2091,10 +2099,14 @@
     ],
     "originals": [
       [
-        "images/white-products/650-1280.webp",
+        "images/editorial/bench-nes-4-lounge.webp",
         1280,
         1024,
-        "Скамейка NES-4"
+        "Скамейка NES-4 в зоне отдыха с растениями у панорамных окон",
+        [
+          "images/editorial/bench-nes-4-lounge-720.webp",
+          720
+        ]
       ]
     ],
     "card": {
@@ -3066,10 +3078,14 @@
     ],
     "originals": [
       [
-        "images/white-products/4697-1280.webp",
+        "images/editorial/sandbox-pe-50-n-courtyard.webp",
         1280,
         1024,
-        "Песочный дворик с горкой Старый город ПЕ-50 н"
+        "Песочный дворик «Старый город» ПЕ-50 н с горкой во дворе жилого комплекса",
+        [
+          "images/editorial/sandbox-pe-50-n-courtyard-720.webp",
+          720
+        ]
       ],
       [
         "images/editorial/sandbox-flower.webp",
