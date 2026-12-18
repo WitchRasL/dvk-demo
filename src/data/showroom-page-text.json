@@ -299,10 +299,14 @@
     ],
     "originals": [
       [
-        "images/editorial/originals/2b6599f8ef4d7f69.webp",
-        1000,
-        259,
-        "Бесплатная доставка"
+        "images/editorial/delivery-acceptance.webp",
+        1280,
+        853,
+        "Получатель подписывает документы при доставке упакованного заказа",
+        [
+          "images/editorial/delivery-acceptance-720.webp",
+          720
+        ]
       ]
     ],
     "card": {
@@ -388,16 +392,14 @@
     ],
     "originals": [
       [
-        "images/editorial/originals/54656297c5e57630.webp",
-        1100,
-        750,
-        "Доставка транспортом ТК, самовывоз"
-      ],
-      [
-        "images/editorial/originals/0995787a05bb13f7.webp",
-        1000,
-        200,
-        "Доставка транспортом ТК, самовывоз"
+        "images/editorial/freight-terminal.webp",
+        1280,
+        853,
+        "Сотрудник терминала проверяет маркировку груза перед отправкой",
+        [
+          "images/editorial/freight-terminal-720.webp",
+          720
+        ]
       ]
     ],
     "card": {
@@ -425,22 +427,20 @@
     ],
     "originals": [
       [
-        "images/editorial/originals/5b0b1df984626593.webp",
-        1357,
-        777,
-        "Доставка транспортом \"ДВК Элит\""
+        "images/editorial/dvk-delivery-map.jpg",
+        1280,
+        731,
+        "Фургон и грузовик «ДВК Стиль» на фоне золотой карты России"
       ],
       [
-        "images/editorial/originals/5e0fe46e8f5e6e17.webp",
-        600,
-        365,
-        "Доставка транспортом \"ДВК Элит\""
-      ],
-      [
-        "images/editorial/originals/a4cba34f4d0aa233.webp",
-        600,
-        400,
-        "Доставка транспортом \"ДВК Элит\""
+        "images/editorial/packing-corner.webp",
+        1280,
+        853,
+        "Защитная упаковка стеклянной детали в транспортном ящике",
+        [
+          "images/editorial/packing-corner-720.webp",
+          720
+        ]
       ]
     ],
     "card": {
@@ -529,28 +529,14 @@
     ],
     "originals": [
       [
-        "images/editorial/originals/28dfbfa154fb5756.webp",
-        834,
-        555,
-        "ГОСЗАКАЗЫ, ТЕНДЕРЫ"
-      ],
-      [
-        "images/editorial/originals/0fecb7f50f12f698.webp",
-        1200,
-        352,
-        "ГОСЗАКАЗЫ, ТЕНДЕРЫ"
-      ],
-      [
-        "images/editorial/originals/ed215601baab865d.webp",
-        650,
-        433,
-        "ГОСЗАКАЗЫ, ТЕНДЕРЫ"
-      ],
-      [
-        "images/editorial/originals/969f8c5af200bd38.webp",
-        500,
-        333,
-        "ГОСЗАКАЗЫ, ТЕНДЕРЫ"
+        "images/editorial/project-team.webp",
+        1280,
+        853,
+        "Специалисты обсуждают чертёж за рабочим столом",
+        [
+          "images/editorial/project-team-720.webp",
+          720
+        ]
       ]
     ],
     "card": {
@@ -1552,10 +1538,10 @@
     ],
     "originals": [
       [
-        "images/editorial/originals/44196a70b9a3b730.webp",
-        400,
-        300,
-        "Обновление каталогов металлической мебели и торгового оборудования"
+        "images/catalog-covers/verstak-vl-200-05-s-ekranom-vl-200-e4-1280.webp",
+        1280,
+        1024,
+        "Верстак слесарный ВЛ-200-05 с экраном ВЛ-200-Э4"
       ]
     ],
     "card": {
@@ -1637,10 +1623,10 @@
     ],
     "originals": [
       [
-        "images/editorial/originals/44196a70b9a3b730.webp",
-        400,
-        300,
-        "Торговое оборудование - новинки"
+        "images/catalog-covers/torgovyy-modul-tmd-3210-1280.webp",
+        1280,
+        1024,
+        "Торговый островок ТМД-3210"
       ]
     ],
     "card": {
@@ -1773,14 +1759,6 @@
         "/catalog/vitriny-dlya-muzeya/?q=ВТ-"
       ]
     ],
-    "originals": [
-      [
-        "images/editorial/originals/c6593775a85d0562.webp",
-        1000,
-        750,
-        "Специальное предложение по музейному оборудованию"
-      ]
-    ],
     "card": {
       "summary": "\"ДВК Стиль\" предлагает особые условия поставок музейного оборудования для муниципальных музеев."
     }
@@ -1802,10 +1780,10 @@
     ],
     "originals": [
       [
-        "images/editorial/originals/fadd46fcbcbc6e7e.webp",
-        1000,
-        750,
-        "Отгружена большая партия скамеек для торговых центров"
+        "images/white-products/673-1280.webp",
+        1280,
+        1024,
+        "Скамейка со спинкой ССС-5/1"
       ]
     ],
     "card": {
@@ -1913,10 +1891,10 @@
     ],
     "originals": [
       [
-        "images/editorial/originals/6feafa3d22d3f80b.webp",
-        1000,
-        750,
-        "Новинки скамеек для магазинов"
+        "images/white-products/644-1280.webp",
+        1280,
+        1024,
+        "Скамейка со спинкой NES-6С"
       ]
     ],
     "card": {
@@ -1963,10 +1941,16 @@
     ],
     "originals": [
       [
-        "images/editorial/originals/44196a70b9a3b730.webp",
-        400,
-        300,
-        "Новинки торговых модулей"
+        "images/white-products/1114-1280.webp",
+        1280,
+        1024,
+        "Торговый островок ТМД-160"
+      ],
+      [
+        "images/white-products/1113-1280.webp",
+        1280,
+        1024,
+        "Торговый островок ТМД-140"
       ]
     ],
     "card": {
@@ -2090,14 +2074,6 @@
         "/catalog/torgovye-ostrovki/"
       ]
     ],
-    "originals": [
-      [
-        "images/editorial/originals/9880d5ac12d474d9.webp",
-        1600,
-        1200,
-        "Обновления в разделе \"Торговое оборудование\""
-      ]
-    ],
     "card": {
       "summary": "Обновлен раздел \"Торговое оборудование\" нашего сайта."
     }
@@ -2115,10 +2091,10 @@
     ],
     "originals": [
       [
-        "images/editorial/originals/127750c3526d1b69.webp",
-        1000,
-        750,
-        "Новые скамейки в каталоге"
+        "images/white-products/650-1280.webp",
+        1280,
+        1024,
+        "Скамейка NES-4"
       ]
     ],
     "card": {
@@ -2313,14 +2289,6 @@
         "/catalog/torgovoe-oborudovanie/"
       ]
     ],
-    "originals": [
-      [
-        "images/editorial/originals/c547803fdba35242.webp",
-        1600,
-        1200,
-        "Торговое оборудование ДВК Стиль"
-      ]
-    ],
     "card": {
       "summary": "«ДВК Стиль» проектирует и изготавливает торговое оборудование для магазинов"
     }
@@ -2357,10 +2325,10 @@
     ],
     "originals": [
       [
-        "images/editorial/originals/44196a70b9a3b730.webp",
-        400,
-        300,
-        "Глобальное обновление нашего каталога"
+        "images/catalog-covers/vitrina-dlya-chasov-vchyu-23-1280.webp",
+        1280,
+        1024,
+        "Витрина для часов ВЧЮ-23"
       ]
     ],
     "card": {
@@ -3098,22 +3066,30 @@
     ],
     "originals": [
       [
-        "images/editorial/originals/470442d46269aa3b.webp",
-        984,
-        586,
-        "Песочный дворик с горкой «Старый город»"
+        "images/white-products/4697-1280.webp",
+        1280,
+        1024,
+        "Песочный дворик с горкой Старый город ПЕ-50 н"
       ],
       [
-        "images/editorial/originals/0e936053e85f3cd2.webp",
+        "images/editorial/sandbox-flower.webp",
         1280,
         768,
-        "Песочница"
+        "Дворовая песочница с крышкой и игровым щитом",
+        [
+          "images/editorial/sandbox-flower-720.webp",
+          720
+        ]
       ],
       [
-        "images/editorial/originals/63ef98964939c297.webp",
-        979,
-        600,
-        "Песочный дворик «Русич-Сказка»"
+        "images/editorial/sandbox-rusich.webp",
+        1280,
+        784,
+        "Песочный дворик «Русич-Сказка»",
+        [
+          "images/editorial/sandbox-rusich-720.webp",
+          720
+        ]
       ]
     ],
     "card": {
@@ -6192,34 +6168,14 @@
   "/services/montazh-takelazh/montazh/": {
     "originals": [
       [
-        "images/editorial/originals/a91036918bc2fa9b.webp",
-        1000,
-        616,
-        "МОНТАЖ, ТАКЕЛАЖ"
-      ],
-      [
-        "images/editorial/originals/67bf36245de92d14.webp",
-        300,
-        297,
-        "МОНТАЖ, ТАКЕЛАЖ"
-      ],
-      [
-        "images/editorial/originals/bf5257c9dc32e925.webp",
-        701,
-        467,
-        "МОНТАЖ, ТАКЕЛАЖ"
-      ],
-      [
-        "images/editorial/originals/98fe80441f97c03b.webp",
-        800,
-        635,
-        "МОНТАЖ, ТАКЕЛАЖ"
-      ],
-      [
-        "images/editorial/originals/eb70b11a43c0f3c9.webp",
-        256,
-        210,
-        "ашина скорой помощи"
+        "images/editorial/installation-tools.webp",
+        1280,
+        853,
+        "Инструменты для монтажа торгового оборудования",
+        [
+          "images/editorial/installation-tools-720.webp",
+          720
+        ]
       ]
     ],
     "card": {
@@ -6255,34 +6211,14 @@
   "/services/oplata/oplata-torgovogo-oborudovaniya-metallicheskoy-mebeli-detskogo-oborudovaniya/": {
     "originals": [
       [
-        "images/editorial/originals/cd1da239c8951889.webp",
-        1024,
-        561,
-        "ОПЛАТА"
-      ],
-      [
-        "images/editorial/originals/0508e7ecc60b63a4.webp",
-        142,
-        96,
-        "ОПЛАТА"
-      ],
-      [
-        "images/editorial/originals/3c7c094cd4beed91.webp",
-        139,
-        106,
-        "ОПЛАТА"
-      ],
-      [
-        "images/editorial/originals/0699772e3c0c0e17.webp",
-        119,
-        119,
-        "ОПЛАТА"
-      ],
-      [
-        "images/editorial/originals/37b5080574422dc8.webp",
-        433,
-        286,
-        "ОПЛАТА"
+        "images/editorial/card-payment.webp",
+        1280,
+        853,
+        "Оплата заказа банковской картой на сайте",
+        [
+          "images/editorial/card-payment-720.webp",
+          720
+        ]
       ]
     ],
     "card": {
@@ -6292,28 +6228,14 @@
   "/services/zamer/zamer-i-planirovka/": {
     "originals": [
       [
-        "images/editorial/originals/d9d2f18477beef32.webp",
-        730,
-        493,
-        "ЗАМЕР И ПЛАНИРОВКА"
-      ],
-      [
-        "images/editorial/originals/e66df15ae9a2b1ad.webp",
-        1104,
-        788,
-        "ЗАМЕР И ПЛАНИРОВКА"
-      ],
-      [
-        "images/editorial/originals/859c6948504238e9.webp",
-        323,
-        210,
-        "ЗАМЕР И ПЛАНИРОВКА"
-      ],
-      [
-        "images/editorial/originals/14dd51bbee2d94c7.webp",
-        550,
-        220,
-        "ЗАМЕР И ПЛАНИРОВКА"
+        "images/editorial/floor-plan-measurement.webp",
+        1280,
+        853,
+        "Лазерный дальномер, план помещения и образцы отделки",
+        [
+          "images/editorial/floor-plan-measurement-720.webp",
+          720
+        ]
       ]
     ],
     "card": {

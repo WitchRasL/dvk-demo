@@ -57,7 +57,32 @@ it('сохраняет обычные карточки в общем списк�
   const list = await screen.findByRole('list', { name: 'Услуги' });
   expect(list.hasAttribute('data-transport')).toBe(false);
   expect(within(list).getByRole('img', { name: /Доставка транспортом ТК/ }).src).toContain('/dispatch-dock.webp');
-  expect(within(list).getByRole('img', { name: /ДВК Элит/ }).src).toContain('/dvk-delivery-road.webp');
+  expect(within(list).getByRole('img', { name: /ДВК Элит/ }).src).toContain('/dvk-delivery-sunset.jpg');
+});
+
+it('использует новые фотографии и в тексте доставки, и по ссылкам раскрытой галереи', async () => {
+  await renderApp('/showroom/services/transportnye-uslugi/dostavka-transportom-dvk-elit/');
+  const article = await screen.findByRole('article');
+  const shipment = within(article).getByRole('img');
+  expect(shipment.src).toContain('/rigging.webp');
+  expect(shipment.srcset).toContain('/rigging-720.webp');
+  const gallery = screen.getByText('Изображения из публикации').closest('details');
+  fireEvent.click(gallery.querySelector('summary'));
+  const links = within(gallery).getAllByRole('link');
+  expect(links.map(a => a.href.split('/').pop())).toEqual(['dvk-delivery-map.jpg', 'packing-corner.webp']);
+  for (const link of links) expect(link.querySelector('img').src).toBe(link.href);
+});
+
+it.each([
+  ['otgruzhena-bolshaya-partiya-skameek-dlya-torgovykh-tsentrov', 673, 'ССС-5/1'],
+  ['novye-skameyki-v-kataloge', 650, 'NES-4'],
+  ['novinki-skameek-dlya-magazinov', 644, 'NES-6С'],
+])('показывает в новости %s и в её галерее одну и ту же модель на белом фоне', (slug, id, model) => {
+  const path = '/news/' + slug + '/';
+  const picture = articles[path].body.find(node => node[0] === 'img').slice(1);
+  expect(picture[0]).toBe('images/white-products/' + id + '-1280.webp');
+  expect(picture[3]).toContain(model);
+  expect(copy[path].originals).toEqual([picture]);
 });
 
 it('показывает фасад фабрики перед статьёй о производстве и четыре снимка в тексте', async () => {
@@ -87,6 +112,7 @@ it('открывает нужные разделы каталога из тек�
   await renderApp('/showroom/company/');
   const article = await screen.findByRole('article');
   expect(document.querySelector('.sr-reading-head[data-wide-cover]')).toBeNull();
+  expect(document.querySelector('.sr-reading-cover img').src).toContain('/dvk-factory-exterior.jpg');
   expect(document.querySelector('.sr-yandex-review')).toBeNull();
   const related = screen.getByRole('list', { name: 'По теме' });
   const actions = document.querySelector('.sr-company-actions');
