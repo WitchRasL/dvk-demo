@@ -69,6 +69,30 @@ jobs:
           --exclude='/media/showroom/hero-mobile.mp4'
           --exclude='/media/showroom/hero-lit-motion.mp4'
           version-three/dist/ dist/v3/
+      - name: Checkout V4
+        uses: actions/checkout@v4
+        with:
+          ref: d7e12d8543ff0d97e36828e7094ca2009c1ce1ef
+          path: version-four
+          persist-credentials: false
+      - run: npm ci
+        working-directory: version-four
+      - name: Test V4
+        working-directory: version-four
+        run: npm run test -- --maxWorkers=2
+      - name: Build and verify V4
+        working-directory: version-four
+        env:
+          VITE_DEMO: showroom
+          VITE_MAX_PROFILE_URL: ${{ vars.VITE_MAX_PROFILE_URL }}
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
+          VITE_FORM_ENDPOINT: ${{ vars.V4_FORM_ENDPOINT }}
+          V4_SHARED_DIR: ../dist/v3
+        run: |
+          npm run build -- --base /dvk-demo/v4/
+          node scripts/check-showroom.mjs
+      - name: Include V4 in Pages
+        run: mv version-four/dist dist/v4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
