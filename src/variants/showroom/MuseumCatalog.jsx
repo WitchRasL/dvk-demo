@@ -34,7 +34,7 @@ const sortOptions = [
 export default function MuseumCatalog({ scope }) {
   const title = scope?.name ?? sectionName;
   const meta = pageSeo(scope?.path);
-  const heading = meta.h1 && meta.h1.toLowerCase() !== title.toLowerCase() ? meta.h1 : title;
+  const heading = meta.h1 || title;
   const folders = catalogFolders(scope);
   usePageTitle(title);
   const [urlParams, setParams] = useSearchParams();
