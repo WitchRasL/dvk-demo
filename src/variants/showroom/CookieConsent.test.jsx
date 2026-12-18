@@ -1,0 +1,89 @@
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterAll, afterEach, expect, it, vi } from 'vitest';
+import { installBrowserStubs, renderApp } from '../../core/pages/test-utils.jsx';
+import { CookieConsent } from './CookieConsent.jsx';
+
+vi.hoisted(() => {
+  vi.stubEnv('VITE_DEMO', 'showroom');
+  vi.stubEnv('BASE_URL', '/dvk-demo/v4/');
+});
+installBrowserStubs();
+window.history.replaceState(null, '', import.meta.env.BASE_URL);
+
+const setCookie = value => { document.cookie = 'dvk_v4_consent=' + value + '; Path=/dvk-demo/v4/'; };
+const notice = () => screen.queryByRole('region', { name: 'Файлы cookie' });
+const click = name => fireEvent.click(screen.getByRole('button', { name }));
+const analytics = () => screen.getByRole('checkbox', { name: 'Аналитические cookie' });
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  setCookie('; Max-Age=0');
+});
+afterAll(() => vi.unstubAllEnvs());
+
+it('показывает плашку и ссылку на политику при первом входе на внутреннюю страницу V4', async () => {
+  await renderApp('/showroom/contacts');
+  const panel = await screen.findByRole('region', { name: 'Файлы cookie' });
+  const policy = within(panel).getByRole('link');
+  expect(policy.getAttribute('href')).toBe('#/showroom/company/konfid.php');
+  expect(policy.target).toBe('_blank');
+  fireEvent.click(within(panel).getByRole('button', { name: 'Настроить' }));
+  expect(analytics().checked).toBe(false);
+  fireEvent.click(screen.getByRole('button', { name: 'Закрыть настройки cookie' }));
+  expect(notice()).toBeTruthy();
+  expect(document.cookie).not.toContain('dvk_v4_consent=');
+});
+
+it.each([['Только необходимые', 'necessary'], ['Принять все', 'all']])(
+  'помнит выбор «%s» после перезагрузки и позволяет его изменить в подвале',
+  (name, value) => {
+    render(<CookieConsent />);
+    click(name);
+    expect(notice()).toBeNull();
+    expect(document.cookie).toContain('dvk_v4_consent=' + value);
+    cleanup();
+    render(<CookieConsent />);
+    expect(notice()).toBeNull();
+    click('Настройки cookie');
+    expect(analytics().checked).toBe(value === 'all');
+    fireEvent.click(analytics());
+    click('Отмена');
+    click('Настройки cookie');
+    expect(analytics().checked).toBe(value === 'all');
+    fireEvent.click(analytics());
+    click('Сохранить выбор');
+    expect(document.cookie).toContain('dvk_v4_consent=' + (value === 'all' ? 'necessary' : 'all'));
+    expect(screen.queryByRole('dialog')).toBeNull();
+  }
+);
+
+it('игнорирует неизвестный выбор и учитывает изменения из другой вкладки', () => {
+  setCookie('unknown');
+  render(<CookieConsent />);
+  expect(notice()).toBeTruthy();
+  click('Настроить');
+  expect(analytics().checked).toBe(false);
+  setCookie('all');
+  fireEvent.focus(window);
+  expect(analytics().checked).toBe(true);
+  click('Отмена');
+  expect(notice()).toBeNull();
+  setCookie('; Max-Age=0');
+  fireEvent.focus(window);
+  expect(notice()).toBeTruthy();
+});
+
+it('при запрете cookie сохраняет выбор в памяти до перезагрузки', () => {
+  vi.spyOn(Document.prototype, 'cookie', 'get').mockImplementation(() => { throw new Error('blocked'); });
+  vi.spyOn(Document.prototype, 'cookie', 'set').mockImplementation(() => { throw new Error('blocked'); });
+  render(<CookieConsent />);
+  click('Только необходимые');
+  fireEvent.focus(window);
+  expect(notice()).toBeNull();
+  click('Настройки cookie');
+  expect(analytics().checked).toBe(false);
+  cleanup();
+  render(<CookieConsent />);
+  expect(notice()).toBeTruthy();
+});

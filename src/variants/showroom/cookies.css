@@ -1,0 +1,106 @@
+/* Плашка не блокирует чтение страницы. Высота зависит от переноса текста и масштаба. */
+:root:has(.sr-cookie-notice) { scroll-padding-bottom: var(--sr-cookie-height); }
+[data-variant='showroom'] .sr-footer:has(.sr-cookie-notice) {
+  padding-bottom: calc(var(--sr-footer-bottom-space) + var(--sr-cookie-height, 0px));
+}
+.sr-cookie-reopen, .sr-cookie-configure, .sr-cookie-heading button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.sr-cookie-reopen:hover, .sr-cookie-configure:hover, .sr-cookie-policy:hover { color: var(--fg); }
+.sr-cookie-notice {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 35;
+  padding: .8rem var(--sr-gutter) calc(.8rem + env(safe-area-inset-bottom, 0px));
+  max-height: 60vh;
+  max-height: 60dvh;
+  overflow: auto;
+  border-top: 1px solid var(--sr-brass);
+  color: var(--fg);
+  background: var(--surface-2);
+  box-shadow: 0 -6px 24px #100c0859;
+}
+.sr-cookie-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: 'title actions settings' 'copy actions settings';
+  align-items: center;
+  gap: .25rem 1.5rem;
+  max-width: 90rem;
+  margin: auto;
+}
+.sr-cookie-inner h2 { grid-area: title; font: 600 1rem/1.35 var(--font-body); }
+.sr-cookie-inner p { grid-area: copy; color: var(--sr-stone); font-size: .875rem; line-height: 1.5; }
+.sr-cookie-configure { grid-area: settings; color: var(--sr-brass-text); font-size: .9rem; font-weight: 500; }
+.sr-cookie-actions { grid-area: actions; display: flex; gap: .65rem; }
+.sr-cookie-actions .sr-btn { min-height: 2.75rem; }
+.sr-cookie-policy {
+  display: inline-block;
+  min-height: auto;
+  color: var(--sr-brass-text);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.sr-cookie-dialog {
+  width: min(31rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: 90vh;
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--fg);
+  background: var(--surface-2);
+  border: 1px solid var(--sr-brass);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.sr-cookie-dialog:not([open]) { display: none; }
+.sr-cookie-dialog::backdrop { background: rgb(var(--sr-ink) / .78); }
+:root:has(.sr-cookie-dialog[open]) { overflow: hidden; }
+.sr-cookie-settings { padding: clamp(1rem, 3vw, 1.6rem); font-size: .9rem; line-height: 1.52; }
+.sr-cookie-heading, .sr-cookie-option { display: flex; align-items: center; justify-content: space-between; gap: .4rem; }
+.sr-cookie-heading { margin-bottom: 1rem; }
+.sr-cookie-heading h2 { font: 400 clamp(1.25rem, 5vw, 1.65rem)/1.2 var(--font-display); }
+.sr-cookie-heading button { width: 2.75rem; flex-shrink: 0; margin: -.4rem; color: var(--sr-brass-text); }
+.sr-cookie-option { flex-wrap: wrap; border-top: 1px solid var(--sr-hair); padding: 1rem 0; }
+.sr-cookie-option strong { font-size: 1rem; font-weight: 600; }
+.sr-cookie-required { color: var(--sr-brass-text); font-size: .82rem; }
+.sr-cookie-option > :last-child { flex-basis: 100%; color: var(--sr-stone); }
+label.sr-cookie-option, .sr-cookie-option input { cursor: pointer; }
+.sr-cookie-option input { width: 1.3rem; height: 1.3rem; accent-color: var(--accent); }
+.sr-cookie-settings .sr-cookie-actions { margin-top: 1.35rem; }
+.sr-cookie-settings .sr-btn { flex: 1 1 auto; }
+
+@media (max-width: 59rem) {
+  .sr-cookie-inner {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'title settings' 'copy copy' 'actions actions';
+    gap: .5rem;
+  }
+  .sr-cookie-notice { padding-top: .35rem; }
+  .sr-cookie-configure { margin-bottom: -.2rem; }
+  .sr-cookie-actions .sr-btn { flex: 1 1 auto; padding-inline: .5rem; }
+}
+@media (min-width: 32rem) and (max-width: 59rem) {
+  .sr-cookie-inner {
+    grid-template-areas: 'title title' 'copy copy' 'actions settings';
+    gap: .3rem 1rem;
+  }
+  .sr-cookie-notice { padding-top: .65rem; }
+}
+@media (max-width: 29rem) {
+  .sr-cookie-inner h2 { font-size: .95rem; }
+  .sr-cookie-configure { font-size: .83rem; }
+  .sr-cookie-actions { gap: .5rem; }
+  .sr-cookie-actions .sr-btn { font-size: .8125rem; letter-spacing: 0; }
+}
