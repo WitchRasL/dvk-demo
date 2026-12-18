@@ -1,3 +1,5 @@
+import { sharedImages, showroomPages } from './scripts/showroom-pages.mjs';
+import { splitCatalog } from './scripts/catalog-build.mjs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -39,5 +41,5 @@ function preloadShowroomPoster() {
 
 export default defineConfig({
   base: '/dvk-demo/',
-  plugins: [react(), tailwindcss(), showroomCopy(), preloadShowroomPoster()],
+  plugins: [react(), tailwindcss(), showroomCopy(), splitCatalog(), sharedImages(), showroomPages(), preloadShowroomPoster()],
 });

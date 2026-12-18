@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { submitRequest } from './index.js';
-import { trapFieldName } from './submit.js';
+import { SUBMIT_ERRORS, trapFieldName } from './submit.js';
 
 const ENDPOINT = 'https://forms.example.test/f/abc123';
 
@@ -144,9 +144,12 @@ describe('submitRequest: сбои', () => {
     expect(result.ok).toBe(false);
   });
 
-  it('2xx с пустым или нечитаемым телом — успех', async () => {
+  it('2xx без подтверждения приёма не считается успехом', async () => {
     const response = { ok: true, status: 200, json: async () => { throw new SyntaxError('empty'); } };
-    expect(await submitRequest(payload, { endpoint: ENDPOINT, fetchImpl: async () => response })).toEqual({ ok: true, demo: false });
+    expect(await submitRequest(payload, { endpoint: ENDPOINT, fetchImpl: async () => response })).toEqual({ ok: false, error: SUBMIT_ERRORS.service });
+    for (const body of [{}, { error: 'failed' }, { success: false, ok: true }, { ok: 'true' }]) {
+      expect((await submitRequest(payload, { endpoint: ENDPOINT, fetchImpl: async () => okResponse(body) })).ok).toBe(false);
+    }
   });
 
   it('зависший сервис не держит кнопку вечно: по таймауту → ok: false', async () => {

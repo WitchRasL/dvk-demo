@@ -20,7 +20,7 @@ export function pageSeo(path) {
   const meta = expand(seo.pages[path]);
   const title = isShowroomPreview() && previewNews[path]?.title;
   if (!title) return meta;
-  return { ...meta, title: title + ' | ДВК Стиль', alt: title, imageTitle: title, previewAlt: title, previewTitle: title };
+  return { ...meta, h1: title, title: title + ' | ДВК Стиль', alt: title, imageTitle: title, previewAlt: title, previewTitle: title };
 }
 
 export function sourcePath(pathname) {

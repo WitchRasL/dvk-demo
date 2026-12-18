@@ -1,5 +1,6 @@
 // UI «Шоурума»: золотая кнопка заявки, карточка-«витрина» на каменном подиуме, заголовки со словом-акцентом,
 // шапка внутренней страницы с крошками «через слэш» и появление «свет включается».
+import { sourcePath } from '../../core/catalog/showroom-seo.js';
 import { useRef } from 'react';
 import { Link } from 'react-router';
 import { LoaderCircle } from 'lucide-react';
@@ -105,11 +106,14 @@ export function Crumbs({ items = [], className }) {
   if (!items.length) return null;
   return (
     <nav aria-label="Хлебные крошки" className={cn('sr-crumbs', className)}>
-      <ol>
+      <ol itemScope itemType="https://schema.org/BreadcrumbList">
         {items.map((crumb, index) => {
           const current = index === items.length - 1;
           return (
-            <li className="sr-crumbs__item" key={`${crumb.label}-${index}`}>
+            <li itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem" className="sr-crumbs__item" key={`${crumb.label}-${index}`}>
+              <meta itemProp="position" content={String(index + 1)} />
+              <meta itemProp="name" content={crumb.label} />
+              {!current && typeof crumb.to === 'string' && <link itemProp="item" href={(globalThis.location?.hostname === 'msk.dvk-style.ru' ? 'https://msk.dvk-style.ru' : 'https://dvk-style.ru') + sourcePath(crumb.to.split(/[?#]/)[0])} />}
               {index > 0 && <span className="sr-crumbs__slash" aria-hidden="true">/</span>}
               {crumb.to && !current ? (
                 <Link to={crumb.to}>{crumb.label}</Link>

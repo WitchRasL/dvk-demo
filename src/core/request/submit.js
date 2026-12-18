@@ -93,13 +93,9 @@ export async function submitRequest(
       signal: controller.signal,
     });
     if (!response.ok) return { ok: false, error: SUBMIT_ERRORS.service };
-    let body = null;
-    try {
-      body = await response.json();
-    } catch {
-      // пустое или не JSON-тело при 2xx — считаем отправку удавшейся
-    }
-    if (body && (body.success === false || body.ok === false)) return { ok: false, error: SUBMIT_ERRORS.service };
+    const body = await response.json().catch(() => null);
+    if (!body || body.error || body.errors?.length || body.ok === false || body.success === false ||
+        (body.success !== true && body.ok !== true)) return { ok: false, error: SUBMIT_ERRORS.service };
     return { ok: true, demo: false };
   } catch (error) {
     return { ok: false, error: error?.name === 'AbortError' ? SUBMIT_ERRORS.service : SUBMIT_ERRORS.network };

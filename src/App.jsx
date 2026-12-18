@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router';
 import { DEMO_VARIANT, isHomeOnlyDemo, isShowroomPreview } from './core/demo/demo.js';
-import { showroomCatalogAt, showroomProductAt, showroomPageAt, showroomRouteFor } from './core/catalog/showroom.js';
+import { legacyTarget, showroomCatalogAt, showroomProductAt, showroomPageAt, showroomRouteFor } from './core/catalog/showroom.js';
 import { museumPageAt } from './core/catalog/museum.js';
 import { getProduct } from './core/catalog/lookup.js';
 import { ErrorBoundary } from './core/layout/ErrorBoundary.jsx';
@@ -37,6 +37,8 @@ function VariantLoading() {
 function VariantGate() {
   const { variant } = useParams();
   const { pathname, search } = useLocation();
+  const destination = isShowroomPreview() && variant === DEMO_VARIANT && legacyTarget(pathname.slice(('/' + DEMO_VARIANT).length));
+  if (destination) return <Navigate replace to={(showroomRouteFor(destination) || '/showroom' + destination) + search} />;
   // Режим показа: открыта только главная одного варианта — чужой вариант возвращает на неё.
   if ((isHomeOnlyDemo() || isShowroomPreview()) && variant !== DEMO_VARIANT) return <Navigate replace to={`/${DEMO_VARIANT}`} />;
   if (!isVariantId(variant)) return <Navigate replace to={fallbackVariantPath(pathname, search)} />;

@@ -1,3 +1,4 @@
+import { pageSeo } from '../../core/catalog/showroom-seo.js';
 import { useLayoutEffect } from 'react';
 import { Link, useLocation } from 'react-router';
 import { clientAnchor } from './navigation.jsx';
@@ -54,7 +55,7 @@ export default function InformationPage({ page }) {
   const relatives = (content.links ?? []).map(([title,path]) => ({ title, to: showroomRouteFor(path) })).filter(i => i.to && i.to !== showroomPath(page.path));
   const projects = project && page.path !== '/projects/' ? getProjects().filter(p => p.sourceUrl && new URL(p.sourceUrl).pathname === page.path) : [];
   const nextLink = <Link className="sr-link-arrow" to={project ? '/showroom/projects' : '/showroom#demo-request'}>{project ? 'Все проекты' : 'Обсудить с менеджером'} ↗</Link>;
-  return <Directory title={page.title} subtitle={article?.subtitle} crumbs={crumbs} reading layout={article?.layout}
+  return <Directory title={pageSeo(page.path).h1 || page.title} subtitle={article?.subtitle} crumbs={crumbs} reading layout={article?.layout}
     dateLine={page.date && <time dateTime={page.date}>{printedDate(page.date)}</time>}
     wideCover={Boolean(content.wideCover)}
     visual={cover && <EditorialImage photo={cover} pagePath={page.path} lead />}>

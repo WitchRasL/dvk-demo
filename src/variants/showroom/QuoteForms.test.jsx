@@ -49,7 +49,7 @@ it('передаёт только выбранную услугу в подро�
   fireEvent.change(form.getByLabelText('Телефон'), { target: { value: '9123456789' } });
   fireEvent.click(form.getByRole('checkbox', { name: /Подтвердите, что вы человек/ }));
   fireEvent.click(form.getByRole('checkbox', { name: /Согласен на обработку/ }));
-  await act(async () => { fireEvent.click(form.getByRole('button', { name: 'Отправить заявку' })); });
+  await act(async () => { fireEvent.click(form.getByRole('button', { name: 'Подготовить письмо' })); });
   expect(submitRequest).toHaveBeenCalledWith(expect.objectContaining({
     quoteOptions: expect.objectContaining({ assembly: false, delivery: true }),
   }), undefined);
@@ -81,7 +81,7 @@ it('передаёт в быструю заявку текущую подбор�
   fireEvent.change(screen.getByLabelText('Телефон или почта'), { target: { value: 'test@example.invalid' } });
   fireEvent.click(screen.getByRole('checkbox', { name: /Подтвердите, что вы человек/ }));
   fireEvent.click(screen.getByRole('checkbox', { name: /Я соглашаюсь/ }));
-  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Отправить запрос КП' })); });
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Подготовить письмо' })); });
   expect(submitRequest).toHaveBeenCalledOnce();
   expect(submitRequest).toHaveBeenCalledWith(expect.objectContaining({
     email: 'test@example.invalid',

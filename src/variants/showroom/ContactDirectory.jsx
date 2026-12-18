@@ -12,7 +12,10 @@ function Directions({ image: [path, width, height, alt] }) {
   const [zoomed, setZoomed] = useState(false);
   const src = asset(path);
   return <>
-    <button className="sr-scheme-open" type="button" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>
+    <button className="sr-scheme-open" type="button" aria-haspopup="dialog" onClick={() => {
+      if (typeof dialog.current?.showModal === 'function') dialog.current.showModal();
+      else window.open(src, '_blank', 'noopener,noreferrer');
+    }}>
       <img src={src} width={width} height={height} alt={alt} />
       <span><Maximize2 size={16} aria-hidden="true" /> Открыть схему целиком</span>
     </button>

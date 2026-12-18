@@ -8,6 +8,7 @@ export function CursorLight() {
   useEffect(() => {
     if (!fine || reducedMotion) return;
     const lamp = ref.current;
+    const stage = lamp.parentElement;
     let frame = 0;
     let x = 0;
     let y = 0;
@@ -26,16 +27,18 @@ export function CursorLight() {
       frame = 0;
       delete lamp.dataset.visible;
     }
-    document.addEventListener('pointermove', move, { passive: true });
-    document.documentElement.addEventListener('pointerleave', hide);
+    stage.addEventListener('pointermove', move, { passive: true });
+    stage.addEventListener('pointerleave', hide);
     document.addEventListener('keydown', hide);
     window.addEventListener('blur', hide);
+    window.addEventListener('scroll', hide, { passive: true });
     return () => {
       hide();
-      document.removeEventListener('pointermove', move);
-      document.documentElement.removeEventListener('pointerleave', hide);
+      stage.removeEventListener('pointermove', move);
+      stage.removeEventListener('pointerleave', hide);
       document.removeEventListener('keydown', hide);
       window.removeEventListener('blur', hide);
+      window.removeEventListener('scroll', hide);
     };
   }, [fine, reducedMotion]);
   return <span ref={ref} className="sr-site-light" aria-hidden="true" />;

@@ -815,9 +815,9 @@
   .sr-city__btn {
     min-height: 1.5rem;
     padding: 0.2rem 0.4rem;
-    font-size: 0.66rem;
+    font-size: .75rem;
     font-weight: 500;
-    letter-spacing: 0.15em;
+    letter-spacing: .055em;
     text-transform: uppercase;
     color: rgb(242 234 220 / 0.62);
     cursor: pointer;
@@ -1400,9 +1400,9 @@
   }
 
   .sr-footer__title {
-    font-size: 0.7rem;
+    font-size: .8rem;
     font-weight: 500;
-    letter-spacing: 0.18em;
+    letter-spacing: .095em;
     text-transform: uppercase;
     color: var(--sr-brass-text);
   }

@@ -1,3 +1,5 @@
+import { useProductDetail } from '../../core/catalog/use-product-detail.js';
+import { imageSrc } from '../../lib/images.js';
 import { Link } from 'react-router';
 import { useState } from 'react';
 import { ArrowUpRight, CreditCard, Tag, Truck } from 'lucide-react';
@@ -61,7 +63,22 @@ function ProductSpecs({ product }) {
   </section>;
 }
 
-export default function MuseumProduct({ product, sample = false }) {
+function ProductSchema({ product, description }) {
+  const host = globalThis.location?.hostname === 'msk.dvk-style.ru' ? 'https://msk.dvk-style.ru' : 'https://dvk-style.ru';
+  const url = host + product.path;
+  const cover = product.images[0];
+  const data = {
+    '@context': 'https://schema.org', '@type': 'Product',
+    name: product.name, sku: String(product.bitrixId), url,
+    description: description?.trim() || undefined,
+    image: cover && new URL(imageSrc(cover.base, cover.widths.at(-1)), globalThis.location.origin).href,
+    offers: product.price > 0 ? { '@type': 'Offer', price: product.price, priceCurrency: 'RUB', url } : undefined,
+  };
+  return <script type="application/ld+json">{JSON.stringify(data).replaceAll('<', '\\u003c')}</script>;
+}
+
+export default function MuseumProduct({ product: entry, sample = false }) {
+  const { product, pending, failed, retry } = useProductDetail(entry);
   usePageTitle(product.name, sample ? product : undefined);
   const detail = sample ? product : getMuseumDetails(product.slug);
   const crumbs = sample ? catalogCrumbs(productScope(product)) : [{ label: 'Главная', to: '/showroom' }, { label: 'Музейные витрины', to: museumSectionRoute }];
@@ -73,6 +90,7 @@ export default function MuseumProduct({ product, sample = false }) {
   return <main className="page sr-museum">
     <div className="sr-wrap">
       <Crumbs items={[...crumbs, { label: product.name }]} className="sr-museum__crumbs" />
+      {sample && <ProductSchema product={product} description={description} />}
       <article className="sr-museum__item">
         <div className="sr-museum__photo"><Gallery images={product.images} name={product.name} /></div>
         <div className="sr-museum__summary">
@@ -91,7 +109,9 @@ export default function MuseumProduct({ product, sample = false }) {
               </Link>)}
             </nav>}
           </div>
-          {detail?.specs.length > 0 && <ProductSpecs product={{ ...product, specs: detail.specs }} />}
+          {pending && <p role="status">Загружаем характеристики…</p>}
+          {failed && <p role="alert">Не удалось загрузить описание и характеристики. <button onClick={retry}>Повторить</button></p>}
+          {!pending && !failed && detail?.specs?.length > 0 && <ProductSpecs product={{ ...product, specs: detail.specs }} />}
         </div>
         {paragraphs.length > 0 && <section className="sr-museum__description">
           <h2>Описание</h2>

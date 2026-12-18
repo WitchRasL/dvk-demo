@@ -419,10 +419,10 @@
     min-height: 2.75rem;
     justify-content: flex-end;
     padding-bottom: 0.55rem;
-    font-size: 0.7rem;
+    font-size: .79rem;
     font-weight: 500;
-    line-height: 1;
-    letter-spacing: 0.2em;
+    line-height: 1.2;
+    letter-spacing: .08em;
     text-transform: uppercase;
     text-align: left;
     color: rgb(242 234 220 / 0.66);

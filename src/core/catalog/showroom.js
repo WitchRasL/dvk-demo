@@ -1,3 +1,4 @@
+import redirects from '../../data/showroom-redirects.json';
 import taxonomy from '../../data/categories.json';
 import selection from '../../data/showroom-catalog.json';
 import { showroomGallery } from './showroom-gallery.js';
@@ -33,8 +34,18 @@ for (const direction of taxonomy.directions) {
   byCode.set(direction.id, node);
   catalog.children.push(node);
 }
+// Vite compacts the production index. Development uses the source records.
+const records = selection.products ?? selection.rows.map(([
+  bitrixId, slug, name, direction, sectionId, categoryId, groups, folder, price, oldPrice, priceNote, sizes, chunk,
+]) => ({
+  bitrixId, slug, name, direction, sectionId, categoryId, price, oldPrice, priceNote,
+  groups: groups.map(index => selection.sections[index].code),
+  sourceUrl: base + '/catalog/' + selection.sections[folder].code + '/' + slug + '/',
+  specs: sizes?.map(([label, value]) => ({ label, value })),
+  detailChunk: selection.chunks[chunk],
+}));
 const groupCounts = new Map();
-for (const product of selection.products) {
+for (const product of records) {
   for (const code of product.groups) groupCounts.set(code, (groupCounts.get(code) ?? 0) + 1);
 }
 for (const record of selection.sections) {
@@ -61,14 +72,22 @@ for (const direction of taxonomy.directions) {
   }
 }
 
-export const sampleProducts = selection.products.map(record => {
+const industriesByGroup = new Map();
+for (const industry of taxonomy.industries) {
+  const codes = (industry.categoryIds ?? []).map(id => categoryCodes.get(id));
+  if (industry.sourceUrl) codes.push(sourcePath(industry.sourceUrl).split('/')[2]);
+  for (const code of codes.filter(Boolean)) {
+    if (!industriesByGroup.has(code)) industriesByGroup.set(code, []);
+    industriesByGroup.get(code).push(industry.id);
+  }
+}
+export const sampleProducts = records.map(record => {
   const path = sourcePath(record.sourceUrl);
-  const industries = taxonomy.industries.filter(i =>
-    i.categoryIds?.some(id => record.groups.includes(categoryCodes.get(id))) ||
-    (i.sourceUrl && record.groups.includes(sourcePath(i.sourceUrl).split('/')[2]))
-  ).map(i => i.id);
-  const images = showroomGallery(record);
-  const product = { ...record, id: record.slug, path, industries, images };
+  const industries = [...new Set(record.groups.flatMap(group => industriesByGroup.get(group) ?? []))];
+  let images;
+  const product = { ...record, id: record.slug, path, industries,
+    get images() { return images ??= showroomGallery(record); },
+  };
   productsByPath.set(path, product);
   return product;
 });
@@ -84,6 +103,14 @@ const special = new Map([['/', ''], ['/projects/', '/projects'], ['/company/cont
   ['/services/transportnye-uslugi/dostavka-transportom-dvk-stil/', '/services/transportnye-uslugi/dostavka-transportom-dvk-elit/']]);
 for (const page of pages.filter(p => p.parent === '/company/partners_and_clients/')) {
   special.set(page.path.replace('partners_and_clients/', 'partners_and_clients/clients/'), page.path);
+}
+
+// Прямые старые ссылки в превью используют ту же таблицу, что серверные 301.
+export function legacyTarget(path) {
+  if (typeof path !== 'string' || !path.startsWith('/')) return null;
+  let key;
+  try { key = decodeURI(path); } catch { return null; }
+  return redirects[key] ?? redirects[key.toLowerCase()] ?? null;
 }
 
 export const catalogRoot = catalog;
@@ -110,7 +137,7 @@ export function showroomRouteFor(source) {
   let url;
   try { url = new URL(source, base); } catch { return null; }
   if (!ownedHosts.has(url.hostname)) return null;
-  const path = normalPath(url.pathname);
+  const path = normalPath(legacyTarget(url.pathname) ?? url.pathname);
   const folder = paths.get(path) ?? aliases.get(path);
   const query = folder && url.searchParams.get('q')?.trim();
   const target = folder?.path ?? special.get(path) ??

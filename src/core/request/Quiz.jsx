@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowLeft, ArrowRight, Check, CircleAlert, Phone } from 'lucide-react';
 import { cn } from '../../lib/utils.js';
-import { buildCatalogUrl, getCompany, getDirections, getIndustries } from '../catalog/index.js';
+import { buildCatalogUrl, getCompany, getDirections } from '../catalog/index.js';
 import { CITIES, useCity } from '../city/index.js';
 import { useKp } from '../kp/index.js';
 import { Field, FieldError, fieldClass } from '../ui/form.jsx';
@@ -14,12 +14,11 @@ import { RequestCaptcha } from './RequestCaptcha.jsx';
 import { SpamTrap } from './SpamTrap.jsx';
 import { readSpamTrap } from './submit.js';
 import { formatPhone } from './phone.js';
+import { mailMode } from './mail-draft.js';
+import { MailDraft } from './MailDraft.jsx';
 import { useQuiz } from './quiz.js';
-import { OTHER_CITY, validateFile, validateStep } from './validation.js';
+import { OTHER_CITY, validateFile, validateStep, industriesFor, UNSURE_DIRECTION, TIMING_OPTIONS, OTHER_OBJECT } from './validation.js';
 
-const UNSURE_DIRECTION = 'Пока не знаю - нужна консультация';
-const OTHER_OBJECT = 'Другое';
-const TIMING_OPTIONS = ['Как можно скорее', 'В ближайшие 1–3 месяца', 'Через 3–6 месяцев и позже', 'Пока оцениваю варианты'];
 const FILE_ACCEPT = '.pdf,.jpg,.jpeg,.png,.dwg,application/pdf,image/jpeg,image/png';
 
 const STEP_LABELS = { direction: 'Направление', object: 'Объект', timing: 'Сроки', contacts: 'Контакты' };
@@ -75,7 +74,9 @@ function ChoiceGroup({ legendRef, legend, hint, name, options, value, onChange, 
 
 function StepProgress({ steps, step }) {
   return (
-    <ol aria-label="Шаги заявки" className="grid grid-cols-4 gap-2">
+    <>
+    <p className="quiz-progress-mobile sm:hidden">Шаг {step + 1} из {steps.length} · {STEP_LABELS[steps[step]]}</p>
+    <ol aria-label="Шаги заявки" className="hidden sm:grid grid-cols-4 gap-2">
       {steps.map((stepId, index) => {
         const done = index < step;
         const current = index === step;
@@ -90,6 +91,7 @@ function StepProgress({ steps, step }) {
         );
       })}
     </ol>
+    </>
   );
 }
 
@@ -179,8 +181,7 @@ export function Quiz({ className, labelledBy, title, privacyUrl, catalogHref, co
   }
 
   const directions = getDirections();
-  const selectedDirection = directions.find((direction) => direction.name === values.direction);
-  const industries = getIndustries().filter((industry) => !selectedDirection || industry.directions?.includes(selectedDirection.id));
+  const industries = industriesFor(values.direction);
   const cityOptions = [...CITIES.map((id) => company.cities?.[id]?.label).filter(Boolean), OTHER_CITY];
   const consentField = <div className="quiz-consent" data-invalid={errors.consent ? 'true' : undefined}>
     <ConsentField privacyUrl={privacyUrl} checked={values.consent} error={errors.consent} onChange={(checked) => quiz.set('consent', checked)} variantId={variantId} />
@@ -194,13 +195,13 @@ export function Quiz({ className, labelledBy, title, privacyUrl, catalogHref, co
         {embeddedTitle}
         <div className="max-w-xl border-y border-line py-10" role="status">
           <h2 id="quiz-done" ref={successRef} tabIndex={-1} className="font-display text-2xl leading-tight text-balance outline-offset-4 md:text-3xl">
-            {quiz.demo ? 'Демо: заявка не отправлена' : 'Заявка отправлена'}
+            {quiz.mail ? 'Письмо подготовлено' : quiz.demo ? 'Демо: заявка не отправлена' : 'Заявка отправлена'}
           </h2>
-          <p className="mt-3 max-w-[56ch] text-base text-pretty text-fg-muted">
+          {quiz.mail ? <MailDraft draft={quiz.mail} /> : <p className="mt-3 max-w-[56ch] text-base text-pretty text-fg-muted">
             {quiz.demo
               ? 'Так выглядит экран после отправки. Адрес приёма заявок пока не подключён, поэтому ничего никуда не ушло.'
               : `Мы получили вашу заявку. ${company.promise}.`}
-          </p>
+          </p>}
           <div className="mt-6 flex flex-wrap gap-3">
             <ui.Button {...(catalogHref ? { href: catalogHref, target: '_blank', rel: 'noreferrer' } : { to: buildCatalogUrl(variantId, {}) })}>В каталог</ui.Button>
             <ui.Button variant="secondary" onClick={() => quiz.reset()}>
@@ -383,6 +384,7 @@ export function Quiz({ className, labelledBy, title, privacyUrl, catalogHref, co
                   </Field>
                 </OptionalProjectFields>
 
+                {mailMode() && <p className="text-sm">Отправьте готовое письмо из своей почты. План помещения прикрепите к письму вручную.</p>}
                 {variantId === 'showroom' && <RequestCaptcha verification={captcha} />}
                 {!compact && consentField}
 
@@ -411,7 +413,7 @@ export function Quiz({ className, labelledBy, title, privacyUrl, catalogHref, co
           {compact && quiz.isLast && consentField}
           {!backAtTop && backButton}
           <ui.Button type="submit" loading={submitting} className="min-w-44">
-            {submitting ? 'Отправляем…' : quiz.isLast ? (status === 'error' ? 'Отправить ещё раз' : 'Отправить заявку') : 'Далее'}
+            {submitting ? 'Отправляем…' : quiz.isLast ? mailMode() ? 'Подготовить письмо' : (status === 'error' ? 'Отправить ещё раз' : 'Отправить заявку') : 'Далее'}
             {!submitting && !quiz.isLast ? <ArrowRight className="size-4" aria-hidden="true" /> : null}
           </ui.Button>
         </div>

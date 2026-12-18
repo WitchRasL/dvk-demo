@@ -3,6 +3,7 @@ import { ArrowDownRight, MessageCircle, Pause, Phone, Play } from 'lucide-react'
 import { getCompany } from '../../../core/catalog/index.js';
 import { isShowroomPreview } from '../../../core/demo/demo.js';
 import { useCity } from '../../../core/city/index.js';
+import { CursorLight } from '../CursorLight.jsx';
 import { useMediaQuery, usePrefersReducedMotion } from '../../../core/hooks/media.js';
 import { phaseAt } from '../../../core/scroll-video/index.js';
 import { useVariant } from '../../../core/variants/VariantContext.jsx';
@@ -82,6 +83,7 @@ function HeroScene({ photo, still, source, phonePortrait }) {
 
   return (
     <div className="v3-stage">
+      <CursorLight />
       <div className="v3-media">
         <img className="v2-poster" src={asset(photo?.src ?? source.poster)} alt={photo?.alt ?? HERO_POSTERS.first.alt} fetchPriority="high" />
         {!photo && <>
@@ -137,7 +139,7 @@ export function Hero() {
   const phonePortrait = useMediaQuery(phonePortraitMedia);
   const mobile = useMediaQuery(mobileFilmMedia);
   const source = mobile ? filmSources.mobile : filmSources.desktop;
-  const still = Boolean(reduced || globalThis.navigator?.connection?.saveData);
+  const still = Boolean(reduced || globalThis.navigator?.connection?.saveData || /^(slow-)?2g$/.test(globalThis.navigator?.connection?.effectiveType));
   return <section className="sr-hero v2-hero" aria-labelledby="sr-hero-title">
     <HeroScene key={photo?.id ?? source.src + still} photo={photo} still={still} source={source} phonePortrait={phonePortrait} />
   </section>;

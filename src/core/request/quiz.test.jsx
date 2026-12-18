@@ -29,6 +29,20 @@ function readyToSubmit() {
 }
 
 describe('quizReducer: шаги', () => {
+  it('смена направления требует нового объекта и очищает примечание', () => {
+    const state = run(readyToSubmit(), set('objectNote', 'эскиз'), set('direction', 'Благоустройство'));
+    expect(state.values).toMatchObject({ objectType: '', objectNote: '' });
+    expect(run(state, set('objectType', 'Аптеки'), { type: 'submitStart' }).step).toBe(1);
+  });
+
+  it('очищает прежний черновик до первого ввода и не пропускает скрытый ответ', () => {
+    const storage = memoryStorage({ [QUIZ_KEY]: JSON.stringify({ step: 3, values: {
+      direction: 'landscape', objectType: 'Аптеки', ...contacts, email: 'abc', comment: 'secret',
+    } }) });
+    const store = createQuizStore(storage);
+    expect(storage.getItem(QUIZ_KEY)).not.toMatch(/Аптеки|Анна|912|abc|secret/);
+    expect(store.getSnapshot().step).toBe(1);
+  });
   it('четыре шага: направление → объект → сроки → контакты', () => {
     expect(QUIZ_STEPS).toEqual(['direction', 'object', 'timing', 'contacts']);
     expect(initial()).toMatchObject({ step: 0, status: 'idle', error: null, attempted: false });
@@ -149,15 +163,16 @@ describe('хранилище квиза: черновик', () => {
   it('файл, согласие и состояние отправки в черновик не попадают', () => {
     const storage = memoryStorage();
     const store = createQuizStore(storage);
-    store.dispatch({ type: 'set', values: { ...contacts, file: new File(['x'], 'plan.pdf', { type: 'application/pdf' }) } });
+    store.dispatch({ type: 'set', values: { ...contacts, direction: 'retail', comment: 'private', email: 'secret@example.invalid', objectNote: 'abc', file: new File(['x'], 'plan.pdf', { type: 'application/pdf' }) } });
     const raw = storage.data['dvk-quiz-v1'];
     expect(raw).not.toContain('plan.pdf');
     expect(raw).not.toContain('consent');
     expect(raw).not.toContain('status');
+    expect(raw).not.toMatch(/Анна|912|private|secret|abc/);
     const restored = createQuizStore(storage).getSnapshot();
     expect(restored.values.consent).toBe(false);
     expect(restored.values.file).toBeNull();
-    expect(restored.values.name).toBe('Анна');
+    expect(restored.values.name).toBe('');
   });
 
   it('успешная отправка и reset стирают черновик', () => {
@@ -185,7 +200,7 @@ describe('хранилище квиза: черновик', () => {
     const state = createQuizStore(memoryStorage({ 'dvk-quiz-v1': odd })).getSnapshot();
     expect(state.step).toBe(0);
     expect(state.values.direction).toBe('');
-    expect(state.values.name).toBe('Анна');
+    expect(state.values.name).toBe('');
   });
 
   it('localStorage недоступен — квиз работает в памяти', () => {
@@ -282,7 +297,7 @@ describe('useQuiz', () => {
 
   it('двойное нажатие «Отправить» даёт одну отправку', async () => {
     let release;
-    const fetchImpl = vi.fn(() => new Promise((resolve) => { release = () => resolve({ ok: true, status: 200, json: async () => ({}) }); }));
+    const fetchImpl = vi.fn(() => new Promise((resolve) => { release = () => resolve({ ok: true, status: 200, json: async () => ({ ok: true }) }); }));
     const { result } = setup({ fetchImpl });
     fillAll(result);
     let first;

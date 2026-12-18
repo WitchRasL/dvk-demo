@@ -163,7 +163,7 @@ describe('квиз: четыре шага', () => {
 
   it('просроченная проверка сохраняет контакты и требует повторного подтверждения', async () => {
     vi.stubEnv('VITE_FORM_ENDPOINT', 'https://forms.example.test/send');
-    const send = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) });
+    const send = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
     vi.stubGlobal('fetch', send);
     await openRequest();
     await reachContacts();
@@ -187,7 +187,7 @@ describe('квиз: четыре шага', () => {
 
   it('после ошибки имя вводится целиком, другой город передаётся по названию', async () => {
     vi.stubEnv('VITE_FORM_ENDPOINT', 'https://forms.example.test/send');
-    const send = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) });
+    const send = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
     vi.stubGlobal('fetch', send);
     await openRequest();
     await reachContacts();
@@ -231,7 +231,7 @@ describe('квиз: четыре шага', () => {
   it('вторая отправка заблокирована, пока идёт первая', async () => {
     vi.stubEnv('VITE_FORM_ENDPOINT', 'https://forms.example.test/send');
     let release;
-    vi.stubGlobal('fetch', vi.fn(() => new Promise((resolve) => (release = () => resolve({ ok: true, json: async () => ({}) })))));
+    vi.stubGlobal('fetch', vi.fn(() => new Promise((resolve) => (release = () => resolve({ ok: true, json: async () => ({ ok: true }) })))));
     await openRequest();
     await reachContacts();
     await fillContacts();

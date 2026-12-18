@@ -64,6 +64,8 @@ export const INDUSTRY_PHOTOS = Object.freeze({
 export const TILE_PHOTOS = Object.freeze({
   'museum-equipment': INDUSTRY_PHOTOS.museums,
   'trade-equipment': INDUSTRY_PHOTOS['trade-equipment'],
+  'pharmacy-equipment': INDUSTRY_PHOTOS.pharmacy,
+  'trade-furniture': INDUSTRY_PHOTOS['trade-equipment'],
   'trade-islands': INDUSTRY_PHOTOS['mall-islands'],
   playgrounds: pic('tile-playgrounds', 'Детская площадка во дворе жилого комплекса: игровой комплекс из дерева и стали'),
   benches: pic('tile-benches', 'Парковая скамья с деревянными рейками на бетонном основании'),

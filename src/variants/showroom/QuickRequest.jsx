@@ -7,12 +7,13 @@ import { kpItemsToPayload, useKp } from '../../core/kp/index.js';
 import { formatPhone, isPhoneComplete, submitRequest } from '../../core/request/index.js';
 import { RequestCaptcha } from '../../core/request/RequestCaptcha.jsx';
 import { SpamTrap } from '../../core/request/SpamTrap.jsx';
+import { MailDraft } from '../../core/request/MailDraft.jsx';
+import { mailMode, prepareMail } from '../../core/request/mail-draft.js';
 import { trapFieldName } from '../../core/request/submit.js';
 import { getQuoteOptions } from '../../core/request/quote-options.js';
 import { OfferNotice } from '../../core/ui/OfferNotice.jsx';
 import { toTel } from '../../core/ui/format.js';
 import { asset } from '../../lib/base-url.js';
-import { CursorLight } from './CursorLight.jsx';
 import { SectionLink } from './navigation.jsx';
 
 export const consultantPortrait = asset('images/company/consultant.webp?v=3');
@@ -77,7 +78,6 @@ export function CallbackProvider({ children }) {
     update(kind, draft => ({ ...draft, opener, officePhone, officeCity }));
   }
   return <CallbackContext.Provider value={open}>
-    <CursorLight />
     {children}
     {Object.entries(drafts).map(([kind, draft]) => draft && (
       <Dialog key={kind} opener={draft.opener} title={kind === 'phone' ? 'Обратный звонок' : 'Быстрая заявка'}
@@ -129,6 +129,7 @@ export function QuickRequestForm({ active = true, inline = false, quoteServices,
   const id = useId();
   const busy = useRef(false);
   const captcha = useRef(null);
+  const [draft, setDraft] = useState(null);
   const [state, setState] = useState('idle');
   const [error, setError] = useState('');
   const [invalid, setInvalid] = useState('');
@@ -136,7 +137,7 @@ export function QuickRequestForm({ active = true, inline = false, quoteServices,
   const heading = phoneOnly ? 'Обратный звонок' : 'Быстрая заявка';
   const quote = Boolean(quoteServices);
   const withSelection = quote && kp.count > 0;
-  const submitLabel = phoneOnly ? 'Перезвоните мне' : quote ? (withSelection ? 'Отправить запрос КП' : 'Отправить заявку') : 'Свяжитесь со мной';
+  const submitLabel = mailMode() ? 'Подготовить письмо' : phoneOnly ? 'Перезвоните мне' : quote ? (withSelection ? 'Отправить запрос КП' : 'Отправить заявку') : 'Свяжитесь со мной';
   const offices = getCompany().cities;
   const office = (officePhone && Object.values(offices).find(place => place.phones?.includes(officePhone))) || offices[city];
   async function submit(event) {
@@ -162,10 +163,12 @@ export function QuickRequestForm({ active = true, inline = false, quoteServices,
     busy.current = true;
     setState('sending');
     try {
-      const result = await submitRequest({ variant: 'showroom', captchaToken: check.token, objectType: heading, spamTrap: fields.get(trapFieldName()), city: officeCity ?? office?.label ?? city, officePhone, name,
+      const request = { variant: 'showroom', captchaToken: check.token, objectType: heading, spamTrap: fields.get(trapFieldName()), city: officeCity ?? office?.label ?? city, officePhone, name,
         email: email ? contact : '', phone: phone ? formatPhone(contact) : '', comment: fields.get('comment')?.trim() ?? '', consent: fields.has('consent'),
         quoteOptions: quote || kp.count > 0 ? getQuoteOptions(quoteServices) : undefined,
-        items: kpItemsToPayload(kp.items) });
+        items: kpItemsToPayload(kp.items) };
+      const result = await submitRequest(request);
+      if (result.demo && mailMode()) setDraft(prepareMail(request, office));
       if (result.ok) { setState(result.demo ? 'demo' : 'sent'); onCompletedChange?.(true); }
       else { captcha.current?.reset(); setError(result.error); setState('idle'); }
     } catch { captcha.current?.reset(); setError('Не удалось отправить заявку. Попробуйте ещё раз.'); setState('idle'); }
@@ -177,17 +180,17 @@ export function QuickRequestForm({ active = true, inline = false, quoteServices,
       <img src={consultantPortrait} alt="" width="900" height="900" loading={inline ? 'lazy' : 'eager'} decoding="async" />
       <div className="v2-quick-label">
         {phoneOnly ? <Phone size={24} aria-hidden="true" /> : <MessageCircle size={24} strokeWidth={1.6} aria-hidden="true" />}
-        {inline ? <span>Быстрая заявка</span> : <h2 id={id + '-title'}>{heading}</h2>}
+        {inline ? <span>Быстрая заявка</span> : <h2 id={id + '-title'}>{quote ? 'Контактные данные' : heading}</h2>}
         {inline && kp.count > 0 && <SectionLink className="v3-quick-selection" to="/showroom#sr-kp-review" targetId="sr-kp-review">
           В заявку войдут товары ({kp.count})
         </SectionLink>}
       </div>
       {inline && <h2 id={id + '-title'}>Проще обсудить с менеджером?</h2>}
-      {!inline && <p>{phoneOnly ? 'Оставьте свой номер, и менеджер вам перезвонит.' : withSelection ? 'Подготовим коммерческое предложение по товарам из вашей подборки.' : 'Оставьте имя и удобный контакт. Детали обсудим лично.'}</p>}
+      {!done && mailMode() ? <p>Отправьте готовое письмо из своей почты.</p> : !done && !inline && <p>{phoneOnly ? 'Оставьте свой номер, и менеджер вам перезвонит.' : withSelection ? 'Подготовим коммерческое предложение по товарам из вашей подборки.' : 'Оставьте имя и удобный контакт. Детали обсудим лично.'}</p>}
     </div>
-    {done ? <div className="v2-thanks" role="status"><Check size={24} /><strong>{state === 'demo' ? 'Демонстрационная заявка заполнена' : 'Заявка отправлена'}</strong>
-      <p>{state === 'demo' ? 'Это тестовая версия. Контакты остались в браузере.' : 'Менеджер свяжется с вами по указанному контакту.'}</p>
-      <button type="button" onClick={() => { setState('idle'); setComment(false); onCompletedChange?.(false); }}>Заполнить ещё раз</button></div>
+    {done ? <div className="v2-thanks" role="status"><Check size={24} /><strong>{draft ? 'Письмо подготовлено' : state === 'demo' ? 'Демонстрационная заявка заполнена' : 'Заявка отправлена'}</strong>
+      {draft ? <MailDraft draft={draft} /> : <p>{state === 'demo' ? 'Это тестовая версия. Контакты остались в браузере.' : 'Менеджер свяжется с вами по указанному контакту.'}</p>}
+      <button type="button" onClick={() => { setState('idle'); setDraft(null); setComment(false); onCompletedChange?.(false); }}>Заполнить ещё раз</button></div>
       : <form onSubmit={submit} aria-labelledby={id + '-title'}>
         <SpamTrap />
         {!inline && kp.count > 0 && <details className="v2-quick-items"><summary>В заявку войдут товары ({kp.count})</summary>

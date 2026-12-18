@@ -1,4 +1,5 @@
 // Проверки полей заявки; тексты ошибок — по-русски, их показывают у поля.
+import { getDirections, getIndustries } from '../catalog/lookup.js';
 import { formatPhone, isPhoneComplete } from './phone.js';
 
 export const FILE_LIMIT = { maxBytes: 10 * 1024 * 1024, types: ['application/pdf', 'image/jpeg', 'image/png', '.dwg'] };
@@ -39,13 +40,22 @@ export function validateContacts(values = {}) {
   return errors;
 }
 
+export const UNSURE_DIRECTION = 'Пока не знаю - нужна консультация';
+export const OTHER_OBJECT = 'Другое';
+export const TIMING_OPTIONS = ['Как можно скорее', 'В ближайшие 1–3 месяца', 'Через 3–6 месяцев и позже', 'Пока оцениваю варианты'];
+const matches = (record, value) => record.id === value || record.name === value;
+export function industriesFor(direction) {
+  const match = getDirections().find(item => matches(item, direction));
+  return getIndustries().filter(item => direction === UNSURE_DIRECTION || (match && item.directions?.includes(match.id)));
+}
+
 /** Ошибки шага квиза по id шага (см. QUIZ_STEPS). */
 export function validateStep(stepId, values = {}) {
   switch (stepId) {
     case 'direction':
-      return values.direction ? {} : { direction: 'Выберите направление' };
+      return values.direction === UNSURE_DIRECTION || getDirections().some(item => matches(item, values.direction)) ? {} : { direction: 'Выберите направление' };
     case 'object':
-      return values.objectType ? {} : { objectType: 'Выберите тип объекта' };
+      return values.objectType === OTHER_OBJECT || industriesFor(values.direction).some(item => matches(item, values.objectType)) ? {} : { objectType: 'Выберите тип объекта' };
     case 'timing':
       return values.timing ? {} : { timing: 'Выберите сроки' };
     case 'contacts':

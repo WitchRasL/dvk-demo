@@ -67,7 +67,7 @@ export function Projects() {
             id="sr-projects-title"
             title={
               <>
-                Объекты, где свет уже <em>включён</em>
+                Реализованные <em>проекты</em>
               </>
             }
           />

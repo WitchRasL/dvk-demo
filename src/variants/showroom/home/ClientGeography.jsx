@@ -55,9 +55,14 @@ export function ClientGeography() {
   function openMap(event) {
     opener.current = event.currentTarget;
     setExpanded(true);
-    dialog.current.showModal();
+    if (typeof dialog.current.showModal === 'function') dialog.current.showModal();
+    else {
+      dialog.current.setAttribute('open', '');
+      dialog.current.focus();
+    }
   }
   function closeMap() {
+    dialog.current?.removeAttribute('open');
     setExpanded(false);
     opener.current?.focus({ preventScroll: true });
   }
@@ -66,10 +71,10 @@ export function ClientGeography() {
     <section id="geography" className="sr-geography sr-wrap" aria-labelledby="sr-geography-title">
       <SectionHeading id="sr-geography-title" title={<>География наших <em>заказчиков</em></>} />
       <ClientMap {...viewer} onExpand={openMap} />
-      <dialog ref={dialog} className="sr-atlas-dialog" aria-label="Большая карта заказчиков" onClose={closeMap}>
+      <dialog ref={dialog} tabIndex={-1} onKeyDown={event => { if (event.key === 'Escape' && !dialog.current.showModal) closeMap(); }} className="sr-atlas-dialog" aria-label="Большая карта заказчиков" onClose={closeMap}>
         {expanded && <>
           <div className="sr-atlas-dialog-head"><h3>География заказчиков</h3><PlaceSelect selected={selected} onSelect={selectPlace} /></div>
-          <ClientMap {...viewer} expanded onExpand={() => dialog.current.close()} />
+          <ClientMap {...viewer} expanded onExpand={() => typeof dialog.current.close === 'function' ? dialog.current.close() : closeMap()} />
         </>}
       </dialog>
     </section>

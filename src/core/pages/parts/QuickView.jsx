@@ -2,6 +2,7 @@
 // Esc и клик по подложке закрывают, фокус возвращается на кнопку, с которой открыли.
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { X } from 'lucide-react';
+import { useProductDetail } from '../../catalog/use-product-detail.js';
 import { imageSrc, srcSet } from '../../../lib/images.js';
 import { isShowroomPreview } from '../../demo/demo.js';
 import { AddToKp } from '../../ui/AddToKp.jsx';
@@ -11,7 +12,8 @@ import { Gallery } from './Gallery.jsx';
 import { SpecTable } from './SpecTable.jsx';
 
 /** @param {{ product: object, onClose: () => void }} props */
-export function QuickView({ product, onClose }) {
+export function QuickView({ product: entry, onClose }) {
+  const { product, pending, failed, retry } = useProductDetail(entry);
   const { id: variantId, ui } = useVariant();
   const dialogRef = useRef(null);
   const opener = useRef(typeof document === 'undefined' ? null : document.activeElement);
@@ -83,7 +85,7 @@ export function QuickView({ product, onClose }) {
               <X className="size-5" aria-hidden="true" />
             </button>
           </div>
-          <SpecTable product={product} limit={4} className="text-sm" />
+          {pending ? <p role="status">Загружаем характеристики…</p> : failed ? <button onClick={retry}>Загрузить ещё раз</button> : <SpecTable product={product} limit={4} className="text-sm" />}
           <AddToKp product={product} mode="full" />
           <ui.Button variant="secondary" to={productUrl} onClick={onClose}>
             Открыть страницу товара

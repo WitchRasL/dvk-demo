@@ -351,7 +351,7 @@ describe('твики: выбор фото главной', () => {
     await renderApp('/showroom');
     await screen.findByRole('heading', { level: 1 });
     const showcase = screen.getByRole('heading', { level: 2, name: /Каталог под подсветкой/ }).closest('section');
-    const projectsScreen = screen.getByRole('heading', { level: 2, name: /Объекты, где свет/ }).closest('section');
+    const projectsScreen = screen.getByRole('heading', { level: 2, name: /Реализованные проекты/ }).closest('section');
     const sources = (section) => [...section.querySelectorAll('img')].map((image) => image.getAttribute('src'));
     expect(sources(showcase).filter(src => src.includes('images/gen/showroom/product-'))).toHaveLength(6);
     const slide = within(showcase).getByRole('heading', { name: 'Детская горка Г-713 «Средневековье»' }).closest('article');

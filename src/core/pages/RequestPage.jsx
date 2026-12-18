@@ -2,6 +2,7 @@
 import './pages.css';
 import { useRef } from 'react';
 import { isShowroomPreview } from '../demo/demo.js';
+import { useKp } from '../kp/index.js';
 import { KpList } from '../request/KpList.jsx';
 import { Quiz } from '../request/Quiz.jsx';
 import { Container } from '../ui/layout.jsx';
@@ -10,6 +11,7 @@ import { usePageTitle } from './parts/usePageTitle.js';
 
 export default function RequestPage() {
   const { id, ui, module } = useVariant();
+  const { count } = useKp();
   const formsRef = useRef(null);
   const quoteForms = isShowroomPreview() && module.QuoteForms;
   const Forms = quoteForms || Quiz;
@@ -23,7 +25,7 @@ export default function RequestPage() {
       <Container className="pt-8 md:pt-12">
         <ui.PageHeader
           title="Запрос КП"
-          lead={quoteForms ? 'Проверьте товары и количество. Для быстрого запроса достаточно имени и телефона или почты.' : 'Соберите подборку товаров и оставьте заявку: подберём оборудование и подготовим коммерческое предложение.'}
+          lead={quoteForms ? (count ? 'Проверьте товары и количество.' : 'Для быстрого запроса достаточно имени и телефона или почты.') : 'Соберите подборку товаров и оставьте заявку: подберём оборудование и подготовим коммерческое предложение.'}
           breadcrumbs={[{ label: 'Главная', to: `/${id}` }, { label: 'Запрос КП' }]}
         />
       </Container>
