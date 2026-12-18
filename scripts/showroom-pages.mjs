@@ -59,7 +59,15 @@ export function showroomPages() {
       const { pages, products, formats } = readJson('seo');
       const news = readJson('news-preview');
       const aliases = readJson('redirects');
-      for (const p of readJson('catalog').products) {
+      // Match the visible V3 headings in the first HTML response, including old URLs.
+      // Keep Bitrix title, description, keywords and image metadata independent.
+      const catalog = readJson('catalog');
+      const names = readJson('folder-names');
+      const headings = new Map(readJson('page-index').map(page => [page.path, page.title]));
+      for (const { code, name } of catalog.sections) {
+        headings.set('/catalog/' + code + '/', names[code] || name);
+      }
+      for (const p of catalog.products) {
         const key = new URL(p.sourceUrl).pathname;
         if (pages[key] || !formats[products[p.bitrixId]]) throw new Error('Invalid SEO record ' + key);
         const fields = Object.entries(formats[products[p.bitrixId]]).map(([field, value]) =>
@@ -87,7 +95,7 @@ export function showroomPages() {
           '<link rel="canonical" href="https://dvk-style.ru' + escape(target) + '">',
         ].filter(Boolean).join('\n    ');
         const boot = key === '/' ? '' : '<script>history.replaceState(null,"",' + address + '+location.search)</script>';
-        const content = '<noscript><main><h1>' + render(news[target]?.title || meta.h1 || title) + '</h1><p>' +
+        const content = '<noscript><main><h1>' + render(news[target]?.title || headings.get(target) || meta.h1 || title) + '</h1><p>' +
           render(meta.description || title) + '</p><a href="' + escape(base) + '">ДВК Стиль</a></main></noscript>';
         const result = html.replace(/<meta name="description" [^>]+>/, '').replace(/<title>.*?<\/title>/, () => header)
           .replace('<div id="root"></div>', () => boot + '<div id="root"></div>')

@@ -26,7 +26,7 @@ it('ведёт с главной к отзывам ДВК Стиль в Колп
   const documents = within(read.parentElement);
   expect(documents.getByRole('link', { name: 'Сертификаты' }).getAttribute('href')).toBe('/showroom/company/licenses/');
   await act(async () => { fireEvent.click(documents.getByRole('link', { name: 'Благодарственные письма' })); });
-  await screen.findByRole('heading', { level: 1, name: 'Отзывы клиентов - ДВК Стиль' });
+  await screen.findByRole('heading', { level: 1, name: 'Отзывы и письма' });
   const write = screen.getByRole('link', { name: /Оставить отзыв о ДВК Стиль в Яндексе/ });
   checkBadge(write, 'yandex-write-review.png');
   expect(write.href).toBe(reviewsUrl + '?add-review=true');

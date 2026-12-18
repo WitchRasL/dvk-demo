@@ -34,7 +34,6 @@ const sortOptions = [
 export default function MuseumCatalog({ scope }) {
   const title = scope?.name ?? sectionName;
   const meta = pageSeo(scope?.path);
-  const heading = meta.h1 || title;
   const folders = catalogFolders(scope);
   usePageTitle(title);
   const [urlParams, setParams] = useSearchParams();
@@ -87,7 +86,7 @@ export default function MuseumCatalog({ scope }) {
       <header className="sr-museum__hero" data-product-cover={shelfPhoto ? true : undefined}>
         {cover && <img src={imageSrc(cover.base, cover.widths?.at(-1) ?? 1600)} srcSet={srcSet(cover.base, cover.widths)} sizes="(max-width: 1280px) 100vw, 1280px"
           width={cover.w} height={cover.h} alt={meta.alt || title} title={meta.imageTitle} fetchPriority="high" />}
-        <h1>{!scope ? <>Музейные <em>витрины</em></> : heading}</h1>
+        <h1>{!scope || scope.code === 'vitriny-dlya-muzeya' ? <>Музейные <em>витрины</em></> : title}</h1>
       </header>
       {folders.length > 0 && <nav aria-label="Подразделы каталога" className="sr-catalog-children" data-catalog-direction={scope.direction}>
         {folders.map(child => <Link key={child.path} to={showroomPath(child.path)}>

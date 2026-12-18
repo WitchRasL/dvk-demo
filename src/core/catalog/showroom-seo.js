@@ -16,6 +16,10 @@ export function productSeo(product) {
   return expand(seo.formats[seo.products[product.bitrixId]], product.name);
 }
 
+export function originalHeading(path) {
+  return seo.pages[path]?.h1;
+}
+
 export function pageSeo(path) {
   const meta = expand(seo.pages[path]);
   const title = isShowroomPreview() && previewNews[path]?.title;

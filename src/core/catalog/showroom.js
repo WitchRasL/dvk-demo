@@ -1,7 +1,9 @@
 import redirects from '../../data/showroom-redirects.json';
 import taxonomy from '../../data/categories.json';
 import selection from '../../data/showroom-catalog.json';
+import folderNames from '../../data/showroom-folder-names.json';
 import { showroomGallery } from './showroom-gallery.js';
+import { originalHeading } from './showroom-seo.js';
 import sourcePages from '../../data/showroom-page-index.json';
 import previewNews from '../../data/showroom-news-preview.json';
 import { isShowroomPreview } from '../demo/demo.js';
@@ -15,11 +17,6 @@ const paths = new Map([[catalog.path, catalog]]);
 const byCode = new Map();
 const aliases = new Map();
 const productsByPath = new Map();
-const folderNames = {
-  'vitriny-dlya-muzeya': 'Музейные витрины',
-  'metallicheskaya-mebel': 'Мебель для производства',
-  verstaki: 'Металлические верстаки',
-};
 const categoryCodes = new Map(taxonomy.directions.flatMap(d => d.sections.flatMap(s =>
   s.categories.map(c => [c.id, new URL(c.sourceUrl).pathname.split('/')[2]]))));
 function normalPath(value) {
@@ -160,8 +157,13 @@ export function productScope(product) {
   const primary = product.path?.split('/')[2];
   return byCode.get(primary) ?? byCode.get(product.groups?.at(-1)) ?? catalog;
 }
+// People searching by the former Bitrix headings should reach the same V3 labels.
+function searchTerms(path, label, terms) {
+  const legacy = originalHeading(path);
+  return legacy && legacy !== label && legacy !== terms ? [terms, legacy].filter(Boolean).join(' ') : terms;
+}
 export const showroomSearchRows = [
-  ...[...paths.values()].filter(n => n.count !== 0).map(n => [n.name, n.path, 'Раздел каталога', n.searchTerms]),
+  ...[...paths.values()].filter(n => n.count !== 0).map(n => [n.name, n.path, 'Раздел каталога', searchTerms(n.path, n.name, n.searchTerms)]),
   ...sampleProducts.map(p => [p.name, p.path, 'Товар']),
   ...taxonomy.industries.map(i => [i.name, '/solutions/' + i.slug, 'Решение']),
   ...projects.map(p => [p.title, '/projects/' + p.slug, 'Проект']),
@@ -170,6 +172,6 @@ export const showroomSearchRows = [
     if (p.parent?.startsWith('/articles/') && p.parent !== '/articles/') kind = 'Статья';
     if (p.parent === '/news/') kind = 'Новость';
     if (p.parent === '/actions/') kind = 'Акция';
-    return [p.title, special.get(p.path) ?? p.path, kind, p.searchTerms];
+    return [p.title, special.get(p.path) ?? p.path, kind, searchTerms(p.path, p.title, p.searchTerms)];
   }),
 ];

@@ -6,7 +6,13 @@ import { join } from 'node:path';
 const dir = process.argv[2] || 'dist';
 const read = file => readFileSync(file, 'utf8');
 const readData = name => JSON.parse(read('src/data/showroom-' + name + '.json'));
-const { products } = readData('catalog');
+const { products, sections } = readData('catalog');
+const folderNames = readData('folder-names');
+const news = readData('news-preview');
+const headings = new Map(readData('page-index').map(({ path, title }) => [path, news[path]?.title || title]));
+for (const { code, name } of sections) {
+  headings.set('/catalog/' + code + '/', folderNames[code] || name);
+}
 const { pages } = readData('seo');
 const redirects = readData('redirects');
 const covers = readData('product-covers');
@@ -42,6 +48,11 @@ for (const key of [...paths, ...Object.keys(redirects)]) {
   assert(!/\{(NAME|MONT|CITY_P)\}/.test(html), 'Template token ' + key);
   assert(/<title>[^<]+<\/title>/.test(html) && /<meta name="description" content="[^"]+">/.test(html), 'Head ' + key);
   assert(/<h1>[^<]+<\/h1>/.test(html), 'Heading ' + key);
+  if (headings.has(dest)) {
+    const actual = html.match(/<h1>([^<]+)<\/h1>/)[1].replaceAll('&quot;', '"')
+      .replaceAll('&gt;', '>').replaceAll('&lt;', '<').replaceAll('&amp;', '&');
+    assert.equal(normalize(actual), normalize(headings.get(dest)), 'Display heading ' + key);
+  }
   if (key !== '/') assert(html.includes('#/showroom' + (dest === '/' ? '' : dest) + '"'), 'Route ' + key);
 }
 console.log({ pages: paths.size, products: details.size, redirects: Object.keys(redirects).length });

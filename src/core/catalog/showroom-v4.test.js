@@ -1,7 +1,8 @@
 import { expect, it } from 'vitest';
 import catalog from '../../data/showroom-catalog.json';
 import redirects from '../../data/showroom-redirects.json';
-import { legacyTarget, showroomRouteFor, showroomProductAt, sampleProducts } from './showroom.js';
+import { legacyTarget, showroomCatalogAt, showroomRouteFor, showroomProductAt, sampleProducts } from './showroom.js';
+import { searchSite, showroomSearchEntries } from './site-search.js';
 import { pageSeo, productSeo } from './showroom-seo.js';
 
 it('каждый старый адрес ведёт на доступную страницу без цепочки переходов', () => {
@@ -20,14 +21,24 @@ it('каждый товар доступен по исходному пути с
 });
 
 it('в названиях разделов сохраняет обычный регистр, марки и названия серий', () => {
-  const title = code => pageSeo('/catalog/' + code + '/').h1;
+  const title = code => showroomCatalogAt('/catalog/' + code + '/').name;
   for (const { code } of catalog.sections) {
     expect(title(code), code).toMatch(/^[А-ЯЁA-Z]/);
     expect(title(code), code).not.toMatch(/^[А-ЯЁ]{4,}|[А-ЯЁ]{5,}/);
   }
-  expect(title('shkafy-metallicheskie-arkhivnye')).toBe('Шкафы металлические архивные');
-  expect(title('vitriny-dlya-muzeya')).toBe('Витрины для музея');
+  expect(title('shkafy-metallicheskie-arkhivnye')).toBe('Архивные шкафы');
+  expect(title('vitriny-dlya-muzeya')).toBe('Музейные витрины');
   expect(title('seriya-aptek-orange')).toBe('Серия аптек «Orange»');
   expect(title('shkafy-kartotechnye-metall-zavod-')).toBe('Шкафы картотечные Металл-Завод');
   expect(pageSeo('/catalog/vitriny-dlya-muzeya/').title).toContain('ВИТРИНЫ ДЛЯ МУЗЕЯ');
+});
+
+it('по прежним формулировкам находит разделы под короткими названиями V3', () => {
+  for (const [term, path, title] of [
+    ['Шкафы металлические архивные', '/catalog/shkafy-metallicheskie-arkhivnye/', 'Архивные шкафы'],
+    ['Островки для оптики', '/catalog/ochki/', 'Островки для очков'],
+    ['Отзывы клиентов', '/reviews/', 'Отзывы и письма'],
+  ]) {
+    expect(searchSite(term, showroomSearchEntries)).toContainEqual(expect.objectContaining({ path, title }));
+  }
 });

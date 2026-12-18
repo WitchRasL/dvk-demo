@@ -14,6 +14,18 @@ afterAll(() => vi.unstubAllEnvs());
 const catalog = '/catalog/dlya-magazinov-bytovoy-tekhniki/';
 const item = catalog + 'vitrina-demonstratsionnaya-tm-14/';
 
+it.each([
+  ['/catalog/shkafy-metallicheskie-arkhivnye/', 'Архивные шкафы', 'ШКАФЫ МЕТАЛЛИЧЕСКИЕ АРХИВНЫЕ'],
+  ['/catalog/vitriny-dlya-muzeya/', 'Музейные витрины', 'ВИТРИНЫ ДЛЯ МУЗЕЯ'],
+  ['/reviews/', 'Отзывы и письма', 'Отзывы клиентов'],
+])('возвращает видимое название V3 и сохраняет тайтл Битрикса на %s', async (path, heading, title) => {
+  await renderApp('/showroom' + path);
+  expect(await screen.findByRole('heading', { level: 1, name: heading })).toBeTruthy();
+  expect(document.querySelectorAll('main h1')).toHaveLength(1);
+  expect(document.title).toContain(title);
+  expect(document.head.querySelector('link[rel=canonical]').href).toBe('https://dvk-style.ru' + path);
+});
+
 it('оставляет статью и все ссылки в каталоге до открытия «Подробнее»', async () => {
   await renderApp('/showroom' + catalog + '?q=витрина');
   const section = await screen.findByRole('region', { name: /Преимущества оборудования для бытовой техники/ });
