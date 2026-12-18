@@ -786,9 +786,10 @@ button[aria-haspopup='dialog']:not([disabled]) { cursor: pointer; }
 /* На мониторе оставляем место для двух рядов фотографий под закреплённой шапкой.
    3 / (3/4 + 4/5) ≈ 1.93 для двух рядов кадров 4:3 и 5:4. Оставляем место
    для подписи, кнопок и зазоров. На низких экранах сохраняем читаемость. */
-[data-variant='showroom'] .sr-showcase > .sr-wrap {
+/* Только сетка ограничена по высоте окна. Заголовок и знак стоят в общем ряду. */
+.sr-showcase__stage {
   --showcase-width: clamp(47.5rem, (100svh - var(--sr-header-h) - 12.5rem) * 1.93 + 2.5rem, 90rem);
-  max-width: calc(var(--showcase-width) + 2 * var(--sr-gutter));
+  max-width: var(--showcase-width);
   margin-inline: auto;
 }
 .sr-showcase__list > li { container-type: inline-size; scroll-margin-block-start: calc(var(--sr-header-h) + 1rem); }
