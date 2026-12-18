@@ -30,9 +30,11 @@ function saveChoice(value) {
   }
 }
 
-function PolicyLink({ children = 'Политика конфиденциальности' }) {
-  return <a className="sr-cookie-policy" href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">
-    {children}<span className="sr-only"> (откроется в новой вкладке)</span>
+function PolicyLink({ compact = false }) {
+  const title = compact ? 'Подробнее в Политике конфиденциальности' : 'Политика конфиденциальности';
+  return <a className="sr-cookie-policy" href={PRIVACY_URL} target="_blank" rel="noopener noreferrer"
+    aria-label={title + ' (откроется в новой вкладке)'}>
+    {compact ? 'Подробнее' : title}
   </a>;
 }
 
@@ -59,9 +61,8 @@ function Notice({ onChoose, onConfigure }) {
     <section ref={panel} className="sr-cookie-notice" aria-label="Файлы cookie">
       <div className="sr-cookie-inner">
         <p>
-          Мы используем файлы cookie для корректной работы сайта и сохранения ваших настроек.
-          С&nbsp;вашего согласия мы также собираем статистику посещений.{' '}
-          <PolicyLink>Подробнее в&nbsp;Политике конфиденциальности.</PolicyLink>
+          Cookie сохраняют настройки. Аналитика — только с&nbsp;вашего согласия.{' '}
+          <PolicyLink compact />
         </p>
         <div className="sr-cookie-actions">
           <Button size="sm" onClick={() => onChoose('all')}>Принять все</Button>

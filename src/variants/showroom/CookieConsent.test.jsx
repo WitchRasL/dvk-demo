@@ -26,9 +26,10 @@ it('показывает плашку и ссылку на политику пр
   await renderApp('/showroom/contacts');
   const panel = await screen.findByRole('region', { name: 'Файлы cookie' });
   expect(within(panel).queryByRole('heading')).toBeNull();
-  expect(panel.textContent.replace(/\s+/g, ' ')).toContain('С вашего согласия мы также собираем статистику посещений. Подробнее в Политике конфиденциальности.');
+  expect(panel.textContent.replace(/\s+/g, ' ')).toContain('Cookie сохраняют настройки. Аналитика — только с вашего согласия. Подробнее');
   expect(panel.textContent).not.toContain('180 дней');
-  const policy = within(panel).getByRole('link', { name: /Подробнее в\sПолитике конфиденциальности/ });
+  const policy = within(panel).getByRole('link', { name: 'Подробнее в Политике конфиденциальности (откроется в новой вкладке)' });
+  expect(policy.textContent).toBe('Подробнее');
   expect(policy.getAttribute('href')).toBe('#/showroom/company/konfid.php');
   expect(policy.target).toBe('_blank');
   fireEvent.click(within(panel).getByRole('button', { name: 'Настроить' }));
