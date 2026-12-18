@@ -4,6 +4,7 @@ import redirects from '../../data/showroom-redirects.json';
 import { legacyTarget, showroomCatalogAt, showroomRouteFor, showroomProductAt, sampleProducts } from './showroom.js';
 import { searchSite, showroomSearchEntries } from './site-search.js';
 import { pageSeo, productSeo } from './showroom-seo.js';
+import { formatPrice } from '../ui/format.js';
 
 it('каждый старый адрес ведёт на доступную страницу без цепочки переходов', () => {
   const entries = Object.entries(redirects);
@@ -18,6 +19,16 @@ it('каждый товар доступен по исходному пути с
   expect(sampleProducts.length).toBe(3832);
   expect(sampleProducts.filter(p => showroomProductAt(new URL(p.sourceUrl).pathname) !== p ||
     !productSeo(p).title || !productSeo(p).alt).map(p => p.bitrixId)).toEqual([]);
+});
+
+it('показывает действующие цены карточек ДВК и не выдаёт скидку без базовой цены за стоимость услуги', () => {
+  const design = showroomProductAt('/catalog/vitriny-dlya-muzeya/proektirovanie-muzeev/');
+  expect(design.price).toBeNull();
+  expect(formatPrice(design)).toBe('по запросу');
+  expect(showroomProductAt('/catalog/elektronika-bytovaya-tekhnika/torgovyy-ostrovok-tmd-565/').price).toBe(197130);
+  expect(showroomProductAt('/catalog/shkafy-ofisnye-/shkaf-ofisnyy-kd-114-bez-polki-razbornyy/').price).toBe(17500);
+  expect(sampleProducts.filter(p => p.oldPrice != null && !(p.price > 0 && p.oldPrice > p.price))
+    .map(p => p.bitrixId)).toEqual([]);
 });
 
 it('в названиях разделов сохраняет обычный регистр, марки и названия серий', () => {
