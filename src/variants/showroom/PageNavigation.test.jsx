@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter, useNavigate } from 'react-router';
+import { HashRouter, MemoryRouter, useNavigate } from 'react-router';
 import { afterAll, afterEach, expect, it, vi } from 'vitest';
 import App from '../../App.jsx';
 import { installBrowserStubs, renderApp } from '../../core/pages/test-utils.jsx';
@@ -33,6 +33,30 @@ it('возвращает позицию текста, запоминает её 
   await clickAt(screen.getByText('Назад по истории'), 560, 2137);
   await clickAt(screen.getByText('Вперёд по истории'), 2237, 560);
   await clickAt(screen.getByText('Назад по истории'), 42, 2237);
+});
+
+it('при медленном переходе возвращает к ссылке, даже если исходный текст успели прокрутить после клика', async () => {
+  const { href } = window.location;
+  const state = window.history.state;
+  try {
+    window.history.replaceState(null, '', '#/showroom/company/nashe-proizvodstvo/');
+    await act(async () => {
+      render(<HashRouter><App /><HistoryButtons /></HashRouter>);
+    });
+    await screen.findByRole('heading', { level: 1, name: 'Наше производство' });
+    const link = document.querySelector('article a[href*="vitriny-dlya-muzeya"]');
+    vi.stubGlobal('scrollY', 2409);
+    // В ожидании нового раздела старая страница прокрутилась ещё на 533 пикселя.
+    link.addEventListener('click', () => vi.stubGlobal('scrollY', 2942), { once: true });
+    await act(async () => { fireEvent.click(link); });
+    await screen.findByRole('heading', { level: 1, name: 'Музейные витрины' });
+    window.scrollTo.mockClear();
+    await act(async () => { fireEvent.click(screen.getByText('Назад по истории')); });
+    await screen.findByRole('heading', { level: 1, name: 'Наше производство' });
+    expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 2409, left: 0, behavior: 'instant' });
+  } finally {
+    window.history.replaceState(state, '', href);
+  }
 });
 
 it('кнопка браузера закрывает фото, затем сразу возвращает к списку проектов', async () => {

@@ -32,10 +32,22 @@ function PagePosition() {
     // Замена параметров поиска и фильтра на той же странице не сбрасывает прокрутку.
     if (changed || saved) window.scrollTo({ top: saved?.top ?? 0, left: 0, behavior: 'instant' });
 
+    // Пока подгружается новый раздел, прежний текст ещё можно прокрутить.
+    // Для перехода по ссылке запоминаем место нажатия до смены страницы.
+    let departure;
+    function rememberLink(event) {
+      const link = event.target.closest?.('a[href^="#/"]');
+      if (!link || link.target === '_blank' || event.button !== 0 ||
+          event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (link.href !== window.location.href) departure = { href: link.href, top: window.scrollY };
+    }
+    main?.addEventListener('click', rememberLink, true);
     return () => {
+      main?.removeEventListener('click', rememberLink, true);
+      const top = departure?.href === window.location.href ? departure.top : window.scrollY;
       const open = [];
       main?.querySelectorAll('details').forEach((el, i) => { if (el.open) open.push(i); });
-      cache.set(entry, { top: window.scrollY, open });
+      cache.set(entry, { top, open });
       if (cache.size > 50) cache.delete(cache.keys().next().value);
     };
   }, [pathname, search, hash, key, navigation]);
