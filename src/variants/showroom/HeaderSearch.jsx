@@ -7,6 +7,7 @@ import { isShowroomPreview } from '../../core/demo/demo.js';
 import { useMediaQuery } from '../../core/hooks/media.js';
 import { SectionLink } from './navigation.jsx';
 import { fullSearchEntries, homeSearchEntries } from './search-entries.js';
+import { BackToTop } from './BackToTop.jsx';
 import { CallbackPhone } from './QuickRequest.jsx';
 
 export function HeaderSearch({ onCatalogClick }) {
@@ -14,7 +15,7 @@ export function HeaderSearch({ onCatalogClick }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const preview = isShowroomPreview();
-  const compact = useMediaQuery('(max-width: 349px), (min-width: 1100px) and (max-width: 1620px)');
+  const compact = useMediaQuery('(max-width: 409px), (min-width: 1100px) and (max-width: 1620px)');
   const home = pathname === '/' || pathname.replace(/\/$/, '') === '/showroom';
   const id = useId();
   const field = useRef(null);
@@ -103,6 +104,7 @@ export function HeaderSearch({ onCatalogClick }) {
           : <a href={action + '?q=' + encodeURIComponent(term)} className="sr-search-all">Все результаты <ArrowRight size={16} aria-hidden="true" /></a>}
       </div>}
     </form>
+    <BackToTop inHeader />
     {tollFree && <CallbackPhone phone={tollFree} className="sr-header__toll-free tabular" />}
   </div>;
 }

@@ -158,7 +158,7 @@
   display: grid;
   /* Сохраняем левый край и отдаём освободившуюся ширину характеристикам. */
   grid-template-columns: calc((100% - var(--item-gap)) * 1.15 / 2.15 - var(--photo-inset)) minmax(0, 1fr);
-  grid-template-areas: 'photo summary' 'description summary';
+  grid-template-areas: 'photo summary' 'photo description';
   grid-template-rows: auto 1fr;
   align-items: start;
   column-gap: var(--item-gap);
@@ -181,8 +181,6 @@
   height: calc(80cqi - var(--photo-inset) * .2);
   max-height: max(22rem, 100svh - 17.5rem - var(--thumb-size));
 }
-/* Оставляем ровно один ряд под будущие снимки, пока в галерее только основное фото. */
-.sr-museum__photo .gallery:not(:has(ul))::after { content: ''; height: var(--thumb-size); }
 .sr-museum__photo .gallery ul { grid-template-columns: repeat(auto-fill, var(--thumb-size)); }
 .sr-museum__buy { container-type: inline-size; }
 .sr-museum__order {
@@ -242,10 +240,10 @@
   .sr-museum__filters > label:first-child { grid-column: 1 / -1; }
 }
 @media (width < 48rem) {
-  .sr-museum__crumbs:has(+ .sr-museum__item) { padding-block: .65rem; }
-  .sr-museum__crumbs:has(+ .sr-museum__item) a { padding-block: .15rem; }
+  .sr-museum__crumbs:has(~ .sr-museum__item) { padding-block: .65rem; }
+  .sr-museum__crumbs:has(~ .sr-museum__item) a { padding-block: .15rem; }
   /* Сразу под ссылками уже стоит полное название товара. */
-  .sr-museum__crumbs:has(+ .sr-museum__item) li:last-child { display: none; }
+  .sr-museum__crumbs:has(~ .sr-museum__item) li:last-child { display: none; }
   .sr-museum__item { --thumb-size: 2.75rem; display: flex; flex-direction: column; align-items: stretch; gap: .75rem; }
   .sr-museum__summary { display: contents; }
   .sr-museum__item h1 { order: -1; }

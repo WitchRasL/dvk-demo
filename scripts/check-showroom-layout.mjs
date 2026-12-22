@@ -1,4 +1,4 @@
-// Проверка опубликованной V3 или локального превью в Chrome.
+// Проверка опубликованной V3, V4 или локального превью в Chrome.
 // node scripts/check-showroom-layout.mjs [URL]
 import assert from 'node:assert/strict';
 import puppeteer from 'puppeteer-core';
@@ -16,12 +16,15 @@ async function backToTopAt(page, fraction) {
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const control = document.querySelector('.sr-back-to-top');
     const privacy = document.querySelector('.sr-footer__base a[target="_blank"]');
+    const search = document.querySelector('.sr-site-search');
     const center = element => {
       const { top, height } = element.getBoundingClientRect();
       return top + height / 2;
     };
     return {
       button: center(control), privacy: center(privacy),
+      compact: Boolean(document.querySelector('.sr-cookie-reopen')) && innerWidth <= 1099,
+      search: center(search), gap: control.getBoundingClientRect().left - search.getBoundingClientRect().right,
       visible: !control.disabled && getComputedStyle(control).visibility === 'visible',
     };
   }, fraction);
@@ -92,9 +95,14 @@ try {
     const footer = await backToTopAt(page, 1);
     const upward = await backToTopAt(page, .25);
     assert.ok(middle.visible && footer.visible && upward.visible, 'кнопка видна при прокрутке в обе стороны');
-    close(middle.button, footer.privacy, 'уровень кнопки в середине страницы');
-    close(footer.button, footer.privacy, 'уровень кнопки напротив ссылки на политику');
-    close(upward.button, footer.privacy, 'уровень кнопки при прокрутке вверх');
+    for (const point of [middle, footer, upward]) {
+      if (point.compact) {
+        close(point.button, point.search, 'уровень кнопки в строке поиска');
+        assert.ok(point.gap >= 0, 'кнопка не перекрывает поисковую строку');
+      } else {
+        close(point.button, footer.privacy, 'уровень кнопки напротив ссылки на политику');
+      }
+    }
     await page.click('.sr-back-to-top');
     await page.waitForFunction(() => window.scrollY === 0 && document.activeElement?.id === 'sr-page-start');
     console.log(width + '×' + height + ' — проверены кадр 16:9, поля, фотографии проектов и положение кнопки «Наверх»');

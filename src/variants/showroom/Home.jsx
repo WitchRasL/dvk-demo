@@ -27,11 +27,14 @@ function useHomePosition(main) {
   const saved = useMemo(() => navigation === 'POP' ? cache?.get(entry) : null, [cache, entry, navigation]);
   useLayoutEffect(() => {
     const home = main.current;
+    // Уведомление меняет высоту ролика. Позиции ссылок зависят от нижней границы первого экрана.
+    const afterHero = () => home.offsetTop + (home.firstElementChild?.offsetHeight ?? 0);
     const rails = home.querySelectorAll('.sr-industries__tabs, .sr-showcase__list, .sr-projects__grid');
     let stopFollowing;
     if (saved) {
       rails.forEach((list, i) => { list.scrollLeft = saved.left[i] ?? 0; });
-      window.scrollTo({ top: saved.top, left: 0, behavior: 'instant' });
+      const top = saved.top > 0 ? Math.max(0, saved.top + afterHero() - saved.start) : 0;
+      window.scrollTo({ top, left: 0, behavior: 'instant' });
     } else if (hash) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
@@ -51,6 +54,7 @@ function useHomePosition(main) {
         [...home.querySelectorAll(selector)].findIndex(node => node.getAttribute(attribute) === 'true');
       cache.set(entry, {
         top: window.scrollY,
+        start: afterHero(),
         left: Array.from(rails, list => list.scrollLeft),
         industry: activeIndex('.sr-industries__tab', 'aria-selected'),
         question: activeIndex('.sr-faq__item button', 'aria-expanded'),

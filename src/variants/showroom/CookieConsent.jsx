@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { SlidersHorizontal, X } from 'lucide-react';
 import { PRIVACY_URL } from './QuickRequest.jsx';
 import { Button } from './ui.jsx';
@@ -7,6 +7,7 @@ import './cookies.css';
 const cookieName = 'dvk_v4_consent';
 const choiceDays = 180;
 const lifetime = choiceDays * 24 * 60 * 60;
+const CookieContext = createContext(null);
 
 // Не делим выбор с другими версиями демонстрационного сайта на том же домене.
 function readChoice() {
@@ -41,7 +42,7 @@ function PolicyLink({ compact = false }) {
 function Notice({ onChoose, onConfigure }) {
   const panel = useRef(null);
 
-  // Последнюю строку подвала и кнопку «Наверх» оставляем выше плашки при любом масштабе.
+  // На главной весь кадр ролика должен помещаться под шапкой и уведомлением.
   useLayoutEffect(() => {
     const element = panel.current;
     const style = document.documentElement.style;
@@ -118,7 +119,23 @@ function Preferences({ choice, onChoose, onClose }) {
   );
 }
 
-export function CookieConsent() {
+export function CookieNotice() {
+  const consent = useContext(CookieContext);
+  return consent && !consent.choice
+    ? <Notice onChoose={consent.choose} onConfigure={consent.configure} />
+    : null;
+}
+
+export function CookieSettings() {
+  const consent = useContext(CookieContext);
+  return consent && (
+    <button type="button" className="sr-cookie-reopen" aria-haspopup="dialog" onClick={consent.configure}>
+      Настройки cookie
+    </button>
+  );
+}
+
+export function CookieConsent({ children }) {
   const [choice, setChoice] = useState(readChoice);
   const [editing, setEditing] = useState(false);
   const inMemory = useRef(false);
@@ -142,11 +159,8 @@ export function CookieConsent() {
     setEditing(false);
   }
 
-  return <>
-    <button type="button" className="sr-cookie-reopen" aria-haspopup="dialog" onClick={() => setEditing(true)}>
-      Настройки cookie
-    </button>
-    {!choice && <Notice onChoose={choose} onConfigure={() => setEditing(true)} />}
+  return <CookieContext.Provider value={{ choice, choose, configure: () => setEditing(true) }}>
+    {children}
     {editing && <Preferences key={choice} choice={choice} onChoose={choose} onClose={() => setEditing(false)} />}
-  </>;
+  </CookieContext.Provider>;
 }

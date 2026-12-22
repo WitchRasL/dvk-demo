@@ -1,64 +1,23 @@
 // Футер «Шоурума»: витрина гаснет последней — позиционирование, заявка, разделы, обе площадки и пометка концепта.
 // Нижний отступ ≥ 72px: в левом нижнем углу плавает переключатель вариантов.
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { useLocation } from 'react-router';
-import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { getCompany, getIndustry } from '../../core/catalog/index.js';
 import { CITIES, useCity } from '../../core/city/index.js';
 import { DEMO_REQUEST_ID, isDemoHome, isShowroomPreview } from '../../core/demo/demo.js';
-import { prefersReducedMotion } from '../../core/hooks/media.js';
+import { BackToTop } from './BackToTop.jsx';
 import { useKp } from '../../core/kp/index.js';
 import { useNav } from '../../core/layout/nav.js';
 import { CallbackPhone, Messengers, PRIVACY_URL } from './QuickRequest.jsx';
 import { useVariant } from '../../core/variants/VariantContext.jsx';
 import { ClientGeography } from './home/ClientGeography.jsx';
 import { Button } from './ui.jsx';
-import { CookieConsent } from './CookieConsent.jsx';
+import { CookieSettings } from './CookieConsent.jsx';
 import { catalogUrl, homeSections, SectionLink, SiteLink } from './navigation.jsx';
 import { OfferNotice, siteTermsPath } from '../../core/ui/OfferNotice.jsx';
 
 const FOOTER_INDUSTRIES = ['pharmacy', 'jewelry', 'museums', 'mall-islands', 'yards-schools', 'warehouses'];
-
-function BackToTop({ privacy }) {
-  const button = useRef(null);
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const control = button.current;
-    const link = privacy.current;
-    const footer = link.closest('footer');
-    const updateVisibility = () => setVisible(window.scrollY > 0);
-    const alignToPrivacy = () => {
-      // Отступ от конца страницы до середины ссылки одинаков в любой точке прокрутки.
-      const rect = link.getBoundingClientRect();
-      const centerFromBottom = footer.getBoundingClientRect().bottom - rect.bottom + rect.height / 2;
-      const inset = centerFromBottom - control.getBoundingClientRect().height / 2;
-      control.style.setProperty('--sr-back-to-top-inset', inset + 'px');
-    };
-    alignToPrivacy();
-    updateVisibility();
-    window.addEventListener('scroll', updateVisibility, { passive: true });
-    window.addEventListener('resize', alignToPrivacy);
-    const resize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(alignToPrivacy) : null;
-    for (const element of [footer, link, control]) resize?.observe(element, { box: 'border-box' });
-    return () => {
-      window.removeEventListener('scroll', updateVisibility);
-      window.removeEventListener('resize', alignToPrivacy);
-      resize?.disconnect();
-    };
-  }, [privacy]);
-
-  function backToTop() {
-    document.getElementById('sr-page-start')?.focus({ preventScroll: true });
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
-  }
-
-  return (
-    <button ref={button} type="button" className="sr-back-to-top" data-visible={visible || undefined} disabled={!visible}
-      aria-label="Наверх" onClick={backToTop}>
-      <span>Наверх</span><ArrowUp size={19} aria-hidden="true" />
-    </button>
-  );
-}
 
 export function Footer() {
   const privacy = useRef(null);
@@ -188,7 +147,7 @@ export function Footer() {
         {isShowroomPreview() && <SiteLink to="/showroom/site-map">Все разделы сайта</SiteLink>}
         {isShowroomPreview() && <SiteLink to={'/showroom' + siteTermsPath}>Информация о сайте</SiteLink>}
         <a ref={privacy} href={PRIVACY_URL} target="_blank" rel="noreferrer">Политика обработки персональных данных</a>
-        {isShowroomPreview() && <CookieConsent />}
+        <CookieSettings />
         {isShowroomPreview() && <small className="sr-footer__copyright">ДВК Стиль © 1998 - {new Date().getFullYear()}</small>}
         <BackToTop privacy={privacy} />
         {import.meta.env.BASE_URL.endsWith('/v2/') && <a href="../">Сравнить с V1 ↗</a>}

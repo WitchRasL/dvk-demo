@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterAll, afterEach, expect, it, vi } from 'vitest';
 import { installBrowserStubs, renderApp } from '../../core/pages/test-utils.jsx';
-import { CookieConsent } from './CookieConsent.jsx';
+import { CookieConsent, CookieNotice, CookieSettings } from './CookieConsent.jsx';
 
 vi.hoisted(() => {
   vi.stubEnv('VITE_DEMO', 'showroom');
@@ -14,6 +14,7 @@ const setCookie = value => { document.cookie = 'dvk_v4_consent=' + value + '; Pa
 const notice = () => screen.queryByRole('region', { name: 'Файлы cookie' });
 const click = name => fireEvent.click(screen.getByRole('button', { name }));
 const analytics = () => screen.getByRole('checkbox', { name: 'Аналитические cookie' });
+const renderConsent = () => render(<CookieConsent><CookieNotice /><CookieSettings /></CookieConsent>);
 
 afterEach(() => {
   cleanup();
@@ -25,6 +26,8 @@ afterAll(() => vi.unstubAllEnvs());
 it('показывает плашку и ссылку на политику при первом входе на внутреннюю страницу V4', async () => {
   await renderApp('/showroom/contacts');
   const panel = await screen.findByRole('region', { name: 'Файлы cookie' });
+  expect(panel.previousElementSibling.matches('.sr-header[role="banner"]')).toBe(true);
+  expect(within(screen.getByRole('contentinfo')).getByRole('button', { name: 'Настройки cookie' })).toBeTruthy();
   expect(within(panel).queryByRole('heading')).toBeNull();
   expect(panel.textContent.replace(/\s+/g, ' ')).toContain('Cookie сохраняют настройки. Аналитика — только с вашего согласия. Подробнее');
   expect(panel.textContent).not.toContain('180 дней');
@@ -43,12 +46,12 @@ it('показывает плашку и ссылку на политику пр
 it.each([['Только необходимые', 'necessary'], ['Принять все', 'all']])(
   'помнит выбор «%s» после перезагрузки и позволяет его изменить в подвале',
   (name, value) => {
-    render(<CookieConsent />);
+    renderConsent();
     click(name);
     expect(notice()).toBeNull();
     expect(document.cookie).toContain('dvk_v4_consent=' + value);
     cleanup();
-    render(<CookieConsent />);
+    renderConsent();
     expect(notice()).toBeNull();
     click('Настройки cookie');
     expect(analytics().checked).toBe(value === 'all');
@@ -65,7 +68,7 @@ it.each([['Только необходимые', 'necessary'], ['Принять 
 
 it('игнорирует неизвестный выбор и учитывает изменения из другой вкладки', () => {
   setCookie('unknown');
-  render(<CookieConsent />);
+  renderConsent();
   expect(notice()).toBeTruthy();
   click('Настроить');
   expect(analytics().checked).toBe(false);
@@ -82,13 +85,13 @@ it('игнорирует неизвестный выбор и учитывает
 it('при запрете cookie сохраняет выбор в памяти до перезагрузки', () => {
   vi.spyOn(Document.prototype, 'cookie', 'get').mockImplementation(() => { throw new Error('blocked'); });
   vi.spyOn(Document.prototype, 'cookie', 'set').mockImplementation(() => { throw new Error('blocked'); });
-  render(<CookieConsent />);
+  renderConsent();
   click('Только необходимые');
   fireEvent.focus(window);
   expect(notice()).toBeNull();
   click('Настройки cookie');
   expect(analytics().checked).toBe(false);
   cleanup();
-  render(<CookieConsent />);
+  renderConsent();
   expect(notice()).toBeTruthy();
 });

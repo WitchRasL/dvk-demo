@@ -283,7 +283,7 @@ export function Header() {
       closeMenu();
       return;
     }
-    const background = headerRef.current.parentElement.querySelectorAll('main:not([inert]), footer:not([inert])');
+    const background = headerRef.current.parentElement.querySelectorAll(':is(main, footer, .sr-cookie-notice):not([inert])');
     background.forEach(element => element.setAttribute('inert', ''));
     return () => background.forEach(element => element.removeAttribute('inert'));
   }, [mobileOpen, desktopNav, closeMenu]);

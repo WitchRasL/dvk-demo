@@ -31,8 +31,11 @@ function PagePosition() {
     }
     // Замена параметров поиска и фильтра на той же странице не сбрасывает прокрутку.
     if (changed || saved) {
-      // Высота описания товара над нижним меню может меняться при раскрытии.
-      const top = saved?.fromBottom != null ? document.documentElement.scrollHeight - saved.fromBottom : saved?.top ?? 0;
+      // Если на другой странице закрыли уведомление, текст начинается выше.
+      // Для нижнего меню по-прежнему важен отступ от конца страницы.
+      let top = saved?.top ?? 0;
+      if (saved?.fromBottom != null) top = document.documentElement.scrollHeight - saved.fromBottom;
+      else if (top > 0 && main) top = Math.max(0, top + main.offsetTop - saved.start);
       window.scrollTo({ top, left: 0, behavior: 'instant' });
     }
 
@@ -47,6 +50,7 @@ function PagePosition() {
       departure = {
         href: link.href,
         top: window.scrollY,
+        start: main?.offsetTop,
         fromBottom: link.closest('footer') ? document.documentElement.scrollHeight - window.scrollY : undefined,
       };
     }
@@ -58,7 +62,12 @@ function PagePosition() {
       const position = departure?.href === window.location.href ? departure : null;
       const open = [];
       main?.querySelectorAll('details').forEach((el, i) => { if (el.open) open.push(i); });
-      cache.set(entry, { top: position?.top ?? window.scrollY, fromBottom: position?.fromBottom, open });
+      cache.set(entry, {
+        top: position?.top ?? window.scrollY,
+        start: position?.start ?? main?.offsetTop ?? 0,
+        fromBottom: position?.fromBottom,
+        open,
+      });
       if (cache.size > 50) cache.delete(cache.keys().next().value);
     };
   }, [pathname, search, hash, key, navigation]);
