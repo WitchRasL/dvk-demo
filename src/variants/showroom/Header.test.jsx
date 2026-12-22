@@ -7,23 +7,29 @@ installBrowserStubs();
 afterEach(cleanup);
 afterAll(() => vi.unstubAllEnvs());
 
-it('показывает обе полоски без внешнего файла и даёт прямой вход в каталог рядом с поиском', async () => {
+async function renderCatalogHeader() {
   await renderApp('/showroom/catalog/');
-  const header = within(await screen.findByRole('banner'));
+  await screen.findByRole('heading', { level: 1, name: 'Каталог' });
+  // В jsdom роль banner получает и заголовок каталога внутри main.
+  const navigation = screen.getByRole('navigation', { name: 'Основная навигация' });
+  return within(navigation.closest('[role="banner"]'));
+}
+
+it('показывает обе полоски без внешнего файла и даёт прямой вход в каталог рядом с поиском', async () => {
+  const header = await renderCatalogHeader();
   const logo = header.getByRole('link', { name: 'ДВК Стиль - на главную' });
   expect(logo.querySelectorAll('svg path')).toHaveLength(2);
   const catalog = header.getByRole('link', { name: 'Каталог' });
   expect(catalog.getAttribute('href')).toBe('/showroom/catalog/');
   fireEvent.click(header.getByRole('button', { name: 'Меню' }));
   expect(screen.getByRole('dialog', { name: 'Меню' })).toBeTruthy();
-  fireEvent.click(catalog);
+  await act(async () => { fireEvent.click(catalog, { button: 0 }); });
   expect(screen.queryByRole('dialog', { name: 'Меню' })).toBeNull();
   expect(screen.getByTestId('location').textContent).toBe('/showroom/catalog/');
 });
 
 it('из меню покупателей ведёт к выбору способа доставки', async () => {
-  await renderApp('/showroom/catalog/');
-  const header = within(await screen.findByRole('banner'));
+  const header = await renderCatalogHeader();
   fireEvent.click(header.getByRole('button', { name: 'Покупателям' }));
   const link = header.getByRole('link', { name: 'Доставка и самовывоз' });
   expect(link.getAttribute('href')).toBe('/showroom/services/transportnye-uslugi/');
