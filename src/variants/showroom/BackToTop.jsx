@@ -1,3 +1,4 @@
+import { onPageScroll, pageTop, scrollPage } from '../../core/layout/page-scroll.js';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { prefersReducedMotion, useMediaQuery } from '../../core/hooks/media.js';
@@ -13,10 +14,9 @@ function ScrollButton({ privacy }) {
   const button = useRef(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
-    const updateVisibility = () => setVisible(window.scrollY > 0);
+    const updateVisibility = () => setVisible(pageTop() > 0);
     updateVisibility();
-    window.addEventListener('scroll', updateVisibility, { passive: true });
-    return () => window.removeEventListener('scroll', updateVisibility);
+    return onPageScroll(updateVisibility);
   }, []);
 
   useEffect(() => {
@@ -43,7 +43,7 @@ function ScrollButton({ privacy }) {
 
   function backToTop() {
     document.getElementById('sr-page-start')?.focus({ preventScroll: true });
-    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
+    scrollPage({ top: 0, behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
   }
 
   return (

@@ -11,7 +11,7 @@ async function checkPage(page, width, withNotice) {
   const issues = await page.evaluate(async ({ width, withNotice }) => {
     const problems = [];
     const rect = selector => document.querySelector(selector).getBoundingClientRect();
-    const viewport = document.scrollingElement;
+    const viewport = document.querySelector('[data-page-scroll]') ?? document.scrollingElement;
     const header = rect('.sr-header');
     const tools = rect('.sr-header__tools');
     const notice = document.querySelector('.sr-cookie-notice');
@@ -19,22 +19,32 @@ async function checkPage(page, width, withNotice) {
     const photo = rect('.sr-museum__photo');
     if (viewport.scrollWidth > viewport.clientWidth + 1 || tools.right > viewport.clientWidth) problems.push('ширина шапки или страницы');
     if (Boolean(notice) !== withNotice) problems.push('видимость cookie');
-    if (notice) {
+    function checkNotice() {
+      if (!notice) return;
       const box = notice.getBoundingClientRect();
-      if (box.top < header.bottom - 1 || box.bottom > rect('.sr-museum__crumbs').top + 1 ||
-          notice.scrollWidth > notice.clientWidth + 1) problems.push('границы уведомления');
+      if (Math.abs(box.bottom - innerHeight) > 1 || Math.abs(box.top - viewport.getBoundingClientRect().bottom) > 1 ||
+          notice.scrollWidth > notice.clientWidth + 1 || window.scrollY !== 0) problems.push('границы уведомления');
+      for (const action of notice.querySelectorAll('button, a')) {
+        const r = action.getBoundingClientRect();
+        if (r.top < box.top || r.bottom > box.bottom || !action.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))) {
+          problems.push('действие ' + action.textContent);
+        }
+      }
     }
+    checkNotice();
     if (width >= 768) {
       if (description.left < photo.right || description.top < rect('.sr-museum__summary').bottom) problems.push('колонки карточки');
     } else if (description.top < rect('.sr-buy-links').bottom) problems.push('описание пересекает ссылки');
-    if (width === 1632 && description.bottom > innerHeight) problems.push('описание ВЧЮ-23 на первом экране');
+    if (width === 1632 && description.bottom > viewport.clientHeight) problems.push('описание ВЧЮ-23 на первом экране');
 
     const back = document.querySelector('.sr-back-to-top');
     for (const fraction of [.45, 1]) {
-      window.scrollTo({ top: (viewport.scrollHeight - viewport.clientHeight) * fraction, behavior: 'instant' });
+      viewport.scrollTo({ top: (viewport.scrollHeight - viewport.clientHeight) * fraction, behavior: 'instant' });
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       const b = back.getBoundingClientRect();
-      if (notice && notice.getBoundingClientRect().bottom > header.bottom) problems.push('cookie остались поверх статьи');
+      checkNotice();
+      if (viewport.scrollTop <= 0 || b.bottom > viewport.clientHeight + 1) problems.push('прокрутка страницы');
+      if (fraction === 1 && Math.abs(rect('.sr-footer').bottom - viewport.clientHeight) > 1) problems.push('низ подвала');
       if (!back.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2))) problems.push('кнопка возврата недоступна');
       if (width <= 1099) {
         if (b.bottom > header.bottom || b.left < rect('.sr-site-search').right) problems.push('кнопка возврата и поиск');
@@ -44,7 +54,7 @@ async function checkPage(page, width, withNotice) {
   }, { width, withNotice });
   assert.deepEqual(issues, [], width + ' px — ' + issues.join(', '));
   await page.click('.sr-back-to-top');
-  await page.waitForFunction(() => window.scrollY === 0 && document.activeElement?.id === 'sr-page-start');
+  await page.waitForFunction(() => (document.querySelector('[data-page-scroll]') ?? document.scrollingElement).scrollTop === 0 && document.activeElement?.id === 'sr-page-start');
 }
 
 try {
@@ -57,6 +67,19 @@ try {
     await page.goto(root + watch, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('#museum-description p');
     await page.evaluate(() => document.fonts.ready);
+    if (width === 1632) {
+      await page.keyboard.press('PageDown');
+      await page.waitForFunction(async () => {
+        const pane = document.querySelector('[data-page-scroll]');
+        const top = pane.scrollTop;
+        if (top < 100) return false;
+        // Home во время плавной прокрутки в браузере может быть пропущен.
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        return pane.scrollTop === top;
+      }, { timeout: 3500 });
+      await page.keyboard.press('Home');
+      await page.waitForFunction(() => document.querySelector('[data-page-scroll]').scrollTop === 0, { timeout: 3500 });
+    }
     await checkPage(page, width, true);
     const delivery = '.sr-buy-links a[href*="transportnye-uslugi"]';
     const linkTop = () => page.$eval(delivery, link => link.getBoundingClientRect().top);
@@ -67,8 +90,18 @@ try {
       await page.click(delivery);
       await page.waitForFunction(() => document.querySelector('main h1')?.textContent === 'Транспортные услуги');
     }
+    if (width === 1366) {
+      await page.$eval('#museum-description', el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    }
+    const scrollBefore = await page.$eval('[data-page-scroll]', el => el.scrollTop);
     await page.click('.sr-cookie-actions .sr-btn--secondary');
     await page.waitForSelector('.sr-cookie-notice', { hidden: true });
+    if (width === 1366) {
+      assert.ok(scrollBefore > 0 && Math.abs(await page.evaluate(() => window.scrollY) - scrollBefore) <= 1,
+        'выбор cookie сохраняет место чтения описания');
+      await page.click('.sr-back-to-top');
+      await page.waitForFunction(() => window.scrollY === 0);
+    }
     if (before != null) {
       await page.goBack();
       await page.waitForSelector('#museum-description p');

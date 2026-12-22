@@ -1,5 +1,6 @@
 // Шапка «Шоурума»: знак и меню, мега-меню каталога по трём равным направлениям, решения по отраслям,
 // город, телефон, счётчик запроса КП и золотая заявка. На главной лежит поверх hero и проявляется, когда hero ушёл.
+import { onPageScroll, pageTop } from '../../core/layout/page-scroll.js';
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { ArrowUpRight, ChevronDown, ShoppingCart, Phone } from 'lucide-react';
@@ -249,17 +250,17 @@ function useOverHero(active) {
     const check = () => {
       frame = 0;
       const hero = document.querySelector('.sr-hero');
-      setOver(Boolean(hero) && window.scrollY < 8);
+      setOver(Boolean(hero) && pageTop() < 8);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(check);
     };
     check();
-    window.addEventListener('scroll', schedule, { passive: true });
+    const stopScroll = onPageScroll(schedule);
     window.addEventListener('resize', schedule);
     return () => {
       if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', schedule);
+      stopScroll();
       window.removeEventListener('resize', schedule);
     };
   }, [active]);
@@ -283,7 +284,7 @@ export function Header() {
       closeMenu();
       return;
     }
-    const background = headerRef.current.parentElement.querySelectorAll(':is(main, footer, .sr-cookie-notice):not([inert])');
+    const background = (headerRef.current.closest('.variant-root') ?? headerRef.current.parentElement).querySelectorAll(':is(main, footer, .sr-cookie-notice):not([inert])');
     background.forEach(element => element.setAttribute('inert', ''));
     return () => background.forEach(element => element.removeAttribute('inert'));
   }, [mobileOpen, desktopNav, closeMenu]);

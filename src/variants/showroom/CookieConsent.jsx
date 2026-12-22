@@ -1,5 +1,6 @@
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { SlidersHorizontal, X } from 'lucide-react';
+import { pageTop, scrollPage } from '../../core/layout/page-scroll.js';
 import { PRIVACY_URL } from './QuickRequest.jsx';
 import { Button } from './ui.jsx';
 import './cookies.css';
@@ -39,24 +40,32 @@ function PolicyLink({ compact = false }) {
   </a>;
 }
 
-function Notice({ onChoose, onConfigure }) {
+function Notice({ viewport, onChoose, onConfigure }) {
   const panel = useRef(null);
 
-  // На главной весь кадр ролика должен помещаться под шапкой и уведомлением.
+  // Высота нужна ролику, меню и кнопке возврата. Размер строки задаёт сама вёрстка.
   useLayoutEffect(() => {
     const element = panel.current;
-    const style = document.documentElement.style;
-    const measure = () => style.setProperty('--sr-cookie-height', element.offsetHeight + 'px');
+    const pane = viewport.current;
+    const style = pane.style;
+    // Page Down и End работают до первого клика, не забирая фокус у полей или ссылок.
+    if (pane.scrollTo && document.activeElement === document.body) pane.focus({ preventScroll: true });
+    const measure = () => {
+      style.setProperty('--sr-cookie-height', element.offsetHeight + 'px');
+      style.setProperty('--sr-page-scrollbar', (pane.offsetWidth - pane.clientWidth) + 'px');
+    };
     measure();
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
-    observer?.observe(element);
+    observer?.observe(element, { box: 'border-box' });
+    observer?.observe(pane);
     if (!observer) window.addEventListener('resize', measure);
     return () => {
       observer?.disconnect();
       window.removeEventListener('resize', measure);
       style.removeProperty('--sr-cookie-height');
+      style.removeProperty('--sr-page-scrollbar');
     };
-  }, []);
+  }, [viewport]);
 
   return (
     <section ref={panel} className="sr-cookie-notice" aria-label="Файлы cookie">
@@ -119,13 +128,6 @@ function Preferences({ choice, onChoose, onClose }) {
   );
 }
 
-export function CookieNotice() {
-  const consent = useContext(CookieContext);
-  return consent && !consent.choice
-    ? <Notice onChoose={consent.choose} onConfigure={consent.configure} />
-    : null;
-}
-
 export function CookieSettings() {
   const consent = useContext(CookieContext);
   return consent && (
@@ -139,11 +141,31 @@ export function CookieConsent({ children }) {
   const [choice, setChoice] = useState(readChoice);
   const [editing, setEditing] = useState(false);
   const inMemory = useRef(false);
+  const position = useRef(null);
+  const viewport = useRef(null);
+
+  const changeChoice = useCallback(value => {
+    if (Boolean(choice) !== Boolean(value)) {
+      const top = pageTop();
+      const hero = document.querySelector('.sr-hero');
+      position.current = { top, hero, height: hero?.offsetHeight ?? 0 };
+    }
+    setChoice(value);
+  }, [choice]);
+
+  // Переключаем прокрутку до отрисовки кадра, сохраняя место чтения и состояние форм.
+  useLayoutEffect(() => {
+    if (!position.current) return;
+    const { top, hero, height } = position.current;
+    position.current = null;
+    const delta = top && hero?.isConnected ? hero.offsetHeight - height : 0;
+    scrollPage({ top: Math.max(0, top + delta), behavior: 'instant' });
+  }, [choice]);
 
   useEffect(() => {
     // Политика открывается в новой вкладке, где посетитель тоже может сделать выбор.
     function refresh() {
-      if (!inMemory.current) setChoice(readChoice());
+      if (!inMemory.current) changeChoice(readChoice());
     }
     window.addEventListener('focus', refresh);
     window.addEventListener('pageshow', refresh);
@@ -151,16 +173,21 @@ export function CookieConsent({ children }) {
       window.removeEventListener('focus', refresh);
       window.removeEventListener('pageshow', refresh);
     };
-  }, []);
+  }, [changeChoice]);
 
   function choose(value) {
     inMemory.current = !saveChoice(value);
-    setChoice(value);
+    changeChoice(value);
     setEditing(false);
   }
 
-  return <CookieContext.Provider value={{ choice, choose, configure: () => setEditing(true) }}>
-    {children}
+  const configure = () => setEditing(true);
+  return <CookieContext.Provider value={{ configure }}>
+    <div ref={viewport} className="sr-page-viewport" data-page-scroll={!choice || undefined}
+      tabIndex={choice ? undefined : -1}>
+      {children}
+    </div>
+    {!choice && <Notice viewport={viewport} onChoose={choose} onConfigure={configure} />}
     {editing && <Preferences key={choice} choice={choice} onChoose={choose} onClose={() => setEditing(false)} />}
   </CookieContext.Provider>;
 }

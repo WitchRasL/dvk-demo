@@ -1,3 +1,4 @@
+import { pageTop, pageViewport, scrollPage } from './page-scroll.js';
 import { Fragment, Suspense, useLayoutEffect, useRef, useState } from 'react';
 import { Outlet, useLocation, useNavigationType } from 'react-router';
 import { DemoGuard } from '../demo/DemoGuard.jsx';
@@ -34,9 +35,9 @@ function PagePosition() {
       // Если на другой странице закрыли уведомление, текст начинается выше.
       // Для нижнего меню по-прежнему важен отступ от конца страницы.
       let top = saved?.top ?? 0;
-      if (saved?.fromBottom != null) top = document.documentElement.scrollHeight - saved.fromBottom;
+      if (saved?.fromBottom != null) top = pageViewport().scrollHeight - saved.fromBottom;
       else if (top > 0 && main) top = Math.max(0, top + main.offsetTop - saved.start);
-      window.scrollTo({ top, left: 0, behavior: 'instant' });
+      scrollPage({ top, left: 0, behavior: 'instant' });
     }
 
     // Пока подгружается новый раздел, прежний текст ещё можно прокрутить.
@@ -49,9 +50,9 @@ function PagePosition() {
       if (link.href === window.location.href) return;
       departure = {
         href: link.href,
-        top: window.scrollY,
+        top: pageTop(),
         start: main?.offsetTop,
-        fromBottom: link.closest('footer') ? document.documentElement.scrollHeight - window.scrollY : undefined,
+        fromBottom: link.closest('footer') ? pageViewport().scrollHeight - pageTop() : undefined,
       };
     }
     // Ссылки нижнего меню находятся за пределами main.
@@ -63,7 +64,7 @@ function PagePosition() {
       const open = [];
       main?.querySelectorAll('details').forEach((el, i) => { if (el.open) open.push(i); });
       cache.set(entry, {
-        top: position?.top ?? window.scrollY,
+        top: position?.top ?? pageTop(),
         start: position?.start ?? main?.offsetTop ?? 0,
         fromBottom: position?.fromBottom,
         open,

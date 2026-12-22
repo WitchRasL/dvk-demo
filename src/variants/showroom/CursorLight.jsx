@@ -1,3 +1,4 @@
+import { onPageScroll } from '../../core/layout/page-scroll.js';
 import { useEffect, useRef } from 'react';
 import { useFinePointer, usePrefersReducedMotion } from '../../core/hooks/media.js';
 
@@ -31,14 +32,14 @@ export function CursorLight() {
     stage.addEventListener('pointerleave', hide);
     document.addEventListener('keydown', hide);
     window.addEventListener('blur', hide);
-    window.addEventListener('scroll', hide, { passive: true });
+    const stopScroll = onPageScroll(hide);
     return () => {
       hide();
       stage.removeEventListener('pointermove', move);
       stage.removeEventListener('pointerleave', hide);
       document.removeEventListener('keydown', hide);
       window.removeEventListener('blur', hide);
-      window.removeEventListener('scroll', hide);
+      stopScroll();
     };
   }, [fine, reducedMotion]);
   return <span ref={ref} className="sr-site-light" aria-hidden="true" />;

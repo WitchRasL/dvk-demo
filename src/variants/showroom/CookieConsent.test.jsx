@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterAll, afterEach, expect, it, vi } from 'vitest';
 import { installBrowserStubs, renderApp } from '../../core/pages/test-utils.jsx';
-import { CookieConsent, CookieNotice, CookieSettings } from './CookieConsent.jsx';
+import { CookieConsent, CookieSettings } from './CookieConsent.jsx';
 
 vi.hoisted(() => {
   vi.stubEnv('VITE_DEMO', 'showroom');
@@ -14,7 +14,7 @@ const setCookie = value => { document.cookie = 'dvk_v4_consent=' + value + '; Pa
 const notice = () => screen.queryByRole('region', { name: 'Файлы cookie' });
 const click = name => fireEvent.click(screen.getByRole('button', { name }));
 const analytics = () => screen.getByRole('checkbox', { name: 'Аналитические cookie' });
-const renderConsent = () => render(<CookieConsent><CookieNotice /><CookieSettings /></CookieConsent>);
+const renderConsent = () => render(<CookieConsent><CookieSettings /></CookieConsent>);
 
 afterEach(() => {
   cleanup();
@@ -26,7 +26,10 @@ afterAll(() => vi.unstubAllEnvs());
 it('показывает плашку и ссылку на политику при первом входе на внутреннюю страницу V4', async () => {
   await renderApp('/showroom/contacts');
   const panel = await screen.findByRole('region', { name: 'Файлы cookie' });
-  expect(panel.previousElementSibling.matches('.sr-header[role="banner"]')).toBe(true);
+  const pane = document.querySelector('[data-page-scroll]');
+  expect(panel.previousElementSibling).toBe(pane);
+  expect(await within(pane).findByRole('main')).toBeTruthy();
+  expect(pane.contains(screen.getByRole('contentinfo'))).toBe(true);
   expect(within(screen.getByRole('contentinfo')).getByRole('button', { name: 'Настройки cookie' })).toBeTruthy();
   expect(within(panel).queryByRole('heading')).toBeNull();
   expect(panel.textContent.replace(/\s+/g, ' ')).toContain('Cookie сохраняют настройки. Аналитика — только с вашего согласия. Подробнее');
@@ -48,6 +51,7 @@ it.each([['Только необходимые', 'necessary'], ['Принять 
   (name, value) => {
     renderConsent();
     click(name);
+    expect(document.querySelector('[data-page-scroll]')).toBeNull();
     expect(notice()).toBeNull();
     expect(document.cookie).toContain('dvk_v4_consent=' + value);
     cleanup();

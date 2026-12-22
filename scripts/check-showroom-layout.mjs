@@ -11,8 +11,8 @@ const sizes = [[1440, 900], [1920, 1080], [2560, 1080], [3440, 1440], [1366, 768
 
 async function backToTopAt(page, fraction) {
   return page.evaluate(async (fraction) => {
-    const root = document.scrollingElement;
-    window.scrollTo({ top: (root.scrollHeight - root.clientHeight) * fraction, behavior: 'instant' });
+    const root = document.querySelector('[data-page-scroll]') ?? document.scrollingElement;
+    root.scrollTo({ top: (root.scrollHeight - root.clientHeight) * fraction, behavior: 'instant' });
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     const control = document.querySelector('.sr-back-to-top');
     const privacy = document.querySelector('.sr-footer__base a[target="_blank"]');
@@ -40,6 +40,7 @@ try {
     await page.evaluate(() => document.fonts.ready);
     const data = await page.evaluate(() => {
       const get = selector => document.querySelector(selector);
+      const root = document.querySelector('[data-page-scroll]') ?? document.scrollingElement;
       const video = get('.v3-media video');
       const poster = get('.v3-media img');
       const rect = element => element.getBoundingClientRect().toJSON();
@@ -53,7 +54,7 @@ try {
         marks: [...document.querySelectorAll('.sr-section-identity .sr-section-mark')].map(rect),
         industryMark: rect(get('#sr-industries-title .sr-section-mark')),
         projects: [...document.querySelectorAll('.sr-projects__grid .sr-proj__media')].map(rect),
-        viewport: document.body.clientWidth, pageWidth: document.scrollingElement.scrollWidth, height: window.innerHeight,
+        viewport: root.clientWidth, pageWidth: root.scrollWidth, height: root.clientHeight,
       };
     });
     const { frame, heading, logos } = data;
@@ -104,7 +105,7 @@ try {
       }
     }
     await page.click('.sr-back-to-top');
-    await page.waitForFunction(() => window.scrollY === 0 && document.activeElement?.id === 'sr-page-start');
+    await page.waitForFunction(() => (document.querySelector('[data-page-scroll]') ?? document.scrollingElement).scrollTop === 0 && document.activeElement?.id === 'sr-page-start');
     console.log(width + '×' + height + ' — проверены кадр 16:9, поля, фотографии проектов и положение кнопки «Наверх»');
   }
 } finally {

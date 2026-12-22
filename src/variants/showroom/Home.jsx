@@ -1,5 +1,6 @@
 // Главная «Шоурума»: ночной шоурум ДВК, где свет витрин и есть интерфейс.
 // Раздел вопросов следует за письмами заказчиков и ведёт к формам заявки.
+import { pageTop, scrollPage } from '../../core/layout/page-scroll.js';
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import { useLocation, useNavigationType, useOutletContext } from 'react-router';
 import '../../core/pages/pages.css';
@@ -34,7 +35,7 @@ function useHomePosition(main) {
     if (saved) {
       rails.forEach((list, i) => { list.scrollLeft = saved.left[i] ?? 0; });
       const top = saved.top > 0 ? Math.max(0, saved.top + afterHero() - saved.start) : 0;
-      window.scrollTo({ top, left: 0, behavior: 'instant' });
+      scrollPage({ top, left: 0, behavior: 'instant' });
     } else if (hash) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
@@ -44,7 +45,7 @@ function useHomePosition(main) {
         if (hash === '#geography') stopFollowing = followMapAnchor(target);
       }
     } else if (cache) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      scrollPage({ top: 0, left: 0, behavior: 'instant' });
     }
     return () => {
       stopFollowing?.();
@@ -53,7 +54,7 @@ function useHomePosition(main) {
       const activeIndex = (selector, attribute) =>
         [...home.querySelectorAll(selector)].findIndex(node => node.getAttribute(attribute) === 'true');
       cache.set(entry, {
-        top: window.scrollY,
+        top: pageTop(),
         start: afterHero(),
         left: Array.from(rails, list => list.scrollLeft),
         industry: activeIndex('.sr-industries__tab', 'aria-selected'),

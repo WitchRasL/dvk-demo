@@ -1,3 +1,4 @@
+import { onPageScroll, pageViewport } from '../../core/layout/page-scroll.js';
 import { useLayoutEffect, useRef } from 'react';
 import { useSelect } from 'downshift';
 import { Check, ChevronDown } from 'lucide-react';
@@ -25,17 +26,17 @@ export default function CatalogSelect({ label, icon: Icon, options, value, onCha
     function placeMenu() {
       const rect = field.getBoundingClientRect();
       const above = rect.top - Math.max(0, header?.getBoundingClientRect().bottom ?? 0) - 12;
-      const below = document.documentElement.clientHeight - rect.bottom - 12;
+      const below = pageViewport().clientHeight - rect.bottom - 12;
       const openAbove = below < menu.scrollHeight + 2 && above > below;
       menu.dataset.side = openAbove ? 'top' : 'bottom';
       menu.style.setProperty('--menu-room', Math.max(0, openAbove ? above : below) + 'px');
     }
     placeMenu();
     window.addEventListener('resize', placeMenu);
-    window.addEventListener('scroll', placeMenu, { passive: true });
+    const stopScroll = onPageScroll(placeMenu);
     return () => {
       window.removeEventListener('resize', placeMenu);
-      window.removeEventListener('scroll', placeMenu);
+      stopScroll();
     };
   }, [isOpen]);
 

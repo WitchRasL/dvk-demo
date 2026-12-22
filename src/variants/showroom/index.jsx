@@ -26,7 +26,7 @@ import { QuoteForms } from './QuoteForms.jsx';
 import './tweaks/tweaks.css';
 import { Footer } from './Footer.jsx';
 import { isShowroomPreview } from '../../core/demo/demo.js';
-import { CookieConsent, CookieNotice } from './CookieConsent.jsx';
+import { CookieConsent } from './CookieConsent.jsx';
 import { Header } from './Header.jsx';
 import { heroConfig } from './hero-config.js';
 import { Home } from './Home.jsx';
@@ -38,15 +38,11 @@ function ShellProvider({ children }) {
   </ImageViewerProvider></CallbackProvider>;
 }
 
-function ShowroomHeader() {
-  return <><Header /><CookieNotice /></>;
-}
-
 export default {
   id: 'showroom',
   ShellProvider,
   QuoteForms,
-  Header: ShowroomHeader,
+  Header,
   Footer,
   Home,
   MuseumCatalog: lazy(() => import('./MuseumCatalog.jsx')),

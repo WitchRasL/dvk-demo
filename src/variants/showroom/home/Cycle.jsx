@@ -1,3 +1,4 @@
+import { onPageScroll, pageViewport } from '../../../core/layout/page-scroll.js';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { getCompany } from '../../../core/catalog/index.js';
 import { usePrefersReducedMotion } from '../../../core/hooks/media.js';
@@ -47,7 +48,7 @@ function ListCycle({ steps }) {
     function measure() {
       frame = 0;
       const bounds = list.getBoundingClientRect();
-      const height = window.innerHeight;
+      const height = pageViewport().clientHeight;
       if (bounds.top > height || bounds.bottom < 0) {
         setLitCount(bounds.bottom < 0 ? dots.length : 0);
         return;
@@ -68,12 +69,12 @@ function ListCycle({ steps }) {
       if (!frame) frame = requestAnimationFrame(measure);
     }
     measure();
-    window.addEventListener('scroll', schedule, { passive: true });
+    const stopScroll = onPageScroll(schedule);
     window.addEventListener('resize', schedule);
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(schedule);
     observer?.observe(list);
     return () => {
-      window.removeEventListener('scroll', schedule);
+      stopScroll();
       window.removeEventListener('resize', schedule);
       observer?.disconnect();
       cancelAnimationFrame(frame);

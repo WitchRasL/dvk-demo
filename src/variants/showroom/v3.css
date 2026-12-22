@@ -514,8 +514,8 @@ button[aria-haspopup='dialog']:not([disabled]) { cursor: pointer; }
 .sr-back-to-top {
   position: fixed;
   z-index: 20;
-  right: calc((var(--sr-gutter) - 2.75rem) / 2);
-  bottom: var(--sr-back-to-top-inset, var(--sr-footer-bottom-space));
+  right: calc((var(--sr-gutter) - 2.75rem) / 2 + var(--sr-page-scrollbar, 0px));
+  bottom: calc(var(--sr-back-to-top-inset, var(--sr-footer-bottom-space)) + var(--sr-cookie-height, 0px));
   display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
   width: 2.75rem; min-height: 2.75rem; padding: 0;
   border: 1px solid #a68a60; border-radius: 50%;
