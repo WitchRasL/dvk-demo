@@ -36,8 +36,12 @@
 .sr-directory__logo { max-width: 11rem; max-height: 6rem; object-fit: contain; padding: 1rem; background: #f3eadc; }
 .sr-directory__clients { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); gap: .65rem; }
 .sr-directory__clients li:focus { outline: 2px solid var(--accent, #eac074); outline-offset: 3px; }
-.sr-directory__clients :is(a, span) { display: grid; height: 5rem; place-items: center; padding: .65rem; background: #f3eadc; color: #38281b; text-align: center; border-radius: var(--radius-base); }
-.sr-directory__clients img { width: auto; height: auto; max-width: 100%; max-height: 3.7rem; object-fit: contain; }
+.sr-directory__clients :is(a, span) { display: grid; height: 5rem; place-items: center; padding: .65rem; background: #f3eadc; color: #38281b; text-align: center; border-radius: var(--radius-base); isolation: isolate; }
+/* Белые поля в самих файлах логотипов должны сливаться с фоном карточки. */
+.sr-directory__clients img { width: auto; height: auto; max-width: 100%; max-height: 3.7rem; object-fit: contain; mix-blend-mode: darken; }
+@media (forced-colors: active) {
+  .sr-directory__clients img { mix-blend-mode: normal; }
+}
 .sr-directory-search { display: flex; gap: .5rem; max-width: 45rem; margin-bottom: 1.5rem; }
 .sr-directory-search input { min-width: 0; flex: 1; background: var(--surface-2); border: 1px solid var(--line); padding: .7rem; }
 .sr-catalog-industry { margin-block: 1rem; } .sr-catalog-industry a { text-decoration: underline; }
