@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterAll, afterEach, expect, it, vi } from 'vitest';
 import { installBrowserStubs, renderApp } from '../../core/pages/test-utils.jsx';
 
@@ -19,4 +19,15 @@ it('показывает обе полоски без внешнего файл�
   fireEvent.click(catalog);
   expect(screen.queryByRole('dialog', { name: 'Меню' })).toBeNull();
   expect(screen.getByTestId('location').textContent).toBe('/showroom/catalog/');
+});
+
+it('из меню покупателей ведёт к выбору способа доставки', async () => {
+  await renderApp('/showroom/catalog/');
+  const header = within(await screen.findByRole('banner'));
+  fireEvent.click(header.getByRole('button', { name: 'Покупателям' }));
+  const link = header.getByRole('link', { name: 'Доставка и самовывоз' });
+  expect(link.getAttribute('href')).toBe('/showroom/services/transportnye-uslugi/');
+  await act(async () => { fireEvent.click(link, { button: 0 }); });
+  const list = await screen.findByRole('list', { name: 'Транспортные услуги' });
+  expect(within(list).getAllByRole('link')).toHaveLength(2);
 });

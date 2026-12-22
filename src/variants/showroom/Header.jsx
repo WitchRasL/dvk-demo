@@ -119,7 +119,7 @@ const buyerGroups = [
   { title: 'Услуги', links: [
     ['Замер и планировка', '/services/zamer/zamer-i-planirovka/'],
     ['Дизайн-проект', '/services/dizayn-proekt/dizayn-magazina/'],
-    ['Доставка и самовывоз', '/services/transportnye-uslugi/dostavka-transportom-tk-samovyvoz/'],
+    ['Доставка и самовывоз', '/services/transportnye-uslugi/'],
     ['Монтаж и такелаж', '/services/montazh-takelazh/montazh/'],
     ['Оплата', '/services/oplata/oplata-torgovogo-oborudovaniya-metallicheskoy-mebeli-detskogo-oborudovaniya/'],
     ['Госзаказ и тендеры', '/services/goszakazy-tendery/podgotovka-tekhzadaniya/'],

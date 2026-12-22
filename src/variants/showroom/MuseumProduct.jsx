@@ -21,7 +21,7 @@ import './museum.css';
 
 const buyingInformation = [
   ['Акции', '/showroom/actions/', Tag],
-  ['Доставка', '/showroom/services/transportnye-uslugi/dostavka-transportom-dvk-elit/', Truck],
+  ['Доставка', '/showroom/services/transportnye-uslugi/', Truck],
   ['Оплата', '/showroom/services/oplata/oplata-torgovogo-oborudovaniya-metallicheskoy-mebeli-detskogo-oborudovaniya/', CreditCard],
 ];
 

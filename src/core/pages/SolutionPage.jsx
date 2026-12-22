@@ -133,7 +133,7 @@ function IndustryView({ industry }) {
       {equipmentTypes.length ? (
         <Container className="mt-12 md:mt-20">
           <ui.Reveal>
-            <ui.SectionHeading title="Типы оборудования" />
+            <ui.SectionHeading title="Типы оборудования" showMark={!preview.length} />
             <dl className="mt-6 border-t border-line">
               {equipmentTypes.map((type) => (
                 <div key={type.name} className="grid gap-1 border-b border-line py-5 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10">
@@ -165,7 +165,7 @@ function IndustryView({ industry }) {
       {categories.length ? (
         <Container className="mt-12 md:mt-20">
           <ui.Reveal>
-            <ui.SectionHeading title="Разделы каталога для отрасли" />
+            <ui.SectionHeading title="Разделы каталога для отрасли" showMark={!projects.length} />
             <ul className="mt-6 grid gap-x-10 border-t border-line md:grid-cols-2">
               {categories.map((category) => (
                 <li key={category.id} className="border-b border-line">

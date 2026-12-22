@@ -30,7 +30,9 @@
 .sr-site-tree li a { display: inline-block; }
 .sr-site-tree ul { margin-left: 1rem; }
 .sr-directory__documents img { width: 100%; height: 14rem; object-fit: contain; margin-block: 1rem .5rem; }
-.sr-directory__projects img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: .5rem; }
+.sr-directory__projects img { width: 100%; height: auto; object-fit: cover; margin-bottom: .5rem; }
+/* В альбоме место для снимка резервируют его width и height до загрузки файла. */
+.sr-reading-body > .sr-directory__projects img { aspect-ratio: 4 / 3; }
 .sr-directory__logo { max-width: 11rem; max-height: 6rem; object-fit: contain; padding: 1rem; background: #f3eadc; }
 .sr-directory__clients { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); gap: .65rem; }
 .sr-directory__clients li:focus { outline: 2px solid var(--accent, #eac074); outline-offset: 3px; }
@@ -155,7 +157,6 @@
 .sr-reading[data-layout="production"] section div > :first-child { margin-top: 0; }
 .sr-reading[data-layout="production"] section div > :last-child { margin-bottom: 0; }
 .sr-reading[data-layout="production"] .sr-editorial img { width: 100%; max-width: none; margin: 0; }
-.sr-reading[data-layout="production"] .sr-editorial a:has(img) { display: block; cursor: zoom-in; }
 .sr-reading[data-layout="production"] .sr-editorial li strong { color: var(--sr-brass-hi); }
 @media (min-width: 54rem) {
   .sr-reading[data-layout="production"] { width: min(86rem, calc(100% - 2 * var(--sr-gutter))); }
@@ -176,8 +177,33 @@
 .sr-project-gallery > p { margin-block: .75rem; color: var(--fg-muted); }
 .sr-project-gallery .sr-directory__projects { display: block; columns: 20rem 3; column-gap: 1.25rem; }
 .sr-project-gallery li { break-inside: avoid; padding-block-end: 1.5rem; }
-.sr-project-gallery a { display: block; }
-.sr-project-gallery .sr-directory__projects img { width: 100%; height: auto; aspect-ratio: auto; }
+.sr-project-gallery a { display: block; cursor: zoom-in; }
+html:has(.sr-project-viewer[open]) { overflow: hidden; }
+.sr-project-viewer {
+  --viewer-offset: 0px;
+  inset-block-start: var(--viewer-offset);
+  margin: auto; padding: 0; border: 0; border-radius: var(--radius-lg);
+  width: min(72rem, calc(100% - 1.5rem)); max-width: none; max-height: calc(100dvh - var(--viewer-offset) - 1rem);
+  background: var(--surface); color: var(--fg);
+}
+/* При закрытии кнопки не должны попадать на выпадающие меню под окном. */
+@media (min-width: 75rem) and (hover: hover) {
+  .sr-project-viewer { --viewer-offset: var(--sr-header-h); }
+}
+.sr-project-viewer::backdrop { background: rgb(12 8 4 / .88); }
+.sr-project-viewer__tools {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .5rem;
+}
+.sr-project-viewer__tools button {
+  display: inline-flex; gap: .5rem; align-items: center; justify-content: center;
+  min-height: 2.75rem; min-width: 2.75rem; padding-inline: .65rem; cursor: pointer;
+  border: 1px solid var(--sr-hair); border-radius: var(--radius); color: var(--sr-brass-text); font-weight: 600;
+}
+.sr-project-viewer__tools button:is(:hover, :focus-visible) { color: var(--sr-brass-hi); border-color: currentColor; }
+.sr-project-viewer img {
+  display: block; width: 100%; height: auto; max-height: calc(100vh - var(--viewer-offset) - 5rem); max-height: calc(100dvh - var(--viewer-offset) - 5rem);
+  object-fit: contain; background: #100e0b;
+}
 
 .sr-team, .sr-publications, .sr-company-actions {
   display: grid;

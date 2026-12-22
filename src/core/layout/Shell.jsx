@@ -1,9 +1,46 @@
 import { Fragment, Suspense, useLayoutEffect, useRef, useState } from 'react';
-import { Outlet, useLocation } from 'react-router';
+import { Outlet, useLocation, useNavigationType } from 'react-router';
 import { DemoGuard } from '../demo/DemoGuard.jsx';
 import { isDemoHome, isHomeOnlyDemo, isShowroomPreview } from '../demo/demo.js';
 import { useVariant } from '../variants/VariantContext.jsx';
 import { VariantSwitcher } from './VariantSwitcher.jsx';
+
+// Внутри Suspense координаты восстанавливаются после загрузки страницы.
+// Перед Outlet успеваем запомнить прокрутку и раскрытые статьи до замены разметки.
+function PagePosition() {
+  const { pathname, search, hash, key } = useLocation();
+  const navigation = useNavigationType();
+  const positions = useRef(new Map());
+  const previous = useRef(null);
+
+  useLayoutEffect(() => {
+    const changed = previous.current !== pathname;
+    previous.current = pathname;
+    // У главной и якорных ссылок собственное позиционирование.
+    if (hash || isDemoHome(pathname.replace(/\/$/, '') || '/')) return;
+
+    const entry = key + ':' + pathname + search;
+    const cache = positions.current;
+    const saved = navigation === 'POP' ? cache.get(entry) : undefined;
+    const main = document.querySelector('main');
+    if (main && saved?.open.length) {
+      const details = main.querySelectorAll('details');
+      for (const index of saved.open) {
+        if (details[index]) details[index].open = true;
+      }
+    }
+    // Замена параметров поиска и фильтра на той же странице не сбрасывает прокрутку.
+    if (changed || saved) window.scrollTo({ top: saved?.top ?? 0, left: 0, behavior: 'instant' });
+
+    return () => {
+      const open = [];
+      main?.querySelectorAll('details').forEach((el, i) => { if (el.open) open.push(i); });
+      cache.set(entry, { top: window.scrollY, open });
+      if (cache.size > 50) cache.delete(cache.keys().next().value);
+    };
+  }, [pathname, search, hash, key, navigation]);
+  return null;
+}
 
 function PageFallback() {
   return <div className="min-h-[60vh]" aria-busy="true" />;
@@ -27,7 +64,7 @@ export function Shell() {
   // При повторном переходе по логотипу путь прежний, но ключ записи истории меняется.
   const singleVariant = demo || isShowroomPreview();
   const homeEntry = singleVariant && isDemoHome(pathname.replace(/\/$/, '') || '/') ? key : null;
-  // В V3 положением главной и её горизонтальных лент управляет сама страница.
+  // В превью управляем историей сами, включая горизонтальные ленты на главной.
   useLayoutEffect(() => {
     if (!isShowroomPreview() || !('scrollRestoration' in window.history)) return;
     const previous = window.history.scrollRestoration;
@@ -35,7 +72,7 @@ export function Shell() {
     return () => { window.history.scrollRestoration = previous; };
   }, []);
   useLayoutEffect(() => {
-    if (hash || (homeEntry != null && isShowroomPreview())) return;
+    if (hash || isShowroomPreview()) return;
     function openAtTop() { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
     openAtTop();
     if (homeEntry == null) return;
@@ -50,6 +87,7 @@ export function Shell() {
           {Header ? <Header /> : null}
           <div className="flex-1">
             <Suspense fallback={<PageFallback />}>
+              {isShowroomPreview() && <PagePosition />}
               <Outlet context={homePositions} />
             </Suspense>
           </div>

@@ -8,11 +8,23 @@ import { formatPrice } from '../ui/format.js';
 
 it('каждый старый адрес ведёт на доступную страницу без цепочки переходов', () => {
   const entries = Object.entries(redirects);
-  expect(entries.length).toBe(499);
+  expect(entries.length).toBe(504);
   expect(entries.filter(([source, destination]) => legacyTarget(source) !== destination ||
     legacyTarget(destination) || !showroomRouteFor(destination) ||
     showroomRouteFor(encodeURI(source)) !== showroomRouteFor(destination))).toEqual([]);
   expect(legacyTarget('/%zz')).toBeNull();
+});
+
+it('сохраняет старые адреса услуг без дублирования результатов в поиске', () => {
+  const paths = showroomSearchEntries.map(entry => entry.path);
+  for (const slug of ['montazh-takelazh', 'zamer', 'dizayn-proekt', 'goszakazy-tendery', 'oplata']) {
+    const source = '/services/' + slug + '/';
+    const target = legacyTarget(source);
+    expect(legacyTarget(source.slice(0, -1))).toBe(target);
+    expect(paths).not.toContain(source);
+    expect(paths.filter(path => path === target)).toHaveLength(1);
+  }
+  expect(paths).toContain('/services/transportnye-uslugi/');
 });
 
 it('каждый товар доступен по исходному пути с индивидуальными метаданными', () => {

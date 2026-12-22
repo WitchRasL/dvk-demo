@@ -52,12 +52,35 @@ it('показывает карту для самовывоза и фуру дл
   expect(cover.srcset).not.toContain('dvk-delivery-road');
 });
 
-it('сохраняет обычные карточки в общем списке услуг', async () => {
+it('открывает описания услуг напрямую, а для доставки оставляет выбор двух вариантов', async () => {
   await renderApp('/showroom/services/');
+  const sections = await screen.findByRole('list', { name: 'Страницы раздела' });
+  expect(within(sections).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual([
+    'montazh-takelazh/montazh/', 'zamer/zamer-i-planirovka/', 'dizayn-proekt/dizayn-magazina/',
+    'transportnye-uslugi/', 'goszakazy-tendery/podgotovka-tekhzadaniya/',
+    'oplata/oplata-torgovogo-oborudovaniya-metallicheskoy-mebeli-detskogo-oborudovaniya/',
+  ].map(path => '/showroom/services/' + path));
   const list = await screen.findByRole('list', { name: 'Услуги' });
   expect(list.hasAttribute('data-transport')).toBe(false);
   expect(within(list).getByRole('img', { name: /Доставка транспортом ТК/ }).src).toContain('/dispatch-dock.webp');
   expect(within(list).getByRole('img', { name: /ДВК Элит/ }).src).toContain('/dvk-delivery-sunset.jpg');
+});
+
+it('открывает оригинал внутри альбома и возвращает фокус на выбранную фотографию', async () => {
+  await renderApp('/showroom/projects/dizayn-torgovogo-oborudovaniya/');
+  const gallery = await screen.findByRole('region', { name: 'Дизайн торгового оборудования' });
+  const image = gallery.querySelector('a[href$="/18.jpg"]');
+  const dialog = gallery.querySelector('dialog');
+  dialog.showModal = () => { dialog.open = true; };
+  dialog.close = () => { dialog.open = false; fireEvent(dialog, new Event('close')); };
+  for (const name of ['Назад к альбому', 'Закрыть фотографию']) {
+    fireEvent.click(image);
+    expect(screen.getByRole('dialog')).toBe(dialog);
+    expect(within(dialog).getByRole('img').src).toBe(image.href);
+    fireEvent.click(within(dialog).getByRole('button', { name }));
+    expect(dialog.open).toBe(false);
+    expect(document.activeElement).toBe(image);
+  }
 });
 
 it('использует новые фотографии и в тексте доставки, и по ссылкам раскрытой галереи', async () => {
@@ -100,6 +123,10 @@ it('показывает фасад фабрики перед статьёй о 
     'dvk-factory-showcases.jpg', '0765e640f7fc52ab.webp',
   ]);
   expect(within(article).getAllByRole('img')).toHaveLength(4);
+  for (const image of main.getAllByRole('img')) {
+    expect(image.closest('a, button')).toBeNull();
+    expect(image.alt).toBeTruthy();
+  }
   expect(within(article).getAllByRole('heading', { level: 2 }).map(h => h.textContent)).toEqual([
     'От атомного гиганта к современному производству', 'Немецкое оборудование и короткие сроки',
     'Наша продукция', 'Почему «ДВК Стиль»', 'Заключение',
@@ -212,7 +239,7 @@ it('открывает тематический альбом вместе со �
   const gallery = await screen.findByRole('region', { name: 'Проекты детских площадок' });
   const originals = within(gallery).getAllByRole('link');
   expect(new Set(originals.map(a => a.href)).size).toBe(60);
-  expect(originals.every(a => a.querySelector('img') && a.target === '_blank')).toBe(true);
+  expect(originals.every(a => a.querySelector('img') && a.getAttribute('aria-haspopup') === 'dialog' && !a.target)).toBe(true);
 });
 
 it('сохраняет последние страницы списков Битрикса и прежние ссылки клиентов', () => {

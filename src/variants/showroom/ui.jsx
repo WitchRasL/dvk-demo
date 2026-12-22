@@ -90,11 +90,12 @@ export function SectionMark() {
 }
 
 /** ({ as='h2', title, lead, id }) — заголовок секции. title может содержать одно слово-акцент в <em> (PT Serif Italic). */
-export function SectionHeading({ as: Tag = 'h2', title, lead, id, className }) {
+export function SectionHeading({ as: Tag = 'h2', title, lead, id, className, showMark = true }) {
   return (
     <div className={cn('sr-heading', className)}>
-      <Tag id={id} className="sr-heading__title sr-section-identity">
-        <SectionMark /><span className="sr-heading__words">{title}</span>
+      <Tag id={id} className={cn('sr-heading__title', showMark && 'sr-section-identity')}>
+        {showMark && <SectionMark />}
+        <span className="sr-heading__words">{title}</span>
       </Tag>
       {lead ? <p className="sr-heading__lead">{lead}</p> : null}
     </div>

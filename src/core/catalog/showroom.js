@@ -107,7 +107,7 @@ export function legacyTarget(path) {
   if (typeof path !== 'string' || !path.startsWith('/')) return null;
   let key;
   try { key = decodeURI(path); } catch { return null; }
-  return redirects[key] ?? redirects[key.toLowerCase()] ?? null;
+  return redirects[key] ?? redirects[key.toLowerCase()] ?? redirects[normalPath(key)] ?? null;
 }
 
 export const catalogRoot = catalog;
@@ -167,7 +167,7 @@ export const showroomSearchRows = [
   ...sampleProducts.map(p => [p.name, p.path, 'Товар']),
   ...taxonomy.industries.map(i => [i.name, '/solutions/' + i.slug, 'Решение']),
   ...projects.map(p => [p.title, '/projects/' + p.slug, 'Проект']),
-  ...pages.filter(p => !p.alias).map(p => {
+  ...pages.filter(p => !p.alias && !legacyTarget(p.path)).map(p => {
     let kind = 'Страница сайта';
     if (p.parent?.startsWith('/articles/') && p.parent !== '/articles/') kind = 'Статья';
     if (p.parent === '/news/') kind = 'Новость';

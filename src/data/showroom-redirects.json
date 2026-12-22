@@ -497,5 +497,10 @@
   "/company/index.php": "/company/",
   "/catalog/oborudovanie-dlya-aptek/filter/clear/apply/": "/catalog/oborudovanie-dlya-aptek/",
   "/catalog/ulichnye-trenazhery/tr-1-62-ulichnyy-trenazher-verkhnyaya-tyaga": "/catalog/ulichnye-trenazhery/tr-1-62-ulichnyy-trenazher-verkhnyaya-tyaga/",
-  "/catalog/vazony-plastikovye/filter/clear/apply/index.php": "/catalog/vazony-plastikovye/"
+  "/catalog/vazony-plastikovye/filter/clear/apply/index.php": "/catalog/vazony-plastikovye/",
+  "/services/montazh-takelazh/": "/services/montazh-takelazh/montazh/",
+  "/services/zamer/": "/services/zamer/zamer-i-planirovka/",
+  "/services/dizayn-proekt/": "/services/dizayn-proekt/dizayn-magazina/",
+  "/services/goszakazy-tendery/": "/services/goszakazy-tendery/podgotovka-tekhzadaniya/",
+  "/services/oplata/": "/services/oplata/oplata-torgovogo-oborudovaniya-metallicheskoy-mebeli-detskogo-oborudovaniya/"
 }
