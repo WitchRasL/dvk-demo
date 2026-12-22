@@ -10,7 +10,7 @@ export function YandexReviewLink({ write = false }) {
       {write ? (
         <img src={asset('images/brand/yandex-write-review.png')} width={1015} height={497} alt={label} loading="lazy" />
       ) : (
-        <img src={asset('images/brand/yandex-read-reviews.png')} width={1117} height={685} alt={label} loading="lazy" />
+        <img src={asset('images/brand/yandex-read-reviews.png?v=2')} width={1117} height={685} alt={label} loading="lazy" />
       )}
       <span className="sr-only"> (откроется в новой вкладке)</span>
     </a>
