@@ -2,7 +2,7 @@ import { createContext, useContext, useId, useLayoutEffect, useRef, useState } f
 import { ArrowUpRight, Check, MessageCircle, Phone, Send, X } from 'lucide-react';
 import { useCity } from '../../core/city/index.js';
 import { useMediaQuery } from '../../core/hooks/media.js';
-import { getCompany } from '../../core/catalog/index.js';
+import { getCompany, getRepresentativeOffices } from '../../core/catalog/index.js';
 import { kpItemsToPayload, useKp } from '../../core/kp/index.js';
 import { formatPhone, isPhoneComplete, submitRequest } from '../../core/request/index.js';
 import { RequestCaptcha } from '../../core/request/RequestCaptcha.jsx';
@@ -138,8 +138,6 @@ export function QuickRequestForm({ active = true, inline = false, quoteServices,
   const quote = Boolean(quoteServices);
   const withSelection = quote && kp.count > 0;
   const submitLabel = mailMode() ? 'Подготовить письмо' : phoneOnly ? 'Перезвоните мне' : quote ? (withSelection ? 'Отправить запрос КП' : 'Отправить заявку') : 'Свяжитесь со мной';
-  const offices = getCompany().cities;
-  const office = (officePhone && Object.values(offices).find(place => place.phones?.includes(officePhone))) || offices[city];
   async function submit(event) {
     event.preventDefault();
     if (busy.current) return;
@@ -163,6 +161,12 @@ export function QuickRequestForm({ active = true, inline = false, quoteServices,
     busy.current = true;
     setState('sending');
     try {
+      // У нескольких офисов общий номер, но разные адреса для заявок.
+      const offices = getCompany().cities;
+      const mainOffices = Object.values(offices);
+      const office = (officeCity && [...mainOffices, ...getRepresentativeOffices()].find(place => place.label === officeCity))
+        || (officePhone && mainOffices.find(place => place.phones?.includes(officePhone)))
+        || offices[city];
       const request = { variant: 'showroom', captchaToken: check.token, objectType: heading, spamTrap: fields.get(trapFieldName()), city: officeCity ?? office?.label ?? city, officePhone, name,
         email: email ? contact : '', phone: phone ? formatPhone(contact) : '', comment: fields.get('comment')?.trim() ?? '', consent: fields.has('consent'),
         quoteOptions: quote || kp.count > 0 ? getQuoteOptions(quoteServices) : undefined,

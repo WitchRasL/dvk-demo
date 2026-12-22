@@ -37,9 +37,25 @@ it('оставляет статью и все ссылки в каталоге �
   expect(within(section).getByText('система скидок').closest('a').getAttribute('href')).toContain('/showroom/actions/');
   expect(document.head.querySelector('link[rel=canonical]').href).toBe('https://dvk-style.ru' + catalog);
   const contacts = screen.getByRole('region', { name: /Куда позвонить/ });
-  expect(contacts.querySelectorAll('a[href^="tel:"]')).toHaveLength(4);
+  expect(within(contacts).getAllByRole('button', { name: /^Обратный звонок,/ })).toHaveLength(4);
   expect(contacts.textContent).toContain('Нижний Новгород');
   expect(contacts.textContent).toContain('Уссурийск');
+});
+
+it('на смартфоне сохраняет набор номера и почту для каждого города в каталоге', async () => {
+  const agent = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('iPhone');
+  try {
+    await renderApp('/showroom/catalog/skameyki/');
+    const section = await screen.findByRole('region', { name: /Куда позвонить/ });
+    const phones = within(section).getAllByRole('link', { name: /Позвонить по номеру/ });
+    expect(phones.map(a => a.getAttribute('href'))).toEqual([
+      'tel:+78124619751', 'tel:+74952681521', 'tel:+79312367023', 'tel:+79312367023',
+    ]);
+    expect(section.querySelectorAll('a[href^="mailto:"]')).toHaveLength(4);
+    expect(within(section).queryByRole('button')).toBeNull();
+  } finally {
+    agent.mockRestore();
+  }
 });
 
 it('ставит тайтл, метатеги и alt ТМ-14, а на прямом входе возвращает в родительский раздел', async () => {

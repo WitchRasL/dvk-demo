@@ -101,6 +101,31 @@ it('передаёт в быструю заявку текущую подбор�
   for (const label of ['Сборка', 'Доставка']) expect(screen.getByLabelText(label).checked).toBe(false);
 });
 
+it('в каталоге на ПК открывает обратный звонок и готовит письмо в выбранный офис даже при общем номере', async () => {
+  await resetStores();
+  await renderApp('/showroom/catalog/skameyki/');
+  const region = await screen.findByRole('region', { name: /Куда позвонить/ });
+  const rows = within(region).getAllByRole('listitem');
+  expect(rows).toHaveLength(4);
+  for (const row of rows) {
+    const city = within(row).getByRole('heading').textContent;
+    const recipient = row.querySelector('a[href^="mailto:"]').getAttribute('href');
+    const call = within(row).getByRole('button', { name: /^Обратный звонок,/ });
+    fireEvent.click(call);
+    const dialog = within(screen.getByRole('dialog', { name: 'Обратный звонок' }));
+    fireEvent.change(dialog.getByLabelText('Ваше имя'), { target: { value: 'Проверка' } });
+    fireEvent.change(dialog.getByLabelText('Ваш телефон'), { target: { value: '+7 (999) 000-00-00' } });
+    fireEvent.click(dialog.getByRole('checkbox', { name: /Подтвердите, что вы человек/ }));
+    fireEvent.click(dialog.getByRole('checkbox', { name: /Я соглашаюсь/ }));
+    await act(async () => { fireEvent.click(dialog.getByRole('button', { name: 'Подготовить письмо' })); });
+    expect(submitRequest).toHaveBeenLastCalledWith(expect.objectContaining({ city, officePhone: call.textContent }));
+    const letter = dialog.getByRole('link', { name: 'Открыть письмо' });
+    expect(letter.getAttribute('href').split('?')[0]).toBe(recipient);
+    fireEvent.click(dialog.getByRole('button', { name: 'Закрыть' }));
+    expect(document.activeElement).toBe(call);
+  }
+});
+
 it('показывает региональные представительства сразу после Санкт-Петербурга на главной и на странице контактов', async () => {
   await resetStores();
   await renderApp('/showroom');

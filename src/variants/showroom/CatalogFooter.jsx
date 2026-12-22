@@ -6,6 +6,7 @@ import { useCity } from '../../core/city/index.js';
 import guides from '../../data/showroom-guides.json';
 import productLinks from '../../data/showroom-product-links.json';
 import { EditorialBody } from './EditorialBody.jsx';
+import { CallbackPhone } from './QuickRequest.jsx';
 import { Button } from './ui.jsx';
 import './directory.css';
 import './catalog-footer.css';
@@ -46,7 +47,9 @@ function Regions() {
     <ul>{offices.map(({ label, phones, emails }) => <li key={label}>
       <h3>{label}</h3>
       <div>
-        <a href={'tel:' + phones[0].replace(/[^\d+]/g, '')}><Phone size={16} aria-hidden="true" />{phones[0]}</a>
+        <CallbackPhone phone={phones[0]} officeCity={label}>
+          <Phone size={16} aria-hidden="true" />{phones[0]}
+        </CallbackPhone>
         <a href={'mailto:' + emails[0]}>{emails[0]}</a>
       </div>
       <p>{serviceAreas[label]}</p>
