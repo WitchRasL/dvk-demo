@@ -13,6 +13,16 @@ installBrowserStubs();
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 afterAll(() => vi.unstubAllEnvs());
 
+it.each(['/showroom', '/showroom/contacts', '/showroom/request'])(
+  'показывает владельца и ИНН в подвале %s',
+  async path => {
+    await renderApp(path);
+    const footer = await screen.findByRole('contentinfo');
+    expect(within(footer).getByText('Сайт «ДВК СТИЛЬ» является официальным сайтом ООО «ДВК ЭЛИТ» (ИНН 7817113879).')).toBeTruthy();
+    expect(within(footer).getByText(/не является публичной офертой/)).toBeTruthy();
+  }
+);
+
 it('не отмечает услуги из старого запроса, смены вкладки или предыдущего посещения', async () => {
   const key = 'dvk-showroom-quote-options-v1';
   const legacy = JSON.stringify({ assembly: true, delivery: true, customerType: 'company' });

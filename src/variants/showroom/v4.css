@@ -10,3 +10,63 @@
 .request-mail-actions a, .request-mail-actions button { padding-block: .6rem; font-weight: 600; text-decoration: underline; text-underline-offset: .22em; }
 .v2-quick-card .request-mail-actions button { margin: 0; color: #47321d; }
 .quiz-progress-mobile { font-size: .95rem; line-height: 1.4; font-weight: 600; }
+
+.sr-footer__owner {
+  flex-basis: 100%;
+  color: var(--fg);
+  font-size: .9375rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* На странице КП заголовок и товары занимают левую колонку, форма начинается рядом с ними. */
+@media (min-width: 64rem) {
+  .page-request:has(.sr-quote-options) {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 2rem clamp(2rem, 4vw, 4rem);
+    padding: clamp(1.25rem, 4vh, 3rem) var(--sr-gutter) 3rem;
+  }
+  .page-request:has(.sr-quote-options) > .site-container { display: contents; }
+  .page-request .site-container > :has(> .sr-quote-options) { grid-area: 1 / 2 / span 2; }
+  .page-request .sr-page-header { padding-bottom: 2rem; }
+  .page-request .sr-quote-options { column-gap: 1rem; }
+}
+.page-request .v2-consent-wrap { grid-column: 1 / -1; }
+
+/* На невысоких экранах сохраняем размер полей и кнопок, сокращая отступы. */
+@media (max-height: 55rem), (width < 64rem) {
+  .page-request:has(.sr-quote-options) { padding-top: 1rem; }
+  .page-request .sr-quote-options { padding-bottom: 0; border: 0; margin-bottom: .8rem; }
+  .page-request .sr-quote-modes { padding-bottom: 0; border: 0; margin-bottom: .75rem; }
+  .page-request .v2-quick-card { padding: clamp(1rem, 2.4vh, 1.4rem) clamp(1rem, 3vw, 1.5rem); }
+  .page-request .v2-quick-intro { grid-template-columns: minmax(0, 1fr) 4rem; }
+  .page-request .v2-quick-intro p { margin-top: .25rem; }
+  .page-request .v2-quick-card form { margin-top: .7rem; row-gap: .55rem; }
+}
+@media (min-width: 48rem) and (max-height: 55rem) {
+  .page-request .v2-consent-wrap { grid-column: 1; }
+  .page-request .v2-send { grid-column: 2; justify-self: end; align-self: center; gap: .65rem; padding-inline: .85rem; }
+}
+@media (min-width: 64rem) and (max-height: 45rem) {
+  .page-request .v2-add-note { grid-column: 1; align-self: center; }
+  .page-request .v2-add-note + .sr-captcha:not(:has(.sr-captcha__widget:not([hidden]))) { grid-column: 2; }
+  .page-request .v2-send { align-self: start; }
+}
+@media (width < 64rem) {
+  .page-request:has(.sr-quote-options) > .site-container:first-child { padding-top: 0; }
+  .page-request .sr-page-header__crumbs { margin-bottom: .55rem; }
+  .page-request .sr-page-header__lead { margin-top: .6rem; }
+  .page-request .sr-page-header { padding-bottom: 1.25rem; }
+  .page-request:has(.sr-quote-options) > .site-container.grid { padding-top: 1.25rem; row-gap: 1.5rem; }
+}
+@media (width < 35rem) {
+  .page-request .sr-quote-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .page-request .sr-quote-options label { flex: 1 1 100%; }
+  .page-request .sr-quote-modes label { font-size: .875rem; gap: .35rem; padding: .3rem; }
+  .page-request .v2-quick-intro { grid-template-columns: minmax(0, 1fr) 3.25rem; }
+  .page-request .v2-quick-intro h2 { font-size: 1.3rem; }
+  .page-request .v2-quick-intro p { font-size: .875rem; }
+}

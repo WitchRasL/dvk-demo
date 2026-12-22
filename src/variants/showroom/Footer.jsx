@@ -69,6 +69,7 @@ export function Footer() {
   const { count } = useKp();
   const company = getCompany();
   const phone = contacts?.phones?.[0];
+  const { shortName, inn } = company.requisites;
   const industries = (items.find((item) => item.id === 'solutions')?.children ?? []).filter((item) => FOOTER_INDUSTRIES.includes(item.id));
   const pages = items.filter((item) => !item.children);
   const cities = [city, ...CITIES.filter((other) => other !== city)].filter((cityId) => company.cities?.[cityId]);
@@ -177,6 +178,12 @@ export function Footer() {
       </div>
 
       <div className="sr-wrap sr-footer__base">
+        {isShowroomPreview() && (
+          <p className="sr-footer__owner">
+            Сайт «ДВК СТИЛЬ» является официальным сайтом{' '}
+            {shortName.toUpperCase().replace(/^ООО (.+)$/, 'ООО «$1»')} (ИНН&nbsp;{inn}).
+          </p>
+        )}
         <OfferNotice kind="footer" />
         {isShowroomPreview() && <SiteLink to="/showroom/site-map">Все разделы сайта</SiteLink>}
         {isShowroomPreview() && <SiteLink to={'/showroom' + siteTermsPath}>Информация о сайте</SiteLink>}
