@@ -74,7 +74,10 @@ export async function fetchImages({ jobs, publicDir = join(ROOT, 'public'), clie
     const folder = folderOf(job.base);
     const manifest = manifestFor(folder);
     const outputs = WIDTHS.map((width) => join(publicDir, `${job.base}-${width}.webp`));
-    const previous = manifest.previous.find((entry) => entry.base === job.base && entry.source === job.source);
+    // В выгрузке старого сайта остались прежние версии логотипов заказчиков.
+    const previous = manifest.previous.find((entry) => entry.base === job.base && (
+      entry.source === job.source || (folder === 'images/company/clients' && entry.credit)
+    ));
 
     let entry;
     if (previous && outputs.every((file) => existsSync(file))) {

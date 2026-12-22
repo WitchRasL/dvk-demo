@@ -69,6 +69,20 @@ describe('fetchImages', () => {
     await expect(fetchImages({ jobs, publicDir, client, dataFiles: [dataFile] })).rejects.toThrow(/оригинал/);
   });
 
+  it('сохраняет обновлённый логотип и его источник при повторной загрузке со старого сайта', async () => {
+    const { calls, client, publicDir, jobs } = await setup();
+    const folder = 'images/company/clients';
+    const base = folder + '/sberbank';
+    const logo = { base, source: 'https://example.org/logo.png', credit: 'https://example.org/' };
+    mkdirSync(join(publicDir, folder), { recursive: true });
+    writeFileSync(join(publicDir, folder, 'manifest.json'), JSON.stringify({ files: [logo] }));
+    for (const width of [800, 1600]) writeFileSync(join(publicDir, base + '-' + width + '.webp'), 'logo');
+    const result = await fetchImages({ jobs: [{ base, source: jobs[0].source }], client, publicDir });
+    expect(calls).toHaveLength(0);
+    expect(result.files).toEqual([logo]);
+    expect(readFileSync(join(publicDir, base + '-800.webp'), 'utf8')).toBe('logo');
+  });
+
   it('сохраняет редакторскую обложку аптечной серии при обновлении сводного реестра', async () => {
     const { calls, client, publicDir } = await setup();
     const folder = 'images/company/pharmacy-series';

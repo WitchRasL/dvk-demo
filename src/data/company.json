@@ -92,8 +92,9 @@
       "logo": {
         "base": "images/company/clients/sberbank",
         "alt": "Логотип: Сбербанк",
-        "w": 199,
-        "h": 199
+        "w": 1600,
+        "h": 500,
+        "sourceUrl": "https://sber.pro/publication/sber-novoe-nazvanie-sberbanka/"
       },
       "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/sberbank/"
     },
@@ -192,8 +193,9 @@
       "logo": {
         "base": "images/company/clients/klimov",
         "alt": "Логотип: Климов",
-        "w": 150,
-        "h": 150
+        "w": 983,
+        "h": 224,
+        "sourceUrl": "https://iamt.spbstu.ru/partners/klimov/"
       },
       "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/klimov/"
     },
@@ -202,8 +204,9 @@
       "logo": {
         "base": "images/company/clients/ilim",
         "alt": "Логотип: Илим",
-        "w": 250,
-        "h": 250
+        "w": 1600,
+        "h": 520,
+        "sourceUrl": "https://www.ilimgroup.ru/upload/iblock/ef2/BrandBook_new.pdf#page=5"
       },
       "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/ilim/"
     },
@@ -232,8 +235,9 @@
       "logo": {
         "base": "images/company/clients/pepsico",
         "alt": "Логотип: PepsiCo",
-        "w": 150,
-        "h": 150
+        "w": 1600,
+        "h": 486,
+        "sourceUrl": "https://www.pepsico.com/newsroom/stories/2025/pepsico-introduces-a-bold-new-corporate-brand-identity"
       },
       "sourceUrl": "https://dvk-style.ru/company/partners_and_clients/pepsico/"
     },
@@ -322,13 +326,13 @@
       "sourceUrl": "https://dvk-style.ru/company/"
     },
     {
-      "name": "ФГУП «Гознак»",
+      "name": "АО «Гознак»",
       "logo": {
         "base": "images/company/clients/goznak",
-        "alt": "Логотип ФГУП «Гознак»",
-        "w": 85,
-        "h": 118,
-        "sourceUrl": "https://itera.spb.ru/o-kompanii/zakazchiki/goznak-ao"
+        "alt": "Логотип АО «Гознак»",
+        "w": 1600,
+        "h": 498,
+        "sourceUrl": "https://goznak.ru/"
       },
       "sourceUrl": "https://dvk-style.ru/company/"
     }

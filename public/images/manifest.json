@@ -1,6 +1,6 @@
 {
   "source": "https://dvk-style.ru",
-  "generatedAt": "2026-12-08",
+  "generatedAt": "2026-12-22",
   "files": [
     {
       "base": "images/company/certificates/1",
@@ -302,24 +302,26 @@
     {
       "base": "images/company/clients/ilim",
       "n": "ilim",
-      "source": "https://dvk-style.ru/upload/iblock/ff8/ff80e4802c54ded4007cf2dba645d084.gif",
-      "width": 250,
-      "height": 250,
+      "source": "https://www.ilimgroup.ru/upload/iblock/ef2/BrandBook_new.pdf#page=5",
+      "width": 1600,
+      "height": 520,
       "original": {
-        "width": 250,
-        "height": 250
-      }
+        "width": 2020,
+        "height": 656
+      },
+      "credit": "https://www.ilimgroup.ru/upload/iblock/ef2/BrandBook_new.pdf#page=5"
     },
     {
       "base": "images/company/clients/klimov",
       "n": "klimov",
-      "source": "https://dvk-style.ru/upload/iblock/0d5/0d52ecaf63e6e06f230e36877ae0cf22.gif",
-      "width": 150,
-      "height": 150,
+      "source": "https://nedra.spmi.ru/sites/default/files/files/файлы/5%20Поддержка%20Стратегии%20субъектами%20РФ%20и%20индустриальными%20партнерами.pdf#page=105",
+      "width": 983,
+      "height": 224,
       "original": {
-        "width": 150,
-        "height": 150
-      }
+        "width": 983,
+        "height": 224
+      },
+      "credit": "https://iamt.spbstu.ru/partners/klimov/"
     },
     {
       "base": "images/company/clients/knauf",
@@ -390,24 +392,26 @@
     {
       "base": "images/company/clients/pepsico",
       "n": "pepsico",
-      "source": "https://dvk-style.ru/upload/iblock/3f7/3f71f61d8024e800bf0b5e4c6a07915d.jpg",
-      "width": 150,
-      "height": 150,
+      "source": "https://digitalassets.pepsico.com/transform/fe5c5aad-b8cd-4dd5-a1b2-d79302ff1f1c/PepsiCo-Logo-header?w=3840&q=75",
+      "width": 1600,
+      "height": 486,
       "original": {
-        "width": 150,
-        "height": 150
-      }
+        "width": 2000,
+        "height": 608
+      },
+      "credit": "https://www.pepsico.com/newsroom/stories/2025/pepsico-introduces-a-bold-new-corporate-brand-identity"
     },
     {
       "base": "images/company/clients/sberbank",
       "n": "sberbank",
-      "source": "https://dvk-style.ru/upload/iblock/17d/17d1e50e47c6a087f3e14ad5c953821b.jpg",
-      "width": 199,
-      "height": 199,
+      "source": "https://globalcio.ru/upload/iblock/f57/sooj5ax47z030upqt06u1l5ueov5z3vb/Sber_gradient_4x.png",
+      "width": 1600,
+      "height": 500,
       "original": {
-        "width": 199,
-        "height": 199
-      }
+        "width": 3200,
+        "height": 1000
+      },
+      "credit": "https://sber.pro/publication/sber-novoe-nazvanie-sberbanka/"
     },
     {
       "base": "images/company/clients/severstal",
@@ -1814,10 +1818,14 @@
     {
       "base": "images/company/clients/goznak",
       "n": "goznak",
-      "source": "https://itera.spb.ru/sites/default/files/users/153/client_logo/goznak.png",
-      "credit": "https://itera.spb.ru/o-kompanii/zakazchiki/goznak-ao",
-      "width": 85,
-      "height": 118
+      "source": "https://goznak.ru/local/client_redesign/build/img/logo.svg",
+      "credit": "https://goznak.ru/",
+      "width": 1600,
+      "height": 498,
+      "original": {
+        "width": 1769,
+        "height": 551
+      }
     }
   ]
 }
