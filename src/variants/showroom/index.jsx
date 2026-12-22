@@ -21,6 +21,7 @@ import './v3.css';
 import './directory.css';
 import './v4.css';
 import { CallbackPhone, CallbackProvider, Messengers } from './QuickRequest.jsx';
+import { ImageViewerProvider } from './ImageViewer.jsx';
 import { QuoteForms } from './QuoteForms.jsx';
 import './tweaks/tweaks.css';
 import { Footer } from './Footer.jsx';
@@ -29,9 +30,13 @@ import { heroConfig } from './hero-config.js';
 import { Home } from './Home.jsx';
 import { Button, PageHeader, ProductCard, Reveal, SectionHeading } from './ui.jsx';
 
+function ShellProvider({ children }) {
+  return <CallbackProvider><ImageViewerProvider>{children}</ImageViewerProvider></CallbackProvider>;
+}
+
 export default {
   id: 'showroom',
-  ShellProvider: CallbackProvider,
+  ShellProvider,
   QuoteForms,
   Header,
   Footer,

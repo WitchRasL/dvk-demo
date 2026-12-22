@@ -5,6 +5,7 @@ import { getCompany, getProjects } from '../../core/catalog/index.js';
 import { showroomPageAt, showroomPages, showroomPath, showroomRouteFor } from '../../core/catalog/showroom.js';
 import { imageSrc, srcSet } from '../../lib/images.js';
 import { asset } from '../../lib/base-url.js';
+import { ImageLink } from './ImageViewer.jsx';
 import { EditorialBody, EditorialImage } from './EditorialBody.jsx';
 import { ProjectGallery, PublicationCards, PublicationOriginals, Team } from './PublicationCollections.jsx';
 import { CallbackPhone } from './QuickRequest.jsx';
@@ -18,9 +19,9 @@ const printedDate = iso => new Intl.DateTimeFormat('ru-RU', { dateStyle: 'long',
 
 function Certificates({ items }) {
   return <ul className="sr-directory__documents">{items.filter(i => i.image).map(item =>
-    <li key={item.image.base}><a href={imageSrc(item.image.base, 1600)} target="_blank" rel="noreferrer">
+    <li key={item.image.base}><ImageLink href={imageSrc(item.image.base, 1600)} back="Назад" isDocument>
       <img src={imageSrc(item.image.base, 800)} alt={item.title} width={item.image.w} height={item.image.h} loading="lazy" />
-      {item.title}</a></li>)}</ul>;
+      {item.title}</ImageLink></li>)}</ul>;
 }
 
 export default function InformationPage({ page }) {

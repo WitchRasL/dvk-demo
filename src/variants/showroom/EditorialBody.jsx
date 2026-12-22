@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { museumRouteFor } from '../../core/catalog/museum.js';
 import { showroomRouteFor } from '../../core/catalog/showroom.js';
 import { pageSeo } from '../../core/catalog/showroom-seo.js';
+import { ImageLink } from './ImageViewer.jsx';
 import { asset } from '../../lib/base-url.js';
 
 const elements = new Set(['p', 'div', 'section', 'h2', 'h3', 'ul', 'ol', 'li', 'strong', 'em', 'blockquote', 'thead', 'tbody', 'tfoot', 'tr', 'td', 'th', 'caption']);
@@ -25,7 +26,7 @@ function renderNode(node, key) {
   if (typeof node === 'string') return node;
   const [type, ...parts] = node;
   if (type === 'img') return <EditorialImage key={key} photo={parts} />;
-  if (type === 'zoom') return <a key={key} href={asset(parts[0])} target="_blank" rel="noopener noreferrer">{parts.slice(1).map(renderNode)}</a>;
+  if (type === 'zoom') return <ImageLink key={key} href={asset(parts[0])} back="К статье">{parts.slice(1).map(renderNode)}</ImageLink>;
   if (type === 'payment-icon') {
     const Icon = paymentIcons[parts[0]];
     return Icon ? <Icon key={key} className="sr-payment-icon" aria-hidden="true" size={26} strokeWidth={1.6} /> : null;

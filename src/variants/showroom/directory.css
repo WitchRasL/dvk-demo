@@ -177,7 +177,12 @@
 .sr-project-gallery > p { margin-block: .75rem; color: var(--fg-muted); }
 .sr-project-gallery .sr-directory__projects { display: block; columns: 20rem 3; column-gap: 1.25rem; }
 .sr-project-gallery li { break-inside: avoid; padding-block-end: 1.5rem; }
-.sr-project-gallery a { display: block; cursor: zoom-in; }
+.sr-project-gallery a { display: block; }
+.sr-image-link { cursor: zoom-in; }
+dialog:is(.sr-project-viewer, .sr-scheme-dialog)[data-fallback][open] {
+  position: fixed; inset: 0; z-index: 999; display: block;
+  box-shadow: 0 0 0 100vmax rgb(12 8 4 / .88);
+}
 html:has(.sr-project-viewer[open]) { overflow: hidden; }
 .sr-project-viewer {
   --viewer-offset: 0px;
@@ -200,6 +205,12 @@ html:has(.sr-project-viewer[open]) { overflow: hidden; }
   border: 1px solid var(--sr-hair); border-radius: var(--radius); color: var(--sr-brass-text); font-weight: 600;
 }
 .sr-project-viewer__tools button:is(:hover, :focus-visible) { color: var(--sr-brass-hi); border-color: currentColor; }
+.sr-project-viewer__sheet {
+  max-height: calc(100vh - var(--viewer-offset) - 5rem);
+  max-height: calc(100dvh - var(--viewer-offset) - 5rem);
+  overflow: auto; overscroll-behavior: contain;
+}
+.sr-project-viewer__sheet[data-zoomed] img { width: max(75rem, 125%); max-width: none; max-height: none; }
 .sr-project-viewer img {
   display: block; width: 100%; height: auto; max-height: calc(100vh - var(--viewer-offset) - 5rem); max-height: calc(100dvh - var(--viewer-offset) - 5rem);
   object-fit: contain; background: #100e0b;

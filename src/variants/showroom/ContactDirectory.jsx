@@ -1,26 +1,26 @@
-import { useId, useRef, useState } from 'react';
+import { useId, useState } from 'react';
 import { ChevronDown, Clock, Copy, Download, ExternalLink, MapPin, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { getCompany } from '../../core/catalog/index.js';
 import { formatPhone } from '../../core/request/index.js';
 import { asset } from '../../lib/base-url.js';
 import { CallbackPhone, Messengers } from './QuickRequest.jsx';
+import { useImageDialog } from './ImageViewer.jsx';
 import { Crumbs } from './ui.jsx';
 import './contacts.css';
 
 function Directions({ image: [path, width, height, alt] }) {
-  const dialog = useRef(null);
+  const { active, open, close, dialogProps } = useImageDialog('directions');
   const [zoomed, setZoomed] = useState(false);
   const src = asset(path);
   return <>
-    <button className="sr-scheme-open" type="button" aria-haspopup="dialog" onClick={() => {
-      if (typeof dialog.current?.showModal === 'function') dialog.current.showModal();
-      else window.open(src, '_blank', 'noopener,noreferrer');
+    <button className="sr-scheme-open" type="button" aria-haspopup="dialog" onClick={event => {
+      setZoomed(false);
+      open(event.currentTarget);
     }}>
       <img src={src} width={width} height={height} alt={alt} />
       <span><Maximize2 size={16} aria-hidden="true" /> Открыть схему целиком</span>
     </button>
-    <dialog ref={dialog} className="sr-scheme-dialog" aria-label={alt} onClose={() => setZoomed(false)}
-      onClick={event => { if (event.target === event.currentTarget) dialog.current.close(); }}>
+    {active && <dialog {...dialogProps} className="sr-scheme-dialog" aria-label={alt}>
       <div className="sr-scheme-tools">
         <strong>Схема проезда в Колпино</strong>
         <button type="button" onClick={() => setZoomed(!zoomed)}>
@@ -30,12 +30,12 @@ function Directions({ image: [path, width, height, alt] }) {
         <a href={src} download="ДВК Стиль - схема проезда в Колпино.webp" aria-label="Скачать схему">
           <Download size={18} aria-hidden="true" /><span>Скачать</span>
         </a>
-        <button type="button" aria-label="Закрыть схему" onClick={() => dialog.current.close()}><X size={21} aria-hidden="true" /></button>
+        <button type="button" aria-label="Закрыть схему" onClick={close}><X size={21} aria-hidden="true" /></button>
       </div>
       <div className="sr-scheme-sheet" data-zoomed={zoomed || undefined} tabIndex={zoomed ? 0 : undefined}>
         <img src={src} width={width} height={height} alt={alt} />
       </div>
-    </dialog>
+    </dialog>}
   </>;
 }
 

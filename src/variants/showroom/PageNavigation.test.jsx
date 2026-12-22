@@ -35,6 +35,28 @@ it('возвращает позицию текста, запоминает её 
   await clickAt(screen.getByText('Назад по истории'), 42, 2237);
 });
 
+it('кнопка браузера закрывает фото, затем сразу возвращает к списку проектов', async () => {
+  const album = '/showroom/projects/dizayn-torgovogo-oborudovaniya/';
+  await act(async () => {
+    render(<MemoryRouter initialEntries={['/showroom/projects', album]}><App /><HistoryButtons /></MemoryRouter>);
+  });
+  const click = async control => act(async () => { fireEvent.click(control, { button: 0 }); });
+  const back = screen.getByText('Назад по истории');
+  await screen.findByRole('heading', { level: 1, name: 'Дизайн торгового оборудования' });
+  for (const file of ['15.jpg', '18.jpg']) {
+    const link = document.querySelector('.sr-project-gallery a[href$="/' + file + '"]');
+    vi.stubGlobal('scrollY', 4573);
+    await click(link);
+    expect(screen.getByRole('dialog')).toBeTruthy();
+    await click(back);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(link);
+    expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 4573, left: 0, behavior: 'instant' });
+  }
+  await click(back);
+  expect(await screen.findByRole('heading', { level: 1, name: 'Проекты' })).toBeTruthy();
+});
+
 it.each([
   ['cosmetics', 'Разделы каталога для отрасли', 'Наши проекты'],
   ['pharmacy', 'Типы оборудования', 'Товары: аптеки'],

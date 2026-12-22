@@ -66,21 +66,44 @@ it('открывает описания услуг напрямую, а для �
   expect(within(list).getByRole('img', { name: /ДВК Элит/ }).src).toContain('/dvk-delivery-sunset.jpg');
 });
 
-it('открывает оригинал внутри альбома и возвращает фокус на выбранную фотографию', async () => {
-  await renderApp('/showroom/projects/dizayn-torgovogo-oborudovaniya/');
+it('открывает фото внутри альбома и возвращает фокус на выбранный снимок', async () => {
+  const path = '/showroom/projects/dizayn-torgovogo-oborudovaniya/';
+  await renderApp(path);
   const gallery = await screen.findByRole('region', { name: 'Дизайн торгового оборудования' });
-  const image = gallery.querySelector('a[href$="/18.jpg"]');
-  const dialog = gallery.querySelector('dialog');
-  dialog.showModal = () => { dialog.open = true; };
-  dialog.close = () => { dialog.open = false; fireEvent(dialog, new Event('close')); };
-  for (const name of ['Назад к альбому', 'Закрыть фотографию']) {
-    fireEvent.click(image);
-    expect(screen.getByRole('dialog')).toBe(dialog);
-    expect(within(dialog).getByRole('img').src).toBe(image.href);
-    fireEvent.click(within(dialog).getByRole('button', { name }));
-    expect(dialog.open).toBe(false);
-    expect(document.activeElement).toBe(image);
+  for (const [file, name] of [['15.jpg', 'Назад к альбому'], ['18.jpg', 'Закрыть фотографию']]) {
+    const link = gallery.querySelector('a[href$="/' + file + '"]');
+    expect(link.target).toBe('');
+    await act(async () => { fireEvent.click(link.querySelector('img'), { button: 0 }); });
+    const dialog = screen.getByRole('dialog', { name: 'Дизайн торгового оборудования' });
+    expect(within(dialog).getByRole('img').src).toBe(link.href);
+    expect(screen.getByTestId('location').textContent).toBe(path);
+    await act(async () => { fireEvent.click(within(dialog).getByRole('button', { name })); });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(link);
   }
+});
+
+it.each([
+  ['/company/licenses/', '.sr-directory__documents', 'Закрыть документ'],
+  ['/services/dizayn-proekt/dizayn-magazina/', '.sr-publication-originals', 'К публикации'],
+  ['/catalog/muzeynoe-oborudovanie/', '.sr-catalog-guide', 'К статье'],
+])('показывает оригиналы на той же странице %s без перехода к файлу', async (path, selector, name) => {
+  await renderApp('/showroom' + path);
+  await screen.findByRole('heading', { level: 1 });
+  const group = document.querySelector(selector);
+  const summary = group.querySelector('summary');
+  if (summary) fireEvent.click(summary);
+  const links = [...group.querySelectorAll('a')].filter(a => a.querySelector('img'));
+  expect(links.length).toBeGreaterThan(0);
+  expect(links.every(link => !link.target && link.getAttribute('aria-haspopup') === 'dialog')).toBe(true);
+  await act(async () => { fireEvent.click(links[0], { button: 0 }); });
+  const dialog = within(screen.getByRole('dialog'));
+  expect(dialog.getByRole('img').src).toBe(links[0].href);
+  expect(screen.getByTestId('location').textContent).toBe('/showroom' + path);
+  await act(async () => { fireEvent.click(dialog.getByRole('button', { name })); });
+  expect(screen.queryByRole('dialog')).toBeNull();
+  if (summary) expect(summary.closest('details').open).toBe(true);
+  expect(document.activeElement).toBe(links[0]);
 });
 
 it('использует новые фотографии и в тексте доставки, и по ссылкам раскрытой галереи', async () => {
