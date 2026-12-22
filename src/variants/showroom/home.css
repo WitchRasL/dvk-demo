@@ -2020,19 +2020,6 @@
     aspect-ratio: 3 / 2;
     padding: 1rem 1.25rem;
     border-radius: var(--radius);
-    background:
-      radial-gradient(120% 80% at 50% -20%, #fffaf0, rgb(255 250 240 / 0) 60%),
-      linear-gradient(180deg, var(--sr-stone-hi), var(--sr-stone));
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.55),
-      0 14px 28px -18px rgb(0 0 0 / 0.9);
-  }
-
-  .sr-trust__plaque img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    mix-blend-mode: multiply;
   }
 
   .sr-trust__others {

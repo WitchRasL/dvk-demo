@@ -59,7 +59,9 @@ export default function InformationPage({ page }) {
     dateLine={page.date && <time dateTime={page.date}>{printedDate(page.date)}</time>}
     wideCover={Boolean(content.wideCover)}
     visual={cover && <EditorialImage photo={cover} pagePath={page.path} lead />}>
-    {client?.logo && <img className="sr-directory__logo" src={imageSrc(client.logo.base, 800)} width={client.logo.w} height={client.logo.h} alt={client.name} />}
+    {client?.logo && <div className="sr-client-logo">
+      <img className="sr-directory__logo" src={imageSrc(client.logo.base, 800)} width={client.logo.w} height={client.logo.h} alt={client.name} />
+    </div>}
     {article?.body.length > 0 && <EditorialBody nodes={article.body} />}
     {content.team && <Team people={content.team} />}
     {client && !article?.body.length && !paragraphs.length &&
@@ -86,7 +88,7 @@ export default function InformationPage({ page }) {
       const identity = c.logo ? <img src={imageSrc(c.logo.base, 800)} width={c.logo.w} height={c.logo.h} alt={c.name} loading="lazy" /> : c.name;
       const summary = copy[local]?.card?.summary;
       return <li key={c.name} id={clientAnchor(c)} tabIndex={-1}>{local?.startsWith(page.path) && showroomPageAt(local)
-        ? <Link to={showroomRouteFor(local)}>{identity}</Link> : <span>{identity}</span>}
+        ? <Link className="sr-client-logo" to={showroomRouteFor(local)}>{identity}</Link> : <span className="sr-client-logo">{identity}</span>}
         {summary && <p>{summary}</p>}</li>;
     })}</ul>}
     {documents && <Certificates items={company.certificates} />}

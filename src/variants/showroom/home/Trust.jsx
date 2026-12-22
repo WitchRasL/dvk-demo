@@ -39,7 +39,7 @@ function ClientGallery({ clients }) {
       <ul className="sr-trust__logos" ref={track} id="sr-client-list" aria-label="Заказчики ДВК Стиль">
         {clients.map(client => (
           <li key={client.name}>
-            <SiteLink {...clientLink(client)} className="sr-trust__plaque">
+            <SiteLink {...clientLink(client)} className="sr-trust__plaque sr-client-logo">
               <img src={imageSrc(client.logo.base)} width={client.logo.w} height={client.logo.h} alt={client.name} loading="lazy" decoding="async" />
             </SiteLink>
           </li>

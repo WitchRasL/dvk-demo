@@ -339,14 +339,13 @@
   aspect-ratio: auto;
   padding: .5rem .7rem;
   color: #38291e;
-  background: linear-gradient(127deg, #f8edda, #e1ccaa);
   text-align: center;
   font: 600 clamp(.76rem, 1vw, .98rem)/1.2 var(--font-body);
   text-decoration: none;
 }
+.sr-trust__plaque:hover { outline: 1px solid #60431e; outline-offset: -2px; }
 .sr-trust__plaque:focus-visible { outline: 2px solid #60431e; outline-offset: -3px; }
-.sr-trust__plaque:hover { background: #fff2d6; }
-.sr-trust__plaque img { width: auto; height: 100%; max-width: 92%; max-height: 100%; mix-blend-mode: multiply; }
+.sr-trust__plaque img { width: auto; height: 100%; max-width: 92%; max-height: 100%; }
 .sr-client-controls { display: flex; align-items: center; justify-content: space-between; margin-block-start: .65rem; }
 .sr-client-controls > div { display: flex; gap: .45rem; }
 .sr-client-controls button {

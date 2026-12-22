@@ -124,7 +124,6 @@
 .sr-tile__name {font-size:clamp(1rem,1.2vw,1.28rem);line-height:1.16}
 .sr-tile--lg .sr-tile__name {font-size:clamp(1.4rem,1.85vw,2rem)}
 .sr-tile[data-section='metal-cabinets'] img,.sr-industries__frame[data-industry='museums'] img {filter:sepia(.26) saturate(1.17) brightness(1.08)}
-.sr-trust__plaque {background:linear-gradient(137deg,#f9e4b7,#ddbd82 65%,#cdaa6b)}
 .sr-request__form .v2-quick-card {margin-top:1.7rem}
 .v2-quick-card {padding:clamp(1.35rem,3vw,2.4rem);background:linear-gradient(132deg,#fbebc9,#e7cb94);color:#322619;border-radius:3px}
 .v2-quick-label {display:flex;align-items:center;gap:.65rem;color:#63431e;font-size:1rem;font-weight:600;line-height:1.3}

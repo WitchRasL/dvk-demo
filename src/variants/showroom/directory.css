@@ -33,15 +33,16 @@
 .sr-directory__projects img { width: 100%; height: auto; object-fit: cover; margin-bottom: .5rem; }
 /* В альбоме место для снимка резервируют его width и height до загрузки файла. */
 .sr-reading-body > .sr-directory__projects img { aspect-ratio: 4 / 3; }
-.sr-directory__logo { max-width: 11rem; max-height: 6rem; object-fit: contain; padding: 1rem; background: #f3eadc; }
+/* Одна подложка для галереи, списка и карточки. Белые поля в файлах сливаются с ней. */
+.sr-client-logo { background: #f3eadc; isolation: isolate; }
+.sr-client-logo > img { mix-blend-mode: darken; object-fit: contain; }
+@media (forced-colors: active) {
+  .sr-client-logo > img { mix-blend-mode: normal; }
+}
 .sr-directory__clients { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); gap: .65rem; }
 .sr-directory__clients li:focus { outline: 2px solid var(--accent, #eac074); outline-offset: 3px; }
-.sr-directory__clients :is(a, span) { display: grid; height: 5rem; place-items: center; padding: .65rem; background: #f3eadc; color: #38281b; text-align: center; border-radius: var(--radius-base); isolation: isolate; }
-/* Белые поля в самих файлах логотипов должны сливаться с фоном карточки. */
-.sr-directory__clients img { width: auto; height: auto; max-width: 100%; max-height: 3.7rem; object-fit: contain; mix-blend-mode: darken; }
-@media (forced-colors: active) {
-  .sr-directory__clients img { mix-blend-mode: normal; }
-}
+.sr-directory__clients .sr-client-logo { display: grid; height: 5rem; place-items: center; padding: .65rem; color: #38281b; text-align: center; border-radius: var(--radius-base); }
+.sr-directory__clients img { width: auto; height: auto; max-width: 100%; max-height: 3.7rem; }
 .sr-directory-search { display: flex; gap: .5rem; max-width: 45rem; margin-bottom: 1.5rem; }
 .sr-directory-search input { min-width: 0; flex: 1; background: var(--surface-2); border: 1px solid var(--line); padding: .7rem; }
 .sr-catalog-industry { margin-block: 1rem; } .sr-catalog-industry a { text-decoration: underline; }
@@ -107,7 +108,8 @@
 .sr-reading-body .sr-editorial li > p { margin-block: 0; }
 .sr-reading-body .sr-editorial :is(h2,h3) { text-wrap: balance; }
 .sr-reading-body > .sr-link-arrow { justify-self: start; }
-.sr-reading-body .sr-directory__logo { justify-self: start; margin-block: 1.25rem; }
+.sr-reading-body > .sr-client-logo { justify-self: start; width: min(100%, 11rem); padding: 1rem; margin-block: 1.25rem; }
+.sr-directory__logo { display: block; width: 100%; height: auto; max-height: 4rem; }
 .sr-payment-icon { display: inline-block; color: var(--sr-brass-text); vertical-align: -.1em; margin-inline-end: .35em; }
 .sr-reading .sr-directory__projects { align-items: start; gap: 1.75rem 1rem; }
 .sr-reading .sr-directory__projects img { object-fit: contain; background: var(--surface-2); border-radius: var(--radius-lg); }
