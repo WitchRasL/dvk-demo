@@ -127,7 +127,7 @@ export default function MuseumCatalog({ scope }) {
         }}>Сбросить фильтры</button>}
       </div>
       {visible.length ? <ul className="sr-museum__grid">
-        {visible.map(product => <li key={product.bitrixId}><ProductCard product={product} fromCatalog /></li>)}
+        {visible.map(product => <li key={product.bitrixId}><ProductCard product={product} /></li>)}
       </ul> : !source.length && scope ? <div className="sr-museum__empty">
         <p>Примеры товаров из этого подраздела пока не добавлены.</p>
         <Link className="sr-link-arrow" to={showroomPath(scope.parent.path)}>Перейти в раздел «{scope.parent.name}» ↗</Link>

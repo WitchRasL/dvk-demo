@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowUpRight, BadgeCheck, Check, ChevronDown, DraftingCompass, Factory, Phone, Timer, Truck, Wrench } from 'lucide-react';
-import { Link, useLocation, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate, useNavigationType } from 'react-router';
 import { getCompany, getRepresentativeOffices } from '../../core/catalog/index.js';
 import { productScope, showroomPath, showroomRouteFor } from '../../core/catalog/showroom.js';
 import { useCity } from '../../core/city/index.js';
@@ -107,7 +107,11 @@ const facts = [
 ];
 
 export function ProductFooter({ product }) {
-  const { state } = useLocation();
+  const { key } = useLocation();
+  // При повторном показе карточки проверяем номер записи именно в истории
+  // маршрутизатора. В новой вкладке или при прямом входе раздел служит запасным путём.
+  const entry = window.history.state;
+  const hasPreviousPage = useNavigationType() === 'PUSH' || (entry?.key === key && entry.idx > 0);
   const navigate = useNavigate();
   const { contacts } = useCity();
   const invite = 'mailto:' + contacts.emails[0] + '?subject=' + encodeURIComponent('Приглашение в тендер - ' + product.name);
@@ -126,8 +130,8 @@ export function ProductFooter({ product }) {
       </div>
     </section>
     {product.price > 0 && <p className="sr-catalog-price-note">Цена на сайте указана для Санкт-Петербурга и может отличаться от цены в розничных магазинах.</p>}
-    {state?.fromCatalog
+    {hasPreviousPage
       ? <button className="sr-catalog-back" type="button" onClick={() => navigate(-1)}>{back}</button>
-      : <Link className="sr-catalog-back" to={showroomPath(productScope(product).path)}>{back}</Link>}
+      : <Link replace className="sr-catalog-back" to={showroomPath(productScope(product).path)}>{back}</Link>}
   </div>;
 }

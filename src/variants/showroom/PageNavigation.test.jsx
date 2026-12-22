@@ -59,6 +59,36 @@ it('при медленном переходе возвращает к ссыл�
   }
 });
 
+it('из товара в «Аптеках» возвращается к подборке, затем к нижнему меню исходной карточки', async () => {
+  const { href } = window.location;
+  const state = window.history.state;
+  const click = async control => act(async () => { fireEvent.click(control); });
+  try {
+    window.history.replaceState(null, '', '#/showroom/catalog/detskie-skameyki/detskaya-skameyka-s-167-volk/');
+    await act(async () => { render(<HashRouter><App /><HistoryButtons /></HashRouter>); });
+    const wolf = { level: 1, name: /С-167/ };
+    const pharmacy = { level: 1, name: 'Аптеки' };
+    await screen.findByRole('heading', wolf);
+    const footerLink = document.querySelector('footer nav a[href$="/solutions/pharmacy"]');
+    vi.stubGlobal('scrollY', 4266);
+    footerLink.addEventListener('click', () => vi.stubGlobal('scrollY', 4572), { once: true });
+    await click(footerLink);
+    await screen.findByRole('heading', pharmacy);
+    vi.stubGlobal('scrollY', 2749);
+    await click(document.querySelector('main .sr-card__name a'));
+    await screen.findByText('Вернуться обратно');
+    await click(screen.getByText('Вернуться обратно'));
+    await waitFor(() => expect(window.location.hash).toBe('#/showroom/solutions/pharmacy'));
+    await screen.findByRole('heading', pharmacy);
+    expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 2749, left: 0, behavior: 'instant' });
+    await click(screen.getByText('Назад по истории'));
+    await screen.findByRole('heading', wolf);
+    expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 4266, left: 0, behavior: 'instant' });
+  } finally {
+    window.history.replaceState(state, '', href);
+  }
+});
+
 it('кнопка браузера закрывает фото, затем сразу возвращает к списку проектов', async () => {
   const album = '/showroom/projects/dizayn-torgovogo-oborudovaniya/';
   await act(async () => {

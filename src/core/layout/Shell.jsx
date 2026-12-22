@@ -30,7 +30,11 @@ function PagePosition() {
       }
     }
     // Замена параметров поиска и фильтра на той же странице не сбрасывает прокрутку.
-    if (changed || saved) window.scrollTo({ top: saved?.top ?? 0, left: 0, behavior: 'instant' });
+    if (changed || saved) {
+      // Высота описания товара над нижним меню может меняться при раскрытии.
+      const top = saved?.fromBottom != null ? document.documentElement.scrollHeight - saved.fromBottom : saved?.top ?? 0;
+      window.scrollTo({ top, left: 0, behavior: 'instant' });
+    }
 
     // Пока подгружается новый раздел, прежний текст ещё можно прокрутить.
     // Для перехода по ссылке запоминаем место нажатия до смены страницы.
@@ -39,15 +43,22 @@ function PagePosition() {
       const link = event.target.closest?.('a[href^="#/"]');
       if (!link || link.target === '_blank' || event.button !== 0 ||
           event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      if (link.href !== window.location.href) departure = { href: link.href, top: window.scrollY };
+      if (link.href === window.location.href) return;
+      departure = {
+        href: link.href,
+        top: window.scrollY,
+        fromBottom: link.closest('footer') ? document.documentElement.scrollHeight - window.scrollY : undefined,
+      };
     }
-    main?.addEventListener('click', rememberLink, true);
+    // Ссылки нижнего меню находятся за пределами main.
+    const root = main?.closest('.variant-root') ?? main;
+    root?.addEventListener('click', rememberLink, true);
     return () => {
-      main?.removeEventListener('click', rememberLink, true);
-      const top = departure?.href === window.location.href ? departure.top : window.scrollY;
+      root?.removeEventListener('click', rememberLink, true);
+      const position = departure?.href === window.location.href ? departure : null;
       const open = [];
       main?.querySelectorAll('details').forEach((el, i) => { if (el.open) open.push(i); });
-      cache.set(entry, { top, open });
+      cache.set(entry, { top: position?.top ?? window.scrollY, fromBottom: position?.fromBottom, open });
       if (cache.size > 50) cache.delete(cache.keys().next().value);
     };
   }, [pathname, search, hash, key, navigation]);
