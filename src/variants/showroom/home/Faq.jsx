@@ -16,7 +16,7 @@ export function Faq({ initial = 0 }) {
   return (
     <section className="sr-screen sr-faq" aria-labelledby="sr-faq-title">
       <div className="sr-wrap">
-        <SectionHeading id="sr-faq-title" title={<>Частые <em>вопросы</em></>} />
+        <SectionHeading id="sr-faq-title" title={<>Частые <em>вопросы</em></>} showMark={false} />
         <div className="sr-faq__list">
           {questions.map(([question, answer], index) => {
             const expanded = open === index;

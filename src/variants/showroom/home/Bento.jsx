@@ -141,6 +141,7 @@ export function Bento() {
       <div className="sr-wrap">
         <SectionHeading
           id="sr-bento-title"
+          showMark={false}
           title={
             <>
               С чего начнём: <em>витрина</em>, двор или цех?

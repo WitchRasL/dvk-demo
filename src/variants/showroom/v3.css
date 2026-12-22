@@ -31,7 +31,7 @@
   gap: .75rem 1.5rem;
 }
 :is(.sr-showcase__head, .sr-projects__head) > .sr-heading { display: contents; }
-:is(.sr-showcase__head, .sr-projects__head) .sr-section-identity { grid-column: 1 / -1; }
+:is(.sr-showcase__head, .sr-projects__head) .sr-heading__title { grid-column: 1 / -1; }
 :is(.sr-showcase__head, .sr-projects__head) .sr-heading__lead { grid-column: 1; margin: 0; }
 :is(.sr-showcase__head, .sr-projects__head) > .sr-link-arrow { grid-column: 2; justify-self: end; }
 .sr-section-mark {
@@ -157,6 +157,8 @@
   .v3-cue__card strong { font-size: .76rem; }
   .v3-cue__card p { margin-top: .13rem; font-size: .79rem; }
   .v3-film-toggle { margin: .5rem .75rem 0 0; }
+}
+@media (width < 768px) and (orientation: portrait) {
   .v3-console { margin-top: 1rem; }
   .v3-console .v2-directions a, .v3-console .v2-directions a:first-child { border: 0; padding: .65rem .4rem; border-left: 1px solid #d5bd8d50; justify-content: flex-start; }
   .v3-console .v2-directions a:first-child { border: 0; padding-left: 0; }
@@ -177,30 +179,49 @@
   .v3-console .sr-phases__step { font-size: .63rem; letter-spacing: .075em; }
 }
 @media (min-width: 768px) {
-  @container showroom-stage (max-width: 74rem) {
-    .v3-content { padding-block: .8rem .5rem; }
-    .v3-copy { gap: .45rem; }
+  /* На ноутбуках оставляем место для всех трёх подписей над строкой cookie. */
+  @media (max-width: 1199px), (max-height: 55rem) {
+    .v3-content { padding-block: clamp(.8rem, calc(var(--v3-film-height) / 6 - 4.25rem), 6svh) .75rem; }
+    .v3-copy { gap: .5rem; }
+    .v3-copy .v2-intro h1 {
+      /* Три строки заголовка занимают пространство, оставшееся после кнопок и навигации. */
+      font-size: clamp(2.25rem, min(6.65vw, 10.1svh, (var(--v3-film-height) - 21rem) / 3), 7.25rem);
+    }
     .v3-copy .v2-offer {
       display: grid;
       grid-template-columns: auto auto;
       align-items: center;
-      gap: .4rem .7rem;
+      gap: .55rem .7rem;
     }
-    .v3-copy .v2-intro-copy { grid-column: 1 / -1; }
+    .v3-copy .v2-intro-copy {
+      grid-column: 1 / -1;
+      font-size: clamp(1.05rem, min(1.42vw, 3svh), 1.5rem);
+    }
     .v3-copy .v2-scene-actions { display: contents; }
     .v3-copy .v2-hero-phone { grid-column: 1; }
     .v3-copy .sr-hero__promise { max-width: 24ch; margin: 0; font-size: .79rem; line-height: 1.3; }
     .v3-console { margin-top: .5rem; }
     .v3-console .sr-phases { padding-bottom: 0; }
     .v3-console .v2-directions a, .v3-console .v2-directions a:first-child {
-      min-height: 2.75rem; padding-block: .4rem;
+      min-height: 2.75rem;
+      justify-content: flex-start;
+      padding-block: clamp(.4rem, calc(var(--v3-film-height) / 16 - 1.7rem), 1rem);
     }
   }
-  @container showroom-stage (max-width: 60rem) {
+  @media (max-height: 40rem) {
+    .v3-copy .v2-intro-copy { max-width: none; }
+  }
+  @container showroom-stage (max-width: 68rem) {
+    .v3-console .v2-directions a { padding-inline: .65rem 1.75rem; }
+    .v3-console .v2-directions a:first-child { padding-left: 0; }
+    .v3-console .v2-directions strong { font-size: 1rem; }
+    .v3-console .v2-directions span { text-wrap: balance; }
+    .v3-console .v2-directions svg { right: .4rem; }
+  }
+  @media (max-width: 975px) and (height < 600px) {
     .v3-console .v2-directions a, .v3-console .v2-directions a:first-child {
       flex-direction: row; align-items: center; justify-content: space-between; padding-right: .4rem;
     }
-    .v3-console .v2-directions strong { font-size: 1rem; }
     .v3-console .v2-directions span { display: none; }
     .v3-console .v2-directions svg { position: static; flex: none; }
   }

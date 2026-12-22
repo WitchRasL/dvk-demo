@@ -88,6 +88,7 @@ export function Industries({ initial = 0 }) {
       <div className="sr-wrap">
         <SectionHeading
           id="sr-industries-title"
+          showMark={false}
           title={
             <>
               Решения для вашего <em>объекта</em>

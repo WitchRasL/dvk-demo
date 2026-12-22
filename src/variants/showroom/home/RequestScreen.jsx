@@ -28,6 +28,7 @@ export function RequestScreen() {
         <div className="sr-request__intro">
           <SectionHeading
             id="sr-request-title"
+            showMark={false}
             title={
               <>
                 Бесплатный подбор <em>оборудования</em>

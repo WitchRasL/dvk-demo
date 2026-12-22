@@ -69,7 +69,7 @@ export function ClientGeography() {
   const viewer = { map, selected, camera, setCamera, onSelect: selectPlace };
   return (
     <section id="geography" className="sr-geography sr-wrap" aria-labelledby="sr-geography-title">
-      <SectionHeading id="sr-geography-title" title={<>География наших <em>заказчиков</em></>} />
+      <SectionHeading id="sr-geography-title" title={<>География наших <em>заказчиков</em></>} showMark={false} />
       <ClientMap {...viewer} onExpand={openMap} />
       <dialog ref={dialog} tabIndex={-1} onKeyDown={event => { if (event.key === 'Escape' && !dialog.current.showModal) closeMap(); }} className="sr-atlas-dialog" aria-label="Большая карта заказчиков" onClose={closeMap}>
         {expanded && <>

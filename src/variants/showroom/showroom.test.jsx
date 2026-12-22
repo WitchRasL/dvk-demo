@@ -128,6 +128,15 @@ describe('heroConfig «Шоурума»', () => {
 });
 
 describe('главная «Шоурума»', () => {
+  it('показывает фирменный знак только у полного цикла, проектов и заказчиков', async () => {
+    const { container } = await renderApp('/showroom');
+    await screen.findByRole('heading', { level: 1 });
+    const marks = [...container.querySelectorAll('.sr-section-mark')];
+    expect(marks.map(mark => mark.closest('h2')?.id)).toEqual([
+      'sr-cycle-title', 'sr-projects-title', 'sr-trust-title',
+    ]);
+  });
+
   it('ролик зациклен, на видео доступны направления, этапы и обе формы', async () => {
     const { container } = await renderApp('/showroom');
     const h1 = await screen.findByRole('heading', { level: 1 });

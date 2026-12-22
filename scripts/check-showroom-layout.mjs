@@ -7,7 +7,10 @@ const url = process.argv[2] ?? 'http://localhost:5173/dvk-demo/#/showroom';
 const browser = await puppeteer.launch(process.env.CHROME_PATH
   ? { executablePath: process.env.CHROME_PATH }
   : { channel: 'chrome' });
-const sizes = [[1440, 900], [1920, 1080], [2560, 1080], [3440, 1440], [1366, 768], [1024, 768], [1023, 768], [980, 1850], [768, 1024], [390, 844], [320, 700], [844, 390]];
+const sizes = [[1632, 910], [1440, 900], [1920, 1080], [2560, 1080], [3440, 1440],
+  [1536, 747], [1366, 768], [1366, 668], [1280, 720], [1280, 600], [1024, 600], [1024, 768],
+  [1023, 768], [980, 1850], [768, 1024], [768, 600], [390, 844], [320, 700], [844, 390]];
+const previousVersion = new URL(url).pathname.split('/').includes('v3');
 
 async function backToTopAt(page, fraction) {
   return page.evaluate(async (fraction) => {
@@ -51,8 +54,13 @@ try {
         logo: rect(get('.sr-header__logo')), tools: rect(get('.sr-header__tools')),
         heading: rect(get('#sr-trust-title')), logos: rect(get('#sr-client-list')),
         firstLogo: rect(get('#sr-client-list li')), controls: rect(get('.sr-client-controls')),
-        marks: [...document.querySelectorAll('.sr-section-identity .sr-section-mark')].map(rect),
-        industryMark: rect(get('#sr-industries-title .sr-section-mark')),
+        marks: [...document.querySelectorAll('.sr-section-mark')].map(mark => ({
+          id: mark.closest('h2')?.id, ...rect(mark),
+        })),
+        directions: [...document.querySelectorAll('.v3-console .v2-directions a')].map(link => ({
+          title: rect(link.querySelector('strong')), caption: rect(link.querySelector('span')),
+        })),
+        noticeTop: get('.sr-cookie-notice')?.getBoundingClientRect().top ?? innerHeight,
         projects: [...document.querySelectorAll('.sr-projects__grid .sr-proj__media')].map(rect),
         viewport: root.clientWidth, pageWidth: root.scrollWidth, height: root.clientHeight,
       };
@@ -76,10 +84,25 @@ try {
       close(data.controls[edge], heading[edge], 'кнопки галереи ' + edge);
     }
     close(data.firstLogo.left, heading.left, 'первая плашка');
-    assert.ok(data.marks.length >= 9, 'знаки заголовков, включая карту');
+    if (previousVersion) {
+      assert.ok(data.marks.length >= 9, 'знаки заголовков V3, включая карту');
+    } else {
+      assert.deepEqual(data.marks.map(mark => mark.id), ['sr-cycle-title', 'sr-projects-title', 'sr-trust-title']);
+      assert.ok(data.marks[2].bottom <= logos.top, 'знак над галереей заказчиков');
+      if (width >= 768 && height >= 600) {
+        assert.equal(data.directions.length, 3);
+        for (const { title, caption } of data.directions) {
+          assert.ok(title.height > 0 && caption.height > 0 && caption.top >= title.bottom,
+            'у каждого направления видна подпись под заголовком');
+          assert.ok(caption.bottom + 8 <= Math.min(data.height, data.noticeTop),
+            width + '×' + height + ' — подписи должны быть видны над cookie без прокрутки');
+        }
+      }
+    }
     for (const mark of data.marks) {
-      close(mark.left, data.industryMark.left, 'левая граница знака у заголовка');
-      close(mark.right, data.industryMark.right, 'правая граница знака у заголовка');
+      assert.ok(mark.width > 0 && mark.height > 0, 'видимый знак у заголовка');
+      close(mark.left, data.marks[0].left, 'левая граница знака у заголовка');
+      close(mark.right, data.marks[0].right, 'правая граница знака у заголовка');
     }
     const [museum, shop, pharmacy, playground, workshop] = data.projects;
     if (width >= 1024) {

@@ -29,6 +29,7 @@ export function Showcase() {
         <div className="sr-showcase__head">
           <SectionHeading
             id="sr-showcase-title"
+            showMark={false}
             title={
               <>
                 Каталог под <em>подсветкой</em>
