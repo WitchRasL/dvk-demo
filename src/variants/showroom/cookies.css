@@ -116,3 +116,18 @@ label.sr-cookie-option, .sr-cookie-option input { cursor: pointer; }
   .sr-cookie-actions .sr-btn { font-size: .8125rem; letter-spacing: 0; }
   .sr-cookie-notice .sr-btn { padding: .3rem .4rem; }
 }
+
+/* В очень низком окне (например, при увеличении до 400%) даём шапке
+   уйти вверх вместе со страницей, иначе для текста может не остаться места. */
+@media (max-height: 19rem) {
+  .sr-page-viewport[data-page-scroll] .sr-header:not([data-menu]) { position: relative; }
+  .sr-page-viewport[data-page-scroll] .sr-search-results {
+    max-height: min(60dvh, calc(100dvh - var(--sr-cookie-height, 0px) - .5rem));
+  }
+  .sr-cookie-notice {
+    max-height: 60dvh;
+    padding-block: .2rem calc(.2rem + env(safe-area-inset-bottom, 0px));
+  }
+  .sr-cookie-inner { row-gap: .2rem; }
+  .sr-cookie-inner p { font-size: .8125rem; line-height: 1.3; }
+}

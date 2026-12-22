@@ -113,6 +113,25 @@ try {
     console.log(width + '×' + height + ' — карточка, уведомление и возврат наверх');
     await context.close();
   }
+
+  // Рабочая область небольшого ноутбука при масштабе 400%.
+  const page = await browser.newPage();
+  await page.setViewport({ width: 342, height: 167 });
+  await page.goto(root + watch, { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('#museum-description p');
+  await page.evaluate(() => document.fonts.ready);
+  const readable = await page.evaluate(() => {
+    const text = document.querySelector('#museum-description p');
+    text.scrollIntoView({ block: 'start', behavior: 'instant' });
+    const bar = document.querySelector('.sr-cookie-notice');
+    const box = bar.getBoundingClientRect();
+    const start = text.getBoundingClientRect().top;
+    return document.querySelector('.sr-header').getBoundingClientRect().bottom <= start &&
+      start >= -1 && box.top - start >= 2 * parseFloat(getComputedStyle(text).lineHeight) &&
+      bar.scrollHeight <= bar.clientHeight + 1 && Math.abs(box.bottom - innerHeight) <= 1;
+  });
+  assert.ok(readable, 'при сильном увеличении можно прочесть описание и увидеть все кнопки cookie');
+  console.log('342×167 — прокрутка шапки и чтение описания при увеличении');
 } finally {
   await browser.close();
 }
